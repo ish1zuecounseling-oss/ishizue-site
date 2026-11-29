@@ -146,7 +146,7 @@ function PromptCopy({ k, title, desc }: { k: SvaiPromptKey; title: string; desc:
         <button type="button" onClick={copy} style={btnMain}>プロンプトをコピー</button>
         <button type="button" onClick={() => setShow(v => !v)} style={btn}>{show ? '閉じる' : '中身を見る'}</button>
       </div>
-      {msg && <p role="status" style={{ ...note, color: '#c9a96e' }}>{msg}</p>}
+      {msg && <p key={msg} className="ish-status" role="status" style={{ ...note, color: '#c9a96e' }}>{msg}</p>}
       {show && (
         <textarea readOnly value={text} rows={12} onFocus={e => e.currentTarget.select()} aria-label={`${title}のプロンプト`}
           style={{ ...input, marginTop: 8, fontSize: 11.5, lineHeight: 1.6, color: '#cdb98f' }} />
@@ -217,7 +217,7 @@ export function SvaiBlock({ store, onChange }: { store: SvaiStore; onChange: (d:
         🪞 SVAI(振り返りの補助) <span style={{ fontSize: 11, color: '#8a6a3a', fontWeight: 400 }}>{open ? '閉じる' : `開く(記録 ${store.logs.length} 件・次の練習 ${store.next.filter(n => n.status === '練習中').length} 件)`}</span>
       </button>
       {open && (
-        <div style={{ marginTop: 10 }}>
+        <div className="ish-reveal" style={{ marginTop: 10 }}>
           {/* はじめに読む文 */}
           <div role="note" style={{ border: '1px solid #6b4f28', borderRadius: 4, padding: '10px 12px', background: '#120d06' }}>
             <p style={{ ...note, color: '#e8d9b8', fontSize: 12 }}>SVAI は人の SV の代わりではありません。練習と振り返りの補助で、能力の判定はしません。</p>
@@ -268,7 +268,7 @@ export function SvaiBlock({ store, onChange }: { store: SvaiStore; onChange: (d:
             <button type="button" onClick={saveLog} style={btnMain}>保存する</button>
             <button type="button" onClick={() => { setForm(emptyForm()); setMsg(''); setPasteMsg([]) }} style={btn}>入力を消す</button>
           </div>
-          {msg && <p role="status" style={{ ...note, color: msg === '保存しました。' ? '#9fc98a' : '#e6b555' }}>{msg}</p>}
+          {msg && <p key={msg} className="ish-status" role="status" style={{ ...note, color: msg === '保存しました。' ? '#9fc98a' : '#e6b555' }}>{msg}</p>}
 
           {store.logs.length > 0 && (
             <details style={{ marginTop: 12 }}>

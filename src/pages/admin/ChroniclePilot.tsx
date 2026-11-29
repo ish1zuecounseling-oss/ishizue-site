@@ -560,8 +560,8 @@ export function PilotBlock({ store, onChange, nextPractice = [] }: { store: Pilo
       </div>
 
       {open && (
-        <div style={{ marginTop: 10 }}>
-          {msg && <div role="status" style={{ fontSize: 12, color: '#9fc98a', marginBottom: 8 }}>{msg}</div>}
+        <div className="ish-reveal" style={{ marginTop: 10 }}>
+          {msg && <div key={msg} className="ish-status" role="status" style={{ fontSize: 12, color: '#9fc98a', marginBottom: 8 }}>{msg}</div>}
           <NextPracticeReminder items={nextPractice} />
 
           {/* 課題の選択 */}
@@ -736,7 +736,7 @@ export function PilotBlock({ store, onChange, nextPractice = [] }: { store: Pilo
                 {histOpen ? '記録を閉じる' : `これまでの記録(${store.records.length})`}
               </button>
               {histOpen && (
-                <div style={{ marginTop: 6 }}>
+                <div className="ish-reveal" style={{ marginTop: 6 }}>
                   <p style={quiet}>段階の差をそのまま成長とは読みません。再現性(段階2)・応用力(段階3)・判断の根拠(①事実 / ②仮説)を分けて見ます。</p>
                   {[...store.records].reverse().slice(0, 30).map((r, i) => {
                     const p = PILOT.find(x => x.key === r.key)

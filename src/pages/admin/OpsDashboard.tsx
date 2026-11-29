@@ -7,6 +7,7 @@ import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "
 import { adminFetch } from "../../lib/adminFetch"
 import { MATCHING_CHECK_ITEMS } from "../../data/matchingCheckItems"
 import { Helmet } from "react-helmet-async"
+import { motion, useReducedMotion } from "motion/react"
 import { articles } from "../../data/articles"
 // 統合で消した記事の転送先(検索の数字に古いURLが残っている間、転送先の記事名で表示するため)
 // @ts-ignore -- JSON の読み込み(Vite が対応。redirects だけを取り込む)
@@ -551,7 +552,7 @@ function ManualEditor({ manual, adminKey, onSaved }: {
         <span className="text-[11px]" style={{ color: SAGE }}>{open ? "閉じる" : "開く"}</span>
       </button>
       {open && (
-        <div className="px-3 pb-3 space-y-4 border-t border-stone-100 pt-3">
+        <div className="ish-reveal px-3 pb-3 space-y-4 border-t border-stone-100 pt-3">
           <div>
             <p className="text-[11px] text-stone-500 mb-1.5">6. Instagramの投稿回数(週ごと・月曜はじまり)</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1.5">
@@ -595,7 +596,7 @@ function ManualEditor({ manual, adminKey, onSaved }: {
           </div>
           <div className="flex items-center gap-3">
             <button onClick={save} className="px-4 py-2 rounded-full text-xs text-white" style={{ background: SAGE }}>保存する</button>
-            <span className="text-[11px] text-stone-500">{status}</span>
+            <span key={status} className="ish-status text-[11px] text-stone-500">{status}</span>
           </div>
           {manual.data?.updatedAt && (
             <p className="text-[10px] text-stone-500">最終更新:{new Date(manual.data.updatedAt).toLocaleString("ja-JP")}</p>
@@ -790,7 +791,7 @@ function ChannelTable({ months, cur }: { months: Month[]; cur?: Month }) {
                   {months.map((mo) => <td key={mo.month} className="text-right px-3">{fmt(mo.channels[ch] ?? 0)}</td>)}
                 </tr>
                 {isOpen && (
-                  <tr className="border-b border-stone-100 bg-stone-50">
+                  <tr className="ish-fade border-b border-stone-100 bg-stone-50">
                     <td colSpan={months.length + 1} className="px-3 py-2">
                       <p className="text-[11px] text-stone-600 mb-1.5">{info ? info[1] : "GA4の分類名です。"}</p>
                       {srcs.length > 0 ? (
@@ -937,7 +938,7 @@ function UsersPanel({ adminKey, chip }: { adminKey: string; chip: (active: boole
         ))}
       </div>
       {err && <p className="text-sm text-red-600">{err}</p>}
-      {loading && !d && <p className="text-sm text-stone-500">読み込み中…</p>}
+      {loading && !d && <p className="ish-loading text-sm text-stone-500">読み込み中…</p>}
 
       {d && s && (
         <>
@@ -1664,7 +1665,7 @@ function Roadmap({ data }: { data: ApiResult }) {
       <p className="text-xs font-medium text-stone-600 mb-1">再開までの道のり</p>
       <p className="text-[10px] text-stone-500 mb-2 leading-relaxed">目標:{ROADMAP_GOAL}。足りない年収は雇用で補う前提です。</p>
       <div className="bg-white rounded-xl border border-stone-200 p-3 space-y-3">
-        <p className="text-[12px] font-medium leading-relaxed" style={{ color: status.color }}>{status.text}</p>
+        <p key={status.text} className="ish-status text-[12px] font-medium leading-relaxed" style={{ color: status.color }}>{status.text}</p>
 
         <div>
           <div className="flex gap-4 text-[10px] text-stone-500 mb-1">
@@ -2048,7 +2049,7 @@ function PlanPanel({ data, adminKey, onSaved }: { data: ApiResult; adminKey: str
         <div className="flex items-center gap-3 mt-2">
           <button type="button" onClick={save} className="px-4 py-2 rounded-lg text-[12px] font-medium" style={{ background: INK, color: "#fff" }}>前提を保存</button>
           <button type="button" onClick={() => setP({ ...PLAN_DEFAULT })} className="text-[11px] text-stone-500 underline">はじめの値に戻す</button>
-          <span className="text-[11px] text-stone-500">{status}</span>
+          <span key={status} className="ish-status text-[11px] text-stone-500">{status}</span>
         </div>
       </div>
     </div>
@@ -2091,7 +2092,7 @@ function FeedbackPanel({ adminKey, onOpenCount }: { adminKey: string; onOpenCoun
   useEffect(() => { if (items) onOpenCount?.(items.filter((x) => !x.done).length) }, [items, onOpenCount])
 
   if (err) return <p className="text-sm text-red-600">{err}</p>
-  if (!items) return <p className="text-sm text-stone-500">読み込み中…</p>
+  if (!items) return <p className="ish-loading text-sm text-stone-500">読み込み中…</p>
   const open = items.filter((x) => !x.done)
   const list = showDone ? items : open
   return (
@@ -2133,6 +2134,7 @@ export default function OpsDashboard() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
   const [tab, setTab] = useState<Tab>("launch")
+  const reduceMotion = useReducedMotion()
   const contentRef = useRef<HTMLDivElement>(null)
   const [snap, setSnap] = useState("")
 
@@ -2345,8 +2347,9 @@ export default function OpsDashboard() {
         {/* タブ */}
         <div className="flex flex-wrap gap-1.5 mb-4 text-xs">
           {([["launch", "開業判断"], ["plan", "年間計画"], ["users", "ユーザー"], ["todo", "改善候補"], ["articles", "記事ごと"], ["search", "検索された言葉"], ["ai", "AIアシスタント"], ["feedback", "ご意見"]] as [Tab, string][]).map(([v, l]) => (
-            <button key={v} onClick={() => setTab(v)} className="relative px-3.5 py-2.5 rounded-full border" style={chip(tab === v)}>
-              {l}
+            <button key={v} onClick={() => setTab(v)} className="relative px-3.5 py-2.5 rounded-full border transition-colors" style={tab === v ? { borderColor: SAGE, color: "white" } : chip(false)}>
+              {tab === v && <motion.span layoutId="ops-tab-pill" aria-hidden="true" className="absolute inset-[-1px] rounded-full" style={{ background: SAGE }} transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 42 }} />}
+              <span className="relative">{l}</span>
               {v === "feedback" && fbOpen > 0 && (
                 <span aria-label={`未対応 ${fbOpen}件`} className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold leading-[18px] text-center text-white" style={{ background: "#c2410c" }}>
                   {fbOpen > 99 ? "99+" : fbOpen}
@@ -2365,7 +2368,7 @@ export default function OpsDashboard() {
         </div>
 
         {error && <p className="text-sm text-red-600 mb-3">{error}</p>}
-        {loading && !data && <p className="text-sm text-stone-500">読み込み中…</p>}
+        {loading && !data && <p className="ish-loading text-sm text-stone-500">読み込み中…</p>}
 
         <div ref={contentRef} style={{ background: BG }}>
         {snap && <p className="text-[11px] text-stone-500 mb-2">運営ダッシュボード ｜ {SNAP_TABS.find(([t]) => t === tab)?.[1] ?? ""} ｜ {new Date().toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" })} 時点</p>}
@@ -2621,7 +2624,7 @@ export default function OpsDashboard() {
                           {isOpen ? "閉じる" : "詳しく"}
                         </button>
                         {isOpen && (
-                          <div className="mt-2 border-t border-stone-100 pt-2 space-y-2">
+                          <div className="ish-reveal mt-2 border-t border-stone-100 pt-2 space-y-2">
                             <p className="text-[10px] text-stone-500">公開/更新 {r.date || "—"} ／ {r.path}</p>
                             {r.gsc && r.gsc.queries.length > 0 && (
                               <div>

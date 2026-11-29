@@ -220,7 +220,7 @@ export default function ChronicleAnswerKey() {
           受験者には見せない資料です。判定の基準は試験官プロンプトの「見るポイント」で、この資料はそれを具体化したものです。
           {data && <> 版：{data.version}({data.date})。{data.status}</>}
         </p>
-        {loading && <p className="text-sm text-stone-500">読み込み中…</p>}
+        {loading && <p className="ish-loading text-sm text-stone-500">読み込み中…</p>}
         {error && <p className="text-sm text-red-600">{error}</p>}
         {data && (
           <>

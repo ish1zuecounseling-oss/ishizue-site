@@ -225,7 +225,7 @@ export default function StaffSearch() {
         </div>
 
         {loadErr && <p className="text-sm text-red-600">検索データを読み込めませんでした。デプロイ後に再読み込みしてください。</p>}
-        {!docs && !loadErr && <p className="text-sm text-stone-500">読み込み中…</p>}
+        {!docs && !loadErr && <p className="ish-loading text-sm text-stone-500">読み込み中…</p>}
 
         {docs && q && (
           <div className="text-xs text-stone-500 mb-3">

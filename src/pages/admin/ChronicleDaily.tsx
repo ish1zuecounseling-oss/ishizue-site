@@ -300,7 +300,7 @@ export function DailyPageBlock({ levels, unlockedIds, store, onChange, examLists
                 {TALK[task.key] && (
                   <div style={{ marginTop: 8 }}>
                     <button type="button" style={{ ...btn, padding: '4px 10px', fontSize: 11 }} onClick={() => setTalkOpen(v => !v)}>{talkOpen ? 'トーク集を閉じる' : 'この課題のトーク集を見る'}</button>
-                    {talkOpen && <TalkCard e={TALK[task.key]} lvName={task.lv.num} />}
+                    {talkOpen && <div className="ish-reveal"><TalkCard e={TALK[task.key]} lvName={task.lv.num} /></div>}
                   </div>
                 )}
                 <div style={{ fontSize: 10.5, color: '#c9a96e', margin: '8px 0 4px' }}>自分の答えはどうでしたか(次に出る時期が決まります)</div>
@@ -391,7 +391,7 @@ export function DailyPageBlock({ levels, unlockedIds, store, onChange, examLists
         <button type="button" style={btn} onClick={() => setWhyOpen(v => !v)}>{whyOpen ? '根拠を閉じる' : 'この学習法の根拠'}</button>
       </div>
       {histOpen && (
-        <ul style={{ listStyle: 'none', padding: 0, margin: '8px 0 0' }}>
+        <ul className="ish-reveal" style={{ listStyle: 'none', padding: 0, margin: '8px 0 0' }}>
           {[...store.pages].reverse().slice(0, 60).map((p, i) => {
             const t = tasks.find(x => x.key === p.task) ?? taskList(levels).find(x => x.key === p.task)
             const sc = DAILY_SCENES.find(s => s.id === p.scene)
@@ -418,7 +418,7 @@ export function DailyPageBlock({ levels, unlockedIds, store, onChange, examLists
         </ul>
       )}
       {whyOpen && (
-        <div style={{ marginTop: 8, fontSize: 11, color: '#b09a74', lineHeight: 1.8 }}>
+        <div className="ish-reveal" style={{ marginTop: 8, fontSize: 11, color: '#b09a74', lineHeight: 1.8 }}>
           <p style={{ color: '#d8b070', margin: '0 0 6px' }}>⚠ {DAILY_REFS.note}</p>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
             {DAILY_REFS.refs.map((r, i) => (

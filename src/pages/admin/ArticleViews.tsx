@@ -180,11 +180,11 @@ export default function ArticleViews() {
         <div className="grid grid-cols-3 gap-2 mb-4">
           <div className="bg-white rounded-xl border border-stone-200 p-3">
             <p className="text-[10px] text-stone-500">閲覧数(合計)</p>
-            <p className="text-lg font-medium" style={{ color: INK }}>{loading ? "…" : total.toLocaleString()}</p>
+            <p className="text-lg font-medium" style={{ color: INK }}>{loading ? <span className="ish-skel" aria-label="読み込み中" /> : total.toLocaleString()}</p>
           </div>
           <div className="bg-white rounded-xl border border-stone-200 p-3">
             <p className="text-[10px] text-stone-500">前の{days}日との比較</p>
-            <p className="text-lg font-medium" style={{ color: totalChange.color }}>{loading ? "…" : totalChange.text}</p>
+            <p className="text-lg font-medium" style={{ color: totalChange.color }}>{loading ? <span className="ish-skel" aria-label="読み込み中" /> : totalChange.text}</p>
           </div>
           <button
             onClick={() => setZeroOnly((v) => !v)}
@@ -192,7 +192,7 @@ export default function ArticleViews() {
             style={zeroOnly ? { background: `${SAGE}22`, borderColor: SAGE } : { background: "white", borderColor: "#e7e5e4" }}
           >
             <p className="text-[10px] text-stone-500">閲覧0の記事{zeroOnly ? "(表示中)" : "(押すと一覧)"}</p>
-            <p className="text-lg font-medium" style={{ color: INK }}>{loading ? "…" : `${zero}本`}</p>
+            <p className="text-lg font-medium" style={{ color: INK }}>{loading ? <span className="ish-skel" aria-label="読み込み中" /> : `${zero}本`}</p>
           </button>
         </div>
 
@@ -237,7 +237,7 @@ export default function ArticleViews() {
                     </p>
                   </div>
                   <div className="text-right flex-shrink-0">
-                    <p className="text-sm font-medium" style={{ color: INK }}>{loading ? "…" : r.views.toLocaleString()}</p>
+                    <p className="text-sm font-medium" style={{ color: INK }}>{loading ? <span className="ish-skel" aria-label="読み込み中" /> : r.views.toLocaleString()}</p>
                     <p className="text-[10px]" style={{ color: ch.color }}>{loading ? "" : ch.text}</p>
                   </div>
                 </div>

@@ -514,7 +514,7 @@ function TaskRow({ id, label, answer, sources, checked, unlocked, accent, onTogg
 
       {/* 答えパネル */}
       {hasAnswer && ansOpen && (
-        <div style={{
+        <div className="ish-reveal" style={{
           margin: '2px 6px 8px 25px',
           padding: '10px 14px',
           background: '#0c0905',
@@ -631,7 +631,7 @@ function ExaminerBlock({ lv, records, onAdd, onRemove }: { lv: LevelData; record
         <button type="button" onClick={copy} style={{ ...btn, color: '#0a0702', background: '#c9933a', border: 'none', fontWeight: 700 }}>プロンプトをコピー</button>
         <button type="button" onClick={() => setShow(v => !v)} style={btn}>{show ? '閉じる' : '中身を見る'}</button>
       </div>
-      {msg && <p role="status" style={{ marginTop: 8, fontSize: 11, color: '#c9a96e', lineHeight: 1.7 }}>{msg}</p>}
+      {msg && <p key={msg} className="ish-status" role="status" style={{ marginTop: 8, fontSize: 11, color: '#c9a96e', lineHeight: 1.7 }}>{msg}</p>}
       {show && (
         <textarea readOnly value={prompt} rows={14} onFocus={e => e.currentTarget.select()}
           style={{ marginTop: 10, width: '100%', boxSizing: 'border-box', background: '#080502', color: '#cdb98f', border: '1px solid #3d2a12', borderRadius: 4, padding: '8px 10px', fontSize: 11.5, lineHeight: 1.7, fontFamily: 'inherit' }} />
@@ -655,7 +655,7 @@ function ExaminerBlock({ lv, records, onAdd, onRemove }: { lv: LevelData; record
         </div>
         <button type="button" onClick={() => setIndOpen(v => !v)} style={{ ...btn, marginBottom: 6 }}>{indOpen ? '6指標の入力を閉じる' : '面接全体の6指標を入力する'}</button>
         {indOpen && (
-          <div style={{ border: '1px solid #3d2a12', borderRadius: 4, padding: '8px 10px', marginBottom: 8 }}>
+          <div className="ish-reveal" style={{ border: '1px solid #3d2a12', borderRadius: 4, padding: '8px 10px', marginBottom: 8 }}>
             <p style={{ fontSize: 10.5, color: '#8a6a3a', lineHeight: 1.7, margin: '0 0 6px' }}>試験官の結果の【6指標】の6行を貼り付けて「読み取る」を押すか、下で直接選んでください。観察なしは欠点ではありません。</p>
             <textarea value={indText} onChange={e => setIndText(e.target.value)} rows={3} placeholder={'【6指標】\n見立て: 3 |「…」\n…'}
               style={{ width: '100%', boxSizing: 'border-box', background: '#080502', color: '#e6d5b0', border: '1px solid #3d2a12', borderRadius: 4, padding: '6px 9px', fontSize: 11.5, lineHeight: 1.6, fontFamily: 'inherit' }} />
@@ -892,7 +892,7 @@ function LevelCard({ lv, idx, state, unlocked, onToggle, reflection, onSaveRefle
 
       {/* ボディ（開閉） */}
       {open && (
-        <div style={{ background: '#100c06' }}>
+        <div className="ish-reveal" style={{ background: '#100c06' }}>
           <Monologue text={lv.monologue} />
           <MasteryBlock conditions={lv.masteryConditions} />
           <SupportBlock supports={lv.supports} />

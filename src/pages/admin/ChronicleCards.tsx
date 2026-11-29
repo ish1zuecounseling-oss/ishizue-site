@@ -126,16 +126,18 @@ export function CardsBlock({ levels, unlockedIds, store, onChange }: {
               background: flipped ? '#120d06' : '#0d0904', color: '#e6d5b0', fontFamily: 'inherit',
             }}
           >
+            <div key={`${pos}-${flipped ? 'a' : 'q'}`} className="ish-flip">
             <div style={{ fontSize: 10, letterSpacing: '0.15em', color: flipped ? '#9fc98a' : '#c9a96e', marginBottom: 8 }}>{flipped ? '答え' : '問い'}</div>
             {flipped
               ? <div style={{ fontSize: 13.5, lineHeight: 1.95, whiteSpace: 'pre-wrap' }}>{card.a}</div>
               : <div style={{ fontSize: 16, lineHeight: 1.8, fontWeight: 700, color: '#e6b555' }}>{card.q}</div>}
             <div style={{ fontSize: 10, color: '#8a6a3a', marginTop: 12 }}>{flipped ? 'タップで問いに戻る' : 'タップで答えを見る'}</div>
+            </div>
           </button>
 
           {!flipped && card.hint && (
             hintOpen
-              ? <div role="note" aria-label="ヒント" style={{ marginTop: 8, border: '1px dashed #6b4f28', borderRadius: 6, padding: '10px 12px', fontSize: 13, lineHeight: 1.8, color: '#e6d5b0', background: '#0d0904' }}>
+              ? <div role="note" aria-label="ヒント" className="ish-reveal" style={{ marginTop: 8, border: '1px dashed #6b4f28', borderRadius: 6, padding: '10px 12px', fontSize: 13, lineHeight: 1.8, color: '#e6d5b0', background: '#0d0904' }}>
                   <span style={{ fontSize: 10, letterSpacing: '0.15em', color: '#c9a96e', marginRight: 8 }}>ヒント</span>{card.hint}
                 </div>
               : <button type="button" style={{ ...btn, marginTop: 8, minHeight: 44, width: '100%' }} onClick={() => setHintOpen(true)} aria-expanded={false}>
