@@ -521,16 +521,48 @@ function getUnclassified() {
   return articles.filter((a) => !all.some((kw) => a.path.toLowerCase().includes(kw)) && !isResearchArticle(a.path) && !isThinkerArticle(a.path));
 }
 
-function ArticleCard({ article, showNew }: { article: typeof articles[0]; showNew?: boolean }) {
+/**
+ * 長い一覧(すべて・新着順・検索結果)を、はじめは30本だけ出し、「もっと見る」で30本ずつ足す(2026-11-29)。
+ * 全278本を一度に描くとスマホで開くのが重くなるため。カードの出現アニメーションも付けない。
+ */
+const LIST_STEP = 30;
+function PagedArticleList({ items, showNew = true, storeKey }: { items: typeof articles; showNew?: boolean; storeKey: string }) {
+  // 記事を読んで「戻る」で帰ってきたとき、開いていた本数まで出し直す(スクロール位置の復元のため)
+  const ssKey = `ishizue_articles_count:${storeKey}`;
+  const [count, setCount] = useState(() => {
+    try { const v = Number(sessionStorage.getItem(ssKey)); return v > LIST_STEP ? v : LIST_STEP; } catch { return LIST_STEP; }
+  });
+  useEffect(() => { try { sessionStorage.setItem(ssKey, String(count)); } catch { /* noop */ } }, [ssKey, count]);
+  const shown = items.slice(0, count);
+  const rest = items.length - shown.length;
+  return (
+    <>
+      {shown.map((a) => <ArticleCard key={a.path} article={a} showNew={showNew} plain />)}
+      {rest > 0 && (
+        <button
+          type="button"
+          onClick={() => setCount((c) => c + LIST_STEP)}
+          className="w-full mt-3 min-h-[48px] rounded-xl border border-stone-200 bg-white text-sm text-stone-600 hover:bg-stone-50 transition-colors"
+        >
+          もっと見る（残り {rest} 本）
+        </button>
+      )}
+    </>
+  );
+}
+
+function ArticleCard({ article, showNew, plain }: { article: typeof articles[0]; showNew?: boolean; plain?: boolean }) {
   const cat = getCategoryForArticle(article.path);
   const isNew = showNew && NEW_BADGE_PATHS.has(article.path);
+  // 記事カードには出現アニメーションを付けない(2026-11-29)。
+  // 付けると、出るまでの間(透明のあいだ)タップしても開けず、数が多いとスマホで重くなるため。
+  void plain;
   return (
-    <motion.div variants={fadeUp}>
+    <div className="art-list-card">
       <Link
         to={article.path}
-        className="group flex items-start gap-3 bg-white border border-stone-100 rounded-xl p-4 hover:shadow-sm transition-all duration-200"
-        onMouseEnter={(e) => { e.currentTarget.style.borderColor = cat.isResearch ? "#7dd3fc" : `${SAGE}65`; }}
-        onMouseLeave={(e) => { e.currentTarget.style.borderColor = ""; }}
+        // 枠の色の変化は CSS の hover だけで行う(JS のマウス処理を付けない。スマホで1回目のタップが「ホバー」扱いになるのを避けるため)
+        className={`group flex items-start gap-3 bg-white border border-stone-100 rounded-xl p-4 hover:shadow-sm transition-all duration-200 ${cat.isResearch ? "hover:border-sky-300" : "hover:border-[#8FAF9F]/60"}`}
         itemScope itemType="https://schema.org/Article"
       >
         <div
@@ -556,7 +588,7 @@ function ArticleCard({ article, showNew }: { article: typeof articles[0]; showNe
         </div>
         <ChevronRight className="flex-shrink-0 w-4 h-4 text-stone-300 group-hover:text-[#8FAF9F] mt-1 transition-colors" />
       </Link>
-    </motion.div>
+    </div>
   );
 }
 
@@ -1199,10 +1231,10 @@ export default function Articles() {
 
             {/* ============ いま整える:新着順 ============ */}
             {!searchQuery.trim() && activeTab === "new" && (
-              <motion.div initial="hidden" animate="visible" variants={stagger} className="space-y-2">
+              <div className="space-y-2">
                 <p className="text-xs text-stone-400 mb-4">最近追加・更新された記事を新しい順に表示しています</p>
-                {sortedByNew.map((a) => <ArticleCard key={a.path} article={a} showNew />)}
-              </motion.div>
+                <PagedArticleList items={sortedByNew} storeKey="new" />
+              </div>
             )}
 
             {/* ============ 知る:テーマ別 ============ */}
@@ -1343,9 +1375,9 @@ export default function Articles() {
 
             {/* ============ すべて見る ============ */}
             {!searchQuery.trim() && activeTab === "all" && (
-              <motion.div initial="hidden" animate="visible" variants={stagger} className="space-y-2">
-                {sortedByNew.map((a) => <ArticleCard key={a.path} article={a} showNew />)}
-              </motion.div>
+              <div className="space-y-2">
+                <PagedArticleList items={sortedByNew} storeKey="all" />
+              </div>
             )}
 
             {/* 検索結果 */}
@@ -1356,12 +1388,12 @@ export default function Articles() {
                 a.description.toLowerCase().includes(q)
               );
               return (
-                <motion.div initial="hidden" animate="visible" variants={stagger} className="space-y-2">
+                <div className="space-y-2">
                   <p className="text-xs text-stone-400 mb-4">
                     「{searchQuery}」の検索結果:<span className="font-medium text-stone-600">{results.length}件</span>
                   </p>
                   {results.length > 0
-                    ? results.map((a) => <ArticleCard key={a.path} article={a} showNew />)
+                    ? <PagedArticleList key={`q:${q}`} items={results} storeKey={`q:${q}`} />
                     : (
                       <div className="text-center py-16 space-y-3">
                         <Search className="w-8 h-8 text-stone-200 mx-auto" />
@@ -1378,7 +1410,7 @@ export default function Articles() {
                       </div>
                     )
                   }
-                </motion.div>
+                </div>
               );
             })()}
 
