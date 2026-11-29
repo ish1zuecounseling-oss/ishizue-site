@@ -4,7 +4,7 @@
  * アクセントカラー #8FAF9F に統一 / Layout.tsx・Home.tsx と整合
  */
 
-import { Children, Fragment, isValidElement, useCallback, useRef, type ReactNode } from "react";
+import { Children, Fragment, cloneElement, isValidElement, useCallback, useRef, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -77,6 +77,40 @@ function groupSections(children: ReactNode): { head: ReactNode | null; items: Re
   }
   if (cur.head || cur.items.length) groups.push(cur);
   return groups;
+}
+
+/**
+ * 参考文献の段落を、開閉できる形(初めは閉じる)で包む(2026-11-29)。
+ * 記事ファイルは変えない。小さな文字(text-xs)の段落で、「参考文献」で始まる/「参考文献」の小見出しを含むものが対象。
+ * 中身は HTML に残るので、検索エンジンからは今までどおり読める。
+ */
+function isReferences(node: ReactNode): boolean {
+  if (!isValidElement(node)) return false;
+  const props = node.props as { className?: string; children?: ReactNode };
+  if (!/\btext-(xs|\[1[01]px\])/.test(props.className ?? "")) return false;
+  const text = extractText(props.children).replace(/\s/g, "");
+  return text.slice(0, 200).includes("参考文献");
+}
+function wrapReferences(items: ReactNode[]): ReactNode[] {
+  return items.map((c, i) => {
+    if (!isReferences(c) || !isValidElement(c)) return c;
+    const props = c.props as { children?: ReactNode };
+    const kids = Children.toArray(props.children);
+    // まとまりの先頭に「※この記事は…」などの注記があるときは、注記は出したまま、「参考文献」以降だけを閉じる
+    const at = kids.findIndex((k) => isValidElement(k) && extractText((k.props as { children?: ReactNode }).children).replace(/\s/g, "").startsWith("参考文献"));
+    if (at > 0) {
+      return cloneElement(c, { key: `refs-${i}` } as Record<string, unknown>, [
+        ...kids.slice(0, at),
+        <details key="refs" className="art-refs"><summary>参考文献を見る</summary>{kids.slice(at)}</details>,
+      ]);
+    }
+    return (
+      <details key={`refs-${i}`} className="art-refs">
+        <summary>参考文献を見る</summary>
+        {c}
+      </details>
+    );
+  });
 }
 
 type Props = {
@@ -393,7 +427,7 @@ export default function ArticleLayout({
                         <Fragment key={i}>
                           <section className={g.head ? "art-sec" : "art-sec art-sec-intro"}>
                             {g.head}
-                            {g.items}
+                            {wrapReferences(g.items)}
                           </section>
                           {i === 0 && tocAfterFirst && <ArticleToc bodyRef={bodyRef} />}
                         </Fragment>

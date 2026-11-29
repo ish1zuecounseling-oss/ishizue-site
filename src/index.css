@@ -552,3 +552,22 @@
 @media (min-width: 640px) { .art-v2 .art-author { border-radius: 28px; padding: 30px 34px; } }
 /* 見出しの折り返し：対応ブラウザ(Chrome等)では文節で折る。Safari は従来どおり行の長さをそろえる */
 .art-v2 .article-body h2, .art-v2 .art-title { word-break: auto-phrase; }
+
+/* 参考文献（開閉式。初めは閉じる） */
+.art-v2 .art-refs { margin: 1.6em 0 1.2em; border-top: 1px solid var(--art-line); }
+.art-v2 .art-refs > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 44px; padding: 10px 2px; font-family: var(--art-sans); font-size: 13px; color: var(--art-sub); letter-spacing: 0.06em;
+}
+.art-v2 .art-refs > summary::-webkit-details-marker { display: none; }
+.art-v2 .art-refs > summary::after { content: "+"; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--art-line); display: flex; align-items: center; justify-content: center; font-size: 15px; line-height: 1; }
+.art-v2 .art-refs[open] > summary::after { content: "−"; }
+.art-v2 .art-refs[open] > summary { color: var(--art-ink); }
+.art-v2 .art-refs > :not(summary) { margin-top: 0.4em; }
+/* 記事ファイルで小さな文字(text-xs・11px)を指定した注記・参考文献は、小さいまま（本文の大きさに引き上げない） */
+.art-v2 .article-body :is(p, li, div, ul).text-xs,
+.art-v2 .article-body .text-xs :is(p, li),
+.art-v2 .article-body :is(p, li, div, ul).text-\[11px\],
+.art-v2 .article-body .text-\[11px\] :is(p, li) {
+  font-size: 12.5px; line-height: 1.9; letter-spacing: 0.02em; color: var(--art-sub);
+}
