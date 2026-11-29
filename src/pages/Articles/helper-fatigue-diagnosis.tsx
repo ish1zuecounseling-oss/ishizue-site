@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { FREE_FIRST } from "../../data/siteStatus"
@@ -86,8 +86,8 @@ const results = {
 }
 
 export default function HelperFatigueDiagnosis() {
-  const [answers, setAnswers] = useState<boolean[]>(new Array(10).fill(false))
-  const [submitted, setSubmitted] = useState(false)
+  const [answers, setAnswers] = useBackState<boolean[]>("answers", new Array(10).fill(false))
+  const [submitted, setSubmitted] = useBackState("submitted", false)
 
   const toggle = (i: number) => {
     if (submitted) return

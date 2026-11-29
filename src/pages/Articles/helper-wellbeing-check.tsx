@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { useCheckCompleteOnView } from "../../lib/useCheckCompleteOnView"
@@ -196,9 +196,9 @@ const FAQ_ITEMS = [
 ]
 
 export default function HelperWellbeingCheck() {
-  const [checked, setChecked] = useState<boolean[]>(new Array(TOTAL).fill(false))
-  const [shown, setShown] = useState(false)
-  const [pick, setPick] = useState<number | null>(null)
+  const [checked, setChecked] = useBackState<boolean[]>("checked", new Array(TOTAL).fill(false))
+  const [shown, setShown] = useBackState("shown", false)
+  const [pick, setPick] = useBackState<number | null>("pick", null)
   const toggle = (i: number) => {
     setChecked((prev) => { const n = [...prev]; n[i] = !n[i]; return n })
     setShown(false)

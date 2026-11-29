@@ -1,10 +1,10 @@
-import { useState } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
 
 function BoundaryBoard() {
-  const [fusion, setFusion] = useState(50)
-  const [guilt,  setGuilt]  = useState(50)
+  const [fusion, setFusion] = useBackState("fusion", 50)
+  const [guilt,  setGuilt]  = useBackState("guilt", 50)
 
   const overlap = fusion / 100
   const selfX   = 110

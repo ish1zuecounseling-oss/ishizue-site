@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { useCheckCompleteOnView } from "../../lib/useCheckCompleteOnView"
@@ -129,8 +129,8 @@ const FAQ_ITEMS = [
 ]
 
 export default function EmptinessCheck() {
-  const [checked, setChecked] = useState<boolean[]>(new Array(TOTAL).fill(false))
-  const [duration, setDuration] = useState<string | null>(null)
+  const [checked, setChecked] = useBackState<boolean[]>("checked", new Array(TOTAL).fill(false))
+  const [duration, setDuration] = useBackState<string | null>("duration", null)
   const toggle = (i: number) => setChecked((prev) => { const n = [...prev]; n[i] = !n[i]; return n })
 
   const score = checked.filter(Boolean).length

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import { CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
 
@@ -26,7 +26,7 @@ const THOUGHTS = [
 const SAGE = "#8FAF9F"
 
 function TranslatorWidget() {
-  const [selected, setSelected] = useState<string | null>(null)
+  const [selected, setSelected] = useBackState<string | null>("selected", null)
 
   const current = THOUGHTS.find((t) => t.id === selected)
 

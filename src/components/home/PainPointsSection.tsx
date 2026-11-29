@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useBackState } from "../../hooks/useBackState";
 import { motion } from "motion/react";
 import { stagger, fadeUp, CtaButton } from "./homeShared";
 import { painPoints } from "./homeData";
@@ -11,7 +11,7 @@ function resultMessage(n: number) {
 }
 
 export default function PainPointsSection() {
-  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [selected, setSelected] = useBackState<Set<string>>("selected", new Set());
   const toggle = (k: string) =>
     setSelected((prev) => { const n = new Set(prev); if (n.has(k)) n.delete(k); else n.add(k); return n; });
   const msg = resultMessage(selected.size);

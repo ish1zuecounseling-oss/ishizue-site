@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { useCheckCompleteOnView } from "../../lib/useCheckCompleteOnView"
@@ -195,10 +195,10 @@ const FAQ_ITEMS = [
 ]
 
 export default function BurnoutRecoveryStageCheck() {
-  const [checked, setChecked] = useState<boolean[]>(new Array(TOTAL).fill(false))
+  const [checked, setChecked] = useBackState<boolean[]>("checked", new Array(TOTAL).fill(false))
   const toggle = (i: number) => setChecked((prev) => { const n = [...prev]; n[i] = !n[i]; return n })
 
-  const [work, setWork] = useState<string | null>(null)
+  const [work, setWork] = useBackState<string | null>("work", null)
   const score = checked.filter(Boolean).length
   const counts = STAGES.map((_, si) => ALL_ITEMS.reduce((n, it, i) => n + (checked[i] && it.stage === si ? 1 : 0), 0))
   const ws = WORK_STATUS.find((w) => w.key === work)

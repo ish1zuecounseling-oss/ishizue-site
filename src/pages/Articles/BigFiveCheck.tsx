@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen } from "../../data/siteStatus"
 import { useCheckCompleteOnSubmit, useLineClickFromCheck } from "../../lib/useCheckTracking"
@@ -177,9 +178,9 @@ function RadarChart({ scores }: { scores: Scores }) {
 type Step = "welcome" | "question" | "loading" | "result"
 
 function BigFiveWidget() {
-  const [step,      setStep]      = useState<Step>("welcome")
-  const [currentQ,  setCurrentQ]  = useState(0)
-  const [answers,   setAnswers]    = useState<Record<number, number>>({})
+  const [step,      setStep]      = useBackState<Step>("step", "welcome")
+  const [currentQ,  setCurrentQ]  = useBackState("currentQ", 0)
+  const [answers,   setAnswers]    = useBackState<Record<number, number>>("answers", {})
   const [selected,  setSelected]  = useState<number | null>(null)
   const [loadingDot, setLoadingDot] = useState(0)
 

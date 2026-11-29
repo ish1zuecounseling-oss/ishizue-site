@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { useCheckCompleteOnView } from "../../lib/useCheckCompleteOnView"
 import { useLineClickFromCheck } from "../../lib/useCheckTracking"
@@ -73,7 +73,7 @@ const resultConfig = {
 }
 
 export default function HelperQuitTimingCheck() {
-  const [checked, setChecked] = useState<boolean[]>(new Array(12).fill(false))
+  const [checked, setChecked] = useBackState<boolean[]>("checked", new Array(12).fill(false))
 
   const toggle = (i: number) => {
     setChecked((prev) => {

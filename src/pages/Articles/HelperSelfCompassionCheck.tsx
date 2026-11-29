@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import { Link } from "react-router-dom"
 import ArticleLayout from "../../components/ArticleLayout"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen, PAUSED_COPY } from "../../data/siteStatus"
@@ -191,11 +191,11 @@ const RESULTS: Record<Level, {
 
 export default function HelperSelfCompassionCheck() {
   // selections[sceneIdx] = 選んだ選択肢の番号(未回答は null)
-  const [selections, setSelections] = useState<(number | null)[]>(
+  const [selections, setSelections] = useBackState<(number | null)[]>("selections",
     Array.from({ length: SCENES.length }, () => null)
   )
-  const [submitted, setSubmitted] = useState(false)
-  const [currentScene, setCurrentScene] = useState(0)
+  const [submitted, setSubmitted] = useBackState("submitted", false)
+  const [currentScene, setCurrentScene] = useBackState("currentScene", 0)
 
   const totalAnswered = selections.filter(s => s !== null).length
   const allAnswered = totalAnswered === SCENES.length

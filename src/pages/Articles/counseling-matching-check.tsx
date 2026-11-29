@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react"
+import { useEffect } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -95,8 +96,8 @@ const FAQ_ITEMS = [
 const LINE_URL = "https://lin.ee/6H8Pzo6?type=matching"
 
 export default function CounselingMatchingCheck() {
-  const [checked, setChecked] = useState<boolean[]>(new Array(10).fill(false))
-  const [shown, setShown] = useState(false)
+  const [checked, setChecked] = useBackState<boolean[]>("checked", new Array(10).fill(false))
+  const [shown, setShown] = useBackState("shown", false)
 
   const toggle = (i: number) => {
     if (shown) return

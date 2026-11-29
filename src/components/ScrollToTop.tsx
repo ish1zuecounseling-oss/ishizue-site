@@ -11,8 +11,12 @@
 
 import { useEffect, useRef } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
+import { isFreshDocumentLoad } from "../hooks/useBackState";
 
 const KEY = (k: string) => `ishizue_scroll:${k}`;
+
+// 新しく読み込んだときは、前の「最初の項目」の位置を消しておく(useBackState.ts と同じ理由)
+try { if (typeof window !== "undefined" && isFreshDocumentLoad()) sessionStorage.removeItem(KEY("default")); } catch { /* noop */ }
 
 export default function ScrollToTop() {
   const location = useLocation();

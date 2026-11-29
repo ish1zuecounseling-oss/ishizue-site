@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaCompassion } from "../../components/LineCta"
@@ -128,8 +128,8 @@ const FAQ_ITEMS = [
 ]
 
 export default function SecondaryTraumaCheck() {
-  const [checked, setChecked] = useState<boolean[]>(new Array(TOTAL).fill(false))
-  const [shown, setShown] = useState(false)
+  const [checked, setChecked] = useBackState<boolean[]>("checked", new Array(TOTAL).fill(false))
+  const [shown, setShown] = useBackState("shown", false)
 
   const toggle = (i: number) => {
     if (shown) return

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen, ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus"
 import { useCheckCompleteOnSubmit, useLineClickFromCheck } from "../../lib/useCheckTracking"
@@ -178,9 +178,9 @@ function RadarChart({ scores }: { scores: Record<Axis, number> }) {
 /* -------------------------------------------------------------------------- */
 
 function WorkingOsWidget() {
-  const [answers,    setAnswers]    = useState<Record<string, number>>({})
-  const [showResult, setShowResult] = useState(false)
-  const [currentQ,   setCurrentQ]  = useState(0)
+  const [answers,    setAnswers]    = useBackState<Record<string, number>>("answers", {})
+  const [showResult, setShowResult] = useBackState("showResult", false)
+  const [currentQ,   setCurrentQ]  = useBackState("currentQ", 0)
 
   const total = QUESTIONS.length
   const answered = Object.keys(answers).length

@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useBackState } from "../../hooks/useBackState";
 import { motion } from "motion/react";
 import { SectionLabel, stagger, fadeUp, VoiceCard, CtaButton } from "./homeShared";
 import { voices } from "./homeData";
 import { ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus";
 
 function VoicesGrid() {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useBackState("expanded", false);
   const visible = expanded ? voices : voices.slice(0, 2);
   return (
     <div className="space-y-4">

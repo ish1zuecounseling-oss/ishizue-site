@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen, PAUSED_COPY, ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus"
@@ -107,7 +107,7 @@ const FAQ_ITEMS = [
 ]
 
 export default function HelperBrainFatigueCheck() {
-  const [checked, setChecked] = useState<boolean[]>(new Array(20).fill(false))
+  const [checked, setChecked] = useBackState<boolean[]>("checked", new Array(20).fill(false))
 
   const toggle = (i: number) => {
     setChecked((prev) => {

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen } from "../../data/siteStatus"
@@ -127,7 +127,7 @@ const FAQ_ITEMS = [
 
 export default function ValuesMismatchCheck() {
   // 各質問の回答:-1(A) / 0(中間) / 1(B) / null(未回答)
-  const [answers, setAnswers] = useState<(number | null)[]>(new Array(16).fill(null))
+  const [answers, setAnswers] = useBackState<(number | null)[]>("answers", new Array(16).fill(null))
 
   const setAnswer = (idx: number, value: number) => {
     setAnswers((prev) => {

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useBackState } from "../hooks/useBackState";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import emailjs from "@emailjs/browser";
@@ -56,7 +57,7 @@ function Muted({ children, style = {} }: { children: React.ReactNode; style?: Re
 export default function ShienShokuLP() {
   const [formStatus, setFormStatus] = useState<FormStatus>("idle");
   const [formError,  setFormError]  = useState("");
-  const [openFaq,    setOpenFaq]    = useState<number | null>(null);
+  const [openFaq,    setOpenFaq]    = useBackState<number | null>("openFaq", null);
 
   useEffect(() => {
     if (EMAILJS_PUBLIC_KEY) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });

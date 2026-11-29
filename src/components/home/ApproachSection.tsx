@@ -4,7 +4,8 @@
  * - 旧FeaturesSection(3カード)を「変わること」として統合(セクション数削減)
  * - accepting prop対応: 停止中はCTAを「LINEで再開通知」に自動切替
  */
-import { Fragment, useState } from "react";
+import { Fragment} from "react";
+import { useBackState } from "../../hooks/useBackState";
 import { motion } from "motion/react";
 import { MessageCircle } from "lucide-react";
 import { SectionLabel, BlockQuote, CtaButton, stagger, fadeUp } from "./homeShared";
@@ -20,7 +21,7 @@ const STRUCTS = [
 ] as const;
 
 function StructCard({ n, title, q, d }: { n: string; title: string; q: string; d: string }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useBackState("open", false);
   return (
     <div className="rounded-2xl border border-stone-100 bg-stone-50 p-5">
       <span className="text-[11px] tracking-[0.14em] text-[#8FAF9F] font-medium">構造 {n}</span>

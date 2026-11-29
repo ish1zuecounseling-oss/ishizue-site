@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
 
@@ -32,9 +32,9 @@ const RESOURCES = [
 ]
 
 function JdrBalance() {
-  const [demands,    setDemands]    = useState<Record<string,number>>({ caseload:5, emotional:5, role:3 })
-  const [resources,  setResources]  = useState<Record<string,number>>({ autonomy:3, peer:3, selfcare:3 })
-  const [showResult, setShowResult] = useState(false)
+  const [demands,    setDemands]    = useBackState<Record<string,number>>("demands", { caseload:5, emotional:5, role:3 })
+  const [resources,  setResources]  = useBackState<Record<string,number>>("resources", { autonomy:3, peer:3, selfcare:3 })
+  const [showResult, setShowResult] = useBackState("showResult", false)
 
   const totalD  = Object.values(demands).reduce((a,b)=>a+b,0)
   const totalR  = Object.values(resources).reduce((a,b)=>a+b,0)

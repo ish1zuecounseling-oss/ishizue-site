@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen } from "../../data/siteStatus"
 import { useCheckCompleteOnSubmit, useLineClickFromCheck, ratioLevel } from "../../lib/useCheckTracking"
@@ -106,8 +106,8 @@ const CATEGORIES: Category[] = [
 /* -------------------------------------------------------------------------- */
 
 function ThinkingCheckWidget() {
-  const [answers, setAnswers] = useState<Record<string, boolean>>({})
-  const [showResult, setShowResult] = useState(false)
+  const [answers, setAnswers] = useBackState<Record<string, boolean>>("answers", {})
+  const [showResult, setShowResult] = useBackState("showResult", false)
 
   const toggle = (key: string) => {
     if (showResult) return

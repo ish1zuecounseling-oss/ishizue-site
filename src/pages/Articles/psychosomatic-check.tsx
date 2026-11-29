@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaFatigue } from "../../components/LineCta"
@@ -168,9 +168,9 @@ const FAQ_ITEMS = [
 ]
 
 export default function PsychosomaticCheck() {
-  const [flags, setFlags] = useState<boolean[]>(new Array(RED_FLAGS.length).fill(false))
-  const [checked, setChecked] = useState<boolean[]>(new Array(TOTAL).fill(false))
-  const [shown, setShown] = useState(false)
+  const [flags, setFlags] = useBackState<boolean[]>("flags", new Array(RED_FLAGS.length).fill(false))
+  const [checked, setChecked] = useBackState<boolean[]>("checked", new Array(TOTAL).fill(false))
+  const [shown, setShown] = useBackState("shown", false)
 
   const toggleFlag = (i: number) => {
     if (shown) return

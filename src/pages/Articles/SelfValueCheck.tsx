@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -170,9 +171,9 @@ const axisColors: Record<Axis, string> = { competence:"#60a5fa", needed:"#7EB8A4
 const axisLabels: Record<Axis, string> = { competence:"有能さ軸", needed:"承認軸", sacrifice:"自己犠牲軸", harmless:"従順軸" }
 
 export function SelfValueWidget() {
-  const [step,       setStep]      = useState<Step>("welcome")
-  const [currentQ,   setCurrentQ]  = useState(0)
-  const [answers,    setAnswers]   = useState<Record<number, number>>({})
+  const [step,       setStep]      = useBackState<Step>("step", "welcome")
+  const [currentQ,   setCurrentQ]  = useBackState("currentQ", 0)
+  const [answers,    setAnswers]   = useBackState<Record<number, number>>("answers", {})
   const [selected,   setSelected]  = useState<number | null>(null)
   const [loadingDot, setLoadingDot] = useState(0)
 

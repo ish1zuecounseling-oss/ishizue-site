@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+import { useRef} from "react";
+import { useBackState } from "../../hooks/useBackState";
 import { Link } from "react-router-dom";
 import { articles } from "../../data/articles";
 import { STATE_PICK_PATHS, type StateKey } from "../../data/statePicks";
@@ -55,7 +56,7 @@ const clean = (t: string) => t.replace(/【[^】]*】/g, "").trim();
 type Props = { onPick?: (state: string) => void; onAiClick?: () => void };
 
 export default function StatePicker({ onPick, onAiClick }: Props) {
-  const [current, setCurrent] = useState<StateKey | null>(null);
+  const [current, setCurrent] = useBackState<StateKey | null>("current", null);
   const resultRef = useRef<HTMLDivElement>(null);
   const def = STATES.find((s) => s.key === current) ?? null;
 

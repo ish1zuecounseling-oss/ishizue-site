@@ -18,6 +18,7 @@
  */
 
 import { useState, useRef, useEffect, type MouseEvent } from "react";
+import { useBackState } from "../hooks/useBackState";
 import { motion, type Variants, AnimatePresence } from "motion/react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
@@ -599,9 +600,9 @@ export default function Articles() {
   const initialQuery = normalizeQuery(searchParams.get("q"));
   const [activeGroup, setActiveGroup] = useState<TabGroup>(() => groupOfTab(initialTab));
   const [activeTab, setActiveTab] = useState<TabId>(initialTab);
-  const [activeShindo, setActiveShindo] = useState<ShindoCard | null>(null);
+  const [activeShindo, setActiveShindo] = useBackState<ShindoCard | null>("shindo", null);   // 「戻る」で選んでいたカードに戻す
   const [searchQuery, setSearchQuery] = useState(initialQuery);
-  const [worryViewMode, setWorryViewMode] = useState<"grid" | "list">("grid");
+  const [worryViewMode, setWorryViewMode] = useBackState<"grid" | "list">("worryView", "grid");
   const [showFloatingLine, setShowFloatingLine] = useState(false);
   const [showStickyNav, setShowStickyNav] = useState(false);
   const searchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);

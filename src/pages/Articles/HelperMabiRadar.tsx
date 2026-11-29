@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
 
@@ -76,7 +76,7 @@ function RadarChart({ scores }: { scores: Record<AxisId,number> }) {
 }
 
 function MabiRadar() {
-  const [scores, setScores] = useState<Record<AxisId,number>>({ compassion:0, overload:0, moral:0, body:0 })
+  const [scores, setScores] = useBackState<Record<AxisId,number>>("scores", { compassion:0, overload:0, moral:0, body:0 })
   const total   = Object.values(scores).reduce((a,b)=>a+b,0)
   const topAxis = AXES.reduce((a,b)=>scores[a.id]>=scores[b.id]?a:b)
 
