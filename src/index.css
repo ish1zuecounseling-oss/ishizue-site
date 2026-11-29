@@ -680,3 +680,33 @@
     .ish-flow.is-drawn > li:nth-child(5)::before { transition-delay: 3.2s; }
   }
 }
+
+/* =========================
+   運営用ページの小さな動き(2026-11-29)
+   押した手応え・開閉・チェックは、サイト全体の決まり(上の「小さな動き」)をそのまま使う。
+========================= */
+@keyframes ish-status-in { from { opacity: .3; transform: translateY(-3px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes ish-flip-in { from { transform: perspective(700px) rotateY(-70deg); opacity: .3; } to { transform: none; opacity: 1; } }
+@keyframes ish-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* 読み込み中:文字の前に小さな回る輪 */
+.ish-loading { display: inline-flex; align-items: center; gap: 8px; }
+.ish-loading::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid rgba(143,175,159,.3); border-top-color: #8FAF9F; }
+/* 数字の読み込み中:「…」の代わりに淡い帯 */
+.ish-skel { display: inline-block; width: 3.2em; height: .9em; border-radius: 4px; vertical-align: middle;
+  background: linear-gradient(90deg, #eeece9 25%, #f7f6f4 50%, #eeece9 75%); background-size: 200% 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ish-loading::before { animation: ish-spin .8s linear infinite; }
+  .ish-skel { animation: ish-shimmer 1.2s linear infinite; }
+  /* 「保存しました」「コピーしました」などの知らせ:出るたびに小さく弾む */
+  .ish-status { animation: ish-status-in .3s ease-out; }
+  /* 表の行を開いたとき */
+  .ish-fade { animation: ish-rise .3s ease-out; }
+  /* 要点カード:めくる */
+  .ish-flip { animation: ish-flip-in .32s ease-out; transform-origin: center; }
+  /* チェックボックス(運営用ページの普通のチェック欄) */
+  input[type="checkbox"]:checked { animation: ish-pop .3s ease-out; }
+  /* 開閉(<details>)は、どのページでも中身が上から見えてくる */
+  details[open] > :not(summary) { animation: ish-reveal .28s ease-out; }
+}
