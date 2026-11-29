@@ -429,3 +429,126 @@
     padding-block: 7px;
   }
 }
+
+/* =========================
+   記事ページ デザイン v2（2026-11-29 案・第2版）
+   参考：見出しごとに白いカードに分ける／番号つきの見出し／開閉できる目次／
+   本文15px・行間2.0（PC17px・2.1）／淡い色の背景と帯。色はいしずえの緑系に置き換え。
+   .art-v2（ArticleLayout の外枠）の中だけに効く。
+========================= */
+.art-v2 {
+  --art-ink: #24352d;          /* 見出し・太字（深い緑がかった墨色） */
+  --art-text: #3b4440;         /* 本文 */
+  --art-sub: #65716b;          /* 補助 */
+  --art-accent: #5f8a76;       /* 英字ラベル・番号 */
+  --art-line: rgba(36, 53, 45, 0.13);
+  --art-band: #E3ECE6;         /* 見出しブロックの帯 */
+  --art-bg: #F3F6F4;           /* ページの背景 */
+  --art-tint: #EDF3EF;         /* 色つきのカード */
+  --art-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  background: var(--art-bg);
+  overflow-x: clip;
+}
+/* 見出しブロック：画面幅いっぱいの淡い帯 */
+.art-v2 .art-band {
+  background: var(--art-band);
+  margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+  padding-left: calc(50vw - 50%); padding-right: calc(50vw - 50%);
+  margin-top: -2rem; padding-top: 1.5rem; padding-bottom: 2rem;
+}
+@media (min-width: 640px) { .art-v2 .art-band { margin-top: -4rem; padding-top: 2.5rem; padding-bottom: 3rem; } }
+.art-v2 .art-label { font-family: var(--art-sans); font-size: 11px; letter-spacing: 0.2em; color: var(--art-accent); font-weight: 600; }
+.art-v2 .art-label span { letter-spacing: 0.12em; color: var(--art-sub); font-weight: 500; margin-left: .6em; }
+.art-v2 .art-title {
+  font-family: "Noto Serif JP", Georgia, serif; font-weight: 500; color: var(--art-ink);
+  font-size: 25px; line-height: 1.55; letter-spacing: 0.06em;
+}
+@media (min-width: 640px) { .art-v2 .art-title { font-size: clamp(28px, 3.2vw, 34px); } }
+.art-v2 .art-lead { font-family: var(--art-sans); color: var(--art-sub); font-size: 13.5px; line-height: 2.05; letter-spacing: 0.045em; }
+@media (min-width: 640px) { .art-v2 .art-lead { font-size: 15px; } }
+
+/* 本文：見出しごとの白いカード */
+.art-v2 .article-body { counter-reset: artsec; color: var(--art-text); }
+.art-v2 .art-sec {
+  background: #fff; border-radius: 20px; padding: 26px 20px 12px; margin: 0 0 16px;
+  box-shadow: 0 1px 2px rgba(36, 53, 45, 0.04);
+}
+@media (min-width: 640px) { .art-v2 .art-sec { border-radius: 28px; padding: 44px 48px 24px; margin-bottom: 22px; } }
+.art-v2 .art-sec > :last-child { margin-bottom: 1.2em; }
+
+.art-v2 .article-body p,
+.art-v2 .article-body li {
+  font-family: var(--art-sans);
+  font-size: 15px; line-height: 2.0; letter-spacing: 0.04em; color: var(--art-text);
+}
+@media (min-width: 640px) { .art-v2 .article-body p, .art-v2 .article-body li { font-size: 17px; line-height: 2.1; } }
+.art-v2 .article-body p { margin-bottom: 1.3em; }
+
+/* 番号つきの見出し */
+.art-v2 .article-body h2 {
+  counter-increment: artsec;
+  position: relative;
+  font-family: "Noto Serif JP", Georgia, serif; font-weight: 500; color: var(--art-ink);
+  font-size: 22px; line-height: 1.6; letter-spacing: 0.06em;
+  margin: 0 0 1.1em; padding: 0 0 0 46px; border: 0;
+  scroll-margin-top: 88px;
+}
+.art-v2 .article-body h2::before {
+  content: counter(artsec, decimal-leading-zero);
+  position: absolute; left: 0; top: 0.15em; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--art-tint); color: var(--art-accent);
+  font-family: var(--art-sans); font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+  display: flex; align-items: center; justify-content: center;
+}
+@media (min-width: 640px) { .art-v2 .article-body h2 { font-size: 27px; padding-left: 54px; } .art-v2 .article-body h2::before { width: 38px; height: 38px; font-size: 12px; } }
+.art-v2 .article-body h3 {
+  font-family: "Noto Serif JP", Georgia, serif; font-weight: 500; color: var(--art-ink);
+  font-size: 19px; line-height: 1.6; letter-spacing: 0.05em;
+  margin: 2.2em 0 0.8em; padding: 0 0 0.45em; border-bottom: 1px solid var(--art-line);
+}
+@media (min-width: 640px) { .art-v2 .article-body h3 { font-size: 22px; } }
+
+/* 太字：本文より濃い色で、はっきり */
+.art-v2 .article-body strong { font-weight: 700; color: var(--art-ink); background: none; }
+/* 本文のリンク */
+.art-v2 .article-body a:not(.text-white) { color: #2f6f8f; text-decoration-color: rgba(47, 111, 143, 0.35); text-underline-offset: 4px; }
+/* 箇条書き：小さな緑の点 */
+.art-v2 .article-body ul:not([class*="space-y"]):not([class*="list-none"]) { list-style: none; padding-left: 0.2em; }
+.art-v2 .article-body ul:not([class*="space-y"]):not([class*="list-none"]) > li { position: relative; padding-left: 1.2em; }
+.art-v2 .article-body ul:not([class*="space-y"]):not([class*="list-none"]) > li::before {
+  content: ""; position: absolute; left: 0.1em; top: 0.85em; width: 6px; height: 6px; border-radius: 50%; background: #8FAF9F;
+}
+/* 記事中のカード：色つきの面にする */
+.art-v2 .article-body .card {
+  background: var(--art-tint); border: 0; border-radius: 16px;
+  padding: 18px 18px; margin: 1.4em 0;
+}
+@media (min-width: 640px) { .art-v2 .article-body .card { padding: 24px 28px; } }
+.art-v2 .article-body .card .text-sm,
+.art-v2 .article-body .card.text-sm,
+.art-v2 .article-body .card li { font-size: 14.5px; line-height: 1.95; }
+@media (min-width: 640px) { .art-v2 .article-body .card .text-sm, .art-v2 .article-body .card.text-sm, .art-v2 .article-body .card li { font-size: 15.5px; } }
+.art-v2 .article-body .card .border-t { border-color: var(--art-line); }
+.art-v2 .article-body img { border-radius: 18px; }
+.art-v2 .article-body blockquote { background: var(--art-tint); border-left: 3px solid #8FAF9F; border-radius: 0 14px 14px 0; padding: 14px 18px; }
+
+/* 目次（開閉） */
+.art-v2 .art-toc { background: var(--art-tint); border: 1px solid var(--art-line); border-radius: 16px; margin: 0 0 16px; font-family: var(--art-sans); }
+.art-v2 .art-toc-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; min-height: 56px; text-align: left; }
+.art-v2 .art-toc-en { display: block; font-size: 10px; letter-spacing: 0.2em; color: var(--art-accent); font-weight: 600; }
+.art-v2 .art-toc-title { display: block; font-size: 14px; font-weight: 700; color: var(--art-ink); letter-spacing: 0.06em; margin-top: 2px; }
+.art-v2 .art-toc-plus { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--art-line); display: flex; align-items: center; justify-content: center; color: var(--art-sub); font-size: 16px; line-height: 1; }
+.art-v2 .art-toc ol { list-style: none; margin: 0; padding: 0 18px 10px; }
+.art-v2 .article-body .art-toc li { padding: 0; font-size: 14px; line-height: 1.7; }
+.art-v2 .art-toc li + li { border-top: 1px dashed var(--art-line); }
+.art-v2 .art-toc a { display: flex; gap: 12px; padding: 10px 2px; color: var(--art-text) !important; text-decoration: none !important; }
+.art-v2 .art-toc-num { flex-shrink: 0; font-size: 11px; letter-spacing: 0.1em; color: var(--art-accent); font-weight: 600; padding-top: 2px; }
+
+/* 記事中の緑ボタン：語の途中で折れないよう、改行は目印(​)の位置だけにする。入りきらないときだけ任意の位置で折る */
+.art-v2 .article-body a.text-white { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 書いた人のカード */
+.art-v2 .art-author { background: #fff; border-radius: 20px; padding: 22px 20px; }
+@media (min-width: 640px) { .art-v2 .art-author { border-radius: 28px; padding: 30px 34px; } }
+/* 見出しの折り返し：対応ブラウザ(Chrome等)では文節で折る。Safari は従来どおり行の長さをそろえる */
+.art-v2 .article-body h2, .art-v2 .art-title { word-break: auto-phrase; }

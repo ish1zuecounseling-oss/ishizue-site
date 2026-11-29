@@ -36,7 +36,8 @@ export const CONTACT_LINK_PROPS: { target?: string; rel?: string } = ACCEPTING_N
 
 /** 相談ボタンの文言。休止中は LINE 用の文言に置き換える */
 export function ctaText(text: string): string {
-  return ACCEPTING_NEW_CLIENTS ? text : "LINEで状態別の解説と再開のお知らせを受け取る";
+  // \u200B は改行してよい位置の目印(ボタン側の word-break: keep-all と組み合わせ、「再/開」のような語の途中で折れないようにする)
+  return ACCEPTING_NEW_CLIENTS ? text : "LINEで\u200B状態別の解説と\u200B再開のお知らせを\u200B受け取る";
 }
 
 /** 相談ボタンの下の補足。休止中は受付状況を伝える */

@@ -4,7 +4,7 @@
  * アクセントカラー #8FAF9F に統一 / Layout.tsx・Home.tsx と整合
  */
 
-import { useCallback, useRef } from "react";
+import { Children, Fragment, isValidElement, useCallback, useRef, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -14,6 +14,8 @@ import AudioPlayer from "./AudioPlayer";
 import ArticleSchema from "./ArticleSchema";
 import RandomArticles from "./RandomArticles";
 import FeedbackButton from "./FeedbackButton";
+import ArticleIllustration from "./article/ArticleIllustration";
+import ArticleToc from "./article/ArticleToc";
 import { pillarMap } from "../lib/pillarMap";
 import { articles } from "../data/articles";
 import { BookOpen } from "lucide-react";
@@ -53,6 +55,29 @@ const SAGE = "#8FAF9F";
 /* -------------------------------------------------------------------------- */
 
 type FaqItem = { q: string; a: string };
+
+/**
+ * 本文を「見出し(h2)ごとのまとまり」に分ける(2026-11-29 デザイン案)。
+ * 記事ファイルは変えずに、h2 から次の h2 の手前までを1枚のカードにするため。
+ * h2 より前の部分は「導入」のカードになる。h2 が直下にない記事は、全体を1枚にする。
+ */
+function groupSections(children: ReactNode): { head: ReactNode | null; items: ReactNode[] }[] {
+  const flat: ReactNode[] = [];
+  Children.toArray(children).forEach((c) => {
+    if (isValidElement(c) && c.type === Fragment) Children.toArray((c.props as { children?: ReactNode }).children).forEach((x) => flat.push(x));
+    else flat.push(c);
+  });
+  const groups: { head: ReactNode | null; items: ReactNode[] }[] = [];
+  let cur: { head: ReactNode | null; items: ReactNode[] } = { head: null, items: [] };
+  for (const c of flat) {
+    if (isValidElement(c) && c.type === "h2") {
+      if (cur.head || cur.items.length) groups.push(cur);
+      cur = { head: c, items: [] };
+    } else cur.items.push(c);
+  }
+  if (cur.head || cur.items.length) groups.push(cur);
+  return groups;
+}
 
 type Props = {
   title:       string;
@@ -140,6 +165,7 @@ export default function ArticleLayout({
   const isPilot = REC_PHASE1_ENABLED && recEntry?.pilot === true;
   const sourceId = recEntry?.id ?? recPath;
   const articleRef = useRef<HTMLElement | null>(null);
+  const bodyRef = useRef<HTMLDivElement | null>(null);
   useRecImpression(articleRef, { sourceId, structure: isPilot ? "new_3layer" : "legacy", locationKey: location.key });
   usePostRecEngagement(location.key);
   /* 旧構造の推薦リンクのクリック(legacy_pillar / legacy_prev_next / legacy_random) */
@@ -258,8 +284,8 @@ export default function ArticleLayout({
         />
       )}
 
-      <div className="min-h-screen bg-white">
-        <div className="max-w-2xl mx-auto px-6 sm:px-8 pt-10 sm:pt-20 pb-20 text-stone-700 leading-loose">
+      <div className="min-h-screen art-v2">
+        <div className="max-w-[880px] mx-auto px-4 sm:px-8 pt-8 sm:pt-16 pb-20 text-stone-700 leading-loose">
           <motion.article
             ref={articleRef}
             initial={{ opacity: 0, y: 16 }}
@@ -272,7 +298,7 @@ export default function ArticleLayout({
             {/* ============================================================
                 HEADER
             ============================================================ */}
-            <header className="mb-10 sm:mb-14 max-sm:text-center">
+            <header className="art-band mb-6 sm:mb-10">
 
               {/* Schema hidden metas */}
               <meta itemProp="headline"          content={title} />
@@ -289,27 +315,22 @@ export default function ArticleLayout({
               {/* パンくず */}
               <Breadcrumbs title={title} />
 
-              {/* カテゴリタグ */}
-              <div className="mt-4 mb-5">
-                <span
-                  className="inline-block text-[10px] tracking-[0.2em] uppercase font-medium border rounded-full px-3 py-1"
-                  style={{ color: SAGE, borderColor: `${SAGE}60` }}
-                >
-                  心理コラム
-                </span>
+              <div className="mt-5 flex flex-col-reverse sm:flex-row sm:items-center gap-5 sm:gap-8">
+                <div className="flex-1 min-w-0">
+                  {/* カテゴリ */}
+                  <p className="art-label mb-3">COLUMN　<span>心理コラム</span></p>
+
+                  {/* タイトル */}
+                  <h1 className="art-title mb-5 max-sm:text-balance" itemProp="name">
+                    {title}
+                  </h1>
+                </div>
+                {/* オリジナルのイラスト(記事ごとに1点) */}
+                <ArticleIllustration seed={url} className="w-40 sm:w-52 flex-shrink-0 self-start sm:self-center" />
               </div>
 
-              {/* タイトル */}
-              <h1
-                className="text-2xl sm:text-3xl font-medium mb-6 text-stone-900 leading-snug tracking-wide max-sm:text-balance"
-                style={{ fontFamily: "'Noto Serif JP', Georgia, serif" }}
-                itemProp="name"
-              >
-                {title}
-              </h1>
-
               {/* メタ情報バー */}
-              <div className="flex flex-wrap items-center gap-3 max-sm:justify-center text-xs text-stone-400 max-sm:text-stone-500 mb-6">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-stone-500 mb-6">
                 <div className="flex items-center gap-1.5">
                   <span
                     className="w-5 h-5 rounded-full inline-flex items-center justify-center"
@@ -340,24 +361,9 @@ export default function ArticleLayout({
               {audio && <AudioPlayer src={audio} />}
 
               {/* リード文 — Home.tsx の BlockQuote と同一スタイル */}
-              <p
-                className="text-stone-600 text-base sm:text-lg leading-[1.9] py-1 text-left"
-                style={{
-                  borderLeft: `2px solid ${SAGE}`,
-                  paddingLeft: "1.25rem",
-                }}
-                itemProp="description"
-              >
+              <p className="art-lead" itemProp="description">
                 {description}
               </p>
-
-              {/* 区切り装飾 */}
-              <div className="mt-10 flex items-center gap-2.5" aria-hidden="true">
-                <div className="flex-1 h-px bg-gradient-to-r from-stone-200 to-transparent" />
-                <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: `${SAGE}80` }} />
-                <span className="w-1.5 h-1.5 rounded-full bg-stone-200" />
-                <span className="w-1 h-1 rounded-full bg-stone-100" />
-              </div>
               {isOriginalSelfCheck(url) && (
                 <div className="mt-6 flex justify-center">
                   <button
@@ -375,9 +381,26 @@ export default function ArticleLayout({
             {/* ============================================================
                 BODY — article-body クラスで index.css のスタイルを適用
             ============================================================ */}
-            <div className="article-body" itemProp="articleBody">
+            <div className="article-body" itemProp="articleBody" ref={bodyRef}>
               <RecModeContext.Provider value={{ pilot: isPilot }}>
-                {children}
+                {(() => {
+                  const groups = groupSections(children);
+                  const tocAfterFirst = groups.length > 0 && !groups[0].head;
+                  return (
+                    <>
+                      {!tocAfterFirst && <ArticleToc bodyRef={bodyRef} />}
+                      {groups.map((g, i) => (
+                        <Fragment key={i}>
+                          <section className={g.head ? "art-sec" : "art-sec art-sec-intro"}>
+                            {g.head}
+                            {g.items}
+                          </section>
+                          {i === 0 && tocAfterFirst && <ArticleToc bodyRef={bodyRef} />}
+                        </Fragment>
+                      ))}
+                    </>
+                  );
+                })()}
               </RecModeContext.Provider>
               {isOriginalSelfCheck(url) && (
                 <div className="mt-8 p-4 rounded-xl border border-stone-200 bg-stone-50">
@@ -393,6 +416,44 @@ export default function ArticleLayout({
 
             {/* 不具合・誤りのお知らせ(本文の外に置き、記事の中身としては扱わない) */}
             <FeedbackButton variant="article" />
+
+            {/* ============================================================
+                監修情報（YMYL対策・全記事共通）
+            ============================================================ */}
+            <div className="art-author mt-10">
+              <p className="text-[10px] tracking-[0.2em] uppercase font-medium mb-3" style={{ color: "#8FAF9F" }}>
+                この記事を書いた人・監修
+              </p>
+              <div className="flex items-start gap-4">
+                <div
+                  className="flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-white"
+                  style={{ background: "rgba(143,175,159,0.15)" }}
+                >
+                  <img
+                    src="/profile.jpg"
+                    alt="松本 龍児"
+                    className="w-full h-full object-cover object-top"
+                    onError={(e) => { e.currentTarget.style.display = "none"; }}
+                  />
+                </div>
+                <div className="flex-1 space-y-1">
+                  <p className="text-sm font-medium text-stone-800" style={{ fontFamily: "'Noto Serif JP', serif" }}>
+                    松本 龍児（まつもと りゅうじ）
+                  </p>
+                  <p className="text-xs text-stone-500 leading-relaxed">
+                    公認心理師 ／ こころの相談室 いしずえ 代表<br />
+                    障害福祉分野15年・累計300名以上6,000時間以上の支援経験。{""}
+                    支援職の燃え尽き・共感疲労に特化した「構造整理型カウンセリング」を提供。
+                  </p>
+                  <p className="text-[11px] text-stone-400 pt-1">
+                    ※ 本記事は心理的な理解を深めるための情報提供を目的としており、医療行為・診断に代わるものではありません。気になる症状がある場合は専門機関にご相談ください。
+                  </p>
+                  <p className="text-[11px] text-stone-400 pt-2 mt-2 border-t border-stone-100">
+  この記事は、こころの相談室 いしずえ（公認心理師・松本 龍児）が執筆しています。
+</p>
+                </div>
+              </div>
+            </div>
 
             {/* ============================================================
                 CTA（CV導線）
@@ -534,44 +595,6 @@ export default function ArticleLayout({
                 </div>
               );
             })()}
-
-            {/* ============================================================
-                監修情報（YMYL対策・全記事共通）
-            ============================================================ */}
-            <div className="mt-14 p-5 rounded-2xl border border-stone-100 bg-stone-50">
-              <p className="text-[10px] tracking-[0.2em] uppercase font-medium mb-3" style={{ color: "#8FAF9F" }}>
-                監修情報
-              </p>
-              <div className="flex items-start gap-4">
-                <div
-                  className="flex-shrink-0 w-10 h-10 rounded-full overflow-hidden border border-stone-200"
-                  style={{ background: "rgba(143,175,159,0.15)" }}
-                >
-                  <img
-                    src="/profile.jpg"
-                    alt="松本 龍児"
-                    className="w-full h-full object-cover object-top"
-                    onError={(e) => { e.currentTarget.style.display = "none"; }}
-                  />
-                </div>
-                <div className="flex-1 space-y-1">
-                  <p className="text-sm font-medium text-stone-800" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-                    松本 龍児（まつもと りゅうじ）
-                  </p>
-                  <p className="text-xs text-stone-500 leading-relaxed">
-                    公認心理師 ／ こころの相談室 いしずえ 代表<br />
-                    障害福祉分野15年・累計300名以上6,000時間以上の支援経験。{""}
-                    支援職の燃え尽き・共感疲労に特化した「構造整理型カウンセリング」を提供。
-                  </p>
-                  <p className="text-[11px] text-stone-400 pt-1">
-                    ※ 本記事は心理的な理解を深めるための情報提供を目的としており、医療行為・診断に代わるものではありません。気になる症状がある場合は専門機関にご相談ください。
-                  </p>
-                  <p className="text-[11px] text-stone-400 pt-2 mt-2 border-t border-stone-100">
-  この記事は、こころの相談室 いしずえ（公認心理師・松本 龍児）が執筆しています。
-</p>
-                </div>
-              </div>
-            </div>
 
             {/* ============================================================
                 Prev / Next ナビ — 回遊率向上
