@@ -16,6 +16,8 @@ import RandomArticles from "./RandomArticles";
 import FeedbackButton from "./FeedbackButton";
 import ArticleIllustration from "./article/ArticleIllustration";
 import ArticleToc from "./article/ArticleToc";
+import ReadingProgress from "./article/ReadingProgress";
+import BackToTop from "./article/BackToTop";
 import { pillarMap } from "../lib/pillarMap";
 import { articles } from "../data/articles";
 import { BookOpen } from "lucide-react";
@@ -318,6 +320,8 @@ export default function ArticleLayout({
         />
       )}
 
+      <ReadingProgress bodyRef={bodyRef} />
+      <BackToTop />
       <div className="min-h-screen art-v2">
         <div className="max-w-[880px] mx-auto px-4 sm:px-8 pt-8 sm:pt-16 pb-20 text-stone-700 leading-loose">
           <motion.article

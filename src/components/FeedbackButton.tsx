@@ -106,6 +106,10 @@ export default function FeedbackButton({ variant = "footer" }: { variant?: "foot
 
             {status === "done" ? (
               <div className="py-6 text-center">
+                <svg className="ish-done-circle mx-auto mb-3" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                  <circle cx="22" cy="22" r="21" fill="#8FAF9F" />
+                  <path d="M14 22.5l5.5 5.5L30 17" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
                 <p className="text-sm font-medium text-stone-800 mb-2">送信しました。ありがとうございます。</p>
                 <p className="text-xs text-stone-500 leading-relaxed">いただいた内容は、サイトの修正に使わせていただきます。</p>
                 <button type="button" onClick={() => setOpen(false)} className="mt-5 px-5 py-2 rounded-lg text-sm border border-stone-300 text-stone-700">閉じる</button>
@@ -154,7 +158,15 @@ export default function FeedbackButton({ variant = "footer" }: { variant?: "foot
                 {status === "error" && <p className="text-xs text-red-600 mb-2">{message}</p>}
                 <button type="button" onClick={send} disabled={status === "sending"}
                   className="w-full py-2.5 rounded-lg text-sm font-medium text-white disabled:opacity-60" style={{ background: "#2C1F14" }}>
-                  {status === "sending" ? "送信中…" : "送信する"}
+                  {status === "sending" ? (
+                    <span className="inline-flex items-center justify-center gap-2">
+                      <svg className="ish-spinner" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                        <circle cx="7" cy="7" r="5.5" fill="none" stroke="rgba(255,255,255,.35)" strokeWidth="2" />
+                        <path d="M7 1.5a5.5 5.5 0 0 1 5.5 5.5" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" />
+                      </svg>
+                      送信中…
+                    </span>
+                  ) : "送信する"}
                 </button>
               </>
             )}

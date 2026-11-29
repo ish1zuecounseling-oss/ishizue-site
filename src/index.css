@@ -578,3 +578,105 @@
 /* パイロット記事の推薦エリアは、カードの中では上の線と余白を詰める */
 .art-v2 .art-related > [data-rec-region]:first-child,
 .art-v2 .art-related > :first-child[data-rec-region] { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* =========================
+   小さな動き(2026-11-29)
+   - 押した手応え・チェックが入った手応え・送信の進み具合だけに使う。表示を遅らせる動きは使わない。
+   - 「視差効果を減らす」などで動きを減らす設定の端末では、すべて動かさない。
+========================= */
+@keyframes ish-pop { 0% { transform: scale(.5); } 55% { transform: scale(1.3); } 100% { transform: scale(1); } }
+@keyframes ish-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes ish-rise { from { opacity: .35; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes ish-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 01 押した手応え:ボタンと、ボタン形のリンク(LINE・記事カードなど)を押している間だけ少し沈む */
+  button:not(:disabled):active,
+  a[class*="rounded-full"]:active,
+  a[class*="rounded-xl"]:active,
+  .check-item:active {
+    transform: scale(.96);
+    transition: transform .1s ease-out;
+  }
+
+  /* 05 チェックが入った手応え(セルフチェック19本で共通) */
+  .check-item.checked .checkbox { animation: ish-pop .32s ease-out; }
+  .check-item.checked .checkmark { animation: ish-pop .32s ease-out; }
+
+  /* AI整理アシスタントのチェック:印を描くように入れる */
+  .ish-draw-check { animation: ish-pop .3s ease-out; }
+  .ish-draw-check path { stroke-dasharray: 24; animation: ish-draw .28s ease-out both; }
+
+  /* セルフチェックの結果:すぐ読める濃さから、ゆっくり落ち着く(待たせない) */
+  .result-box { animation: ish-rise .4s ease-out; }
+
+  /* 11 送信中の輪 */
+  .ish-spinner { animation: ish-spin .8s linear infinite; }
+  .ish-done-circle { animation: ish-pop .4s ease-out; }
+  .ish-done-circle path { stroke-dasharray: 24; animation: ish-draw .35s .15s ease-out both; }
+}
+
+/* =========================
+   小さな動き その2(2026-11-29)
+========================= */
+@keyframes ish-reveal { from { clip-path: inset(0 0 100% 0); opacity: .4; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+@keyframes ish-flash { 0%, 15% { background-color: rgba(143, 175, 159, .32); } 100% { background-color: rgba(143, 175, 159, 0); } }
+@keyframes ish-ring { 0%, 15% { box-shadow: 0 0 0 3px rgba(143, 175, 159, .55); } 100% { box-shadow: 0 0 0 3px rgba(143, 175, 159, 0); } }
+@keyframes ish-fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* 読んだ量の細い線(記事の画面の一番上) */
+.ish-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none; }
+.ish-progress > span { display: block; height: 100%; background: #8FAF9F; transform-origin: 0 50%; transform: scaleX(0); }
+
+/* 上へ戻るボタン */
+.ish-totop { position: fixed; right: 16px; bottom: 20px; z-index: 30; width: 44px; height: 44px; border-radius: 9999px;
+  display: grid; place-items: center; background: rgba(255,255,255,.95); border: 1px solid #e7e5e4; color: #57534e;
+  box-shadow: 0 4px 14px rgba(36,53,45,.12); }
+@media (min-width: 768px) { .ish-totop { right: auto; left: 20px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 開閉:開いた中身が上から下へ見えてくる(閉じるのは一瞬) */
+  .ish-reveal, .art-refs[open] > :not(summary) { animation: ish-reveal .28s ease-out; }
+  /* 目次から飛んだ先の見出し・足された記事カード:一度だけ淡く光らせる */
+  .ish-flash { animation: ish-flash 1.6s .35s ease-out both; border-radius: 6px; }
+  /* 状態を選んだあとの5本:一度だけ枠を光らせる */
+  .ish-ring { animation: ish-ring 1.6s .45s ease-out both; }
+  .ish-totop { animation: ish-fade-up .25s ease-out; }
+}
+
+/* =========================
+   ご利用の流れ:STEPをつなぐ線(16 ラインアニメーション/2026-11-29)
+   スマホだけ:左に縦の線と点を1本ずつ引く。パソコン(2〜3列の並び)では線を出さない。
+   STEP 05(面談レポート)はご希望の方だけなので、砂色の点線にして区別する。
+   動きを減らす設定では、最初から線を引いた状態で出す。
+========================= */
+.ish-flow { position: relative; --flow-line: #8FAF9F; --flow-opt: #D6C3A5; }
+@media (max-width: 639px) {
+  .ish-flow { padding-left: 24px; }
+  /* 点 */
+  .ish-flow > li::before { content: ""; position: absolute; left: -24px; top: 22px; width: 16px; height: 16px; border-radius: 50%;
+    box-sizing: border-box; background: #1A110A; border: 2px solid var(--flow-line); }
+  .ish-flow > li:nth-child(5)::before { border-style: dashed; border-color: var(--flow-opt); }
+  /* 点から次の点までの線(各STEPが自分の下の1本を持つ。最後のSTEPは持たない) */
+  .ish-flow > li:not(:last-child)::after { content: ""; position: absolute; left: -17px; top: 38px; width: 2px;
+    height: calc(100% - 4px); background: var(--flow-line); transform-origin: top; }
+  /* STEP 04 → 05 は点線 */
+  .ish-flow > li:nth-child(4)::after { background: repeating-linear-gradient(to bottom, var(--flow-opt) 0 5px, transparent 5px 10px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (max-width: 639px) {
+    .ish-flow > li::before { opacity: 0; transform: scale(.4); }
+    .ish-flow > li::after { transform: scaleY(0); }
+    .ish-flow.is-drawn > li::before { opacity: 1; transform: scale(1); transition: opacity .25s, transform .35s cubic-bezier(.3,1.6,.5,1); }
+    .ish-flow.is-drawn > li::after { transform: scaleY(1); transition: transform .6s cubic-bezier(.45,0,.25,1); }
+    /* 点が出る → 線が次の点まで伸びる → 次の点が出る、を順に */
+    .ish-flow.is-drawn > li:nth-child(1)::after { transition-delay: .2s; }
+    .ish-flow.is-drawn > li:nth-child(2)::before { transition-delay: .8s; }
+    .ish-flow.is-drawn > li:nth-child(2)::after { transition-delay: 1s; }
+    .ish-flow.is-drawn > li:nth-child(3)::before { transition-delay: 1.6s; }
+    .ish-flow.is-drawn > li:nth-child(3)::after { transition-delay: 1.8s; }
+    .ish-flow.is-drawn > li:nth-child(4)::before { transition-delay: 2.4s; }
+    .ish-flow.is-drawn > li:nth-child(4)::after { transition-delay: 2.6s; }
+    .ish-flow.is-drawn > li:nth-child(5)::before { transition-delay: 3.2s; }
+  }
+}

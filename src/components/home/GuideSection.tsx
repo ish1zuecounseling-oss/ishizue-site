@@ -5,6 +5,7 @@
  * - accepting prop対応: 停止中は「再開時の料金」と明示+申込CTAをLINEに切替
  */
 
+import { useEffect, useRef } from "react";
 import { motion } from "motion/react";
 import { Monitor, Mail, Minus, Info, MessageCircle } from "lucide-react";
 import { SectionLabel, stagger, fadeUp } from "./homeShared";
@@ -14,6 +15,18 @@ const LINE_URL = "https://lin.ee/6H8Pzo6";
 declare function gtag(...args: unknown[]): void;
 
 export default function GuideSection({ accepting = false }: { accepting?: boolean }) {
+  // ご利用の流れ:画面に入ったら一度だけ、STEPをつなぐ線を描く(2026-11-29)。中身は最初から表示している
+  const flowRef = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const el = flowRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") { el.classList.add("is-drawn"); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { el.classList.add("is-drawn"); io.disconnect(); }
+    }, { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
     <section id="guide" className="py-16 md:py-24 px-5 md:px-6 bg-[#1A110A]">
       <div className="max-w-4xl mx-auto">
@@ -131,9 +144,9 @@ export default function GuideSection({ accepting = false }: { accepting?: boolea
           {/* 流れ */}
           <motion.div variants={fadeUp} className="space-y-6">
             <p className="text-[10px] tracking-[0.2em] uppercase text-stone-500">ご利用の流れ</p>
-            <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
+            <ol ref={flowRef} className="ish-flow grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
               {flowItems.map((item) => (
-                <li key={item.step} className="p-5 rounded-2xl border border-stone-800 bg-[#2C1F14]/40">
+                <li key={item.step} className="relative p-5 rounded-2xl border border-stone-800 bg-[#2C1F14]/40">
                   <span className="block text-[11px] tracking-[0.14em] text-[#8FAF9F] font-medium mb-2">STEP {item.step}</span>
                   <p className="text-stone-200 text-sm font-medium mb-1">{item.title}</p>
                   <p className="text-stone-500 text-xs leading-relaxed">{item.desc}</p>

@@ -121,7 +121,7 @@ export function ExpandableCard({ feeling, detail, tag }: { feeling: string; deta
         <span className={`text-stone-300 text-base flex-shrink-0 transition-transform duration-200 ${open ? "rotate-45" : ""}`}>+</span>
       </button>
       {open && (
-        <div className="px-4 md:px-5 pb-4 md:pb-5">
+        <div className="px-4 md:px-5 pb-4 md:pb-5 ish-reveal">
           <div className="border-t border-stone-100 pt-3 space-y-2">
             <span className="text-[10px] text-[#8FAF9F] bg-[#8FAF9F]/10 px-2 py-0.5 rounded-full inline-block">{tag}</span>
             <p className="text-stone-500 text-sm leading-[1.85]">{detail}</p>
@@ -139,7 +139,7 @@ export function ProfileExpand({ children }: { children: ReactNode }) {
       <div className="hidden md:block space-y-6">{children}</div>
       <div className="md:hidden space-y-4">
         {open ? (
-          <div className="space-y-6">{children}</div>
+          <div className="space-y-6 ish-reveal">{children}</div>
         ) : (
           <button onClick={() => setOpen(true)} className="text-sm text-[#8FAF9F] underline underline-offset-4 mt-1">
             続きを読む →

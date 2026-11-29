@@ -405,7 +405,7 @@ export default function AIAssistant() {
                           >
                             <div className={`flex-shrink-0 mt-0.5 w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all ${isChecked ? "border-stone-600 bg-stone-700" : "border-stone-200"}`}>
                               {isChecked && (
-                                <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                                <svg width="10" height="8" viewBox="0 0 10 8" fill="none" className="ish-draw-check">
                                   <path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                                 </svg>
                               )}

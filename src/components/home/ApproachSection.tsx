@@ -36,7 +36,7 @@ function StructCard({ n, title, q, d }: { n: string; title: string; q: string; d
         {open ? "閉じる" : "くわしく見る"}
         <span aria-hidden="true" className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}>▾</span>
       </button>
-      {open && <p className="border-t border-dashed border-stone-200 mt-1.5 pt-3 text-stone-500 text-sm leading-[1.9]">{d}</p>}
+      {open && <p className="ish-reveal border-t border-dashed border-stone-200 mt-1.5 pt-3 text-stone-500 text-sm leading-[1.9]">{d}</p>}
     </div>
   );
 }

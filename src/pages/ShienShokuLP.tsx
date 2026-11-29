@@ -224,7 +224,7 @@ export default function ShienShokuLP() {
                   <span style={{ fontSize: "18px", color: T.accentLight, flexShrink: 0, display: "inline-block", transform: openFaq === i ? "rotate(45deg)" : "none", transition: "transform 0.25s" }}>+</span>
                 </button>
                 {openFaq === i && (
-                  <p style={{ fontSize: "13px", color: T.muted, lineHeight: 1.9, paddingBottom: "1rem", fontFamily: "sans-serif" }}>{f.a}</p>
+                  <p className="ish-reveal" style={{ fontSize: "13px", color: T.muted, lineHeight: 1.9, paddingBottom: "1rem", fontFamily: "sans-serif" }}>{f.a}</p>
                 )}
               </div>
             ))}

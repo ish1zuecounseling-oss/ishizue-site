@@ -19,7 +19,7 @@
 
 import { useState, useRef, useEffect, type MouseEvent } from "react";
 import { useBackState } from "../hooks/useBackState";
-import { motion, type Variants, AnimatePresence } from "motion/react";
+import { motion, type Variants, AnimatePresence, useReducedMotion } from "motion/react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowRight, BookOpen, ClipboardList, ChevronRight,
@@ -536,13 +536,16 @@ function PagedArticleList({ items, showNew = true, storeKey }: { items: typeof a
   useEffect(() => { try { sessionStorage.setItem(ssKey, String(count)); } catch { /* noop */ } }, [ssKey, count]);
   const shown = items.slice(0, count);
   const rest = items.length - shown.length;
+  const [flashAt, setFlashAt] = useState(-1); // 「もっと見る」で足された最初のカードの番号
   return (
     <>
-      {shown.map((a) => <ArticleCard key={a.path} article={a} showNew={showNew} plain />)}
+      {shown.map((a, i) => i === flashAt
+        ? <div key={a.path} className="ish-flash rounded-xl"><ArticleCard article={a} showNew={showNew} plain /></div>
+        : <ArticleCard key={a.path} article={a} showNew={showNew} plain />)}
       {rest > 0 && (
         <button
           type="button"
-          onClick={() => setCount((c) => c + LIST_STEP)}
+          onClick={() => { setFlashAt(count); setCount((c) => c + LIST_STEP); }}
           className="w-full mt-3 min-h-[48px] rounded-xl border border-stone-200 bg-white text-sm text-stone-600 hover:bg-stone-50 transition-colors"
         >
           もっと見る（残り {rest} 本）
@@ -605,6 +608,7 @@ export default function Articles() {
   const [worryViewMode, setWorryViewMode] = useBackState<"grid" | "list">("worryView", "grid");
   const [showFloatingLine, setShowFloatingLine] = useState(false);
   const [showStickyNav, setShowStickyNav] = useState(false);
+  const reduceMotion = useReducedMotion();
   const searchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // --- URL(?q= / ?tab=)との同期 ---
@@ -960,12 +964,15 @@ export default function Articles() {
                       key={g.id}
                       onClick={() => { track("articles_group_click", { group: g.id, place: "tabs" }); switchGroup(g.id); }}
                       id={`group-${g.id}`}
-                      className={`px-3 py-2.5 rounded-xl text-xs md:text-sm font-medium transition-all ${
-                        activeGroup === g.id ? "text-white shadow-sm" : "text-stone-500 hover:text-stone-700"
+                      className={`relative px-3 py-2.5 rounded-xl text-xs md:text-sm font-medium transition-colors ${
+                        activeGroup === g.id ? "text-white" : "text-stone-500 hover:text-stone-700"
                       }`}
-                      style={activeGroup === g.id ? { background: SAGE } : {}}
                     >
-                      {g.label}
+                      {activeGroup === g.id && (
+                        <motion.span layoutId="articles-group-pill" aria-hidden="true" className="absolute inset-0 rounded-xl shadow-sm"
+                          style={{ background: SAGE }} transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 40 }} />
+                      )}
+                      <span className="relative">{g.label}</span>
                     </button>
                   ))}
                 </div>
@@ -989,9 +996,12 @@ export default function Articles() {
                     articles.filter((a) => !isResearchArticle(a.path) && !isThinkerArticle(a.path)).length;
                   return (
                     <button key={tab.id} onClick={() => { track("articles_tab_click", { tab: tab.id }); selectTab(tab.id); setActiveShindo(null); }}
-                      className={`flex-shrink-0 px-4 py-3 text-sm font-medium transition-all border-b-2 -mb-px whitespace-nowrap focus:outline-none focus-visible:bg-stone-50 ${activeTab === tab.id ? "text-stone-900" : "border-transparent text-stone-400 hover:text-stone-600"}`}
-                      style={activeTab === tab.id ? { borderBottomColor: tab.id === "research" ? "#0369a1" : SAGE } : {}}
+                      className={`relative flex-shrink-0 px-4 py-3 text-sm font-medium transition-colors border-b-2 border-transparent -mb-px whitespace-nowrap focus:outline-none focus-visible:bg-stone-50 ${activeTab === tab.id ? "text-stone-900" : "text-stone-400 hover:text-stone-600"}`}
                     >
+                      {activeTab === tab.id && (
+                        <motion.span layoutId="articles-sub-line" aria-hidden="true" className="absolute left-0 right-0 -bottom-[2px] h-[2px]"
+                          style={{ background: tab.id === "research" ? "#0369a1" : SAGE }} transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 40 }} />
+                      )}
                       {tab.label}
                       {tab.id !== "shindo" && (
                         <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded-full"

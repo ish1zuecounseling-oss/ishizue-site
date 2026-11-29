@@ -34,7 +34,7 @@ export default function ArticleToc({ bodyRef }: { bodyRef: RefObject<HTMLElement
         <span className="art-toc-plus" aria-hidden="true">{open ? "−" : "+"}</span>
       </button>
       {open && (
-        <ol>
+        <ol className="ish-reveal">
           {items.map((it, i) => (
             <li key={it.id}>
               <a
@@ -44,6 +44,9 @@ export default function ArticleToc({ bodyRef }: { bodyRef: RefObject<HTMLElement
                   if (!el) return;
                   e.preventDefault();
                   el.scrollIntoView({ behavior: "smooth", block: "start" });
+                  // 着いた見出しを一度だけ淡く光らせる(どこに着いたか分かるように)
+                  el.classList.remove("ish-flash"); void el.offsetWidth; el.classList.add("ish-flash");
+                  window.setTimeout(() => el.classList.remove("ish-flash"), 2200);
                   history.replaceState(null, "", `#${it.id}`);
                 }}
               >

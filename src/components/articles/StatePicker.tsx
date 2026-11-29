@@ -1,4 +1,4 @@
-import { useRef} from "react";
+import { useRef, useState } from "react";
 import { useBackState } from "../../hooks/useBackState";
 import { Link } from "react-router-dom";
 import { articles } from "../../data/articles";
@@ -58,10 +58,12 @@ type Props = { onPick?: (state: string) => void; onAiClick?: () => void };
 export default function StatePicker({ onPick, onAiClick }: Props) {
   const [current, setCurrent] = useBackState<StateKey | null>("current", null);
   const resultRef = useRef<HTMLDivElement>(null);
+  const [ringKey, setRingKey] = useState(0); // 選んだ回数。「戻る」で復元したときは光らせない
   const def = STATES.find((s) => s.key === current) ?? null;
 
   const pick = (key: StateKey) => {
     setCurrent(key);
+    setRingKey((n) => n + 1);
     onPick?.(key);
     const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     setTimeout(() => resultRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 50);
@@ -124,7 +126,7 @@ export default function StatePicker({ onPick, onAiClick }: Props) {
               <p className="text-sm text-stone-500 leading-[1.9] mt-1">{def.text}</p>
             </div>
             <p className="text-xs text-stone-500 mt-3">1〜3本目:いま整える ／ 4〜5本目:理由を知る　<span className="text-stone-400">全部読まなくて大丈夫です</span></p>
-            <ol className="mt-2 space-y-2">
+            <ol key={ringKey} className={`mt-2 space-y-2 rounded-xl ${ringKey ? "ish-ring" : ""}`}>
               {list.map((a, i) => (
                 <li key={a.path}>
                   <Link to={a.path} className="flex gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3.5 hover:border-[#8FAF9F] transition-colors">
