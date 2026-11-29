@@ -571,3 +571,10 @@
 .art-v2 .article-body .text-\[11px\] :is(p, li) {
   font-size: 12.5px; line-height: 1.9; letter-spacing: 0.02em; color: var(--art-sub);
 }
+
+/* 記事の終わりの「関連する記事」（白いカード1枚にまとめる） */
+.art-v2 .art-related { background: #fff; border-radius: 20px; padding: 22px 20px; }
+@media (min-width: 640px) { .art-v2 .art-related { border-radius: 28px; padding: 30px 34px; } }
+/* パイロット記事の推薦エリアは、カードの中では上の線と余白を詰める */
+.art-v2 .art-related > [data-rec-region]:first-child,
+.art-v2 .art-related > :first-child[data-rec-region] { margin-top: 0; padding-top: 0; border-top: 0; }

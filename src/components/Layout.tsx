@@ -7,7 +7,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
 import { ACCEPTING_NEW_CLIENTS, PAUSED_LINE_URL, trackPausedLineClick } from "../data/siteStatus";
 import DesktopLineQr from "./DesktopLineQr"
 import FeedbackButton from "./FeedbackButton"
@@ -198,6 +198,17 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </Link>
             ))}
 
+            {/* AI整理アシスタントの入口(常設) 2026-11-29 */}
+            <Link
+              to="/ai-assistant"
+              onClick={() => { try { (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "header_ai_click", { place: "desktop" }); } catch { /* noop */ } }}
+              className="ml-2 inline-flex items-center gap-1.5 text-xs px-3.5 py-2 rounded-full border transition-colors hover:bg-stone-50"
+              style={{ color: "#2C1F14", borderColor: `${SAGE}80` }}
+            >
+              <Sparkles className="w-3.5 h-3.5" style={{ color: SAGE }} aria-hidden="true" />
+              AIで整理
+            </Link>
+
             {/* CTA */}
             <button
               type="button"
@@ -213,7 +224,18 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             </button>
           </nav>
 
-          {/* モバイル ハンバーガー */}
+          {/* モバイル：AI整理アシスタントの入口(常設) + ハンバーガー */}
+          <div className="md:hidden flex items-center gap-2">
+          <Link
+            to="/ai-assistant"
+            onClick={() => { try { (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "header_ai_click", { place: "mobile" }); } catch { /* noop */ } }}
+            aria-label="AIで今の状態を整理する"
+            className="w-11 h-11 rounded-full flex flex-col items-center justify-center border transition-colors hover:bg-stone-50"
+            style={{ borderColor: `${SAGE}70`, background: "#F4F8F5" }}
+          >
+            <Sparkles className="w-4 h-4" style={{ color: SAGE }} aria-hidden="true" />
+            <span className="text-[8.5px] leading-none mt-0.5 tracking-tight" style={{ color: "#2C1F14" }}>AIで整理</span>
+          </Link>
           <button
             type="button"
             onClick={() => setOpen(!open)}
@@ -237,6 +259,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               className="block w-5 h-px bg-stone-700 origin-center"
             />
           </button>
+          </div>
         </div>
       </header>
 

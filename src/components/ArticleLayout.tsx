@@ -490,6 +490,152 @@ export default function ArticleLayout({
             </div>
 
             {/* ============================================================
+                記事の終わり：書いた人 → 関連する記事 → 相談の案内(各1つ) 2026-11-29
+                (推薦の計測のため、前後の記事 legacy_prev_next も同じカードの中に残す)
+            ============================================================ */}
+            <div className="art-related mt-10">
+              {/* 新しい推薦(パイロット)は自分の見出しを持つので、ラベルは旧構造のときだけ出す */}
+              {!isPilot && <p className="art-label mb-1">RELATED<span>次に読む記事</span></p>}
+            {/* ============================================================
+                王様記事（タグから自動表示）
+            ============================================================ */}
+            {(() => {
+              const currentPath = path.startsWith("/articles") ? path : `/articles${path}`;
+              const seen = new Set<string>();
+              const prioritySlugs = tags
+                .flatMap((tag) => pillarMap[tag] || [])
+                .filter((s) => { if (seen.has(s)) return false; seen.add(s); return true; });
+              const ordered = prioritySlugs
+                .map((slug) => articles.find((a) => a.path === slug))
+                .filter((a): a is NonNullable<typeof a> => !!a && a.path !== currentPath);
+
+              if (isPilot || ordered.length === 0) return null;
+              return (
+                <div data-rec-region="legacy_pillar" className="mt-4 mb-2 p-5 rounded-2xl" style={{ background: "rgba(143,175,159,0.06)", border: "1px solid rgba(143,175,159,0.3)" }}>
+                  <p className="text-[10px] tracking-[0.25em] uppercase font-medium mb-3" style={{ color: "#8FAF9F" }}>
+                    まず読んでほしい記事
+                  </p>
+                  <div className="space-y-2">
+                    {ordered.map((a) => (
+                      <a
+                        key={a.path}
+                        href={a.path}
+                        data-rec-slot="legacy_pillar"
+                        onClick={legacyClick("legacy_pillar", a.path)}
+                        className="flex items-center gap-2 text-sm text-stone-700 hover:text-stone-900 transition-colors group"
+                      >
+                        <BookOpen className="w-4 h-4 flex-shrink-0" style={{ color: "#8FAF9F" }} />
+                        <span className="group-hover:underline underline-offset-2">{a.title}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+
+            {/* ============================================================
+                Prev / Next ナビ — 回遊率向上
+            ============================================================ */}
+            {(() => {
+              const currentIndex = articles.findIndex((a) => a.path === path || a.path === `/articles${path}`);
+              if (currentIndex < 0) return null;
+              const prev = currentIndex > 0 ? articles[currentIndex - 1] : null;
+              const next = currentIndex < articles.length - 1 ? articles[currentIndex + 1] : null;
+              if (isPilot || (!prev && !next)) return null;
+              return (
+                <div data-rec-region="legacy_prev_next" className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {prev && (
+                    <Link
+                      to={prev.path}
+                      data-rec-slot="legacy_prev_next"
+                      onClick={legacyClick("legacy_prev_next", prev.path)}
+                      className="group flex flex-col gap-1 p-4 rounded-xl border border-stone-100 hover:shadow-sm transition-all"
+                      onMouseEnter={(e) => { e.currentTarget.style.borderColor = `${SAGE}60`; }}
+                      onMouseLeave={(e) => { e.currentTarget.style.borderColor = ""; }}
+                    >
+                      <span className="text-[10px] tracking-[0.2em] uppercase font-medium" style={{ color: SAGE }}>← 前の記事</span>
+                      <span className="text-sm text-stone-700 group-hover:text-stone-900 leading-snug transition-colors line-clamp-2"
+                        style={{ fontFamily: "'Noto Serif JP', serif" }}>
+                        {prev.title}
+                      </span>
+                    </Link>
+                  )}
+                  {next && (
+                    <Link
+                      to={next.path}
+                      data-rec-slot="legacy_prev_next"
+                      onClick={legacyClick("legacy_prev_next", next.path)}
+                      className="group flex flex-col gap-1 p-4 rounded-xl border border-stone-100 hover:shadow-sm transition-all md:text-right"
+                      onMouseEnter={(e) => { e.currentTarget.style.borderColor = `${SAGE}60`; }}
+                      onMouseLeave={(e) => { e.currentTarget.style.borderColor = ""; }}
+                    >
+                      <span className="text-[10px] tracking-[0.2em] uppercase font-medium" style={{ color: SAGE }}>次の記事 →</span>
+                      <span className="text-sm text-stone-700 group-hover:text-stone-900 leading-snug transition-colors line-clamp-2"
+                        style={{ fontFamily: "'Noto Serif JP', serif" }}>
+                        {next.title}
+                      </span>
+                    </Link>
+                  )}
+                </div>
+              );
+            })()}
+
+            {/* ============================================================
+                関連記事（意味ベース優先 → フォールバック: ランダム）
+            ============================================================ */}
+            {isPilot && recEntry && <ArticleRecArea sourceId={sourceId} entry={recEntry} />}
+            {!isPilot && <div data-rec-region="legacy_random" className="mt-6">
+              {(() => {
+                // タグから意味ベースで関連記事を取得
+                const currentPath = path.startsWith("/articles") ? path : `/articles${path}`;
+                // 「まず読んでほしい記事」と同じ pillarMap から作るので、そちらに出したものは除く(同じ記事が2回出ないように)
+                const shownInPillar = new Set(tags.flatMap((tag) => pillarMap[tag] || []));
+                const tagArticles: typeof articles = [];
+
+                // タグ関連記事が足りない場合はランダムで補完
+                const needed = 3 - tagArticles.length;
+                const randomFill = needed > 0
+                  ? articles
+                      .filter((a) => a.path !== currentPath && !shownInPillar.has(a.path) && !tagArticles.some((t) => t.path === a.path))
+                      .sort(() => Math.random() - 0.5)
+                      .slice(0, needed)
+                  : [];
+
+                const related = [...tagArticles, ...randomFill];
+                if (related.length === 0) return null;
+
+                return (
+                  <>
+                    <p className="text-[10px] tracking-[0.25em] uppercase font-medium mb-4" style={{ color: SAGE }}>
+                      {tagArticles.length > 0 ? "あわせて読みたい記事" : "他の記事"}
+                    </p>
+                    <div className="space-y-2">
+                      {related.map((a) => (
+                        <Link
+                          key={a.path}
+                          to={a.path}
+                          data-rec-slot="legacy_random"
+                          onClick={legacyClick("legacy_random", a.path)}
+                          className="group flex items-center gap-3 p-3 rounded-xl border border-stone-100 hover:shadow-sm transition-all"
+                          onMouseEnter={(e) => { e.currentTarget.style.borderColor = `${SAGE}55`; }}
+                          onMouseLeave={(e) => { e.currentTarget.style.borderColor = ""; }}
+                        >
+                          <BookOpen className="w-4 h-4 flex-shrink-0" style={{ color: SAGE }} />
+                          <span className="text-sm text-stone-700 group-hover:text-stone-900 leading-snug transition-colors line-clamp-2"
+                            style={{ fontFamily: "'Noto Serif JP', serif" }}>
+                            {a.title}
+                          </span>
+                        </Link>
+                      ))}
+                    </div>
+                  </>
+                );
+              })()}
+            </div>}
+
+            </div>
+
+            {/* ============================================================
                 CTA（CV導線）
             ============================================================ */}
             <motion.section
@@ -497,7 +643,7 @@ export default function ArticleLayout({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="mt-24"
+              className="mt-10"
             >
               {/* 区切り */}
               <div className="flex items-center gap-3 mb-10" aria-hidden="true">
@@ -592,143 +738,6 @@ export default function ArticleLayout({
                 )}
               </div>
             </motion.section>
-
-            {/* ============================================================
-                王様記事（タグから自動表示）
-            ============================================================ */}
-            {(() => {
-              const currentPath = path.startsWith("/articles") ? path : `/articles${path}`;
-              const seen = new Set<string>();
-              const prioritySlugs = tags
-                .flatMap((tag) => pillarMap[tag] || [])
-                .filter((s) => { if (seen.has(s)) return false; seen.add(s); return true; });
-              const ordered = prioritySlugs
-                .map((slug) => articles.find((a) => a.path === slug))
-                .filter((a): a is NonNullable<typeof a> => !!a && a.path !== currentPath);
-
-              if (isPilot || ordered.length === 0) return null;
-              return (
-                <div data-rec-region="legacy_pillar" className="mt-10 mb-2 p-5 rounded-2xl" style={{ background: "rgba(143,175,159,0.06)", border: "1px solid rgba(143,175,159,0.3)" }}>
-                  <p className="text-[10px] tracking-[0.25em] uppercase font-medium mb-3" style={{ color: "#8FAF9F" }}>
-                    まず読んでほしい記事
-                  </p>
-                  <div className="space-y-2">
-                    {ordered.map((a) => (
-                      <a
-                        key={a.path}
-                        href={a.path}
-                        data-rec-slot="legacy_pillar"
-                        onClick={legacyClick("legacy_pillar", a.path)}
-                        className="flex items-center gap-2 text-sm text-stone-700 hover:text-stone-900 transition-colors group"
-                      >
-                        <BookOpen className="w-4 h-4 flex-shrink-0" style={{ color: "#8FAF9F" }} />
-                        <span className="group-hover:underline underline-offset-2">{a.title}</span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              );
-            })()}
-
-            {/* ============================================================
-                Prev / Next ナビ — 回遊率向上
-            ============================================================ */}
-            {(() => {
-              const currentIndex = articles.findIndex((a) => a.path === path || a.path === `/articles${path}`);
-              if (currentIndex < 0) return null;
-              const prev = currentIndex > 0 ? articles[currentIndex - 1] : null;
-              const next = currentIndex < articles.length - 1 ? articles[currentIndex + 1] : null;
-              if (isPilot || (!prev && !next)) return null;
-              return (
-                <div data-rec-region="legacy_prev_next" className="mt-10 pt-8 border-t border-stone-100 grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {prev && (
-                    <Link
-                      to={prev.path}
-                      data-rec-slot="legacy_prev_next"
-                      onClick={legacyClick("legacy_prev_next", prev.path)}
-                      className="group flex flex-col gap-1 p-4 rounded-xl border border-stone-100 hover:shadow-sm transition-all"
-                      onMouseEnter={(e) => { e.currentTarget.style.borderColor = `${SAGE}60`; }}
-                      onMouseLeave={(e) => { e.currentTarget.style.borderColor = ""; }}
-                    >
-                      <span className="text-[10px] tracking-[0.2em] uppercase font-medium" style={{ color: SAGE }}>← 前の記事</span>
-                      <span className="text-sm text-stone-700 group-hover:text-stone-900 leading-snug transition-colors line-clamp-2"
-                        style={{ fontFamily: "'Noto Serif JP', serif" }}>
-                        {prev.title}
-                      </span>
-                    </Link>
-                  )}
-                  {next && (
-                    <Link
-                      to={next.path}
-                      data-rec-slot="legacy_prev_next"
-                      onClick={legacyClick("legacy_prev_next", next.path)}
-                      className="group flex flex-col gap-1 p-4 rounded-xl border border-stone-100 hover:shadow-sm transition-all md:text-right"
-                      onMouseEnter={(e) => { e.currentTarget.style.borderColor = `${SAGE}60`; }}
-                      onMouseLeave={(e) => { e.currentTarget.style.borderColor = ""; }}
-                    >
-                      <span className="text-[10px] tracking-[0.2em] uppercase font-medium" style={{ color: SAGE }}>次の記事 →</span>
-                      <span className="text-sm text-stone-700 group-hover:text-stone-900 leading-snug transition-colors line-clamp-2"
-                        style={{ fontFamily: "'Noto Serif JP', serif" }}>
-                        {next.title}
-                      </span>
-                    </Link>
-                  )}
-                </div>
-              );
-            })()}
-
-            {/* ============================================================
-                関連記事（意味ベース優先 → フォールバック: ランダム）
-            ============================================================ */}
-            {isPilot && recEntry && <ArticleRecArea sourceId={sourceId} entry={recEntry} />}
-            {!isPilot && <div data-rec-region="legacy_random" className="mt-8 pt-8 border-t border-stone-100">
-              {(() => {
-                // タグから意味ベースで関連記事を取得
-                const currentPath = path.startsWith("/articles") ? path : `/articles${path}`;
-                // 「まず読んでほしい記事」と同じ pillarMap から作るので、そちらに出したものは除く(同じ記事が2回出ないように)
-                const shownInPillar = new Set(tags.flatMap((tag) => pillarMap[tag] || []));
-                const tagArticles: typeof articles = [];
-
-                // タグ関連記事が足りない場合はランダムで補完
-                const needed = 3 - tagArticles.length;
-                const randomFill = needed > 0
-                  ? articles
-                      .filter((a) => a.path !== currentPath && !shownInPillar.has(a.path) && !tagArticles.some((t) => t.path === a.path))
-                      .sort(() => Math.random() - 0.5)
-                      .slice(0, needed)
-                  : [];
-
-                const related = [...tagArticles, ...randomFill];
-                if (related.length === 0) return null;
-
-                return (
-                  <>
-                    <p className="text-[10px] tracking-[0.25em] uppercase font-medium mb-4" style={{ color: SAGE }}>
-                      {tagArticles.length > 0 ? "あわせて読みたい記事" : "他の記事"}
-                    </p>
-                    <div className="space-y-2">
-                      {related.map((a) => (
-                        <Link
-                          key={a.path}
-                          to={a.path}
-                          data-rec-slot="legacy_random"
-                          onClick={legacyClick("legacy_random", a.path)}
-                          className="group flex items-center gap-3 p-3 rounded-xl border border-stone-100 hover:shadow-sm transition-all"
-                          onMouseEnter={(e) => { e.currentTarget.style.borderColor = `${SAGE}55`; }}
-                          onMouseLeave={(e) => { e.currentTarget.style.borderColor = ""; }}
-                        >
-                          <BookOpen className="w-4 h-4 flex-shrink-0" style={{ color: SAGE }} />
-                          <span className="text-sm text-stone-700 group-hover:text-stone-900 leading-snug transition-colors line-clamp-2"
-                            style={{ fontFamily: "'Noto Serif JP', serif" }}>
-                            {a.title}
-                          </span>
-                        </Link>
-                      ))}
-                    </div>
-                  </>
-                );
-              })()}
-            </div>}
 
           </motion.article>
         </div>
