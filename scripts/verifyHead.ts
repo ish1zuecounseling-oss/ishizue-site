@@ -97,8 +97,12 @@ function pagePath(file: string): string {
   return "/" + rel.replace(/(^|\/)index\.html$/, "");
 }
 
+// LINE登録者向けに配る、React を使わない単独のページ(検索には出さないので noindex 必須)。運営者用HTMLと同じ扱いで検査する
+const STANDALONE_NOINDEX_FILES = new Set(["kokoro-note.html", "kokoro-note-guide.html"]);
+
 function isAdminFile(file: string): boolean {
-  return relative(DIST_DIR, file).split(sep)[0] === ADMIN_DIR;
+  const rel = relative(DIST_DIR, file).split(sep);
+  return rel[0] === ADMIN_DIR || (rel.length === 1 && STANDALONE_NOINDEX_FILES.has(rel[0]));
 }
 
 /* ----------------------------- HTML 解析の補助 ----------------------------- */
@@ -311,7 +315,7 @@ function main() {
   for (const file of adminFiles) {
     const page = "/" + relative(DIST_DIR, file).split(sep).join("/");
     const { head } = parseHtml(readFileSync(file, "utf-8"));
-    if (!head || !robotsInfo(descendants(head)).noindex) fail(page, "noindex がありません(運営者用ページは noindex 必須)");
+    if (!head || !robotsInfo(descendants(head)).noindex) fail(page, "noindex がありません(運営者用ページ・単独ページは noindex 必須)");
   }
 
   console.log(
