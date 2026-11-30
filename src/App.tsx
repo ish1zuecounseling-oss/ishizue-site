@@ -12,6 +12,7 @@ import Home from "./pages/Home";
 import ShienShokuLP from "./pages/ShienShokuLP";
 import Articles from "./pages/Articles";
 import Profile from "./pages/Profile";
+import News from "./pages/News";
 import Chronicle from "./pages/admin/Chronicle";
 import StaffSearch from "./pages/admin/StaffSearch";
 import ArticleViews from "./pages/admin/ArticleViews";
@@ -160,6 +161,8 @@ function PublicPages() {
         <Route path="/for-helpers" element={<ShienShokuLP />} />
         <Route path="/articles"    element={<Articles />} />
         <Route path="/profile"     element={<Profile />} />
+        <Route path="/news"        element={<News />} />
+        <Route path="/news/:id"    element={<News />} />
         <Route path="/privacy"     element={<PrivacyPolicy />} />
         <Route path="/tokusho"     element={<TokushoPage />} />
         <Route path="/terms"       element={<ServiceTerms />} />

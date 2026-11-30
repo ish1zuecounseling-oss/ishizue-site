@@ -2,6 +2,7 @@ import fs   from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { articles } from "../src/data/articles.js";
+import { NEWS } from "../src/data/news.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname  = path.dirname(__filename);
@@ -18,6 +19,8 @@ function generateSitemap() {
     { loc: `${BASE_URL}/profile`,  priority: 0.6, changefreq: "monthly", lastmod: today },
     { loc: `${BASE_URL}/for-helpers`,  priority: 0.8, changefreq: "monthly", lastmod: today },
     { loc: `${BASE_URL}/ai-assistant`, priority: 0.7, changefreq: "monthly", lastmod: today },
+    { loc: `${BASE_URL}/news`, priority: 0.5, changefreq: "weekly", lastmod: NEWS[0]?.date ?? today },
+    ...NEWS.map((n) => ({ loc: `${BASE_URL}/news/${n.id}`, priority: 0.4, changefreq: "yearly", lastmod: n.date })),
   ];
 
   // 王様記事（優先度最高）

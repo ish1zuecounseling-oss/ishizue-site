@@ -39,6 +39,7 @@ import ApproachSection   from "../components/home/ApproachSection";
 import VoicesSection     from "../components/home/VoicesSection";
 import ClosingSection    from "../components/home/ClosingSection";
 import GuideSection      from "../components/home/GuideSection";
+import InformationSection from "../components/home/InformationSection";
 import FaqSection        from "../components/home/FaqSection";
 import ContactSection    from "../components/home/ContactSection";
 import FooterSection     from "../components/home/FooterSection";
@@ -466,6 +467,9 @@ function Home() {
 
         {/* ★ Bridge Section 新規追加(PainPoints後・Profile前):AI/記事/診断/LINEへの導線 */}
         <BridgeSection />
+
+        {/* ★ 2026-11-30 いしずえからのお知らせ(最新3件。中身は src/data/news.ts) */}
+        <InformationSection />
 
         <ProfileSection    />
         {/* ★ 2026-06: 旧Featuresを統合したApproach。停止中はCTA自動切替 */}

@@ -42,6 +42,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from "fs";
 import { join, dirname, relative, resolve, sep } from "path";
 import { fileURLToPath } from "url";
 import { parse } from "parse5";
+import { NEWS } from "../src/data/news.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -49,11 +50,11 @@ const DIST_DIR = process.argv[2] ? resolve(process.argv[2]) : join(ROOT, "dist")
 const SITE_URL = "https://www.ishizue-counseling.jp";
 
 /** 固定ページ(静的HTMLがあるはずのもの) */
-const FIXED_PAGES = ["/articles", "/profile", "/for-helpers", "/ai-assistant", "/privacy", "/tokusho", "/terms"];
+const FIXED_PAGES = ["/articles", "/profile", "/for-helpers", "/ai-assistant", "/privacy", "/tokusho", "/terms", "/news", ...NEWS.map((n) => `/news/${n.id}`)];
 /** noindex であるはずのページ。これ以外が noindex なら違反 */
 const NOINDEX_PAGES = new Set(["/privacy", "/tokusho", "/terms"]);
 /** h1 を必須にするページ(記事は /articles/ で始まるもの全部) */
-const H1_REQUIRED_PAGES = new Set(["/articles", "/profile", "/for-helpers", "/ai-assistant"]);
+const H1_REQUIRED_PAGES = new Set(["/articles", "/profile", "/for-helpers", "/ai-assistant", "/news", ...NEWS.map((n) => `/news/${n.id}`)]);
 /** ページ検査から除くファイル・フォルダ */
 const ADMIN_DIR = "admin";
 const SKIP_FILES = new Set(["404.html"]);

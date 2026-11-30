@@ -438,6 +438,14 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    to="/news"
+                    className="inline-block py-1.5 text-sm text-stone-500 hover:text-stone-900 transition-colors underline-offset-2 hover:underline"
+                  >
+                    お知らせ
+                  </Link>
+                </li>
               </ul>
             </div>
 

@@ -7,6 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath, pathToFileURL } from "url";
+import { NEWS } from "../src/data/news.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -86,7 +87,7 @@ function prerender(html: string, path: string, useHelmetHead = false): string {
 }
 
 // 記事以外でプリレンダリングするページ(title / description / canonical は各ページの Helmet から取る)
-const EXTRA_PAGES = ["/articles", "/profile", "/for-helpers", "/ai-assistant", "/privacy", "/tokusho", "/terms"];
+const EXTRA_PAGES = ["/articles", "/profile", "/for-helpers", "/ai-assistant", "/privacy", "/tokusho", "/terms", "/news", ...NEWS.map((n) => `/news/${n.id}`)];
 
 // 記事データ型
 interface Article {
