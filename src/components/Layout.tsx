@@ -24,6 +24,7 @@ const NAV_LINKS = [
   { to: "/",         label: "ホーム" },
   { to: "/articles", label: "心理記事" },
   { to: "/profile",  label: "カウンセラー" },
+  { to: "/news",     label: "お知らせ" },
 ] as const;
 
 /* -------------------------------------------------------------------------- */
@@ -162,14 +163,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               className="flex-shrink-0 transition-opacity group-hover:opacity-75"
               style={{ height: "36px", width: "auto", pointerEvents: "none" }}
             />
-            <div className="leading-tight">
+            {/* 768〜1023px はメニューと重なるため、名前を隠してロゴだけにする */}
+            <div className="leading-tight md:hidden lg:block">
               <p
-                className="text-sm sm:text-base tracking-wide text-stone-900 font-medium"
+                className="text-sm sm:text-base tracking-wide text-stone-900 font-medium whitespace-nowrap"
                 style={{ fontFamily: "'Noto Serif JP', Georgia, serif" }}
               >
                 こころの相談室 いしずえ
               </p>
-              <p className="text-[10px] text-stone-400 tracking-widest hidden sm:block">
+              <p className="text-[10px] text-stone-400 tracking-widest whitespace-nowrap hidden sm:block">
                 COUNSELING OFFICE ISHIZUE
               </p>
             </div>
@@ -181,7 +183,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <Link
                 key={to}
                 to={to}
-                className={`relative px-3.5 py-2 rounded-lg transition-colors duration-150 ${
+                className={`relative px-2 lg:px-3.5 py-2 rounded-lg whitespace-nowrap transition-colors duration-150 ${
                   isActive(to)
                     ? "text-stone-900 font-medium"
                     : "text-stone-500 hover:text-stone-800 hover:bg-stone-50"
@@ -202,7 +204,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <Link
               to="/ai-assistant"
               onClick={() => { try { (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.("event", "header_ai_click", { place: "desktop" }); } catch { /* noop */ } }}
-              className="ml-2 inline-flex items-center gap-1.5 text-xs px-3.5 py-2 rounded-full border transition-colors hover:bg-stone-50"
+              className="ml-1 lg:ml-2 inline-flex items-center gap-1.5 text-xs px-2.5 lg:px-3.5 py-2 rounded-full border whitespace-nowrap transition-colors hover:bg-stone-50"
               style={{ color: "#2C1F14", borderColor: `${SAGE}80` }}
             >
               <Sparkles className="w-3.5 h-3.5" style={{ color: SAGE }} aria-hidden="true" />
@@ -213,7 +215,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={handleContactClick}
-              className="ml-3 inline-flex items-center gap-1.5 text-white text-xs px-4 py-2 rounded-full font-medium transition-all shadow-sm hover:shadow-md"
+              className="ml-1.5 lg:ml-3 inline-flex items-center gap-1.5 text-white text-xs px-3 lg:px-4 py-2 rounded-full font-medium whitespace-nowrap transition-all shadow-sm hover:shadow-md"
               style={{ backgroundColor: SAGE }}
               onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = SAGE_DARK; }}
               onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = SAGE; }}
@@ -438,14 +440,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                     </Link>
                   </li>
                 ))}
-                <li>
-                  <Link
-                    to="/news"
-                    className="inline-block py-1.5 text-sm text-stone-500 hover:text-stone-900 transition-colors underline-offset-2 hover:underline"
-                  >
-                    お知らせ
-                  </Link>
-                </li>
               </ul>
             </div>
 
