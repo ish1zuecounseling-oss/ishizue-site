@@ -5,7 +5,7 @@ import { useCheckCompleteOnView } from "../../lib/useCheckCompleteOnView"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { trackLineClickFromCheck } from "../../lib/analytics"
-import { ACCEPTING_NEW_CLIENTS, LINE_SUBTEXT } from "../../data/siteStatus"
+import { ACCEPTING_NEW_CLIENTS, LINE_SUBTEXT, LINE_STEP_ACTIVE } from "../../data/siteStatus"
 
 const CHECK_NAME = "boundary-check"
 
@@ -61,21 +61,18 @@ const resultConfig = {
     bg: "#f0fdf4",
     border: "#bbf7d0",
     message: "今は自他の区別がある程度できている状態です。ただし、支援職では仕事を続けるうちに境界線が薄まっていくことがあります。今の状態を知っておくことが予防になります。",
-    lineDesc: "境界線は、仕事を続けるうちに気づかないまま薄まっていきます。LINEでは、支援職の消耗を整理する短い解説が届きます。境界線についても、「これは誰の問題か」を見直す小さな練習があります。",
   },
   mid: {
     label: "境界線が薄まってきている可能性があります",
     bg: "#fffbeb",
     border: "#fde68a",
     message: "「相手の感情を引き受けやすい」「断ると罪悪感が強い」状態が出始めています。この段階で構造を理解しておくと、消耗が深まる前に変化の方向が見えてきます。",
-    lineDesc: "この段階が続くと、断れない・抱え込みがさらに強まることがあります。LINEでは、支援職の消耗を整理する短い解説が届きます。境界線についても、「これは誰の問題か」を見直す小さな練習があります。",
   },
   high: {
     label: "境界線がかなり薄くなっている可能性があります",
     bg: "#fef2f2",
     border: "#fecaca",
     message: "相手の感情・責任を自分のものとして引き受けやすい状態かもしれません。「どこまでが自分の問題か」が見えなくなっているとき、構造を外から整理することが助けになります。",
-    lineDesc: "この状態が続いていると、疲れがたまりやすくなるかもしれません。LINEでは、支援職の消耗を整理する短い解説が届きます。境界線についても、「これは誰の問題か」を見直す小さな練習があります。",
   },
 }
 
@@ -266,7 +263,15 @@ export default function BoundaryCheck() {
           <div className="p-4 rounded-xl mb-4" style={{ background: "rgba(6,199,85,0.05)", border: "1px solid rgba(6,199,85,0.3)" }}>
             <p className="text-[11px] font-medium mb-1" style={{ color: "#05a648" }}>LINEで受け取れること</p>
             <p className="text-sm text-stone-700 leading-[1.9] mb-3" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-              {result.lineDesc}
+              {topArea && (
+                <>
+                  今回の回答では、当てはまった割合がいちばん高かったのは「{topArea.label}」の項目でした。
+                  <br />
+                </>
+              )}
+              {LINE_STEP_ACTIVE
+                ? "このLINEでは、燃え尽き・共感疲労・境界線・自責など、支援職の消耗を整理する短い解説を7日間お届けしています。「これは誰の問題だろう？」と問いかけてみる小さな練習もあります。支援職以外の方も、登録して読んでいただけます。"
+                : "このLINEでは、支援の仕事をしている方に向けて、新しい解説記事や受付再開のお知らせをときどきお届けしています。支援職以外の方も、登録して読んでいただけます。"}
             </p>
             <a href={LINE_URL} target="_blank" rel="noopener noreferrer"
               onClick={handleLineClick}
@@ -275,7 +280,7 @@ export default function BoundaryCheck() {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true">
                 <path d="M12 2C6.48 2 2 5.92 2 10.74c0 3.22 1.97 6.04 4.93 7.72L6 21l3.38-1.77c.84.23 1.73.35 2.62.35 5.52 0 10-3.92 10-8.84C22 5.92 17.52 2 12 2z"/>
               </svg>
-              LINEで続きを受け取る(無料)
+              {LINE_STEP_ACTIVE ? "7日間の短い解説をLINEで受け取る（無料）" : "受付再開のお知らせをLINEで受け取る（無料）"}
             </a>
             <p className="text-[11px] text-stone-500 text-center mt-2">
               {LINE_SUBTEXT}
