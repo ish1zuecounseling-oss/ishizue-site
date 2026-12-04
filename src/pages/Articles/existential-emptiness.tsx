@@ -1,25 +1,34 @@
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
-import { LineCtaSmall } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, LINE_STEP_ACTIVE } from "../../data/siteStatus"
+
+// 「次の一歩」のLINE導線。URLは以前の途中のLINE案内(LineCtaSmall)と同じ。計測は既存の line_cta_click を記事専用ラベルで送る
+const NEXT_STEP_LINE_URL = "https://lin.ee/NL0PnYR"
+function trackNextStepLineClick() {
+  if (typeof window !== "undefined" && (window as any).gtag) {
+    (window as any).gtag("event", "line_cta_click", { event_category: "CTA", event_label: "EmptinessNextStep" })
+  }
+}
+
+const LINK = "underline underline-offset-2 text-stone-600 hover:text-stone-900"
 
 const FAQ_ITEMS = [
   {
     q: "空虚感とは何ですか？",
-    a: "空虚感（emptiness）とは、「自分の中に何もない」「心が空っぽに感じる」「何をやっても満たされない」という主観的な感覚のことです。心理学的には、自己機能の低下・感情の麻痺・意味感覚の喪失などが複合的に起きている状態として理解されます。一時的な疲れとは違い、休んでも回復せず、生活全般に持続する点が特徴です。",
+    a: "空虚感（emptiness）とは、「自分の中に何もない」「心が空っぽに感じる」「何をやっても満たされない」という主観的な感覚のことです。それ自体は病名ではなく、疲れやストレス、気分の落ち込みなど、さまざまな状態の中で現れます。",
   },
   {
     q: "空虚感とうつの違いは何ですか？",
-    a: "うつでは「強い悲しみ」「絶望感」「自責感」など、感情の方向性が下向きにはっきりしています。空虚感は感情そのものが薄くなり、悲しみすら感じない・何も感じない状態が特徴です。空虚感はうつの一症状として現れることもありますが、うつと診断されない状態でも長期的に続くことがあります。",
+    a: "はっきり分けられるものではありません。うつ状態では興味や喜びが感じられなくなることもあり、空虚感がその一部として現れることもあります。「何も感じないだけ」という理由で、うつではないと判断することはできません。続いて生活に影響が出ているときは、医療機関で相談してください。",
   },
   {
     q: "空虚感はいつから始まるものですか？",
-    a: "個人差が大きいですが、支援職の場合は感情労働や共感疲労の蓄積、長期間の自己抑圧の結果として徐々に現れることが多いです。「気づいたら何も感じなくなっていた」と感じる方が多く、明確な始まりがないことが特徴です。",
+    a: "個人差が大きく、きっかけもさまざまです。「気づいたら何も感じなくなっていた」と、明確な始まりがないこともよくあります。",
   },
   {
     q: "空虚感を埋めるためにはどうすればいいですか？",
-    a: "「何かで埋める」アプローチは長続きしないことが多いです。買い物・食べ物・SNS・お酒などで一時的に満たしても、すぐに戻ります。回復の方向は「埋める」ではなく「感覚を取り戻す」です。身体感覚・小さな好み・微細な感情を少しずつ取り戻していくプロセスが、空虚感を内側から薄めていきます。",
+    a: "「何かで埋める」と、一時的に気がまぎれても、空っぽの感覚が戻ってくることが多いものです。この記事では「感覚を取り戻す」方向をおすすめしています。すぐに変化が出なくても、自分を責める必要はありません。",
   },
   {
     q: "空虚感が続くのは病気ですか？",
@@ -27,7 +36,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "支援職に空虚感が起きやすいのはなぜですか？",
-    a: "支援職は「自分の感情を抑えて相手に寄り添う」感情労働を継続することが多く、自分の感情を抑え続けるうちに「自分が何を感じているか」がわからなくなりやすい構造があります。さらに、利用者のために動き続けることで「自分のための時間・感覚」が後退し、自己機能全体が縮小していきます。これが空虚感として現れます。",
+    a: "支援職に特に多いと言い切れる研究は限られています。ただ、感情を抑えて相手に寄り添うことや、自分のための時間や感覚が後回しになることが続きやすく、こうした背景が重なると、空虚感として感じられることがあります。",
   },
 ]
 
@@ -42,7 +51,7 @@ export default function ExistentialEmptiness() {
       faq={FAQ_ITEMS}
     >
       <p className="text-stone-600 text-sm leading-relaxed mb-2 pl-4 border-l-2 border-stone-200">
-        「空虚感」は、性格や考え方の問題ではなく、自己機能が縮小しているサインかもしれません。
+        「空虚感」は、性格や気の持ちようの問題とは限りません。現れ方には幅があり、背景もひとつではありません。
       </p>
 
       {/* ▼ 監修者ボックス */}
@@ -61,38 +70,51 @@ export default function ExistentialEmptiness() {
       </div>
 
       <p>
-        「心が空っぽに感じる」「何をやっても満たされない」「何も感じない自分が怖い」——
-        そんな感覚が続いているとしたら、それは<strong>性格や気の持ちようの問題ではなく、自己機能が縮小しているサイン</strong>です。
+        休みの日、とくに予定もないまま一日が過ぎていく。好きだったはずの音楽をかけても、どこか遠くで鳴っているように聞こえる。
+        人と話して笑ったのに、帰り道には何も残っていない。
       </p>
 
       <p>
-        空虚感は、悲しみや怒りのような「強い感情」とは違い、<strong>感情そのものが薄くなっている状態</strong>です。
-        「悲しいわけでもない、苦しいわけでもない、ただ何も感じない」——この感覚の特異さが、空虚感を「単なる疲れ」と区別する大きな手がかりになります。
+        悲しいわけでも、苦しいわけでもない。それなのに、心が空っぽに感じる——。
+        「何をしても満たされない」「自分が何をしたいのか分からない」という形で感じる人もいます。
+        この記事では、こうした感覚を<strong>空虚感</strong>と呼び、その現れ方と、戻っていく方向を整理します。
+      </p>
+
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        ※ 「消えてしまいたい」「自分を傷つけたい」気持ちがあるときは、この記事を読むより先に、相談につながってください。よりそいホットライン(0120-279-338・24時間無料)が利用できます。今すぐ命の危険があるときは、119番に連絡してください。
       </p>
 
       <h2>空虚感とは——心が空っぽな感じが続く状態</h2>
       <p>
-        空虚感（emptiness）とは、「自分の中に何もない」「心が空っぽに感じる」「生きている実感が薄い」という主観的な感覚のことです。心理学的には、次のような要素が複合的に起きている状態として理解されます。
+        空虚感（emptiness）とは、「自分の中に何もない」「生きている実感が薄い」という主観的な感覚です。
+        それ自体は病名ではなく、疲れやストレス、気分の落ち込みなど、さまざまな状態の中で現れます。
+      </p>
+      <p>
+        現れ方には幅があるため、この記事では理解のために、次の4つの側面から整理します（一般に定まった分類ではなく、いしずえでの整理です）。
       </p>
 
       <div className="card space-y-3 text-sm">
         <div>
           <p className="font-medium text-stone-700">①感情の麻痺</p>
-          <p className="text-stone-600 leading-[1.9]">喜び・悲しみ・怒りといった感情が薄くなる。以前は楽しかったことに反応が起きない。</p>
+          <p className="text-stone-600 leading-[1.9]">喜び・悲しみ・怒りといった感情が薄くなる。こんなとき：以前は笑えた番組を見ても、何も感じない。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700">②意味感覚の喪失</p>
-          <p className="text-stone-600 leading-[1.9]">「何のためにやっているのか」がわからなくなる。日常の行為に意味が感じられない。</p>
+          <p className="text-stone-600 leading-[1.9]">日々の行為に意味や手応えが感じられない。こんなとき：やることはこなしているのに、「何のためだろう」と思う。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700">③身体感覚の希薄化</p>
-          <p className="text-stone-600 leading-[1.9]">空腹・疲労・痛みなど、身体からのサインが届きにくくなる。「自分の体なのに、自分のものという感覚が薄い」状態。</p>
+          <p className="text-stone-600 leading-[1.9]">空腹・疲労・痛みなど、体からのサインが届きにくい。こんなとき：気づいたら夕方まで何も食べていなかった。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700">④自己感覚の希薄化</p>
-          <p className="text-stone-600 leading-[1.9]">「自分が何を望んでいるか」「何が好きか」がわからなくなる。「役割としての自分」だけが残る状態。</p>
+          <p className="text-stone-600 leading-[1.9]">自分が何を望んでいるか、何が好きかが分からない。こんなとき：「何がしたい？」と聞かれて、答えが浮かばない。</p>
         </div>
       </div>
+
+      <p>
+        このほか、「人と一緒にいても、どこかつながっていない」という孤独に近い形で感じる人もいます。研究でも、つながりのなさは空虚感の要素の一つとされています。
+      </p>
 
       <div className="my-4 p-4 rounded-xl" style={{ background: "rgba(143,175,159,0.06)", border: "1px solid rgba(143,175,159,0.35)" }}>
         <p className="text-sm text-stone-700 leading-[1.9] mb-1.5">この4つのうち、自分はどれが薄くなっているのか。16項目で確かめられます。</p>
@@ -101,145 +123,132 @@ export default function ExistentialEmptiness() {
 
       <h2>空虚感と「単なる疲れ」「うつ」との違い</h2>
       <p>
-        空虚感は、関連する概念と混同されやすいですが、それぞれ異なる特徴を持ちます。
+        空虚感は疲れやうつと重なり合うことがあり、はっきり分けられるものではありません。目安として特徴を挙げます。
       </p>
 
-      <div className="my-5 space-y-3">
-        <div className="rounded-2xl border border-stone-200 overflow-hidden">
-          <div className="px-4 py-2.5 bg-stone-100 border-b border-stone-200">
-            <p className="text-[11px] text-stone-500 tracking-wider mb-0.5">単なる疲れ</p>
-            <p className="text-sm font-medium text-stone-800" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-              休めば回復する一時的な消耗
-            </p>
-          </div>
-          <div className="p-4 text-xs text-stone-600 leading-relaxed">
-            <p>睡眠・休息で回復する。「疲れている」という感覚自体ははっきりある。</p>
-          </div>
+      <div className="card space-y-3 text-sm">
+        <div>
+          <p className="font-medium text-stone-700">疲れ</p>
+          <p className="text-stone-600 leading-[1.9]">休むと戻ってくることが多い。休んでも取れない疲れには、気分の不調や体の病気が隠れていることもあります。</p>
         </div>
-
-        <div className="rounded-2xl border border-stone-300 overflow-hidden">
-          <div className="px-4 py-2.5 bg-stone-200 border-b border-stone-300">
-            <p className="text-[11px] text-stone-600 tracking-wider mb-0.5 font-medium">うつ</p>
-            <p className="text-sm font-medium text-stone-900" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-              強い悲しみ・絶望が前面に出る
-            </p>
-          </div>
-          <div className="p-4 text-xs text-stone-700 leading-relaxed bg-stone-50/40">
-            <p>悲しみ・絶望・自責感などの「強い感情」がはっきり感じられる。感情の方向性が下向きに明確。</p>
-          </div>
+        <div className="border-t border-stone-100 pt-3">
+          <p className="font-medium text-stone-700">うつ状態</p>
+          <p className="text-stone-600 leading-[1.9]">気分の落ち込みだけでなく、「何にも興味がわかない」「楽しめない」ことが中心になる場合もあります。空虚感が、うつの一部として現れることもあります。</p>
         </div>
-
-        <div className="rounded-2xl border-2 border-stone-400 overflow-hidden">
-          <div className="px-4 py-2.5 bg-stone-700 border-b border-stone-700">
-            <p className="text-[11px] text-stone-100 tracking-wider mb-0.5 font-medium">空虚感</p>
-            <p className="text-sm font-medium text-white" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-              感情そのものが薄い・「何もない」状態
-            </p>
-          </div>
-          <div className="p-4 text-xs text-stone-700 leading-relaxed bg-stone-50">
-            <p>悲しみすら感じない。「悲しいかどうかすらわからない」「何も感じない」が続く。休んでも回復しない。</p>
-          </div>
+        <div className="border-t border-stone-100 pt-3">
+          <p className="font-medium text-stone-700">空虚感</p>
+          <p className="text-stone-600 leading-[1.9]">それ自体は病名ではなく、うつの中でも、疲れやストレス、環境の変化の中でも現れます。</p>
         </div>
       </div>
 
-      <p className="text-xs text-stone-500 leading-relaxed">
-        ※ 空虚感はうつの一症状として現れることもありますが、うつと診断されない状態でも長期的に続くことがあります。<Link to="/articles/feeling-nothing" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">「何も感じない」状態</Link>も関連します。
-      </p>
-
-      <h2>支援職に空虚感が起きやすい3つの構造</h2>
       <p>
-        支援職・対人援助職には、空虚感を生みやすい職業特性があります。
+        大切なのは、<strong>「悲しみが強くないから」「何も感じないだけだから」という理由で、うつではないと判断することはできない</strong>という点です。
+        続いて生活に影響が出ているときは、心療内科・精神科で相談してください。
+        感情が動かない側面は、<Link to="/articles/feeling-nothing" className={LINK}>「何も感じない」状態</Link>で詳しく扱っています。
+      </p>
+
+      <h2>支援の仕事と空虚感——重なることがある3つの背景</h2>
+      <p>
+        ここからは支援の仕事をしている方に向けた話です。支援職だから起きるわけではありませんが、次のような背景が重なることがあります。支援職以外の方も、自分の役割に置き換えて読んでみてください。
       </p>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">①感情労働の蓄積による「感じる自分」の縮小</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">①感情を抑え続けること</p>
+        <p className="text-xs text-stone-500 mb-1.5">こんなとき：つらい話を聞いた日も、表情を変えずに記録を書き終える。</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          支援職は「相手のために自分の感情を抑える」感情労働を継続することが多く、自分の感情を抑え続けるうちに「自分が何を感じているか」がわからなくなります。「感じる自分」が機能しなくなる状態が、空虚感の入口です。
+          相手のために自分の感情を抑えることが続くと、自分が何を感じているのかが分かりにくくなることがあります。仕事として求められるこうした感情の調整は「感情労働」と呼ばれます。
         </p>
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">②役割同一化による「役割外の自分」の消失</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">②役割への偏り</p>
+        <p className="text-xs text-stone-500 mb-1.5">こんなとき：休みの日、「支援者」以外の自分が何をしたらいいか分からない。</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          「支援者としての自分」が中心になりすぎると、それ以外の自己側面（趣味人・家族・友人としての自分）が後退します。<Link to="/articles/self-complexity" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己複雑性</Link>が低下し、「役割を降りた瞬間に何も残らない」感覚が空虚感として現れます。
+          支援者としての自分が生活の大部分を占めると、それ以外の自分が後ろに下がり、役割を降りたときに「何も残っていない」ように感じやすい——心理学では、これを<Link to="/articles/self-complexity" className={LINK}>自己複雑性</Link>という考え方で説明することがあります。
         </p>
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③自己機能の全体的な低下</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">③感じる・望む・休む・選ぶ力が後回しになること</p>
+        <p className="text-xs text-stone-500 mb-1.5">こんなとき：「どうしたい？」と聞かれても、「どちらでも」と答えてしまう。</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          「感じる・望む・休む・選ぶ」という自己機能が長期にわたって縮小すると、自分の内側に「働いている部分」が残らなくなります。<Link to="/articles/self-function-decline" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己機能低下</Link>が深まった段階で、空虚感として体験されます。
+          いしずえでは、感じる・望む・休む・選ぶといった心の働きを「自己機能」と呼んでいます。これが後回しになり続けると、空虚感として感じられることがあると考えています（詳しくは<Link to="/articles/self-function-decline" className={LINK}>自己機能低下</Link>）。空虚感の背景は、これだけではありません。
         </p>
       </div>
-
-      <LineCtaSmall />
 
       <h2>空虚感を「埋めようとする」がうまくいかない理由</h2>
       <p>
-        空虚感を感じると、人はそれを埋めようとします。買い物・食べ物・SNS・お酒・人間関係——「何かで満たそう」とします。しかし<strong>「埋める」アプローチは長続きしません</strong>。
+        空虚感を感じると、人はそれを埋めようとします。買い物・食べ物・SNS・お酒・人間関係——「何かで満たそう」とします。けれど、一時的に気がまぎれても、空っぽの感覚が戻ってくることが多いものです。
       </p>
 
       <p>
-        理由は単純です。空虚感は「外から何かを入れる」ことで解消する種類のものではなく、<strong>「内側の感じる機能が縮小している」状態</strong>だからです。受容器が機能していないところに何を入れても、感じることができません。結果として「もっと刺激を」「もっと満たそう」と探し続けるループに入ります。
-      </p>
-
-      <p>
-        さらに支援職の場合、「埋めるための活動」自体が役割のように感じられ、新たな消耗を生むことがあります。「リラックスしなければ」「楽しまなければ」と頑張る空虚感は、より深い空虚感を生みます。
+        空虚感は、足りないものを外から入れれば埋まる、という種類の感覚とは限らないからです。感じる力そのものが遠くなっているときは、何を入れても手応えが得にくく、「もっと刺激を」「もっと満たそう」と探し続けることになりがちです。
       </p>
 
       <div className="my-4 p-4 rounded-xl" style={{ background: "rgba(143,175,159,0.06)", border: "1px solid rgba(143,175,159,0.35)" }}>
-        <p className="text-sm text-stone-700 leading-[1.9] mb-1.5">どこから戻していけばいいかは、薄くなっている側面によって変わります。先に確かめておくと、次の回復の方向が読みやすくなります。</p>
+        <p className="text-sm text-stone-700 leading-[1.9] mb-1.5">どこから戻していくかは、薄くなっている側面によって変わります。</p>
         <Link to="/articles/emptiness-check" className="inline-block text-sm font-medium underline underline-offset-2 text-stone-700 hover:text-stone-900">→ 空虚感チェック(16項目・3分)</Link>
       </div>
 
       <h2>空虚感からの回復の方向——「埋める」ではなく「感覚を取り戻す」</h2>
       <p>
-        回復のアプローチは「埋める」の反対方向、つまり<strong>「感じる機能を取り戻す」</strong>ことです。これは時間がかかるプロセスですが、確実に効果があります。
+        回復の方向は「埋める」の反対、つまり<strong>「感じる力を少しずつ取り戻す」</strong>ことです。
+        すぐに変化が出るものではなく、何も感じない日があっても自分を責めなくて大丈夫です。気が向いたときに一つ試すくらいで十分です。
       </p>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">①身体感覚から取り戻す</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          感情の前に、身体感覚から取り戻すことが効果的です。お風呂の温度・足の裏が床に触れる感覚・お茶の味——「快・不快」レベルの小さな感覚に意識を向けることが、感じる機能の再起動につながります。
+          お風呂の温度・足の裏が床に触れる感覚・お茶の味——「快・不快」くらいの小さな感覚に注意を向けることが、感じる力を取り戻す入口になります。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">②「役割外の小さな好み」を拾う</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          「役に立つかどうか」と無関係に、「ちょっといいな」「気になる」という小さな好みを拾い直します。コーヒーの種類・歩く道・聴く音楽——どんな小さなことでも、「自分の好み」を取り戻す練習が、自己感覚を再構築します。
+          「役に立つかどうか」と関係なく、「ちょっといいな」という小さな好みを拾い直します。コーヒーの種類・歩く道・聴く音楽——小さな好みに気づくことが手がかりになります。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">③「考える」より「感じる」時間を持つ</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          支援職は思考が過剰になりやすい職業です。「これをすべきか」「正しいか」と考え続けるうちに、感覚が遠ざかります。意識的に「考えない・ただ感じるだけ」の時間を持つことが、感じる機能の回復を促します。
+          「これをすべきか」「正しいか」と考え続けるうちに、感覚が遠ざかることがあります。考えるのを少し休んで、ただ感じる時間を持ってみます。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">④「外から整理する」場を持つ</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          空虚感を一人で言語化するのは難しい状態です。「何が起きているか」「何を感じているか」を外から整理してもらう場（カウンセリング・スーパービジョン・信頼できる第三者）を持つことが、感覚を取り戻す速度を上げます。
+          空虚感を一人で言葉にするのは難しいものです。カウンセリングや信頼できる人など、第三者と整理すると、何が起きているのかが見えやすくなることがあります。
         </p>
       </div>
 
       <h2>空虚感がこのレベルなら相談を検討</h2>
       <p>
-        次のような状態が続く場合は、一人で抱え込まず、外からの整理を検討してください。
+        次のような状態が続き、生活に影響が出ているときは、一人で抱え込まず、医療機関やカウンセリングへの相談を考えてください。
       </p>
       <div className="card space-y-1.5 text-sm text-stone-600">
-        <p>・「何も感じない」状態が2週間以上続いている</p>
-        <p>・日常生活が「ただ流れていく」感覚が続く</p>
+        <p>・空っぽな感じや興味のなさが、ほぼ毎日、2週間以上続いている</p>
+        <p>・眠れない・食べられない、または仕事や家事が回らない</p>
         <p>・以前楽しめたことに反応が起きない</p>
-        <p>・身体感覚（空腹・疲労・痛み）が薄い</p>
-        <p>・自分が何を望んでいるかわからない</p>
-        <p>・「消えてしまいたい」「いなくなりたい」感覚がある</p>
+        <p>・自分が何を望んでいるか分からない状態が続いている</p>
       </div>
-      <p className="text-xs text-stone-400 mt-3">
-        ※特に最後の項目に該当する場合は、医療機関への相談を優先してください。
+      <p className="text-xs text-stone-500 leading-relaxed mt-3">
+        ※ 2週間はうつ病の診断基準でも使われる期間ですが、期間だけで診断が決まるわけではなく、症状や生活への影響も含めて医師が判断します。2週間たっていなくても、つらいときは相談してかまいません。
       </p>
+
+      <div className="text-xs text-stone-700 mt-4 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+        <p className="font-medium text-stone-800 mb-1">「消えてしまいたい」「自分を傷つけたい」気持ちがあるとき</p>
+        <p className="leading-relaxed mb-1.5">一人で抱えず、今日のうちに相談してください。</p>
+        <ul className="space-y-0.5 leading-relaxed">
+          <li>・今すぐ命の危険があるとき：<strong>119番</strong></li>
+          <li>・<strong>よりそいホットライン</strong>：0120-279-338（24時間・無料）</li>
+          <li>・<strong>いのちの電話</strong>：0570-783-556（午前10時〜午後10時）</li>
+          <li>・心療内科・精神科、お住まいの地域の精神保健福祉センター</li>
+        </ul>
+        <p className="text-[11px] text-stone-500 mt-1.5">電話番号と受付時間は、2026年12月時点の厚生労働省の相談窓口ページで確認したものです。</p>
+      </div>
 
       <h2>よくある質問</h2>
       <div className="space-y-4">
@@ -251,13 +260,37 @@ export default function ExistentialEmptiness() {
         ))}
       </div>
 
+      <div className="card text-sm mt-6">
+        <p className="font-medium text-stone-700 mb-1">次の一歩を選ぶなら</p>
+                <ul className="space-y-3 text-stone-600 leading-[1.9]">
+          <li>
+            <span className="font-medium text-stone-700">どの側面に出ているか確かめたい方</span><br />
+            → <Link to="/articles/emptiness-check" className={LINK}>空虚感チェック(16項目・3分)</Link>
+          </li>
+          <li>
+            <span className="font-medium text-stone-700">取り戻し方をもう少し知りたい方</span><br />
+            → <Link to="/articles/recovering-feeling" className={LINK}>感情・感覚を取り戻す方法</Link>
+          </li>
+          <li>
+            <span className="font-medium text-stone-700">支援の仕事をしている方（それ以外の方も読めます）</span><br />
+            {LINE_STEP_ACTIVE
+              ? "LINEで、燃え尽き・共感疲労・境界線・自責など、支援職の消耗を整理する短い解説を7日間お届けしています。"
+              : "LINEで、新しい解説記事や受付再開のお知らせをときどきお届けしています。"}
+            <br />
+            → <a href={NEXT_STEP_LINE_URL} target="_blank" rel="noopener noreferrer" onClick={trackNextStepLineClick} className={LINK}>
+              {LINE_STEP_ACTIVE ? "7日間の短い解説をLINEで受け取る（無料）" : "受付再開のお知らせをLINEで受け取る（無料）"}
+            </a>
+          </li>
+        </ul>
+      </div>
+
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
         <p className="text-[10px] text-stone-500 mb-1">「何も感じない」段階からでも大丈夫です</p>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
           空虚感を埋めるのではなく、感覚を取り戻す対話を
         </p>
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
-          支援職特有の感情労働と自己機能低下を理解した上で、空虚感の構造を一緒に整理します。「何かを足す」のではなく、「縮んだ感じる機能を回復する」ためのカウンセリングです。
+          今の空っぽさがどこから来ているのかを一緒に整理します。「何かを足す」のではなく、感じる力を取り戻していくための対話です。
         </p>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("今の状態を整理してみる" + FREE_FIRST)}
@@ -266,6 +299,14 @@ export default function ExistentialEmptiness() {
       </div>
 
       <ArticleFooterLinks type="self-function" exclude={["/articles/existential-emptiness"]} />
+
+      <div className="text-xs text-stone-400 mt-6 leading-relaxed break-words">
+        <p className="text-xs font-medium text-stone-500 mb-1">参考文献</p>
+        <ul className="text-xs text-stone-400 space-y-1">
+          <li>American Psychiatric Association. (2013). <em>Diagnostic and statistical manual of mental disorders</em> (5th ed.). American Psychiatric Publishing.</li>
+          <li>D'Agostino, A., Pepi, R., Rossi Monti, M., &amp; Starcevic, V. (2020). The feeling of emptiness: A review of a complex subjective experience. <em>Harvard Review of Psychiatry</em>, 28(5), 287–295.</li>
+        </ul>
+      </div>
 
       <div className="text-[11px] text-stone-400 mt-6 pt-4 border-t border-stone-100">
         本記事は支援職支援の臨床経験（公認心理師・障害福祉15年・累計300名以上）をもとに作成しています。医学的な診断ではありません。
