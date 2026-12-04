@@ -1,8 +1,15 @@
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
-import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, LINE_STEP_ACTIVE } from "../../data/siteStatus"
+
+// 「次の一歩」のLINE導線。URLは途中のLINE案内(LineCtaCompassion)と同じ。計測は既存の line_cta_click を記事専用ラベルで送る
+const NEXT_STEP_LINE_URL = "https://lin.ee/6H8Pzo6?type=compassion"
+function trackNextStepLineClick() {
+  if (typeof window !== "undefined" && (window as any).gtag) {
+    (window as any).gtag("event", "line_cta_click", { event_category: "CTA", event_label: "ExhaustedNextStep" })
+  }
+}
 
 const FAQ_ITEMS = [
   {
@@ -76,10 +83,15 @@ export default function ExhaustedByBeingNice() {
       </p>
 
       <p>
-        もし、いくつも当てはまったなら、先にお伝えしたいことがあります。
-        <strong>あなたが疲れて壊れそうなのは、優しさが足りないからでも、心が弱いからでもありません。</strong>
-        優しさを支えている<strong>4つの心理構造</strong>（自己犠牲スキーマ・他人軸・感情労働・境界線の薄さ）が、
-        消耗を止まらなくしているだけです。構造である以上、整理すれば変えられます。
+        たとえば、こんな日はないでしょうか。
+        仕事の終わりぎわに頼まれごとをされて、「いいですよ」と引き受ける。帰り道、どっと疲れが出てくる。でも、頼んだ相手を責める気にはなれない。むしろ「自分がもっと手際よくやればよかった」と考えている。休みの日に「何がしたい？」と聞かれても、すぐには答えが浮かばない。
+      </p>
+
+      <p>
+        もし、いくつも重なるところがあったなら、先にお伝えしたいことがあります。
+        <strong>疲れて壊れそうになっているのは、優しさが足りないからでも、心が弱いからでもありません。</strong>
+        多くの場合、優しさを支えている考え方や習慣——「断るのは悪いこと」「相手が困らないことが先」といったもの——が、本人も気づかないうちに疲れをため込ませています。
+        以下では、その背景を<strong>4つの視点</strong>から見ていきます。背景が見えてくると、どこなら選び直せるかも見えてきます。
       </p>
 
       <p>
@@ -116,7 +128,7 @@ export default function ExhaustedByBeingNice() {
           <li>・休んでも疲れが取れない</li>
         </ul>
         <p className="text-xs mt-2" style={{ color: "#92400e" }}>
-          → 3つ以上当てはまる場合、すでに消耗が深まっている可能性があります。
+          → 当てはまる数は、診断の目安ではありません。いくつも重なると感じたら、今の疲れ方をいちど振り返るきっかけにしてください。
         </p>
       </div>
 
@@ -129,7 +141,8 @@ export default function ExhaustedByBeingNice() {
       <p>
         問題は、優しさを支えている<strong>心理構造</strong>にあります。
         多くの「優しい人」は、自分のニーズより他者のニーズを優先し続ける構造を持っています。
-        これが止まらないまま蓄積すると、ある日突然「壊れる」ように見える状態に至ります。
+        これが止まらないまま蓄積すると、ある日突然「壊れる」ように見える状態に至ることがあります。
+        本人には「突然」でも、引き受けるたびに少しずつ削られていた分が、ある時点で表に出てきていることが多いのです。
       </p>
 
       <p>
@@ -150,46 +163,59 @@ export default function ExhaustedByBeingNice() {
       </div>
 
       <p>
-        これは「<strong>弱くなった</strong>」のではなく、長年抱え続けた負荷が限界を超えたサインです。
-        早めの対処で深刻化を防ぐことができます。
+        これは「<strong>弱くなった</strong>」のではなく、長く抱え続けてきた負荷が、心や体の許容量を超え始めているサインと考えられます。
+        早めに気づくことで、今の負担を見直し、必要な休養や支援につなげるきっかけになります。
       </p>
 
       <h2>優しい人・優しすぎる人が壊れる4つの理由</h2>
       <p>
-        優しい人が壊れる背景には、以下の<strong>4つの心理構造</strong>が絡んでいます。
-        どれか一つではなく、複数が同時に作動していることが多いです。
+        優しい人が消耗していく背景には、いくつかの心理的なパターンが関係していることがあります。
+        ここでは、その背景を理解するための<strong>4つの視点</strong>を紹介します。
+        すべての人に当てはまるわけではなく、いくつかが重なっていることもあります。
+      </p>
+
+      <p>
+        名前に入る前に、日常の言葉で整理しておきます。
+        とっさに「いいよ」と言うのは、相手を困らせたくないからであると同時に、断ったあとの気まずさや、関係が変わる不安から自分を守る反応でもあります。
+        その場ではうまくいきます。ただ、毎回「自分の疲れ」を後回しにする形で続くと、周りも頼みやすくなり、負担は少しずつ一か所に集まっていきます。
+        以下の4つは、この流れを理解するための視点です。自分の経験に近いものがあるか、確かめながら読んでみてください。
       </p>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">① 自己犠牲スキーマ</p>
+        <p className="text-xs text-stone-500 mb-1.5">こんなとき：「いいですよ」と答えたあとで、自分の予定を思い出す。</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          「他者のニーズを自分のニーズより優先することが当然」という、無意識に作動する前提です。
-          幼少期から「いい子でいなさい」「人に迷惑をかけてはいけない」「気の利く子だね」と評価され続けることで形成されることが多く、大人になっても同じパターンが続きます。
+          心理療法の一つであるスキーマ療法の用語で、自分の欲求を後回しにしてでも、他者の欲求に応えることを優先し続けるパターンを指します。優しい人すべてに当てはまるわけではありません。
+          スキーマ療法では、主に子どもの頃の経験の中で形づくられ、その後の経験で強められていくと考えます。頼られる立場が長く続くといった今の環境も、強める要因になりえます。
           「<strong>断ると相手が困る</strong>」「<strong>自分を優先するのは悪いこと</strong>」という感覚が瞬時に作動し、断ることへの強い罪悪感を生みます。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">② 他人軸</p>
+        <p className="text-xs text-stone-500 mb-1.5">こんなとき：「何が食べたい？」と聞かれて、自分の好みより先に、相手が何を食べたいかを考えている。</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          自分の判断基準が「<strong>自分はどう感じているか</strong>」ではなく「<strong>相手にどう思われるか</strong>」になっている状態。
+          自分の判断基準が「<strong>自分はどう感じているか</strong>」ではなく「<strong>相手にどう思われるか</strong>」になっている状態を、このサイトでは「他人軸」と呼んでいます。
           優しい人の多くは、相手の表情・声色・反応に敏感で、常に「相手の状態」を読み取ろうとします。
-          これは適応として身につけた高度な能力ですが、自分の感覚への接続が薄れていくため、自分が消耗していることに気づきにくくなります。
+          これは適応として身につけた高度な能力ですが、相手に注意を向け続けるほど自分の感覚への注意は減り、自分が消耗していることに気づきにくくなります。
           詳しくは<Link to="/articles/other-axis-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">他人軸とは</Link>を参照してください。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">③ 感情労働の蓄積</p>
+        <p className="text-xs text-stone-500 mb-1.5">こんなとき：疲れている日でも、相手の前ではいつもどおりの笑顔で話を聞いている。</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          優しい人は、本当の感情を抑えて相手に合わせた感情を表現し続けます。
-          疲れていても笑顔を作る、嫌でも穏やかに対応する、興味がなくても興味があるふりをする——これらは<Link to="/articles/emotional-labor-what-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感情労働</Link>と呼ばれ、日常的に蓄積していきます。
-          「<strong>気を遣う性格</strong>」と捉えられていることの多くは、実は感情労働の自動化です。
+          疲れていても笑顔を作る、嫌でも穏やかに対応する、興味がなくても興味があるふりをする——。
+          社会学者ホックシールドは、仕事として求められるこうした感情の調整を<Link to="/articles/emotional-labor-what-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感情労働</Link>と名づけ、家族や友人との私生活の中で行う感情の調整（感情作業）と区別しました。
+          優しい人は、仕事でも私生活でも、本当の感情を抑えて相手に合わせることを続けやすく、その分の疲れが積み重なっていきます。
+          「<strong>気を遣う性格</strong>」と捉えられていることの中には、こうした調整が習慣になり、自動的に続いているものも含まれているかもしれません。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">④ 境界線(バウンダリー)の薄さ</p>
+        <p className="text-xs text-stone-500 mb-1.5">こんなとき：相手が不機嫌だと、理由を聞く前に「自分が何かしたかな」と考えている。</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           「どこまでが自分の責任で、どこからが相手の責任か」の区別が曖昧な状態。
           優しい人は、相手の感情や問題まで「自分のもの」として引き受けやすく、結果として消耗が深まります。
@@ -200,13 +226,13 @@ export default function ExhaustedByBeingNice() {
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
-        これら4つの背景には、さらに<Link to="/articles/working-model" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">ワーキングモデル(内的作業モデル)</Link>という根本的な構造があります。
-        幼少期の体験から形成された「こう振る舞わないと受け入れてもらえない」という無意識の前提が、優しい人のパターンを支え続けています。
-        そしてこの4つに共通して流れているのが、「<strong>優しくしていないと、自分には価値がない</strong>」という感覚です。
+        これら4つの背景を、もう少し長い時間軸で見る考え方もあります。
+        愛着理論では、身近な人との関わりの積み重ねの中でつくられる、自分・他者・人間関係についての心の中の見取り図を<Link to="/articles/working-model" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">ワーキングモデル(内的作業モデル)</Link>と呼びます。
+        「困ったとき、人は応えてくれるか」といった予測のもとになる枠組みで、大人になってからの関係の中で変わっていくこともあります。
+        この中に「相手に合わせていれば関係は保たれる」という予測が含まれていると、上の4つが続きやすくなることがあります。
+        そしてこの4つに共通して流れていることが多いのが、「<strong>優しくしていないと、自分には価値がない</strong>」という感覚です。
         この感覚そのものを掘り下げたのが<Link to="/articles/self-value-unknown" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">「自分の価値がわからない(条件つき自己価値)」</Link>で、優しさが止まらない構造の“根っこ”にあたります。あわせて読むと、なぜ優しさをやめられないのかが見えてきます。
       </p>
-
-      <LineCtaCompassion />
 
       <h2>壊れる前に出る6つのサイン</h2>
       <p>
@@ -217,48 +243,49 @@ export default function ExhaustedByBeingNice() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">① 休んでも疲れが取れない</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          通常の休養では回復できない段階に来ているサインです。「もっと寝れば治る」と思い続けるのは危険です。
+          休んでも疲れが取れない状態が続くときは、心身の負担や生活リズム、体の病気など、背景を見直す必要があるかもしれません。「もっと寝れば治る」と、睡眠だけで乗り切ろうとし続けるのは避けたいところです。気になるときは医療機関でも相談してください。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">② 人と会う前に憂鬱になる</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          以前は楽しめた人間関係が、義務感や負担感に変わっている状態。優しさを支えるエネルギーが枯渇しているサインです。
+          以前は楽しめた人間関係が、義務感や負担感に変わっている状態。優しさを支えるエネルギーが減ってきているサインかもしれません。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">③ 以前なら気にならなかったことに苛立つ</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          小さなことに過剰反応する自分に気づいたら、忍耐の容量が限界に近づいているサインです。「自分らしくない」と感じる場面が増えてきます。
+          小さなことに強く反応してしまう自分に気づいたら、心の余裕が少なくなっているサインかもしれません。「自分らしくない」と感じる場面が増えてきます。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">④ 「もう誰の役にも立てない」と感じる</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          優しい人は「役に立てる自分」に価値を感じやすいため、この感覚は深い無価値感につながります。<Link to="/articles/self-complexity" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己複雑性</Link>の低下のサインでもあります。
+          「役に立てる自分」に価値を感じやすい人ほど、この感覚は深い無価値感につながりやすくなります。
+          自分を支えているものが「役に立つ自分」だけに偏っていると、そこが揺らいだときに、自分全体の価値まで揺らいだように感じやすい——心理学では、これを<Link to="/articles/self-complexity" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己複雑性</Link>という考え方で説明することがあります。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">⑤ 身体症状(不眠・頭痛・胃痛)が長期化</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          心理的な負荷が身体に出ているサイン。「気のせい」と放置すると、より深刻な症状に発展することがあります。
+          心理的な負荷が体に出ていることもあれば、体の病気や生活リズムなど、別の原因によることもあります。長引くときは「気のせい」と放置せず、医療機関で確かめてください。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">⑥ 楽しいはずの場で消耗を感じる</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          楽しい場で消耗するのは、感情労働が止まっていないサインです。詳しくは<Link to="/articles/conversation-fatigue" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">会話が疲れる</Link>を参照してください。
+          楽しいはずの場で消耗するときは、気づかないうちに相手に合わせて気持ちを調整し続けていることが、一因になっている場合があります。人の多さや会話そのものの負担、睡眠不足など、ほかの理由も考えられます。詳しくは<Link to="/articles/conversation-fatigue" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">会話が疲れる</Link>を参照してください。
         </p>
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
-        これらのサインのうち<strong>3つ以上に当てはまる</strong>場合、すでに限界が近い状態です。
-        早めに専門家や信頼できる人に相談することをおすすめします。
+        数はあくまで目安です。<strong>いくつも当てはまる</strong>、あるいは一つでも長く続いてつらいものがあるときは、
+        早めに専門家や信頼できる人に相談することを考えてみてください。
       </p>
 
       <h2>「優しさをやめる」のではなく「構造を変える」</h2>
@@ -277,13 +304,19 @@ export default function ExhaustedByBeingNice() {
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
-        「優しさをやめる」を目標にすると、自分の核心まで否定することになり、かえって回復が遠のきます。
+        「優しさをやめる」を目標にすると、自分の核心まで否定することになり、かえって回復が遠のくことがあります。
         構造を整理することで、優しさはむしろ持続可能な形で発揮できるようになります。
+      </p>
+
+      <p className="text-sm text-stone-600 leading-relaxed">
+        ただ、選び直すことは、いつも心地よいとは限りません。相手を少しがっかりさせることも、罪悪感が残ることもあります。
+        「優しくすること」と「自分を守ること」の両立の形は、人や関係によって違います。自分にとっての形を、少しずつ探していくことになります。
       </p>
 
       <h2>回復への3つのステップ</h2>
       <p>
         いきなり「優しさが止まる」のは無理です。段階的に進めるのが現実的です。
+        3つを順番にすぐ実行する必要はありません。まずは①の「気づく」だけでも、大切な一歩です。今の状態によっては、理解する段階にとどまる時間も必要です。
       </p>
 
       <div className="card">
@@ -291,6 +324,7 @@ export default function ExhaustedByBeingNice() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           まず、自分の「優しさ」を支えている構造を理解します。
           自己犠牲スキーマ・他人軸・感情労働・境界線——どれが自分の中で強く作動しているかを見ていきます。
+          上の4つの「こんなとき」の中で、思い当たる場面が多かったものから見ていくと始めやすくなります。
           「自分は弱い」「自分は変な性格」ではなく、「<strong>こういう構造で消耗している</strong>」と捉え直すこと自体が、回復の入口です。
         </p>
       </div>
@@ -300,7 +334,8 @@ export default function ExhaustedByBeingNice() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           いきなり「全部断る」は不可能です。小さな場面から始めます。
           「忙しい時に丁寧に断る」「興味のない誘いを丁寧に辞退する」「自分のペースを優先する」など、<strong>小さな自己優先</strong>を一つずつ試します。
-          最初は強い罪悪感が出ますが、これは「自己犠牲スキーマ」が反応しているだけで、実際には何も悪いことは起きません。
+          断ったことで、相手の態度や関係の形が変わることもあります。大切なのは、関係が変わらないことを目指すより、相手の反応を受け止めながら、自分の希望も大切にできる関係なのかを確かめていくことです。
+          試したあとに、相手がどう反応し、自分がどう感じたかを振り返ってみてください。断ったあとに出てくる罪悪感の扱い方は、下の「関わり方」の⑤で取り上げます。
         </p>
       </div>
 
@@ -316,18 +351,18 @@ export default function ExhaustedByBeingNice() {
 
       <p className="text-sm text-stone-600 leading-relaxed">
         これら3つのステップは、一人で進めるのが難しい場合があります。
-        特に「自己犠牲スキーマ」「他人軸」「ワーキングモデル」は幼少期から形成された深いパターンのため、第三者と一緒に整理する方が現実的です。
+        特に「自己犠牲スキーマ」「他人軸」「ワーキングモデル」は、長い時間をかけて身についたパターンであることが多いため、第三者と一緒に整理するほうが進めやすいことがあります。
       </p>
 
       <h2>優しい人が壊れない関わり方</h2>
       <p>
-        「優しい自分」でい続けるために、日常で意識したい関わり方を整理します。
+        3つのステップが「変化の進め方」だとすると、ここで挙げるのは、「優しい自分」でい続けるために日常で意識したい具体的な工夫です。
       </p>
 
       <div className="card space-y-3 text-sm">
         <div>
           <p className="font-medium text-stone-700 mb-1">① 「100%応える」をやめる</p>
-          <p className="text-stone-600 leading-[1.9]">全ての場面で完璧に応えようとせず、「70%応える」を意識します。手を抜く場面を意図的に作ることで、本当に応えるべき場面でしっかり関われます。</p>
+          <p className="text-stone-600 leading-[1.9]">全ての場面で完璧に応えようとしないことです。たとえば「70%応える」くらいを目安にします。70%という数字に根拠があるわけではなく、「全部に全力で応えなくてもいい」という考え方のたとえです。手を抜く場面を意図的に作ることで、本当に応えるべき場面でしっかり関われます。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700 mb-1">② 自分の充電時間を死守する</p>
@@ -343,13 +378,23 @@ export default function ExhaustedByBeingNice() {
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700 mb-1">⑤ 罪悪感を「事実」と切り分ける</p>
-          <p className="text-stone-600 leading-[1.9]">断った後の罪悪感は強くても、それは「悪いことをした」事実ではなく、自己犠牲スキーマが反応しているだけです。罪悪感を感じても、それに従わない練習をします。</p>
+          <p className="text-stone-600 leading-[1.9]">断ったあとに罪悪感が出てきたら、無視するのではなく、一度立ち止まって見分けてみます。それは、実際に相手を傷つけたことによるものでしょうか。それとも、自分を優先したことへの慣れない反応でしょうか。前者なら、謝ったり伝え方を見直したりする手がかりになります。後者なら、自己犠牲スキーマなど、これまでの対人パターンが影響していることもあります。</p>
         </div>
+      </div>
+
+      <div className="card text-sm">
+        <p className="font-medium text-stone-700 mb-1">身近な「優しい人」に伝えたいこと</p>
+        <p className="text-stone-600 leading-[1.9] mb-1.5">読みながら、誰かの顔が浮かんだ方もいるかもしれません。そばにいる側にも、できることがあります。</p>
+        <ul className="space-y-1 text-stone-600 leading-[1.9]">
+          <li>・「大丈夫」は、本当に大丈夫という意味とは限りません。</li>
+          <li>・頼みやすい人ほど、頼まれごとが集まります。頼む前に、ほかの人にも頼めないか考えてみる。</li>
+          <li>・断られたときも、相手への態度を変えずに接する。断ることと、関係を大切にすることは両立できます。</li>
+        </ul>
       </div>
 
       <h2>こんな状態なら早めの整理を</h2>
       <div className="card space-y-1.5 text-sm text-stone-600">
-        <p>・「壊れる前に気づくサイン」を3つ以上感じている</p>
+        <p>・「壊れる前に気づくサイン」がいくつも重なっている</p>
         <p>・身体症状(不眠・頭痛・胃痛)が長期化している</p>
         <p>・「もう誰の役にも立てない」と感じることが増えた</p>
         <p>・以前は優しくできた相手にイライラする</p>
@@ -372,10 +417,34 @@ export default function ExhaustedByBeingNice() {
       </div>
 
       <h2>関連する記事</h2>
+      <div className="card text-sm mb-4">
+        <p className="font-medium text-stone-700 mb-1">次の一歩を選ぶなら</p>
+        <p className="text-stone-600 leading-[1.9] mb-2">迷ったら、次の3つから一つ選んでみてください。</p>
+        <ul className="space-y-3 text-stone-600 leading-[1.9]">
+          <li>
+            <span className="font-medium text-stone-700">自分の価値と優しさの関係を、もう少し深く理解したい方</span><br />
+            → <Link to="/articles/self-value-unknown" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己価値とは？自分の価値がわからない理由と条件付き自己価値</Link>
+          </li>
+          <li>
+            <span className="font-medium text-stone-700">相手の反応が気になって、自分の希望が分からなくなりがちな方</span><br />
+            → <Link to="/articles/other-axis-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">他人軸チェック(15項目)</Link>
+          </li>
+          <li>
+            <span className="font-medium text-stone-700">支援の仕事をしている方（それ以外の方も読めます）</span><br />
+            {LINE_STEP_ACTIVE
+              ? "LINEで、燃え尽き・共感疲労・境界線・自責など、支援職の消耗を整理する短い解説を7日間お届けしています。"
+              : "LINEで、新しい解説記事や受付再開のお知らせをときどきお届けしています。"}
+            <br />
+            → <a href={NEXT_STEP_LINE_URL} target="_blank" rel="noopener noreferrer" onClick={trackNextStepLineClick} className="underline underline-offset-2 text-stone-600 hover:text-stone-900">
+              {LINE_STEP_ACTIVE ? "7日間の短い解説をLINEで受け取る（無料）" : "受付再開のお知らせをLINEで受け取る（無料）"}
+            </a>
+          </li>
+        </ul>
+      </div>
       <div className="card space-y-2 text-sm">
+        <p className="text-xs text-stone-500 mb-2">さらに詳しく知りたい方へ</p>
         <p className="font-medium text-stone-700 mb-2">構造を理解する</p>
         <ul className="space-y-1.5 text-stone-600">
-          <li>・<Link to="/articles/self-value-unknown" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自分の価値がわからない(条件つき自己価値・根っこ)</Link></li>
           <li>・<Link to="/articles/other-axis-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">他人軸とは?抜け出せない理由と原因</Link></li>
           <li>・<Link to="/articles/boundary-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">境界線(バウンダリー)とは</Link></li>
           <li>・<Link to="/articles/emotional-labor-what-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感情労働とは</Link></li>
@@ -384,7 +453,6 @@ export default function ExhaustedByBeingNice() {
         </ul>
         <p className="font-medium text-stone-700 mb-2 mt-4">セルフチェック</p>
         <ul className="space-y-1.5 text-stone-600">
-          <li>・<Link to="/articles/other-axis-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">他人軸チェック(15項目)</Link></li>
           <li>・<Link to="/articles/boundary-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">境界線チェック(15項目)</Link></li>
           <li>・<Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック(20項目)</Link></li>
         </ul>
@@ -433,6 +501,15 @@ export default function ExhaustedByBeingNice() {
           <li>・<strong>いのちの電話</strong>:0570-783-556(10時〜22時)</li>
           <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
           <li>・心療内科・精神科</li>
+        </ul>
+      </div>
+
+      <div className="text-xs text-stone-400 mt-6 leading-relaxed break-words">
+        <p className="text-xs font-medium text-stone-500 mb-1">参考文献</p>
+        <ul className="text-xs text-stone-400 space-y-1">
+          <li>Hochschild, A. R. (1983). <em>The managed heart: Commercialization of human feeling</em>. University of California Press.（石川准・室伏亜希 訳『管理される心——感情が商品になるとき』世界思想社, 2000）</li>
+          <li>Young, J. E., Klosko, J. S., &amp; Weishaar, M. E. (2003). <em>Schema therapy: A practitioner's guide</em>. Guilford Press.</li>
+          <li>Bowlby, J. (1969). <em>Attachment and loss: Vol. 1. Attachment</em>. Hogarth Press.</li>
         </ul>
       </div>
 
