@@ -268,7 +268,7 @@ details.fold>summary .fold-s{font-size:.85em;color:var(--sub)}
           <button type="button" class="chip" data-mk="good" aria-pressed="false">よかったこと</button>
         </div>
         <label class="note" for="mtText" id="mtHint"></label>
-        <textarea id="mtText" maxlength="500"></textarea>
+        <textarea id="mtText" name="mt-memo" maxlength="500" autocomplete="off" autocapitalize="off"></textarea>
         <div class="row"><button class="btn" id="mtFeed">食べさせる</button><span class="saved" aria-live="polite" id="sv-mt"></span></div>
         <p class="note">メモはこの端末の中だけに保存されます。ほかの記録の書き出しには含まれません。</p>
       </div>
@@ -1498,7 +1498,8 @@ const MT_KEY='kokoro_note_memotabe_v1';
 const STILL_SRC='/frog-pajama-still.webp', VIDEO_SRC='/frog-pajama-eating.mp4', IDLE_SRC='/frog-pajama-idle.mp4'; // 何もしていないときは待機の動画を繰り返す。食べさせたときだけ食べる動画
 const FULL_AT=30, STAGES=4, MAX_W=0.24; // 累計30件で横幅約1.24倍(0〜4の5段階)
 const MOUTH=[0.64,0.31]; // 絵の中の口元の位置(横・縦の割合)
-const KINDS={thought:{name:'考え事・やり忘れ',hint:'明日の電話、買い物、ふと浮かんだ心配など。ひとことで大丈夫です。'},
+// 案内文に「電話」「名前」などを入れると、iPhoneが連絡先の自動入力を出すことがあるため避ける
+const KINDS={thought:{name:'考え事・やり忘れ',hint:'明日やること、買い物、ふと浮かんだ心配など。ひとことで大丈夫です。'},
              good:{name:'よかったこと',hint:'うれしかったこと、おめでたいこと、ありがとうと感じたこと。小さなことで大丈夫です。'}};
 const $=id=>document.getElementById(id);
 const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
