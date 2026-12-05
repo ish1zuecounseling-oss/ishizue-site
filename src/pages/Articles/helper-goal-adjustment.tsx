@@ -2,6 +2,7 @@ import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import ArticleBottomCTA from "../../components/ArticleBottomCTA"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
+import { ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus"
 
 export default function HelperGoalAdjustment() {
   return (
@@ -146,7 +147,7 @@ export default function HelperGoalAdjustment() {
       </p>
       <ol className="space-y-2 text-sm text-stone-600 leading-[1.9] list-decimal pl-5 mb-6">
         <li>今いちばん手放せない目標は何か</li>
-        <li>その目標が難しくなっているのは、何のためか（自分の力／条件／その両方）</li>
+        <li>何が、その目標を難しくしているのか（自分の力で変えられること／条件／その両方）</li>
         <li>水準・方法・内容・期限のうち、動かせそうなものはどれか</li>
         <li>動かせないものは何か。それは、誰と相談すれば動く可能性があるか</li>
       </ol>
@@ -184,6 +185,13 @@ export default function HelperGoalAdjustment() {
           </p>
         </div>
       </CounselingServiceNotice>
+      {!ACCEPTING_NEW_CLIENTS && (
+        <div className="card">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            いしずえのカウンセリングでは、「今の目標が本当に達成可能か」「別の形で意味を見出せないか」を一緒に整理することができます。ただ、現在、新規のご相談受付は休止しています。再開時にはLINEでお知らせします。
+          </p>
+        </div>
+      )}
 
       <div className="card text-sm mb-4">
         <p className="font-medium text-stone-700 mb-1">次の一歩を選ぶなら</p>
