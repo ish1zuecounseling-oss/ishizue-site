@@ -200,6 +200,33 @@ body.easy.easy-show-sym #symBox{display:flex!important}
 #easyBanner{border-color:var(--moss);background:var(--moss-soft)}
 #easyBanner h2{color:var(--moss)}
 @media (prefers-reduced-motion:no-preference){.panel{animation:fade .2s ease}@keyframes fade{from{opacity:.4}to{opacity:1}}}
+/* 開閉式の欄(夜のメモたべで使用。公開版と同じ) */
+details.fold>summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px;padding:4px 0}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary .fold-t{font-weight:700;color:var(--ink)}
+details.fold>summary .fold-t::before{content:"＋ ";color:var(--sub)}
+details.fold[open]>summary .fold-t::before{content:"− "}
+details.fold>summary .fold-s{font-size:.85em;color:var(--sub)}
+/* 夜のメモたべ:考え事やよかったことをカエルに預ける。データは kokoro_note_memotabe_v1 に分けて保存。件数や連続記録は出さない */
+.mt-stage{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:1420/768;overflow:hidden;border-radius:10px}
+.mt-body{position:absolute;top:0;bottom:0;left:10%;right:10%;transform-origin:50% 92%;transition:transform .8s ease} /* 最も太ったとき(約1.24倍)でも枠に収まる幅 */
+.mt-body img,.mt-body video,.mt-body svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.mt-body video{opacity:0}
+.mt-body.playing video{opacity:1}
+.mt-body.playing img{opacity:0}
+.mt-fly{position:fixed;z-index:30;pointer-events:none;max-width:60vw;font-size:13px;line-height:1.5;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;box-shadow:0 2px 8px rgba(0,0,0,.12);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mt-inner{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.mt-inner>.card{border:0;padding:0;border-radius:0}
+.mt-inner>.card+.card{border-top:1px solid var(--line);padding-top:14px}
+.mt-group{display:flex;flex-direction:column;gap:6px}
+.mt-date{font-size:12px;color:var(--sub);font-weight:700;margin:4px 0 0}
+.mt-item{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.mt-item input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--moss)}
+.mt-item .mt-txt{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.mt-item.done .mt-txt{color:var(--sub);text-decoration:line-through}
+.mt-item .mt-time{display:block;font-size:11px;color:var(--sub)}
+.mt-item .del{margin-left:0;flex:none;white-space:nowrap;min-height:32px}
+@media (prefers-reduced-motion:reduce){.mt-body{transition:none}}
 </style>
 
 </head><body>
@@ -215,6 +242,41 @@ body.easy.easy-show-sym #symBox{display:flex!important}
     <button role="tab" id="t-faq" aria-selected="false" data-p="faq" aria-controls="p-faq">Q&amp;A</button>
     <button role="tab" id="t-help" aria-selected="false" data-p="help" aria-controls="p-help">つらいとき</button>
   </nav>
+
+  <!-- 夜のメモたべ(タブの下・どのタブでも表示。初めは閉じておく) -->
+  <div class="card mt-wrap">
+  <details class="fold" id="p-night">
+    <summary><span class="fold-t">夜のメモたべ</span><span class="fold-s">寝る前の考え事や、よかったことを、カエルに預けておけます</span></summary>
+    <div class="mt-inner">
+      <div class="card">
+        <p class="note">寝る前に浮かんだ考え事や、やり忘れたこと。書いてカエルに食べさせると、朝まで預かっておきます。今日あったよかったことも、食べさせられます。書くことがない夜は、何もしなくてかまいません。</p>
+        <div class="mt-stage" id="mtStage">
+          <div class="mt-body" id="mtBody">
+            <img id="mtStill" src="/frog-pajama-still.webp" alt="パジャマを着て、葉の上に座っているアマガエル" decoding="async">
+            <video id="mtVid" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          </div>
+        </div>
+        <div class="chips" role="group" aria-label="メモの種類">
+          <button type="button" class="chip" data-mk="thought" aria-pressed="true">考え事・やり忘れ</button>
+          <button type="button" class="chip" data-mk="good" aria-pressed="false">よかったこと</button>
+        </div>
+        <label class="note" for="mtText" id="mtHint"></label>
+        <textarea id="mtText" maxlength="500"></textarea>
+        <div class="row"><button class="btn" id="mtFeed">食べさせる</button><span class="saved" aria-live="polite" id="sv-mt"></span></div>
+        <p class="note">メモはこの端末の中だけに保存されます。ほかの記録の書き出しには含まれません。</p>
+      </div>
+      <div class="card">
+        <h2>預けたメモ</h2>
+        <p class="note">朝になったら、見返したいときに見てください。済んだものにはチェックを付けられます。</p>
+        <div class="row" id="mtClearRow" hidden><button class="btn small ghost" id="mtClear">済んだものを消す</button></div>
+        <h3>考え事・やり忘れ</h3>
+        <div id="mtListThought" class="mt-group"></div>
+        <h3>よかったこと</h3>
+        <div id="mtListGood" class="mt-group"></div>
+      </div>
+    </div>
+  </details>
+  </div>
 
   <!-- 今日 -->
   <section class="panel" role="tabpanel" aria-labelledby="t-day" id="p-day">
@@ -1462,6 +1524,108 @@ $('symReveal').addEventListener('click',()=>{document.body.classList.toggle('eas
 applyEasy();
 renderBasics(); renderTodayExp(); renderExp(); renderNotes(); renderSort();
 try{const t=localStorage.getItem(KEY+'_tab');if(t&&t!=='day'){const b=document.querySelector(`.tabs button[data-p="${t}"]`);b&&b.click()}}catch(e){}
+})();
+</script>
+<script>
+// ── 夜のメモたべ ──
+// 既存の記録(kokoro_karada_v1)とは別の場所に保存する。外部には送らない。件数・連続記録は表示しない。
+(function(){
+const MT_KEY='kokoro_karada_memotabe_v1'; // 公開版(kokoro_note_memotabe_v1)と分ける
+const STILL_SRC='/frog-pajama-still.webp', VIDEO_SRC='/frog-pajama-idle.mp4';
+const FULL_AT=30, STAGES=4, MAX_W=0.24; // 累計30件で横幅約1.24倍(0〜4の5段階)
+const MOUTH=[0.62,0.42]; // 絵の中の口元の位置(横・縦の割合)
+const KINDS={thought:{name:'考え事・やり忘れ',hint:'明日の電話、買い物、ふと浮かんだ心配など。ひとことで大丈夫です。'},
+             good:{name:'よかったこと',hint:'うれしかったこと、おめでたいこと、ありがとうと感じたこと。小さなことで大丈夫です。'}};
+const $=id=>document.getElementById(id);
+const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function load(){try{const s=JSON.parse(localStorage.getItem(MT_KEY)||'null');if(s&&typeof s==='object'&&Array.isArray(s.memos))return{memos:s.memos,frog:{totalFed:Math.max(0,+((s.frog||{}).totalFed)||0)}}}catch(e){}return{memos:[],frog:{totalFed:0}}}
+let M=load();
+function save(){try{localStorage.setItem(MT_KEY,JSON.stringify(M));return true}catch(e){flash('保存できませんでした。端末の空き容量やブラウザの設定を確かめてください');return false}}
+function flash(t){const el=$('sv-mt');if(!el)return;el.textContent=t;clearTimeout(el._t);el._t=setTimeout(()=>el.textContent='',2200)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const pad=n=>String(n).padStart(2,'0'), WD='日月火水木金土';
+function dkey(iso){const d=new Date(iso);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function dlabel(k){const d=new Date(k+'T00:00:00');return (d.getMonth()+1)+'月'+d.getDate()+'日('+WD[d.getDay()]+')'}
+function tlabel(iso){const d=new Date(iso);return pad(d.getHours())+':'+pad(d.getMinutes())}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+
+// カエルの絵。画像が読めないときは簡単な絵に置きかえる
+const body=$('mtBody'), still=$('mtStill'), vid=$('mtVid');
+const FALLBACK='<svg viewBox="0 0 1136 768" role="img" aria-label="葉の上に座っているカエル"><ellipse cx="568" cy="690" rx="330" ry="52" fill="#8fb98a" opacity=".55"/><ellipse cx="568" cy="520" rx="230" ry="170" fill="#7cb46b"/><circle cx="480" cy="360" r="62" fill="#7cb46b"/><circle cx="656" cy="360" r="62" fill="#7cb46b"/><circle cx="480" cy="360" r="30" fill="#fff"/><circle cx="656" cy="360" r="30" fill="#fff"/><circle cx="486" cy="364" r="14" fill="#1f2a33"/><circle cx="650" cy="364" r="14" fill="#1f2a33"/><path d="M500 470 Q568 510 636 470" stroke="#1f2a33" stroke-width="8" fill="none" stroke-linecap="round"/></svg>';
+let canVideo=!reduce&&!!(vid.canPlayType&&vid.canPlayType('video/mp4'));
+function noStill(){if(!still.isConnected)return;still.remove();body.insertAdjacentHTML('afterbegin',FALLBACK);canVideo=false;vid.removeAttribute('src')}
+still.addEventListener('error',noStill);
+if(still.complete&&!still.naturalWidth)noStill(); // 読み込みに失敗したあとでこの処理が動いた場合
+vid.addEventListener('error',()=>{canVideo=false;body.classList.remove('playing')});
+vid.addEventListener('ended',()=>body.classList.remove('playing'));
+vid.addEventListener('playing',()=>body.classList.add('playing'));
+function prepVideo(){if(canVideo&&!vid.getAttribute('src')){vid.preload='auto';vid.src=VIDEO_SRC}}
+function playOnce(){
+  if(!canVideo)return; prepVideo();
+  try{vid.pause();vid.currentTime=0}catch(e){}
+  const p=vid.play(); if(p&&p.catch)p.catch(()=>body.classList.remove('playing'));
+}
+function applyGirth(){
+  const stage=Math.min(STAGES,Math.floor(M.frog.totalFed/(FULL_AT/STAGES)));
+  body.style.transform='scaleX('+(1+MAX_W*stage/STAGES).toFixed(3)+')';
+}
+
+// 種類の切り替え
+let kind='thought';
+function setKind(k){kind=k;document.querySelectorAll('[data-mk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mk===k?'true':'false'));$('mtHint').textContent=KINDS[k].hint;$('mtText').placeholder=KINDS[k].name}
+document.querySelectorAll('[data-mk]').forEach(b=>b.addEventListener('click',()=>setKind(b.dataset.mk)));
+
+// 食べさせる
+let busy=false;
+function fly(text,done){
+  if(reduce||!document.body.animate){done();return}
+  const from=$('mtText').getBoundingClientRect(), to=body.getBoundingClientRect(); // 太り具合を含めた絵の位置
+  const el=document.createElement('div');el.className='mt-fly';el.textContent=text;document.body.appendChild(el);
+  const w=el.offsetWidth,h=el.offsetHeight;
+  const x0=from.left+12,y0=from.top+8, x1=to.left+to.width*MOUTH[0]-w/2, y1=to.top+to.height*MOUTH[1]-h/2;
+  el.style.left=x0+'px';el.style.top=y0+'px';
+  const a=el.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${(x1-x0)*0.6}px,${(y1-y0)*0.6-40}px) scale(.7)`,opacity:1,offset:.6},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(.15)`,opacity:0}],{duration:650,easing:'ease-in'});
+  a.onfinish=()=>{el.remove();done()}; a.oncancel=()=>{el.remove();done()};
+}
+$('mtFeed').addEventListener('click',()=>{
+  if(busy)return; const t=$('mtText').value.trim();
+  if(!t){flash('書いてから押してください');$('mtText').focus();return}
+  busy=true;
+  fly(t,()=>{
+    M.memos.unshift({id:uid(),kind,text:t,createdAt:new Date().toISOString(),done:false});
+    M.frog.totalFed+=1;
+    if(save()){$('mtText').value='';flash('預かりました');playOnce();applyGirth();render()}
+    busy=false;
+  });
+});
+
+// 一覧
+function group(list,el){
+  if(!list.length){el.innerHTML='<p class="note">まだありません。</p>';return}
+  const by={};list.forEach(m=>{const k=dkey(m.createdAt);(by[k]=by[k]||[]).push(m)});
+  el.innerHTML=Object.keys(by).sort().reverse().map(k=>'<p class="mt-date">'+dlabel(k)+'</p>'+by[k].map(m=>
+    '<div class="mt-item'+(m.done?' done':'')+'"><input type="checkbox" data-done="'+esc(m.id)+'"'+(m.done?' checked':'')+' aria-label="済みにする">'+
+    '<span class="mt-txt">'+esc(m.text)+'<span class="mt-time">'+tlabel(m.createdAt)+'</span></span>'+
+    '<button type="button" class="del" data-del="'+esc(m.id)+'">削除</button></div>').join('')).join('');
+}
+function render(){
+  const byNew=M.memos.slice().sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  group(byNew.filter(m=>m.kind!=='good'),$('mtListThought'));
+  group(byNew.filter(m=>m.kind==='good'),$('mtListGood'));
+  $('mtClearRow').hidden=!M.memos.some(m=>m.done);
+}
+$('p-night').addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.done;if(!id)return;
+  const m=M.memos.find(x=>x.id===id);if(!m)return;m.done=e.target.checked;save();render()});
+$('p-night').addEventListener('click',e=>{const id=e.target.dataset&&e.target.dataset.del;if(!id)return;
+  M.memos=M.memos.filter(x=>x.id!==id);save();render();flash('消しました')});
+$('mtClear').addEventListener('click',()=>{M.memos=M.memos.filter(m=>!m.done);save();render();flash('済んだものを消しました')});
+const fold=$('p-night'), OPEN_KEY=MT_KEY+'_open';
+try{if(localStorage.getItem(OPEN_KEY)==='1')fold.open=true}catch(e){}
+fold.addEventListener('toggle',()=>{if(fold.open)prepVideo();try{localStorage.setItem(OPEN_KEY,fold.open?'1':'0')}catch(e){}});
+window.addEventListener('storage',e=>{if(e.key===MT_KEY){M=load();applyGirth();render()}});
+
+setKind('thought'); applyGirth(); render();
+if(fold.open)prepVideo();
 })();
 </script>
 
