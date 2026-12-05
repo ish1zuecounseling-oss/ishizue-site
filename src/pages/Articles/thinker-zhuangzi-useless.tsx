@@ -172,9 +172,8 @@ export default function ThinkerZhuangziUseless() {
         そこを削り続けると、役に立つ部分そのものが崩れていきます。
       </p>
       <p>
-        心理学でも、自分の価値が仕事や成果だけに結びついている状態は、
-        失敗や休職のときに大きく揺らぎやすいと考えられています。
-        (<Link to="/articles/value-from-being-useful" className={linkCls}>支援職の幸福感は、貢献からだけでは生まれない</Link>も参考になります)
+        心理学の「自己複雑性」の研究では、自分をいくつもの側面でとらえている人ほど、ストレスの多い出来事が重なっても、そのあとの気分の落ち込みや体調の崩れが小さかったと報告されています。自分の価値を仕事や成果だけに結びつけている状態は、この研究でいう「側面が少ない」状態に近いと、筆者は考えています。
+        (<Link to="/articles/self-complexity" className={linkCls}>自己複雑性とは何か</Link>も参考になります)
       </p>
 
       <LineCtaCompassion />
