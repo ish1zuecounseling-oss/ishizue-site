@@ -152,7 +152,7 @@ const STAGES: {
       "仕事量を戻すのは、段階的に",
     ],
     caution: "回復したあとも、負荷を戻すと、再び調子を崩すことがあります。",
-    lineDesc: "再発を防ぐためのセルフチェックの視点を、LINEで順にお届けしています。",
+    lineDesc: "再び消耗しないためのセルフチェックの視点を、LINEで順にお届けしています。",
     links: [
       { to: "/articles/burnout-early-signs", text: "燃え尽きの初期症状——再発のサインに気づく" },
       { to: "/articles/helper-burnout-check", text: "バーンアウト診断(20項目)" },
