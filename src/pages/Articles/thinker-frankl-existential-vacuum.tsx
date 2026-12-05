@@ -2,7 +2,7 @@ import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaFatigue } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen } from "../../data/siteStatus"
 
 const FAQ_ITEMS = [
   {
@@ -29,7 +29,7 @@ export default function ThinkerFranklExistentialVacuum() {
   return (
     <ArticleLayout
       title="休日になると心が空っぽになる理由｜フランクルの「実存的空虚」と「日曜神経症」から読む、支援職の空虚感【公認心理師】"
-      description="忙しい平日が終わると、急に心が空っぽになる——精神科医フランクルは、これを「日曜神経症」と呼び、背景に生きる意味の空白(実存的空虚)があると考えました。『夜と霧』の著者の思想を手がかりに、支援職の空虚感と意味の見つけ方を公認心理師が解説します。"
+      description="忙しい平日が終わると、急に心が空っぽになる——精神科医フランクルは、忙しさが途切れたときに表れるこうした落ち込みを「日曜神経症」と呼び、背景に生きる意味の空白(実存的空虚)を見ました。予定で埋めることと、意味のある時間は同じなのか。『夜と霧』の著者の思想を手がかりに、公認心理師が解説します。"
       url="https://www.ishizue-counseling.jp/articles/thinker-frankl-existential-vacuum"
       date="2026-10-16"
       tags={["self-function"]}
@@ -61,6 +61,11 @@ export default function ThinkerFranklExistentialVacuum() {
         「自分は何のために働いているんだろう」という問いが、ふと浮かんでは消える——。
       </p>
       <p>
+        家族と出かけていても、どこか心がここにない。
+        何もしない一日を過ごすと、「せっかくの休みを無駄にした」と自分を責めてしまう。
+        忙しさがなくなったとき、なぜか空虚さを感じてしまうのはなぜでしょうか。
+      </p>
+      <p>
         この感覚に名前をつけた精神科医がいます。
         『夜と霧』の著者として知られる<strong>ヴィクトール・フランクル</strong>です。
       </p>
@@ -85,8 +90,10 @@ export default function ThinkerFranklExistentialVacuum() {
       <p>
         実存的空虚は、激しい苦しみとしてではなく、
         <strong>退屈、無気力、なんとなくの空っぽさ</strong>として表れるのが特徴だとされます。
-        このサイトの<Link to="/articles/existential-emptiness" className={linkCls}>空虚感の記事</Link>で扱っている
-        「心が空っぽな感じが続く状態」は、この実存的空虚とよく重なります。
+        フランクル自身は、こうした意味をめぐる行き詰まりは、それ自体が病気ではないと述べています。
+        一方で、心が空っぽな感じが続くときには、疲れやうつなど別の背景があることもあります。
+        空虚感そのものの全体像や、うつとの違い、相談の目安は「<Link to="/articles/existential-emptiness" className={linkCls}>空虚感とは</Link>」で整理しています。
+        この記事では、<strong>休日や、忙しさが途切れたときに空虚さが現れる理由</strong>に焦点を当てます。
       </p>
 
       <h2>「日曜神経症」——忙しさが途切れたとき</h2>
@@ -102,18 +109,45 @@ export default function ThinkerFranklExistentialVacuum() {
           <li>・休日になると、何をすればいいかわからず、落ち着かない</li>
           <li>・結局、仕事のことを考えたり、仕事の準備をしたりしてしまう</li>
           <li>・長い休みや、異動・退職で仕事が途切れると、自分が空っぽに感じる</li>
+          <li>・役割を離れたとき、自分に何が残るのかわからなくなる</li>
         </ul>
       </div>
       <p>
         忙しさは、空虚さを消しているのではなく、<strong>見えなくしている</strong>だけかもしれません。
-        詩人ボードレールが「休みなく酔っていなければならない」と書いたのと同じ構造です。
+        詩人ボードレールが「休みなく酔っていなければならない」と書いたのと、似た構造が見えます。
         (<Link to="/articles/thinker-baudelaire-ennui" className={linkCls}>ボードレールの回</Link>もあわせてどうぞ)
+      </p>
+      <p>
+        フランクルは同じ解説の中で、退職した人や年を重ねた人が経験する危機にも、この空白が関わっていると述べています。
+        仕事や役割が大きな位置を占めていた人ほど、それが途切れたときに空白が見えやすいのかもしれません。
+      </p>
+      <p>
+        ただし、休日の落ち込みのすべてを、実存的空虚で説明できるわけではありません。
+        平日の疲れが休日に出ているだけのこともあれば、休日も家事や介護で休めていないこともあります。
+      </p>
+
+      <h2>予定で埋めることと、意味のある時間は同じではない</h2>
+      <p>
+        フランクルは、意味への意志が満たされないとき、その空白が、権力やお金、快楽を求めることで埋め合わされることがあると述べています。
+      </p>
+      <p>
+        ここからは、この考えを休日に当てはめた、記事としての考えです。
+        空虚さが見えると、私たちはそれを埋めようとします。
+        予定を詰める、スマートフォンを見続ける、仕事の準備を始める。
+        それで少し楽になることもありますが、空白そのものが消えるわけではありません。
+        <strong>空虚さを埋めるために予定を増やすことと、自分にとって意味のある時間を見つけることは、同じではない</strong>のです。
+      </p>
+      <p>
+        そして、意味のある時間は、何かを達成する時間とは限りません。
+        何もしない時間、誰かと過ごす時間、自然に触れる時間、小さな役割から離れる時間——
+        どれも、自分にとって何が大切かを感じ直す入口になりえます。
+        新しい趣味や目標を増やす必要はありません。
       </p>
 
       <h2>「人生が私たちに何を期待しているか」</h2>
       <p>
         では、意味はどこにあるのか。フランクルは『夜と霧』の中で、収容所の極限状態を振り返りながら、
-        問いの向きそのものを変えることを語っています(筆者訳・要約)。
+        問いの向きそのものを変えることを語っています。
       </p>
       <div className="card">
         <p className="text-sm text-stone-700 leading-[2]" style={{ fontFamily: "'Noto Serif JP', serif" }}>
@@ -121,7 +155,7 @@ export default function ThinkerFranklExistentialVacuum() {
           人生が私たちに何を期待しているか、なのだ。
         </p>
         <p className="text-[11px] text-stone-400 mt-2">
-          V. E. フランクル『夜と霧』(原著1946年)より、筆者訳・要約
+          V. E. フランクル『夜と霧』(原著1946年)より・筆者による意訳と要約
         </p>
       </div>
       <p>
@@ -160,9 +194,11 @@ export default function ThinkerFranklExistentialVacuum() {
         </p>
       </div>
       <p>
-        支援職の空虚感は、意味の置き場所が<strong>①の「役に立つこと」だけに偏っている</strong>ときに強くなりがちです。
-        仕事が途切れると、意味ごと消えてしまうからです。
-        ②の「体験」に意味を置く時間を持つことが、日曜神経症から抜け出す手がかりになります。
+        ここからは記事としての考えです。
+        支援職の空虚感は、意味の置き場所が<strong>①の「役に立つこと」に偏っている</strong>ときに、強く感じられることがあるように思います。
+        仕事が途切れると、意味ごと見えなくなってしまうからです。
+        ②の「体験」は、何かを成し遂げなくても成り立つ道です。
+        ただし、意味を見つければ空虚さが必ず消える、というわけではありません。
       </p>
 
       <LineCtaFatigue />
@@ -182,6 +218,15 @@ export default function ThinkerFranklExistentialVacuum() {
           「苦しみにも意味がある」という言葉は、過重な業務や理不尽な職場環境を我慢させる理屈として使われてしまうことがあります。
           フランクルが語ったのは、<strong>避けられない</strong>苦しみへの態度です。
           変えられる環境なら、意味づけで耐えるより、変えることを優先してください。
+          フランクル自身も、避けられる苦しみなら、その原因を取り除くことが意味のあることで、不必要に苦しむことは英雄的ではない、と書いています。
+        </p>
+      </div>
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">限界:空虚感のすべてが「意味」の問題ではない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          何をしても楽しめない、眠れない・食べられない、仕事や生活に支障が出ている——そうした状態が続くときは、
+          意味の問題としてだけ考えず、医療機関や専門家に相談することも考えてください。
+          仕事の量や家庭の役割の偏りなど、本人の努力では変えにくい条件が背景にあることもあります。
         </p>
       </div>
 
@@ -196,15 +241,15 @@ export default function ThinkerFranklExistentialVacuum() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">② 「体験」に意味を置く時間を持つ</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          何かを生み出さなくてもいい時間——散歩、音楽、料理、誰かとのお茶——を予定に入れます。
-          役に立たない時間にも意味がある、と体で覚えていくことが大切です。
+          何かを生み出さなくてもいい時間——散歩、音楽、料理、誰かとのお茶、何もしない時間——が、休日のどこかに少しあれば十分です。
+          予定に入れても、入れなくてもかまいません。休日を有意義にしなければ、と考える必要はありません。
         </p>
       </div>
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">③ 問いの向きを変えてみる</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           「自分の人生に意味はあるのか」ではなく、「今日、この状況は自分に何を求めているか」と問いを置き換えてみます。
-          大きな答えではなく、<strong>小さな応答</strong>の積み重ねが意味になっていきます。
+          大きな答えではなく、<strong>小さな応答</strong>を探すつもりで。答えが出ない日があっても、かまいません。
           (<Link to="/articles/work-meaning-lost" className={linkCls}>「働く意味がわからない」状態が続くとき</Link>もあわせてどうぞ)
         </p>
       </div>
@@ -237,21 +282,24 @@ export default function ThinkerFranklExistentialVacuum() {
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
         <p className="text-[10px] text-stone-500 mb-1">休みの日に、心が空っぽになる方へ</p>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-          意味の置き場所を、一緒に探す時間を
+          {whenOpen("意味の置き場所を、一緒に探す時間を", "休日の空白に、気づいたときに")}
         </p>
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
-          仕事のほかに、自分を支えるものは何か。答えを押しつけず、あなたの中にあるものを一緒に見つけていきます。
+          {whenOpen(
+            "仕事のほかに、自分を支えるものは何か。答えを押しつけず、あなたの中にあるものを一緒に見つけていきます。",
+            "現在、いしずえでは新規のご相談を休止しています。空虚さが続いてつらいときは、信頼できる人や、医療機関・相談窓口など、今話せる相手を頼ってみてください。受付を再開するときは、LINEでお知らせします。"
+          )}
         </p>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("今の状態を整理してみる" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       <ArticleFooterLinks type="self-function" exclude={["/articles/thinker-frankl-existential-vacuum"]} />
 
       <div className="text-[11px] text-stone-400 mt-6 pt-4 border-t border-stone-100">
-        フランクルの著作からの引用は、出典を明記したうえで筆者が翻訳・要約した短い一節に限っています。本記事は思想を手がかりに支援職の心理を解説するもので、医学的な診断や治療に代わるものではありません。
+        フランクルの著作からの引用は、出典を明記したうえで筆者が日本語に意訳・要約した短い一節に限っています。日曜神経症、退職者や高齢者の危機、空白の埋め合わせ、避けられる苦しみについての記述は、英語版『Man's Search for Meaning』の「Logotherapy in a Nutshell」を筆者が要約したものです。本記事は思想を手がかりに支援職の心理を解説するもので、医学的な診断や治療に代わるものではありません。
       </div>
     </ArticleLayout>
   )
