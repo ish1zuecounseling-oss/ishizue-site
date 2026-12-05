@@ -2,12 +2,12 @@ import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaFatigue } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen } from "../../data/siteStatus"
 
 const FAQ_ITEMS = [
   {
     q: "燃え尽き症候群はどれくらいで治りますか?",
-    a: "状態の深さによって個人差が大きく、軽度であれば1〜3ヶ月、中度で3〜6ヶ月、重度では半年〜1年以上かかることもあります。バーンアウト研究の第一人者クリスティーナ・マスラックらによれば、十分な休養と構造的な対処があれば回復は可能ですが、「気合いで乗り切る」と長期化する傾向があります。一律の期間目安よりも、自分の状態に合わせた対処が回復を早めます。",
+    a: "回復にかかる時間は人によって大きく異なり、一律の期間は示せません。燃え尽きの深さ、気づいて負荷を下げられた時期、休養と支えの有無、職場環境、個人の対処パターンなどが関わります。十分な休養と、働き方や環境の見直しによって、回復していくことは可能です。一律の期間よりも、今の自分の状態に合わせて考えることが大切です。",
   },
   {
     q: "なぜ「個人差が大きい」のですか?",
@@ -15,38 +15,38 @@ const FAQ_ITEMS = [
   },
   {
     q: "「気合い」で乗り切ろうとするとどうなりますか?",
-    a: "短期的にはしのげても、長期的にはバーンアウトが深刻化します。複数の研究で、「サインを無視して働き続ける」と回復期間が2〜3倍に延長することが示唆されています。早めに気づいて休養することが、最も早い回復につながります。",
+    a: "短期的にはしのげても、無理を続けるうちに消耗が深くなることがあります。ただ、すぐに休めない事情がある人もいます。休めない場合でも、仕事量や担当を一時的に減らせないか相談するなど、負荷を少しでも下げることが大切です。",
   },
   {
     q: "「治った」はどう判断すればいいですか?",
-    a: "「症状が消えた」ではなく「再発しない構造ができた」が真の回復の指標です。具体的には、①休息で疲れが取れるようになる、②感情が動き始める、③仕事への関心が戻る、④職場・関係性のパターンが変わった、の4点が判断軸です。「症状の消失」だけで判断すると、復職後に再発しやすくなります。",
+    a: "「症状が消えたか」だけでなく、働き方や関わり方が変わってきたかも含めて考えることが大切です。①休息で疲れが取れるようになる、②感情が動き始める、③仕事への関心が戻る、④職場・関係性のパターンが変わってきた、の4つが目安になります。すべてがそろわなければ回復していない、ということではありません。",
   },
   {
     q: "復職までの一般的な期間は?",
-    a: "ケースによりますが、軽度なら1〜2ヶ月、中度なら3〜6ヶ月、重度なら半年〜1年以上の休養が必要なことが多いです。重要なのは「復職可能」と「持続可能な復職」が違うという点です。早期復職で再発するケースが多く、医師・産業医・カウンセラーと相談しながら段階的に戻ることが推奨されます。",
+    a: "一般的な期間として示せる目安はありません。復職の時期は、症状の回復だけでなく、職場が業務量や勤務時間をどこまで調整できるかによっても変わります。大切なのは、「復職できる」ことと「無理なく働き続けられる」ことが違うという点です。医師・産業医・カウンセラーと相談しながら、段階的に戻る方法も含めて決めてください。",
   },
   {
     q: "再発はしやすいですか?",
-    a: "残念ながら、対処を変えないと再発しやすいのが燃え尽きの特徴です。職場環境や個人の対処パターンが変わらないまま元の働き方に戻ると、再び消耗が積み重なりやすくなります。「症状の改善」だけでなく「再発しない構造を作る」ことが、最も重要な回復課題です。",
+    a: "回復したあとも、疲れやすさが残る人はいます。職場環境や個人の対処パターンが変わらないまま元の働き方に戻ると、再び消耗が積み重なりやすくなります。「症状の改善」だけでなく、無理のない働き方をつくっていくことが、回復の大切な部分です。",
   },
   {
     q: "短期で回復する人と長期化する人の違いは?",
-    a: "短期で回復する人は、①早めに気づいて休んだ、②専門家のサポートを受けた、③職場環境を調整した、④個人の対処パターンを見直した、という共通点があります。長期化する人は、これらが揃わず「気合い」で乗り切ろうとしたケースが多いです。早期介入が最大の回復要因です。",
+    a: "回復の進み方には、早めに負荷を下げられたか、休める環境があるか、仕事の負担を調整できたか、医師・カウンセラー・職場・家族などの支えがあるか、といった条件が関わります。長引くのは、本人の姿勢や努力だけで決まるものではありません。長引いていると感じるときは、自分を責めるより、どの条件が回復を妨げているのかを整理してみてください。",
   },
 ]
 
 export default function BurnoutRecoveryPeriod() {
   return (
     <ArticleLayout
-      title="燃え尽き症候群の回復期間の目安｜軽度1〜3か月・重度は1年以上も——いつ治るかを決める5つの要因【公認心理師】"
-      description="燃え尽き症候群(バーンアウト)の回復期間の目安は、軽度で1〜3か月、中度で3〜6か月、重度では半年〜1年以上。いつ治るか・どのくらい続くかは、燃え尽きの深さ、気づいた時期、休養、職場環境、対処パターンの5つで変わります。回復の4段階と「治った」の判断基準を公認心理師が解説します。"
+      title="燃え尽き症候群の回復期間の目安｜人によって違う理由と、いつ治るかに関わる5つの要因【公認心理師】"
+      description="燃え尽き症候群(バーンアウト)の回復期間は人によって大きく異なり、一律の数字では示せません。いつ治るか・どのくらい続くかには、燃え尽きの深さ、気づいた時期、休養と支え、職場環境、対処パターンの5つが関わります。回復の4つのフェーズと、「治った」を考える目安を公認心理師が解説します。"
       url="https://www.ishizue-counseling.jp/articles/burnout-recovery-period"
       date="2026-05-22"
       tags={["burnout", "compassion", "self-function"]}
       faq={FAQ_ITEMS}
     >
       <p className="text-stone-600 text-sm leading-relaxed mb-2 pl-4 border-l-2 border-stone-200">
-        燃え尽き症候群(バーンアウト)の回復期間の目安は、軽度で1〜3か月、中度で3〜6か月、重度では半年〜1年以上です。ただし実際にいつ治るかは、5つの要因で大きく変わります。
+        燃え尽き症候群(バーンアウト)の回復期間は人によって大きく異なり、一律の数字では示せません。実際にいつ治るかには、5つの要因が関わります。
       </p>
 
       {/* ▼ 監修者ボックス */}
@@ -67,28 +67,28 @@ export default function BurnoutRecoveryPeriod() {
       <p>
         「燃え尽き症候群と診断された/言われた。一体いつ治るのだろう」——
         この問いは、休職中・休養中の方が最も切実に抱える疑問です。
-        先が見えない不安は、回復をさらに遅らせる要因にもなります。
+        先が見えないこと自体が、大きな負担になります。
       </p>
 
       <p>
-        結論からお伝えすると、<strong>軽度なら1〜3ヶ月、中度で3〜6ヶ月、重度では半年〜1年以上</strong>かかることが一般的です。
-        ただしこれは「平均値」であって、実際は<strong>5つの要因</strong>によって個人差が大きく開きます。
+        先にお伝えすると、燃え尽き症候群の回復期間を、一律の数字で示すことはできません。
+        回復にかかる時間は人によって大きく異なり、そこには<strong>5つの要因</strong>が関わります。
       </p>
 
       <p>
         この記事では、燃え尽き症候群の回復期間について、研究知見と臨床経験から
-        <strong>「どんな要因で期間が変わるのか」「どうすれば早く回復できるのか」</strong>を整理します。
+        <strong>「どんな要因で回復の道のりが変わるのか」「どうすれば、ぶり返しにくい形で回復していけるのか」</strong>を整理します。
       </p>
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
         <p className="font-medium text-stone-500 mb-2">この記事でわかること</p>
         <ul className="space-y-1 text-stone-600 list-none pl-0">
-          <li>・<strong>軽度・中度・重度別</strong>の回復期間の目安</li>
+          <li>・回復期間を<strong>一律に示せない理由</strong></li>
           <li>・回復期間に影響する<strong>5つの要因</strong></li>
-          <li>・4フェーズの<strong>回復プロセス</strong>(期間目安付き)</li>
-          <li>・早く回復する人の<strong>共通点</strong></li>
-          <li>・「治った」の<strong>判断基準</strong>(4つの指標)</li>
-          <li>・再発を防ぐために</li>
+          <li>・4フェーズの<strong>回復プロセス</strong>(段階ごとにやること)</li>
+          <li>・回復を助けやすい<strong>条件</strong></li>
+          <li>・「治った」を考える<strong>目安</strong>(4つの指標)</li>
+          <li>・再び消耗しないために</li>
         </ul>
       </nav>
 
@@ -97,93 +97,93 @@ export default function BurnoutRecoveryPeriod() {
         <Link to="/articles/burnout-recovery-stage-check" className="inline-block text-sm font-medium underline underline-offset-2 text-stone-700 hover:text-stone-900">→ 燃え尽き 回復段階チェック(20項目・3分)</Link>
       </div>
 
-      <h2>結論——軽度・中度・重度別の回復期間</h2>
+      <h2>回復期間は一律に示せない——人によって違う理由</h2>
       <p>
-        燃え尽き症候群(バーンアウト)の回復期間は、状態の深さによって以下のような目安があります。
+        燃え尽き症候群(バーンアウト)の回復期間について、「軽度なら何か月」といった目安を見かけることがあります。
+        ただ、こうした目安の多くは出典が示されておらず、研究で確かめられたものではありません。
+        回復期間を一律に示せないのには、次のような理由があります。
       </p>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-3">回復期間の目安</p>
+        <p className="text-sm font-medium text-stone-700 mb-3">回復期間を一律に示せない理由</p>
         <div className="space-y-3 text-sm">
           <div>
-            <p className="font-medium text-stone-700 mb-1">軽度のバーンアウト:<span className="text-stone-500">1〜3ヶ月</span></p>
-            <p className="text-stone-600 leading-[1.9]">情緒的疲労が出始めた段階。休息と業務調整で比較的早く回復します。ただし「軽度のまま気合いで乗り切る」と中度に進行することが多いです。</p>
+            <p className="font-medium text-stone-700 mb-1">重さと期間を結びつける共通の物差しがない</p>
+            <p className="text-stone-600 leading-[1.9]">燃え尽きを測る尺度はありますが、「この程度なら何か月」と回復期間を決めるためのものではありません。</p>
           </div>
           <div className="border-t border-stone-100 pt-3">
-            <p className="font-medium text-stone-700 mb-1">中度のバーンアウト:<span className="text-stone-500">3〜6ヶ月</span></p>
-            <p className="text-stone-600 leading-[1.9]">脱人格化・達成感低下が明確に現れた段階。休職や業務縮小が必要なケースが多く、専門家のサポートを受けた方が回復が早まります。</p>
+            <p className="font-medium text-stone-700 mb-1">何をもって「回復」とするかが、人によって違う</p>
+            <p className="text-stone-600 leading-[1.9]">症状が軽くなること、仕事に戻ること、以前の働き方に戻ること。どれを回復と呼ぶかで、かかる時間は変わります。</p>
           </div>
           <div className="border-t border-stone-100 pt-3">
-            <p className="font-medium text-stone-700 mb-1">重度のバーンアウト:<span className="text-stone-500">半年〜1年以上</span></p>
-            <p className="text-stone-600 leading-[1.9]">日常生活に支障が出ている段階。医療機関の受診・休職・専門カウンセリングが必要なケースが多いです。「治った」と感じるまで1年以上かかることも珍しくありません。</p>
+            <p className="font-medium text-stone-700 mb-1">本人の状態だけで決まらない</p>
+            <p className="text-stone-600 leading-[1.9]">休める環境や支え、戻る先の職場の条件によっても、回復の道のりは変わります。</p>
           </div>
         </div>
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
-        この期間は<strong>あくまで平均的な目安</strong>です。
-        バーンアウト研究の第一人者である<strong>クリスティーナ・マスラック(Christina Maslach)</strong>らによる長年の臨床研究では、
-        回復期間は個人によって大きく異なることが繰り返し示されてきました。
-        次のセクションで、その「個人差」の要因を整理します。
+        実際に回復にかかる時間は、人によって大きく異なります。
+        次のセクションで、その「個人差」に関わる要因を整理します。
       </p>
 
       <h2>なぜ「個人差が大きい」のか——回復期間に影響する5つの要因</h2>
       <p>
-        燃え尽きの回復期間は、以下の5つの要因によって決まります。
-        同じ「中度」でも、要因の組み合わせで2倍以上の差が出ることが珍しくありません。
+        燃え尽きの回復期間には、以下の5つの要因が関わります。
+        同じ「燃え尽き」でも、要因の組み合わせによって、回復の道のりは大きく変わります。
       </p>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">① 燃え尽きの深さ</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          最も基本的な要因です。情緒的消耗だけの段階(軽度)と、脱人格化・達成感低下を伴う段階(中度以上)では、回復に必要な時間がまったく異なります。
-          Maslach Burnout Inventory(MBI)などの評価尺度で、現状の深さを把握することが回復計画の第一歩になります。
+          疲れが出始めたばかりの頃と、長く無理を重ね、仕事への気持ちが離れてしまった頃とでは、今の状態も、戻っていく道のりも同じではありません。
+          今の自分の状態を知ることが、回復の計画を立てる手がかりになります。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">② 気づいたタイミング</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          早期に気づいて対処を始めた人ほど回復が早い、というのは複数の研究で繰り返し示されている知見です。
-          「まだ大丈夫」と気合いで乗り切ろうとすると、回復期間が<strong>2〜3倍に延長</strong>することがあります。
-          逆に、軽度の段階で気づければ数週間〜1ヶ月で立て直せるケースもあります。
+          気づいて負荷を下げられた時期も、回復の道のりに関わります。
+          「まだ大丈夫」と無理を続けるうちに、消耗が深くなっていくこともあります。
+          ただ、気づいてもすぐに休めない事情がある人もいます。そのときは、仕事量や担当を一時的に減らせないか相談するなど、負荷を少しでも下げることが助けになります。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">③ 休養と専門サポートの有無</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          十分な休養を取れる環境があるか、医師・カウンセラー・産業医などの専門家のサポートを受けられるかで、回復速度が大きく変わります。
-          一人で抱え込むほど、思考の反芻が止まらず、回復が長期化します。
-          専門家との対話は、回復期間を平均で<strong>30〜50%短縮する</strong>可能性があるとの研究もあります。
+          十分な休養を取れる環境があるか、医師・カウンセラー・産業医などの専門家のサポートを受けられるかで、回復の進み方が変わります。
+          一人で抱え込んでいると、同じ考えが頭の中を回り続けやすくなります。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">④ 職場環境の整備</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          復職後の職場環境が同じままなら、再発のリスクが高くなります。
-          業務量の調整・配置の変更・人間関係の調整など、構造的な対応がない場合、復職後数ヶ月で再発するケースが少なくありません。
-          職場側の理解と整備が、持続可能な回復の前提条件です。
+          復職後の職場環境が同じままだと、また同じ負荷がかかります。
+          業務量の調整・配置の変更・人間関係の調整など、職場の側の対応があるかどうかは、本人だけでは決められません。
+          それでも、回復が続くかどうかに関わります。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">⑤ 個人の対処パターン</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          完璧主義・抱え込み・自責傾向・「弱音を吐けない」といった<strong>個人の対処パターン</strong>が、回復を遅らせます。
+          完璧主義・抱え込み・自責傾向・「弱音を吐けない」といった<strong>個人の対処パターン</strong>が、回復に関わることもあります。
           これらは「性格」ではなく、長年の経験から身についた認知・行動パターンです。
-          このパターン自体を整理しないと、症状が改善しても再発しやすくなります。
+          このパターンを整理しておくと、症状が改善したあと、同じ消耗を繰り返さない手がかりになります。
           詳しくは<Link to="/articles/helper-burnout-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職のバーンアウト</Link>を参照してください。
         </p>
       </div>
 
       <LineCtaFatigue />
 
-      <h2>4フェーズの回復プロセス——期間目安付き</h2>
+      <h2>4フェーズの回復プロセス——段階ごとにやること</h2>
       <p>
-        バーンアウトからの回復は、明確に<strong>4つのフェーズ</strong>を踏みます。
-        各フェーズを飛ばさないことが、最も早い回復につながります。
+        ここでは、バーンアウトからの回復の流れを<strong>4つのフェーズ</strong>に分けて整理します。
+        順番どおりに進むとは限らず、フェーズを行き来することもあります。それぞれのフェーズにも、一律の期間はありません。
+        急いで次へ進むより、今のフェーズで必要なことを丁寧に行うほうが、ぶり返しにくい回復につながりやすいと考えられます。
       </p>
 
       <div className="my-5 space-y-3">
@@ -191,7 +191,6 @@ export default function BurnoutRecoveryPeriod() {
           <div className="px-4 py-2.5 bg-stone-100 border-b border-stone-200">
             <div className="flex items-center justify-between">
               <span className="text-[11px] text-stone-500 tracking-wider">PHASE 1</span>
-              <span className="text-[11px] text-stone-500">1〜3ヶ月</span>
             </div>
             <p className="text-sm font-medium text-stone-800 mt-0.5" style={{ fontFamily: "'Noto Serif JP', serif" }}>
               休養・安定化フェーズ
@@ -208,7 +207,7 @@ export default function BurnoutRecoveryPeriod() {
             <p>・「何かしなければ」と焦っても無理しない</p>
             <p>・医療機関の受診・服薬調整(必要に応じて)</p>
             <p className="pt-2 mt-2 border-t border-stone-200">
-              <strong className="text-stone-700">注意</strong>:この段階で復職を急ぐと再発リスクが高まります。「早く戻りたい」気持ちは正常な反応ですが、回復のプロセスを優先してください。
+              <strong className="text-stone-700">注意</strong>:「早く戻りたい」と焦るのは自然な気持ちです。ただ、この時期に仕事などの負荷を戻すと、再び調子を崩すことがあります。今は休息を優先してください。
             </p>
           </div>
         </div>
@@ -217,7 +216,6 @@ export default function BurnoutRecoveryPeriod() {
           <div className="px-4 py-2.5 bg-stone-100 border-b border-stone-200">
             <div className="flex items-center justify-between">
               <span className="text-[11px] text-stone-500 tracking-wider">PHASE 2</span>
-              <span className="text-[11px] text-stone-500">2〜4ヶ月</span>
             </div>
             <p className="text-sm font-medium text-stone-800 mt-0.5" style={{ fontFamily: "'Noto Serif JP', serif" }}>
               振り返り・整理フェーズ
@@ -234,7 +232,7 @@ export default function BurnoutRecoveryPeriod() {
             <p>・カウンセラー・スーパーバイザーとの対話</p>
             <p>・複数の要因を「構造」として見える化</p>
             <p className="pt-2 mt-2 border-t border-stone-200">
-              <strong className="text-stone-700">注意</strong>:このフェーズを飛ばすと、再発しやすくなります。「症状が改善した」だけで終わらせず、原因を見つめることが重要です。
+              <strong className="text-stone-700">注意</strong>:振り返りは、自分を責めるためのものではありません。「症状が改善した」だけで終わらせず、何が重なって燃え尽きたのかを見ておくと、同じ消耗を繰り返さない手がかりになります。体力が戻らないうちは、無理に始めなくて大丈夫です。
             </p>
           </div>
         </div>
@@ -243,7 +241,6 @@ export default function BurnoutRecoveryPeriod() {
           <div className="px-4 py-2.5 bg-stone-100 border-b border-stone-200">
             <div className="flex items-center justify-between">
               <span className="text-[11px] text-stone-500 tracking-wider">PHASE 3</span>
-              <span className="text-[11px] text-stone-500">3〜6ヶ月</span>
             </div>
             <p className="text-sm font-medium text-stone-800 mt-0.5" style={{ fontFamily: "'Noto Serif JP', serif" }}>
               再構築フェーズ
@@ -269,7 +266,6 @@ export default function BurnoutRecoveryPeriod() {
           <div className="px-4 py-2.5 bg-stone-100 border-b border-stone-200">
             <div className="flex items-center justify-between">
               <span className="text-[11px] text-stone-500 tracking-wider">PHASE 4</span>
-              <span className="text-[11px] text-stone-500">継続的</span>
             </div>
             <p className="text-sm font-medium text-stone-800 mt-0.5" style={{ fontFamily: "'Noto Serif JP', serif" }}>
               復職・維持フェーズ
@@ -277,7 +273,7 @@ export default function BurnoutRecoveryPeriod() {
           </div>
           <div className="p-4 text-xs text-stone-600 leading-relaxed space-y-1.5">
             <p><strong className="text-stone-700">目標</strong></p>
-            <p>持続可能な働き方を維持する。再発を防ぐ。</p>
+            <p>持続可能な働き方を維持する。</p>
             <p className="pt-2 mt-2 border-t border-stone-200">
               <strong className="text-stone-700">この時期にやること</strong>
             </p>
@@ -286,7 +282,7 @@ export default function BurnoutRecoveryPeriod() {
             <p>・産業医・カウンセラーとの継続的な対話</p>
             <p>・サイン(疲労・感情の麻痺)が出たら早めに止める</p>
             <p className="pt-2 mt-2 border-t border-stone-200">
-              <strong className="text-stone-700">注意</strong>:このフェーズは「終わり」がありません。一度燃え尽きを経験した人は、リスクが高い状態であり続けます。継続的な自己ケアが必要です。
+              <strong className="text-stone-700">注意</strong>:このフェーズに「終わり」はありません。回復したあとも、疲れやすさが残る人がいます。無理のない働き方を続けるための工夫が、支えになります。
             </p>
           </div>
         </div>
@@ -297,48 +293,47 @@ export default function BurnoutRecoveryPeriod() {
         <Link to="/articles/burnout-recovery-stage-check" className="inline-block text-sm font-medium underline underline-offset-2 text-stone-700 hover:text-stone-900">→ 燃え尽き 回復段階チェック(20項目・3分)</Link>
       </div>
 
-      <h2>早く回復する人の共通点</h2>
+      <h2>回復を助けやすい条件</h2>
       <p>
-        臨床経験と研究知見から、回復が早い人には以下の共通点があります。
+        回復の進み方は、本人の努力だけで決まるものではありません。臨床の経験から、回復を助けやすい条件として、次のようなものが挙げられます。
       </p>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 早めに気づいて、早めに休んだ</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">① 早めに気づいて、負荷を下げられること</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          最も大きな要因です。軽度の段階で気づき、無理せず休養を取った人は、数週間〜1ヶ月程度で立て直せることが多いです。
-          「もう少し頑張れる」と思ったタイミングが、最も早い回復の入口です。
+          軽度の段階で気づき、無理せず休養を取れると、消耗が深くなる前に立て直しやすくなります。
+          「もう少し頑張れる」と思ったタイミングが、休むことを考える一つの目安です。
         </p>
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 一人で抱え込まなかった</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">② 一人で抱え込まずに済むこと</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          医師・カウンセラー・産業医・信頼できる家族や友人など、複数のサポートを早期から活用した人は回復が早いです。
-          特に「構造を整理してくれる第三者」の存在が、思考の反芻を止めるのに有効です。
+          医師・カウンセラー・産業医・信頼できる家族や友人など、話せる相手がいることは回復の支えになります。
+          状況を一緒に整理してくれる第三者がいると、同じ考えが頭の中を回り続けるのを和らげる助けにもなります。
         </p>
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 「治す」より「変える」に取り組んだ</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">③ 「治す」だけでなく「変える」に取り組めること</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          症状の改善だけを目標にした人より、「再発しない構造を作る」ことに取り組んだ人の方が、結果的に持続可能な回復に至っています。
-          職場環境・対処パターン・関係性の整理が、長期的な回復の鍵です。
+          症状の改善だけでなく、職場環境や自分の対処パターン、人との関わり方を整理していくことが、無理のない働き方を続けるための土台になります。
         </p>
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 焦らずプロセスを踏んだ</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">④ 焦らずに進められること</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          「早く復職しなければ」「迷惑をかけている」という焦りで、フェーズ2・3を飛ばす人は再発しやすい傾向があります。
-          逆に、十分な時間をかけてプロセスを踏んだ人は、復職後も安定して働き続けられています。
-          「急がば回れ」がバーンアウト回復の鉄則です。
+          「早く復職しなければ」「迷惑をかけている」と焦るのは、自然なことです。
+          ただ、整理や準備が十分でないまま元の働き方に戻ると、また消耗しやすくなります。
+          急いで元に戻るより、時間をかけて整えるほうが、ぶり返しにくい回復につながりやすいと考えられます。
         </p>
       </div>
 
       <h2>「治った」はどう判断するか——4つの指標</h2>
       <p>
-        「症状が消えた」だけでは、真の回復とは言えません。
-        以下の<strong>4つの指標</strong>がすべて整って初めて、持続可能な回復と言えます。
+        「症状が消えた」かどうかだけでは、回復の様子はつかみきれません。
+        以下の<strong>4つの指標</strong>は、回復の進み具合を考えるための目安です。すべてがそろわなければ回復していない、ということではありません。
       </p>
 
       <div className="card">
@@ -366,34 +361,34 @@ export default function BurnoutRecoveryPeriod() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">④ 職場・関係性のパターンが変わった</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          これが最も重要な指標です。「断れるようになった」「自分の限界を伝えられる」「役割と自分を区別できる」など、<strong>パターンの変化</strong>が感じられれば、再発リスクが大きく下がります。
-          この変化がないまま復職すると、数ヶ月で再発することが多いです。
+          「断れるようになった」「自分の限界を伝えられる」「役割と自分を区別できる」など、<strong>パターンの変化</strong>が感じられると、仕事に戻っても同じ消耗を繰り返しにくくなります。ただ、これは職場の条件にも左右されます。
+          この変化がないまま元の働き方に戻ると、また消耗しやすくなります。
         </p>
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
-        ①②③だけで「治った」と判断して復職すると、再発しやすくなります。
-        ④の構造的変化があって初めて、真の回復と言えます。
+        ①〜③が戻ってきても、④はまだ、ということもあります。それは回復の途中にいるということです。
+        復職の時期を考えるときは、④の変化や職場の条件も合わせて、主治医や産業医と相談してください。
       </p>
 
-      <h2>再発を防ぐために</h2>
+      <h2>再び消耗しないために</h2>
       <p>
-        一度燃え尽きを経験した人は、<strong>リスクが高い状態</strong>であり続けます。
-        再発を防ぐためには、以下の3つを継続することが重要です。
+        回復したあとも、疲れやすさが残ったり、無理が続くとまた消耗しやすかったりする人がいます。
+        再び消耗しないために、以下の3つを続けていくことが支えになります。
       </p>
 
       <div className="card space-y-3 text-sm">
         <div>
           <p className="font-medium text-stone-700">① 定期的なセルフチェック</p>
-          <p className="text-stone-600 leading-[1.9]">月1回程度、<Link to="/articles/helper-burnout-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">バーンアウトチェック</Link>などで自分の状態を確認します。早期発見が最大の予防です。</p>
+          <p className="text-stone-600 leading-[1.9]">定期的に、<Link to="/articles/helper-burnout-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">バーンアウトチェック</Link>などで自分の状態を確認します。サインに早く気づくことが、再びの消耗を避ける助けになります。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700">② サインが出たら早めに止める</p>
-          <p className="text-stone-600 leading-[1.9]">「疲れが取れない」「感情が平坦になってきた」「仕事への関心が薄れた」といったサインを察知したら、早めに対処します。一度燃え尽きを経験した人は、サインに気づきやすくなっているのが強みです。</p>
+          <p className="text-stone-600 leading-[1.9]">「疲れが取れない」「感情が平坦になってきた」「仕事への関心が薄れた」といったサインを察知したら、早めに対処します。一度燃え尽きを経験した人は、自分のサインに気づきやすくなっていることもあります。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700">③ 構造的な対処を継続する</p>
-          <p className="text-stone-600 leading-[1.9]">境界線・休息・自己機能の維持を、習慣として続けます。「治ったから大丈夫」と元の働き方に戻ると、再発リスクが高まります。</p>
+          <p className="text-stone-600 leading-[1.9]">境界線・休息・自己機能の維持を、習慣として続けます。「治ったから大丈夫」と元の働き方に一気に戻すと、また消耗しやすくなります。</p>
         </div>
       </div>
 
@@ -446,15 +441,18 @@ export default function BurnoutRecoveryPeriod() {
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
         <p className="text-[10px] text-stone-500 mb-1">回復期間が見えなくて不安な方へ</p>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-          一人で抱え続けるより、外から整理する場を
+          {whenOpen("一人で抱え続けるより、外から整理する場を", "一人で抱え続けないために")}
         </p>
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
-          バーンアウトの回復は、「治す」より「再発しない構造を作る」プロセスです。一人で先が見えない不安と向き合うより、構造を理解した専門家と一緒に整理することで、回復への道筋が見えてきます。
+          {whenOpen(
+            "バーンアウトの回復は、症状をなくすことだけでなく、無理のない働き方をつくっていくプロセスです。一人で先が見えない不安と向き合うより、第三者と一緒に今の状態を整理する場を持つこともできます。",
+            "現在、いしずえでは新規のご相談を休止しています。先が見えない不安が強いときは、主治医や産業医、職場の相談窓口など、今つながれる相手に話してみてください。受付を再開するときは、LINEでお知らせします。"
+          )}
         </p>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("今の状態を整理してみる" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
@@ -470,7 +468,7 @@ export default function BurnoutRecoveryPeriod() {
       <ArticleFooterLinks type="burnout" exclude={["/articles/burnout-recovery-period"]} />
 
       <div className="text-[11px] text-stone-400 mt-6 pt-4 border-t border-stone-100">
-        本記事はバーンアウト研究の知見と臨床経験(公認心理師・障害福祉15年・累計300名以上)をもとに作成しています。記載の期間目安は平均的なものであり、個人の状態によって異なります。医学的な診断は、医療機関での診察に基づきます。
+        本記事はバーンアウト研究の知見と臨床経験(公認心理師・障害福祉15年・累計300名以上)をもとに作成しています。回復の進み方は、個人の状態によって異なります。医学的な診断は、医療機関での診察に基づきます。
       </div>
     </ArticleLayout>
   )

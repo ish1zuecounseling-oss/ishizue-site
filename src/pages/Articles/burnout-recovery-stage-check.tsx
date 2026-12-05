@@ -23,7 +23,6 @@ const STAGES: {
   key: StageKey
   name: string
   short: string
-  period: string
   items: string[]
   label: string
   message: string
@@ -36,7 +35,6 @@ const STAGES: {
     key: "p0",
     name: "まだ消耗の中",
     short: "消耗の中",
-    period: "回復の手前",
     items: [
       "仕事の日の朝、体が重くて起き上がるのに時間がかかる",
       "休みの日も、仕事のことが頭から離れない",
@@ -45,7 +43,7 @@ const STAGES: {
     ],
     label: "まだ消耗が進んでいる段階かもしれません",
     message:
-      "回復が始まる前の、消耗がまだ続いている段階です。ここで「もう少し頑張る」を続けると、回復にかかる期間が長くなりやすいことがわかっています。今いちばん効くのは、頑張り方を工夫することではなく、負荷を下げることです。",
+      "回復が始まる前の、消耗がまだ続いている段階です。ここで「もう少し頑張る」を続けると、疲れがさらに積み重なることがあります。今いちばん効くのは、頑張り方を工夫することではなく、負荷を下げることです。",
     todo: [
       "仕事量や担当を、一時的にでも減らせないか相談する",
       "休みの日は「何かをする日」ではなく「何もしない日」にしてみる",
@@ -63,7 +61,6 @@ const STAGES: {
     key: "p1",
     name: "休養・安定化",
     short: "休養",
-    period: "目安1〜3か月",
     items: [
       "朝起きても、何かをする気力がわかない日が多い",
       "1日の多くを、横になって過ごす日がある",
@@ -89,7 +86,6 @@ const STAGES: {
     key: "p2",
     name: "振り返り・整理",
     short: "整理",
-    period: "目安2〜4か月",
     items: [
       "眠りや食事が、少しずつ整ってきた",
       "「なぜこうなったのか」を考える余裕が出てきた",
@@ -115,7 +111,6 @@ const STAGES: {
     key: "p3",
     name: "再構築",
     short: "再構築",
-    period: "目安3〜6か月",
     items: [
       "短い時間なら、人と会ったり外出したりできる",
       "「次は同じ働き方をしない」と考え始めている",
@@ -142,7 +137,6 @@ const STAGES: {
     key: "p4",
     name: "復職・維持",
     short: "維持",
-    period: "継続",
     items: [
       "生活のリズムが、ほぼ元に戻っている",
       "疲れのサインに、以前より早く気づける",
@@ -157,7 +151,7 @@ const STAGES: {
       "「これが出たら休む」という自分のサインを書き出しておく",
       "仕事量を戻すのは、段階的に",
     ],
-    caution: "回復した後の数か月は、ぶり返しが起きやすい時期です。",
+    caution: "回復したあとも、負荷を戻すと、再び調子を崩すことがあります。",
     lineDesc: "再発を防ぐためのセルフチェックの視点を、LINEで順にお届けしています。",
     links: [
       { to: "/articles/burnout-early-signs", text: "燃え尽きの初期症状——再発のサインに気づく" },
@@ -182,7 +176,7 @@ const ORDER = [0, 4, 8, 12, 16, 1, 5, 9, 13, 17, 2, 6, 10, 14, 18, 3, 7, 11, 15,
 const FAQ_ITEMS = [
   {
     q: "燃え尽き症候群の回復には、どんな段階がありますか?",
-    a: "一般的には、①休養・安定化(体と心を安定させる)、②振り返り・整理(なぜ燃え尽きたかを構造的に見る)、③再構築(新しい働き方・関わり方をつくる)、④復職・維持(再発を防ぎながら続ける)の4つの段階をたどります。このチェックでは、その手前の「まだ消耗の中」を加えた5つの段階で、今どこにいるかの目安を出します。",
+    a: "回復の道のりは、①休養・安定化(体と心を安定させる)、②振り返り・整理(なぜ燃え尽きたかを構造的に見る)、③再構築(新しい働き方・関わり方をつくる)、④復職・維持(持続可能な働き方を保ちながら続ける)の4つの段階に分けて考えることができます。医学的に決まった段階ではなく、整理のための一例です。このチェックでは、その手前の「まだ消耗の中」を加えた5つの段階で、今どこにいるかの目安を出します。",
   },
   {
     q: "段階は順番どおりに進むものですか?",
@@ -214,8 +208,8 @@ export default function BurnoutRecoveryStageCheck() {
 
   return (
     <ArticleLayout
-      title="燃え尽き症候群の回復段階チェック｜今どの段階？20項目で回復の4フェーズを確認【公認心理師】"
-      description="燃え尽き症候群(バーンアウト)の回復は、休養・安定化→振り返り・整理→再構築→復職・維持の段階をたどります。20項目のセルフチェックで、今どの段階にいるか、この時期に何を優先すればいいかを確認できます。公認心理師・松本龍児監修。"
+      title="燃え尽き症候群の回復段階チェック｜今どのあたり？20項目・5つの段階で目安を確認【公認心理師】"
+      description="燃え尽き症候群(バーンアウト)からの回復の途中で、今どのあたりにいるかを確かめるセルフチェックです。「まだ消耗の中」と、休養・安定化→振り返り・整理→再構築→復職・維持を合わせた5つの段階から、今の状態に近いものと、この時期に優先したいことの目安を示します。診断ではありません。公認心理師・松本龍児監修。"
       url="https://www.ishizue-counseling.jp/articles/burnout-recovery-stage-check"
       date="2026-10-30"
       tags={["burnout", "compassion", "self-function"]}
@@ -297,9 +291,10 @@ export default function BurnoutRecoveryStageCheck() {
         <div ref={resultRef}>
           {/* 結果 */}
           <div style={{ background: "#f6f8f6", border: "1.5px solid #cfdcd4", borderRadius: "12px", padding: "1.25rem", margin: "1.25rem 0" }}>
-            <p style={{ fontSize: "12px", color: "#78716c", marginBottom: "4px" }}>あなたの今の段階({stage.period})</p>
+            <p style={{ fontSize: "12px", color: "#78716c", marginBottom: "4px" }}>あなたの今の段階</p>
             <p style={{ fontSize: "16px", fontWeight: 600, color: "#1c1917", marginBottom: "8px", fontFamily: "'Noto Serif JP', serif" }}>{stage.label}</p>
             <p style={{ fontSize: "13px", color: "#57534e", lineHeight: 1.85 }}>{stage.message}</p>
+            <p style={{ fontSize: "11px", color: "#78716c", lineHeight: 1.8, marginTop: "8px" }}>※ 医学的な診断や、回復の度合いの判定ではありません。今の状態をふり返るための目安です。体調の波で、結果が変わることもあります。</p>
 
             {/* 段階ごとの当てはまり */}
             <div className="mt-4 space-y-1.5" aria-label="段階ごとの当てはまり">
@@ -365,11 +360,11 @@ export default function BurnoutRecoveryStageCheck() {
       </p>
       <div className="card space-y-2 text-sm text-stone-600 leading-[1.85]">
         {STAGES.slice(1).map((s) => (
-          <p key={s.key}><strong className="text-stone-700">{s.name}</strong>({s.period}):{s.message.split("。")[0]}。</p>
+          <p key={s.key}><strong className="text-stone-700">{s.name}</strong>:{s.message.split("。")[0]}。</p>
         ))}
       </div>
       <p>
-        それぞれの段階の期間の目安や、回復を早める要因については、
+        それぞれの段階で大切にしたいことや、回復に影響する要因については、
         <Link to="/articles/burnout-recovery-period" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群の回復期間の目安</Link>
         で詳しく解説しています。
       </p>
