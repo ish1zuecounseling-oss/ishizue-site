@@ -2,7 +2,7 @@ import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaSmall } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen, ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus"
 
 const FAQ_ITEMS = [
   {
@@ -408,7 +408,8 @@ export default function SelfValueUnknown() {
         </ul>
       </div>
 
-      {/* マッチング誘導ブロック */}
+      {/* マッチング誘導ブロック（受付中のみ表示） */}
+      {ACCEPTING_NEW_CLIENTS && (
       <div className="p-4 rounded-xl mb-3 mt-6" style={{ background: "rgba(245, 158, 11, 0.04)", border: "1px solid rgba(245, 158, 11, 0.2)" }}>
         <p className="text-[10px] font-medium mb-1.5 tracking-wider" style={{ color: "#c4904a" }}>カウンセリングを検討する前に</p>
         <p className="text-sm text-stone-700 leading-[1.9] mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
@@ -423,19 +424,23 @@ export default function SelfValueUnknown() {
           合う人・合わない人チェック(10項目)を見る →
         </Link>
       </div>
+      )}
 
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
         <p className="text-[10px] text-stone-500 mb-1">「自分の価値がわからない」を整理したい方へ</p>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-          一人で抱え続けるより、外から整理する場を
+          {whenOpen("一人で抱え続けるより、外から整理する場を", "一人で抱えないために")}
         </p>
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
-          条件付き自己価値は、一人で考え続けるより、安全な関係の中で扱う方が効果的なテーマです。「価値を感じられない自分」も含めて、判断なく受け止められる場で、構造の整理を進めませんか。
+          {whenOpen(
+            "条件付き自己価値は、一人で考え続けるより、安全な関係の中で扱う方が効果的なテーマです。「価値を感じられない自分」も含めて、判断なく受け止められる場で、構造の整理を進めませんか。",
+            "現在、いしずえでは新規のご相談を休止しています。一人で抱えるのがつらいときは、職場の信頼できる人や医療機関、下にある相談窓口など、今話せる相手に相談してみてください。受付を再開するときは、LINEでお知らせします。"
+          )}
         </p>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("今の状態を整理してみる" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
