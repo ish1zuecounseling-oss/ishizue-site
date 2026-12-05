@@ -2,7 +2,7 @@ import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaFatigue } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen, ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus"
 
 const FAQ_ITEMS = [
   {
@@ -15,11 +15,11 @@ const FAQ_ITEMS = [
   },
   {
     q: "ソクラテス式問答とは、カウンセリングで使われるものですか?",
-    a: "はい。認知行動療法では、カウンセラーが答えを示すのではなく、問いかけによってクライエント自身が考えの根拠や別の見方に気づけるよう助ける技法を「ソクラテス式問答」と呼んでいます。名前のとおり、ソクラテスの対話のやり方に由来しています。",
+    a: "名前を借りた技法があります。認知行動療法では、カウンセラーが答えを示すのではなく、問いかけによってクライエント自身が考えの根拠や別の見方に気づけるよう助ける技法を「ソクラテス式問答」と呼んでいます。ただし、ソクラテスの対話のやり方をそのまま受け継いだものではなく、その名前と着想を借りたものと考えるほうが正確です。",
   },
   {
     q: "カウンセリングでは、アドバイスをもらえないのですか?",
-    a: "アドバイスをしないわけではありません。ただ、自分の人生のことは、最終的には自分がいちばんよく知っています。カウンセリングでは、必要な情報や視点はお伝えしながらも、あなた自身の中にある考えや答えを言葉にしていくことを大切にします。そのほうが、自分で選んだ実感が残り、変化が長続きしやすいからです。",
+    a: "アドバイスをしないわけではありません。ただ、自分の人生のことは、最終的には自分がいちばんよく知っています。カウンセリングでは、必要な情報や視点はお伝えしながらも、あなた自身の中にある考えや答えを言葉にしていくことを大切にします。自分で選んだという実感を大切にしたいからです。ただし、安全に関わることや、具体的な情報が必要なときは、はっきりお伝えします。",
   },
 ]
 
@@ -29,7 +29,7 @@ export default function ThinkerSocratesMidwife() {
   return (
     <ArticleLayout
       title="答えを与えるより、問いで引き出す｜ソクラテスの「産婆術」から読む、支援とカウンセリングの原点【公認心理師】"
-      description="「私は知恵を生まないが、人の中にある知恵を生まれ出させる」——ソクラテスは自らを助産師にたとえました。つい答えを与えたくなる支援職の葛藤と、問いかけで相手の力を引き出すカウンセリングの原点を、プラトンの対話篇から公認心理師が読み解きます。"
+      description="ソクラテスは、自分の対話のやり方を助産師の仕事にたとえました。相手のために答えを出すことと、相手が自分の答えを見つけられるように関わることは、どう違うのか。プラトンの対話篇を手がかりに、支援や身近な会話での問いかけの意味と限界を、公認心理師が読み解きます。"
       url="https://www.ishizue-counseling.jp/articles/thinker-socrates-midwife"
       date="2026-10-17"
       tags={["self-function"]}
@@ -61,6 +61,12 @@ export default function ThinkerSocratesMidwife() {
         ——助けたいのに、助言が届かない。支援職なら一度は経験する場面です。
       </p>
       <p>
+        仕事の外でも、似たことは起こります。
+        友人が職場の愚痴を話し始めたとたん、「それなら転職したら?」と返してしまう。
+        子どもが落ち込んでいるのに、話を最後まで聞く前に「こうすればいいよ」と言ってしまう。
+        相手のためを思うほど、答えを急いでしまうことがあります。
+      </p>
+      <p>
         答えを渡すことと、相手が自分で答えにたどり着くことは、何が違うのか。
         この問いに、2400年前に一つの答えを示した哲学者がいます。
         古代ギリシャの<strong>ソクラテス</strong>です。
@@ -71,18 +77,20 @@ export default function ThinkerSocratesMidwife() {
         ソクラテス(紀元前469年ごろ–399年)は、古代アテナイの哲学者です。
         彼は一冊の本も書かず、街角で人々に問いを投げかけ、対話することを生涯の仕事にしました。
         その姿は、弟子のプラトンが書いた対話篇を通して伝えられています。
+        ただし、対話篇はプラトンが書いた作品です。
+        この記事で紹介するソクラテスの言葉も、プラトンが描いたソクラテスのもので、歴史上のソクラテスが実際にそう語ったかどうかは、区別して読む必要があります。
       </p>
       <p>
         問いによって人々の思い込みを揺さぶったソクラテスは、敵も多く作りました。
         最後は「若者を堕落させた」などの罪で裁判にかけられ、死刑となります。
-        そのときの弁明を記録したのが、プラトンの『ソクラテスの弁明』です。
+        そのときの弁明を、プラトンが作品として描いたのが『ソクラテスの弁明』です。
       </p>
 
       <h2>「知らないことを、知っているとは思っていない」</h2>
       <p>
         ソクラテスはあるとき、「ソクラテスより知恵のある者はいない」という神託を聞かされます。
         自分に知恵があるとは思えなかった彼は、知恵があると評判の人々を訪ねて回りました。
-        そしてこう結論します(拙訳)。
+        そしてこう結論します。
       </p>
       <div className="card">
         <p className="text-sm text-stone-700 leading-[2]" style={{ fontFamily: "'Noto Serif JP', serif" }}>
@@ -91,7 +99,7 @@ export default function ThinkerSocratesMidwife() {
           どうやら私は、このほんのわずかな点で、この人より知恵があるらしい。
         </p>
         <p className="text-[11px] text-stone-400 mt-2">
-          プラトン『ソクラテスの弁明』21d(ギリシャ語原典をもとに筆者訳)
+          プラトン『ソクラテスの弁明』21dより・筆者による意訳
         </p>
       </div>
       <p>
@@ -103,7 +111,7 @@ export default function ThinkerSocratesMidwife() {
       <h2>「産婆術」——知恵を生まれ出させる</h2>
       <p>
         ソクラテスの母は、助産師でした。
-        対話篇『テアイテトス』で、ソクラテスは自分の対話のやり方を、母の仕事にたとえています(拙訳・要約)。
+        対話篇『テアイテトス』で、ソクラテスは自分の対話のやり方を、母の仕事にたとえています。
       </p>
       <div className="card">
         <p className="text-sm text-stone-700 leading-[2]" style={{ fontFamily: "'Noto Serif JP', serif" }}>
@@ -114,7 +122,7 @@ export default function ThinkerSocratesMidwife() {
           私はただ、そのお産を手伝っているにすぎない。
         </p>
         <p className="text-[11px] text-stone-400 mt-2">
-          プラトン『テアイテトス』150c–d(ギリシャ語原典をもとに筆者訳・要約)
+          プラトン『テアイテトス』150c–dより・筆者による意訳と要約
         </p>
       </div>
       <p>
@@ -123,25 +131,62 @@ export default function ThinkerSocratesMidwife() {
         そして、生まれた考えが本当にその人に合うものかを、一緒に確かめていく。
       </p>
       <p>
-        この姿勢は、現代のカウンセリングに直接受け継がれています。
+        『テアイテトス』を読むと、この「確かめる」には厳しさもあります。
+        ソクラテスは、生まれた考えが見せかけのものか、本物かを見分けることこそ自分の技術の大事な部分だと言い、
+        見せかけだと判断して取り上げても怒らないでほしい、と相手に頼んでいます(151c)。
+        また、自分は人に問うばかりで自分では答えを示さない、という非難を「もっともだ」と認めています(150c)。
+        さらに、自分のもとで何も生み出しそうにない人は、ほかの教師のところへ紹介したとも語っています(151b)。
+      </p>
+      <p>
+        つまり産婆術は、ただ質問を重ねることでも、相手の考えをすべて肯定することでもありません。
+        相手の考えを大切にしながら、一緒に吟味すること。そして、誰にでも同じやり方が合うわけではないこと。
+        ここまでが、原典から読み取れる姿です。
+      </p>
+      <p>
+        現代のカウンセリングにも、この名前や考え方を借りたものがあります。
         認知行動療法では、問いかけによって本人が自分の考えを見直せるよう助ける技法を「ソクラテス式問答」と呼びます。
-        また、家族療法の分野では、クライエントこそが自分の人生の専門家だとする「無知の姿勢」が提唱されました。
+        また、家族療法の分野では、アンダーソンとグーリシャンが、クライエントこそが自分の人生の専門家だとする「無知の姿勢」を提唱しました。
+        ただし、どちらもソクラテスの対話をそのまま受け継いだものではありません。
+        古代の哲学の対話と、現代の心理療法の技法は、目的も場面も違います。
+      </p>
+
+      <h2>答えを出すことと、見つけるのを支えることは違う</h2>
+      <p>
+        ここからは、ソクラテスの対話を手がかりにした、記事としての考えです。
+      </p>
+      <p>
+        相手のために答えを出すことと、相手が自分の答えを見つけられるように関わることは、どちらも相手を思っての行動です。
+        でも、同じではありません。
+        たとえば、次のような場面です。
+      </p>
+      <div className="card">
+        <ul className="space-y-2 text-sm text-stone-600 leading-[1.9]">
+          <li>・悩みを聞いたとたん、解決策を出してしまう。</li>
+          <li>・相手の話に自分の経験を重ねて、「私のときはこうだった」と答えを出してしまう。</li>
+          <li>・相手がまだ気持ちを整理できていないのに、結論を急いでしまう。</li>
+          <li>・問いかけているつもりが、「〜したほうがいいと思わない?」と、自分の望む答えへ誘導している。</li>
+        </ul>
+      </div>
+      <p>
+        どれも悪気はなく、むしろ相手を早く楽にしたい気持ちから出てきます。
+        ただ、急いで出した答えは、相手がまだ言葉にしていない思いを置き去りにしてしまうことがあります。
+        最後の例のように、問いの形をしていても、答えをこちらが決めていることもあります。
+        問いかけるかどうかより、<strong>答えを誰が見つけるのか</strong>に目を向けてみると、自分の関わり方が少し見えやすくなります。
       </p>
 
       <h2>支援職に置き換えると——なぜ助言は届かないのか</h2>
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">① 与えられた答えは、自分のものにならない</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          どれだけ正しい助言でも、人から渡された答えは「やらされること」になりがちです。
-          自分の中から出てきた答えには、自分で選んだという実感が伴います。
-          だから、続きやすいのです。
+          どれだけ正しい助言でも、人から渡された答えは「やらされること」に感じられることがあります。
+          自分の中から出てきた答えには、自分で選んだという実感が伴いやすいように思います。
         </p>
       </div>
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">② 答えを与え続けると、相手の力を奪う</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          支援者が答えを出し続けると、相手は自分で考える機会を失い、ますます支援者に頼るようになります。
-          「助けたい」が強い人ほど、この循環に入りやすくなります。
+          支援者が答えを出し続けると、相手が自分で考える機会が減り、支援者に頼る形が固まっていくことがあります。
+          「助けたい」気持ちが強いと、この循環に気づきにくくなります。
           (<Link to="/articles/messiah-complex" className={linkCls}>メサイア症候群</Link>の構造とも重なります)
         </p>
       </div>
@@ -174,6 +219,18 @@ export default function ThinkerSocratesMidwife() {
           <strong>本人の中にある答えを、まず信頼する</strong>という姿勢です。
         </p>
       </div>
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">問いかけないほうがよいときもある</p>
+        <p className="text-sm text-stone-600 leading-[1.9] mb-2">
+          次のようなときは、問いを重ねるより、そばにいる、答えや情報をはっきり伝える、具体的に手を貸すことが先になることがあります。
+        </p>
+        <ul className="space-y-1.5 text-sm text-stone-600 leading-[1.9]">
+          <li>・相手が、まだ話す準備ができていないとき</li>
+          <li>・強い動揺や混乱の中にあるとき</li>
+          <li>・安全の確保や、具体的な対応が急がれるとき</li>
+          <li>・質問されること自体が、負担や圧力になっているとき</li>
+        </ul>
+      </div>
       <p>
         問いかけは、考え方から関わる入り口の一つです。相手の状態によっては、行動や環境から関わるほうが合うこともあります。
         どこから関わるかを見立てる考え方は、「<Link to="/articles/cbt-support-starting-point" className={linkCls}>考え方から？行動から？｜支援の入口の見立て方</Link>」で整理しています。
@@ -181,10 +238,11 @@ export default function ThinkerSocratesMidwife() {
 
       <h2>明日からできること</h2>
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 答えを言う前に、一つ問いを挟む</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">① 答えを返す前に、相手が何を話したいのか確かめる</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          助言したくなったら、その前に「〇〇さんは、どうしたいと思っていますか?」と一つだけ聞いてみます。
-          相手の答えが、こちらの助言と同じだったなら、それは相手のものとして残ります。
+          聞いてほしいのか、一緒に考えてほしいのか、答えがほしいのか。
+          「今は、話を聞いてほしい感じ?それとも、一緒に考えたい?」と確かめるだけで、ずれが減ることがあります。
+          答えがほしいと言われたら、答えてかまいません。
         </p>
       </div>
       <div className="card">
@@ -195,10 +253,10 @@ export default function ThinkerSocratesMidwife() {
         </p>
       </div>
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 自分自身にも、問いを向ける</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">③ 問いが、誘導になっていないか振り返る</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          「〜しなければならない」と思っていることに、「本当に?」「誰が決めた?」と問いかけてみます。
-          ソクラテスの問いは、他人だけでなく、自分の思い込みにも向けられるものです。
+          会話のあとで、「あの質問は、相手の答えを聞くためだったか、自分の答えに導くためだったか」を一度だけ振り返ります。
+          うまくできたかを採点する必要はありません。気づくだけで十分です。
         </p>
       </div>
 
@@ -209,6 +267,9 @@ export default function ThinkerSocratesMidwife() {
         話しながら、あなたの中にある考えや気持ちを言葉にしていく時間です。
         (支援職がカウンセリングを受ける意味については、<Link to="/articles/helper-receiving-counseling" className={linkCls}>こちらの記事</Link>で詳しく書いています)
       </p>
+      {!ACCEPTING_NEW_CLIENTS && (
+        <p>現在、新規のご相談受付は休止しています。再開時にはLINEでお知らせします。</p>
+      )}
 
       <h2>よくある質問</h2>
       <div className="space-y-4">
@@ -251,21 +312,24 @@ export default function ThinkerSocratesMidwife() {
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
         <p className="text-[10px] text-stone-500 mb-1">人の答えを探し続けてきた方へ</p>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-          今度は、あなた自身の答えを言葉にする時間を
+          {whenOpen("今度は、あなた自身の答えを言葉にする時間を", "あなた自身の答えを、言葉にしていくために")}
         </p>
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
-          答えを押しつけることはしません。話しながら、あなたの中にある考えや気持ちを、一緒に見つけていきます。
+          {whenOpen(
+            "答えを押しつけることはしません。話しながら、あなたの中にある考えや気持ちを、一緒に見つけていきます。",
+            "現在、いしずえでは新規のご相談を休止しています。考えを整理したいときは、信頼できる同僚や家族、スーパービジョンの場など、今話せる相手を頼ってみてください。受付を再開するときは、LINEでお知らせします。"
+          )}
         </p>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("今の状態を整理してみる" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       <ArticleFooterLinks type="self-function" exclude={["/articles/thinker-socrates-midwife"]} />
 
       <div className="text-[11px] text-stone-400 mt-6 pt-4 border-t border-stone-100">
-        引用箇所は、パブリックドメインのギリシャ語原典(プラトン『ソクラテスの弁明』『テアイテトス』)をもとに筆者が翻訳・要約したものです。本記事は思想を手がかりに支援とカウンセリングの考え方を解説するもので、医学的な診断や治療に代わるものではありません。
+        引用箇所は、プラトン『ソクラテスの弁明』(21d)『テアイテトス』(150c–d)の内容を、筆者が日本語に意訳・要約したものです。『テアイテトス』151b–cの記述は筆者による要約です。本文のソクラテスは、プラトンが対話篇の中で描いたソクラテスです。本記事は思想を手がかりに支援とカウンセリングの考え方を解説するもので、医学的な診断や治療に代わるものではありません。
       </div>
     </ArticleLayout>
   )
