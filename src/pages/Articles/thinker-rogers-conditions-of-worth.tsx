@@ -206,7 +206,7 @@ export default function ThinkerRogersConditionsOfWorth() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           誰の役にも立たない時間を、意識して作ってみます。
           最初は落ち着かないはずです。その落ち着かなさこそが、価値の条件が働いている証拠です。
-          (<Link to="/articles/value-from-being-useful" className={linkCls}>「役に立つこと」以外から幸福を得る</Link>も参考になります)
+          (<Link to="/articles/value-from-being-useful" className={linkCls}>「役に立たないと、自分に価値がない」と感じる支援職へ</Link>も参考になります)
         </p>
       </div>
 
@@ -226,7 +226,7 @@ export default function ThinkerRogersConditionsOfWorth() {
         <ul className="space-y-1.5 text-stone-600">
           <li>・<Link to="/articles/self-value-unknown" className={linkCls}>自分の価値がわからない(条件つき自己価値)</Link></li>
           <li>・<Link to="/articles/self-value-check" className={linkCls}>条件付き自己価値チェック(24問)</Link></li>
-          <li>・<Link to="/articles/helper-self-effacement-family" className={linkCls}>家族の中で自分を消してきた支援職</Link></li>
+          <li>・<Link to="/articles/value-from-being-useful" className={linkCls}>「役に立たないと、自分に価値がない」と感じる支援職へ(その感覚はいつ始まったのか)</Link></li>
           <li>・<Link to="/articles/thinker-kierkegaard-despair" className={linkCls}>「平気です」の奥にある絶望(キルケゴールから読む)</Link></li>
         </ul>
         <p className="text-xs text-stone-400 pt-2">

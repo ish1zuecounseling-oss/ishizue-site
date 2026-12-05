@@ -285,8 +285,8 @@ export default function HelperAttachmentSelfCompassion() {
           <Link to="/articles/helper-attachment-check" className="text-sm text-stone-600 hover:text-stone-900 hover:underline underline-offset-2 transition-colors">
             → 「人との距離感」現在地チェック｜愛着スタイルを確認する
           </Link>
-          <Link to="/articles/helper-self-effacement-family" className="text-sm text-stone-600 hover:text-stone-900 hover:underline underline-offset-2 transition-colors">
-            → 自分を後回しにしてしまう人の対処法｜家族関係と自己抑制の心理学
+          <Link to="/articles/value-from-being-useful" className="text-sm text-stone-600 hover:text-stone-900 hover:underline underline-offset-2 transition-colors">
+            → 「役に立たないと、自分に価値がない」と感じる支援職へ｜その感覚はいつ始まったのか
           </Link>
           <Link to="/articles/helper-self-blame" className="text-sm text-stone-600 hover:text-stone-900 hover:underline underline-offset-2 transition-colors">
             → 自分を責めるのをやめたいときの対処法｜自己批判の心理学

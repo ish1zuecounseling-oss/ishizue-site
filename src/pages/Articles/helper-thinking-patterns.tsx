@@ -145,7 +145,7 @@ export default function HelperThinkingPatterns() {
             → ストレスの受け止め方と心の健康の関係
           </Link>
           <Link to="/articles/helper-self-effacement-family" className="text-sm text-[#7EB8A4] hover:underline">
-            → 自分を後回しにする癖が抜けないのはなぜ？
+            → 職場では謙遜するのに、家族には素直に話せるのはなぜ？｜成功の語り方の研究
           </Link>
         </div>
       </div>

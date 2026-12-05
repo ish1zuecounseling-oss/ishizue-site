@@ -113,7 +113,7 @@ export default function ThinkerSchmidbauerHelperSyndrome() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           仕事で人を支え、家に帰っても家族を支える。
           どの関係でも自分が与える側にいて、受け取る経験がほとんどない。
-          (<Link to="/articles/helper-self-effacement-family" className={linkCls}>自分を後回しにしてしまう人</Link>もあわせてどうぞ)
+          (<Link to="/articles/value-from-being-useful" className={linkCls}>「役に立たないと、自分に価値がない」と感じる支援職へ</Link>もあわせてどうぞ)
         </p>
       </div>
       <div className="card">
