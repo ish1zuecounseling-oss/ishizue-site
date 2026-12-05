@@ -1,33 +1,119 @@
+import type { ReactNode } from "react"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaSmall } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen } from "../../data/siteStatus"
 
 const FAQ_ITEMS = [
   {
     q: "カウンセリングをやめるタイミングはいつが正しいですか？",
-    a: "明確な正解はありません。一般的には「相談したかったことが整理できた」「日常生活に支障がなくなった」「自分で対処できる手応えが出てきた」「カウンセラーに話したいことがなくなった」といったタイミングで終結を検討します。ただし支援職の場合、定期的なメンテナンス的な利用も有効な活用方法のひとつです。",
+    a: "決まった正解はありません。「相談したかったことが落ち着いた」「日常で困ることが減った」「自分で対処できる手応えがある」「話したいことが出てこなくなった」といったことが、終結を考えるきっかけになります。すぐに終えるのではなく、間隔をあけて様子を見る形もあります。",
   },
   {
     q: "カウンセラーに「やめたい」と伝えるのは失礼ですか？",
-    a: "失礼ではありません。むしろ、率直に伝えることはカウンセリング関係の健全な一部です。カウンセラーは終結を一緒に整理することに慣れています。「言いにくい」と感じる場合、その感覚自体をカウンセリングの場で話してみることも、対人関係パターンを理解する手がかりになります。",
+    a: "失礼ではありません。やめたい・休みたいという気持ちは、カウンセリングで話してよい話題のひとつです。面と向かって言いにくければ、メールや予約の連絡で伝えてもかまいません。",
   },
   {
     q: "カウンセラーと合わないと感じたらどうすればいいですか？",
-    a: "「合わない」と感じることはカウンセリングの失敗ではありません。相性は個別性が高く、合う・合わないは自然に起こります。一度伝えてみる、別のカウンセラーを探すなどの選択肢があります。「合わない」感覚を伝えること自体が対話のきっかけになり、関係が深まることもあります。",
+    a: "合わないと感じるのは、カウンセリングの失敗ではありません。違和感を伝えてみる、別のカウンセラーを探す、いったん終えるといった選択肢があります。伝えることが負担なら、伝えずに別の相談先へ移ってもかまいません。",
   },
   {
     q: "効果を感じないからやめたいです。続けるべきですか？",
-    a: "「効果」の捉え方を一度整理することが助けになります。劇的な変化を期待していると効果が感じにくいですが、「ぐるぐる考えるループが少し止まった」「自分の状態を言語化できるようになった」など、小さな変化は起きていることがあります。カウンセラーに「効果を感じない」と直接伝えてみると、変化が見える場合もあります。",
+    a: "変化はゆっくりで、自分では気づきにくいこともあります。話し合える関係なら、「効果を感じにくい」と伝えて一緒に振り返るのも一つの方法です。一方で、続けても得られるものが見込めないと感じるなら、終結や別の相談先を考えることは正当な選択です。続けることにも、やめることにも、一律の正解はありません。",
   },
   {
     q: "途中でやめると意味がなくなりますか？",
-    a: "意味がなくなることはありません。1回でも対話したことで得られた整理や気づきは、その後も残ります。「途中でやめた」と感じる必要はなく、「今の段階での区切り」と捉えることができます。必要になれば再開もできます。",
+    a: "意味がなくなることはありません。それまでに話して整理できたことや気づいたことは、その後も残ります。「途中でやめた」と考えなくても、「今の段階での区切り」と捉えることができます。必要になれば再開もできます。",
   },
   {
     q: "終結後に再開してもいいですか？",
-    a: "もちろんです。状況が変わったとき、新しい課題が出てきたときに、再開することは自然な選択です。一度終結したカウンセラーに再開を相談することも、別のカウンセラーに新しく相談することも、どちらも可能です。",
+    a: "もちろんです。状況が変わったとき、新しい課題が出てきたときに再開するのは自然なことです。同じカウンセラーに再開を相談することも、別のカウンセラーに新しく相談することもできます。",
+  },
+]
+
+const linkCls = "underline underline-offset-2 text-stone-600 hover:text-stone-900"
+
+type Pattern = {
+  no: string
+  name: string
+  scene: string
+  signs: string[]
+  options: string[]
+  note?: ReactNode
+}
+
+const PATTERNS: Pattern[] = [
+  {
+    no: "パターン①",
+    name: "困っていたことが落ち着いてきた——終結を考える",
+    scene: "半年通って、ずいぶん楽になった。最近は毎回、話すことを探している。",
+    signs: [
+      "以前は気になっていたことが、あまり気にならなくなった",
+      "自分の状態を、自分の言葉で説明できるようになった",
+      "つらい場面で「前ならこうなっていた」と振り返れる",
+      "日常で困ることが少ない状態が続いている",
+    ],
+    options: [
+      "終結を考えていることを伝え、終わり方を一緒に決める",
+      "すぐに終えず、間隔をあけて様子を見る",
+    ],
+  },
+  {
+    no: "パターン②",
+    name: "負担や事情がある——いったん休む（休止）",
+    scene: "料金が家計に重くなってきた。でも、話したいことはまだ残っている。",
+    signs: [
+      "お金や時間の面で、続けるのが難しくなっている",
+      "仕事や家庭の事情で、通う余裕がない時期に入った",
+      "話したいことはあるが、今は話す気力がない",
+    ],
+    options: [
+      "期間を決めずに、いったんお休みする",
+      "間隔をあけて、負担の小さい形で続ける",
+      "費用の負担が小さい相談先を探す",
+    ],
+    note: (
+      <>
+        ※ 研究で「中断」という場合は、合意のないまま、または目標に届く前に終わることを指すことが多く、ここでいう「休止」とは少し意味が違います。
+      </>
+    ),
+  },
+  {
+    no: "パターン③",
+    name: "カウンセラーとの関係に違和感がある",
+    scene: "前回の一言が引っかかって、次の予約を入れられずにいる。",
+    signs: [
+      "カウンセラーの言葉や態度への違和感が続いている",
+      "自分の状況（仕事の特性など）を分かってもらえていない感じがする",
+      "何回か話しても、整理されている感じがしない",
+      "話す内容が、だんだん表面的になっている",
+    ],
+    options: [
+      "違和感を伝えてみる",
+      "別のカウンセラーを探す",
+      "いったん終えて、時間を置く",
+    ],
+  },
+  {
+    no: "パターン④",
+    name: "話すことやカウンセリング自体がつらくなっている",
+    scene: "話した翌日は、決まって何も手につかなくなる。",
+    signs: [
+      "話していて、怖さや強い抵抗が出てくる",
+      "面接のあと、しばらく調子が崩れる",
+      "行く前から気が重く、予約の日が近づくとつらい",
+    ],
+    options: [
+      "つらくなっていることを、そのまま伝える",
+      "扱う話題やペースを変えてもらう",
+      "休止する、または別の相談先を考える",
+    ],
+    note: (
+      <>
+        話の中身が大切なところに近づいて、つらさが増すこともあります。一方で、関係のあり方や支援の進め方が合っていないために、つらくなっている場合もあります。どちらなのかは、外から一律には決められません。ただし、受けるたびに状態の悪化が続く場合は、下の「すぐに離れてよいとき」も読んでください。
+      </>
+    ),
   },
 ]
 
@@ -61,184 +147,194 @@ export default function CounselingEndTiming() {
       </div>
 
       <p>
-        「もうカウンセリングをやめてもいいのか」「効果を感じないから続ける意味があるのか」「カウンセラーに伝えるのが申し訳ない」——
-        受けているカウンセリングを終わらせるタイミングに迷っている方は少なくありません。
+        「もうカウンセリングをやめてもいいのか」「効果を感じないのに、続ける意味はあるのか」「カウンセラーに伝えるのが申し訳ない」——受けているカウンセリングの終わらせ方に迷う方は、少なくありません。
       </p>
 
       <p>
-        この記事では、<strong>カウンセリングを「やめる」「中断する」「終結する」「再開する」</strong>という4つの選択肢それぞれの目安と、カウンセラーへの伝え方について整理します。
+        この記事では、カウンセリングを<strong>終える・休む・替える・続ける</strong>という選択肢を、自分の状況に照らして考えるための材料を整理します。続けることも、やめることも、どちらか一方が正解というわけではありません。
+      </p>
+
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        ※ 「消えてしまいたい」「自分を傷つけてしまうかもしれない」という気持ちがある方は、カウンセリングをやめるかどうかを考えるより先に、医療機関や相談窓口への連絡を優先してください。窓口は記事の最後にまとめています。
       </p>
 
       <h2>カウンセリングを「やめる」には4つのパターンがある</h2>
       <p>
-        「やめる」と一言で言っても、実際には複数のパターンがあります。まず自分がどれに当てはまるかを整理することが、次の判断を楽にします。
+        「やめたい」と一言で言っても、その背景はさまざまです。ここでは、この記事なりの整理として4つのパターンに分けました。研究で決まった分類ではありません。場面は一つの例です。当てはまらなくてもかまいませんし、いくつかが重なることもあります。
       </p>
 
       <div className="my-5 space-y-3">
-        <div className="rounded-2xl border border-stone-200 overflow-hidden">
-          <div className="px-4 py-2.5 bg-stone-100 border-b border-stone-200">
-            <p className="text-[11px] text-stone-500 tracking-wider mb-0.5">パターン①</p>
-            <p className="text-sm font-medium text-stone-800" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-              終結——相談したかったことが整理できた
-            </p>
+        {PATTERNS.map((p) => (
+          <div key={p.no} className="rounded-2xl border border-stone-200 overflow-hidden">
+            <div className="px-4 py-2.5 bg-stone-100 border-b border-stone-200">
+              <p className="text-[11px] text-stone-500 tracking-wider mb-0.5">{p.no}</p>
+              <p className="text-sm font-medium text-stone-800" style={{ fontFamily: "'Noto Serif JP', serif" }}>
+                {p.name}
+              </p>
+            </div>
+            <div className="p-4 text-sm text-stone-600 leading-[1.9] space-y-3">
+              <p className="text-stone-700">たとえば：「{p.scene}」</p>
+              <div>
+                <p className="text-xs font-medium text-stone-700 mb-1">考える手がかり</p>
+                <ul className="text-xs space-y-1">
+                  {p.signs.map((s) => <li key={s}>・{s}</li>)}
+                </ul>
+              </div>
+              <div>
+                <p className="text-xs font-medium text-stone-700 mb-1">選べる対応</p>
+                <ul className="text-xs space-y-1">
+                  {p.options.map((s) => <li key={s}>・{s}</li>)}
+                </ul>
+              </div>
+              {p.note && <p className="text-xs text-stone-500 leading-relaxed">{p.note}</p>}
+            </div>
           </div>
-          <div className="p-4 text-xs text-stone-600 leading-relaxed">
-            <p>「もう話したいことがない」「日常生活に支障がない」「自分で対処できそう」と感じる段階。健全な終わり方であり、カウンセリングの本来の到達点。</p>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-stone-200 overflow-hidden">
-          <div className="px-4 py-2.5 bg-stone-100 border-b border-stone-200">
-            <p className="text-[11px] text-stone-500 tracking-wider mb-0.5">パターン②</p>
-            <p className="text-sm font-medium text-stone-800" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-              中断——一旦休む・タイミングが合わない
-            </p>
-          </div>
-          <div className="p-4 text-xs text-stone-600 leading-relaxed">
-            <p>「忙しくて続けられない」「経済的な事情」「気持ちの整理が必要」など、外的な要因で一旦休む段階。再開を前提とした選択肢。</p>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-stone-300 overflow-hidden">
-          <div className="px-4 py-2.5 bg-stone-200 border-b border-stone-300">
-            <p className="text-[11px] text-stone-600 tracking-wider mb-0.5 font-medium">パターン③</p>
-            <p className="text-sm font-medium text-stone-900" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-              カウンセラー変更——相性・専門性が合わない
-            </p>
-          </div>
-          <div className="p-4 text-xs text-stone-700 leading-relaxed bg-stone-50/40">
-            <p>「このカウンセラーとは合わない」「自分の状況に専門性が合わない」と感じる段階。カウンセリング自体は続ける選択肢。別の方を探すことが助けになる。</p>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border-2 border-stone-400 overflow-hidden">
-          <div className="px-4 py-2.5 bg-stone-700 border-b border-stone-700">
-            <p className="text-[11px] text-stone-100 tracking-wider mb-0.5 font-medium">パターン④</p>
-            <p className="text-sm font-medium text-white" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-              逃避——つらすぎてやめたい
-            </p>
-          </div>
-          <div className="p-4 text-xs text-stone-700 leading-relaxed bg-stone-50">
-            <p>「話していて余計につらくなる」「カウンセラーが嫌になった」「行くのが億劫」など、感情的な反応で離れたい段階。注意：これはカウンセリングが進んでいるサインの場合もある。一度カウンセラーに伝えて判断する価値がある。</p>
-          </div>
-        </div>
+        ))}
       </div>
 
-      <p className="text-xs text-stone-500 leading-relaxed">
-        ※ 自分がどのパターンか曖昧な場合、それ自体をカウンセラーに伝えることが整理のきっかけになります。
+      <h2>自分の状態を整理する3つの問い</h2>
+      <p>
+        どのパターンに近いのか分からないときは、次の問いを手がかりにしてみてください。答えが出なくてもかまいません。すぐに結論を出す必要もありません。
       </p>
-
-      <h2>パターン別：タイミングの目安</h2>
-
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">①終結のサイン</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          以下のサインが複数当てはまる場合、健全な終結が近い可能性があります。
-        </p>
-        <ul className="text-xs text-stone-600 mt-2 space-y-1">
-          <li>・以前は気になっていたことが、気にならなくなった</li>
-          <li>・自分の状態を自分で言語化できるようになった</li>
-          <li>・つらい場面で「以前ならこうなっていた」と振り返れる</li>
-          <li>・「次に話したいこと」が出てこなくなった</li>
-          <li>・日常生活に支障がない状態が続いている</li>
-        </ul>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">②中断を検討するサイン</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          以下の状況では、終結ではなく一旦中断する選択肢が合うことがあります。
-        </p>
-        <ul className="text-xs text-stone-600 mt-2 space-y-1">
-          <li>・経済的・時間的に続けるのが難しい</li>
-          <li>・気持ちの整理を一人でしたい時期に入った</li>
-          <li>・話したいことはあるが、今は話す気力がない</li>
-        </ul>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③カウンセラー変更を検討するサイン</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          以下のサインがある場合、カウンセラー側との相性・専門性のミスマッチの可能性があります。
-        </p>
-        <ul className="text-xs text-stone-600 mt-2 space-y-1">
-          <li>・3〜5回受けても、話したことが整理されている感じがしない</li>
-          <li>・カウンセラーの言葉や態度に違和感が継続する</li>
-          <li>・自分の状況（職業特性・トラウマ等）への理解が浅いと感じる</li>
-          <li>・話す内容が表面的になっていく</li>
-        </ul>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④「やめたい」が反応かもしれないサイン</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          以下の場合、「やめたい」気持ちはカウンセリングが進んでいるサインの可能性があります。
-        </p>
-        <ul className="text-xs text-stone-600 mt-2 space-y-1">
-          <li>・話していて怖さや抵抗が出てきた</li>
-          <li>・カウンセラーに対して急に怒りや反発を感じた</li>
-          <li>・最近、本質的な話に近づいてきている自覚がある</li>
-          <li>・「逃げたい」感覚が強い</li>
-        </ul>
-        <p className="text-xs text-stone-500 mt-2">
-          →この場合、いきなりやめる前に、その「やめたい気持ち」自体をカウンセラーに伝えることが、カウンセリングを深める転換点になることがあります。
-        </p>
+        <ol className="text-sm text-stone-600 leading-[1.9] space-y-2 list-none pl-0">
+          <li><strong className="text-stone-800">1.</strong> 始めたときに困っていたことは、今どのくらい変化していますか。</li>
+          <li><strong className="text-stone-800">2.</strong> 今つらいのは、話す内容、カウンセラーとの関係、お金や時間のどれでしょうか。</li>
+          <li><strong className="text-stone-800">3.</strong> やめた場合、何に困りそうでしょうか。何も浮かばなければ、それも一つの答えです。</li>
+        </ol>
       </div>
 
       <LineCtaSmall />
 
+      <h2>やめる・続ける以外の選択肢</h2>
+      <p>
+        「やめるか、続けるか」の二択にしなくてもかまいません。間にある選択肢もあります。回数や期間に、誰にでも当てはまる目安はありません。自分の状況に合うものを選んでください。
+      </p>
+      <div className="card space-y-3 text-sm">
+        <div>
+          <p className="font-medium text-stone-700">面接の間隔をあける</p>
+          <p className="text-stone-600 leading-[1.9]">毎週を隔週や月1回にするなど、間隔を広げて、カウンセリングのない期間の自分の様子を確かめます。</p>
+        </div>
+        <div className="border-t border-stone-100 pt-3">
+          <p className="font-medium text-stone-700">見直す時期を決めておく</p>
+          <p className="text-stone-600 leading-[1.9]">「この先どうするかを、○か月後にもう一度考える」と決めておくと、今すぐ結論を出さずに済みます。</p>
+        </div>
+        <div className="border-t border-stone-100 pt-3">
+          <p className="font-medium text-stone-700">期限を区切って考える</p>
+          <p className="text-stone-600 leading-[1.9]">「あと数回受けてから決める」など、区切りを決めて様子を見る方法です。区切りの長さは、カウンセラーと相談して決めてもかまいません。</p>
+        </div>
+        <div className="border-t border-stone-100 pt-3">
+          <p className="font-medium text-stone-700">最終回を設ける</p>
+          <p className="text-stone-600 leading-[1.9]">終える日を決め、最後の回でこれまでの経過を振り返ります。くわしくは下の「終わる前の話し合いと、最終回でできること」で触れます。</p>
+        </div>
+        <div className="border-t border-stone-100 pt-3">
+          <p className="font-medium text-stone-700">別のカウンセラーや相談先を考える</p>
+          <p className="text-stone-600 leading-[1.9]">今の相談先で扱いにくいことや、費用・通いやすさの問題がある場合は、別の相談先を検討するのも自然な選択です。</p>
+        </div>
+      </div>
+
+      <h2>すぐに離れてよいとき</h2>
+      <p>
+        次のような状況では、カウンセラー本人に伝えたり、話し合ったりしてから離れる必要はありません。自分の安全を優先して、距離を取ってかまいません。
+      </p>
+      <div className="card">
+        <ul className="text-sm text-stone-600 leading-[1.9] space-y-1">
+          <li>・性的な言動がある、または私的な関係を求められる</li>
+          <li>・面接の外での個人的なつき合いを求められるなど、専門職としての関係の境界を越える行為がある</li>
+          <li>・責められる、見下されるといった扱いが続く</li>
+          <li>・カウンセリングを受けることで、状態の悪化が続いている</li>
+        </ul>
+      </div>
+      <p className="text-sm text-stone-600 leading-relaxed">
+        ここで挙げているのは、個別の行為や状況についての話です。離れたあとで不安が残るときは、別の専門家や、そのカウンセラーが所属する機関、下にある相談窓口などに相談することもできます。状態が悪化しているときは、医療機関にも相談してください。
+      </p>
+
       <h2>カウンセラーへの伝え方——「言いにくい」を超える</h2>
       <p>
-        「やめる」と伝えることに罪悪感や言いにくさを感じる方は多くいます。これはカウンセリング関係において自然な感覚であり、特別なものではありません。
+        「やめる」と伝えることに、罪悪感や言いにくさを感じる方は少なくありません。それは自然な感覚です。安全に話し合える関係であれば、次のような言い方があります。
       </p>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">伝え方の例</p>
         <div className="space-y-2 text-xs text-stone-600 leading-relaxed mt-2">
           <p><strong className="text-stone-800">終結の場合：</strong>「相談したかったことが整理できたので、一旦終わりにしたいと思っています」</p>
-          <p><strong className="text-stone-800">中断の場合：</strong>「今は外の事情で続けるのが難しいので、一旦お休みさせてください」</p>
+          <p><strong className="text-stone-800">休止の場合：</strong>「今は外の事情で続けるのが難しいので、一旦お休みさせてください」</p>
           <p><strong className="text-stone-800">変更の場合：</strong>「相性のことで悩んでいて、別のカウンセラーを探してみたいと思っています」</p>
           <p><strong className="text-stone-800">迷っている場合：</strong>「やめたい気持ちもあって、整理がついていません。一度この気持ちを話してもいいですか」</p>
         </div>
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
-        どの伝え方も、カウンセラーにとっては<strong>慣れた終結プロセスの一部</strong>です。「失礼ではないか」「がっかりさせないか」という心配は、ほとんどの場合不要です。終結を一緒に整理することはカウンセラーの仕事の一部です。
+        やめたいと伝えることは、失礼ではありません。終わり方を一緒に整理することは、カウンセラーの仕事の一部でもあります。面と向かって言いにくければ、メールや予約の連絡で伝えてもかまいません。
+      </p>
+
+      <h2>終わる前の話し合いと、最終回でできること</h2>
+      <p>
+        安全に話し合える関係であれば、終結を考えていることを早めに伝えると、残りの回で次のような整理ができます。
+      </p>
+      <div className="card">
+        <ul className="text-sm text-stone-600 leading-[1.9] space-y-1">
+          <li>・始めた頃と比べて、何が変わったか</li>
+          <li>・まだ残っている課題は何か</li>
+          <li>・今後、困ったときにどう対処するか</li>
+          <li>・どんなときに再開や別の相談先を考えるか</li>
+        </ul>
+      </div>
+      <p className="text-sm text-stone-600 leading-relaxed">
+        ただし、この話し合いは義務ではありません。話し合わずに終えてもかまいませんし、安全上の心配があるときは、話し合わずに離れてください。
+      </p>
+      <p className="text-sm text-stone-600 leading-relaxed">
+        参考までに、米国心理学会（APA）の心理職向けの倫理綱領では、クライエントにサービスがもう必要ない、益が見込めない、または続けることで害を受けていると明らかになったときに、心理職はセラピーを終えるとされています。また、終える前に話し合い、必要に応じて別の相談先を示すことも求められています（Standard 10.10）。これは米国の心理職のための基準で、日本の公認心理師にそのまま適用される規則ではありませんが、終わりを考えるときの一つの目安になります。
       </p>
 
       <h2>「合わない」と感じたときの選択肢</h2>
       <p>
-        「カウンセラーと合わない」と感じることは、カウンセリングの失敗ではなく、人間関係の自然な現象です。以下の3つの選択肢があります。
+        カウンセラーと「合わない」と感じることは、カウンセリングの失敗ではありません。人と人との関係では自然に起こることです。
       </p>
 
       <div className="card space-y-3 text-sm">
         <div>
           <p className="font-medium text-stone-700">①「合わない」感覚を伝える</p>
-          <p className="text-stone-600 leading-[1.9]">合わない感覚自体をカウンセラーに伝えてみると、関係が変わることがあります。「実は引っかかっていたことがあって」と切り出すことで、カウンセラーが調整できる場合もあります。</p>
+          <p className="text-stone-600 leading-[1.9]">
+            「実は引っかかっていたことがあって」と切り出すと、カウンセラーが進め方を調整できる場合があります。関係のほころびを話し合って修復できることが、よい結果と関連していたという研究のまとめもあります（Eubanks, Muran & Safran, 2018）。ただし、伝えるかどうかはあなたが決めてかまいません。
+          </p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700">②別のカウンセラーを探す</p>
-          <p className="text-stone-600 leading-[1.9]">伝えても変わらない、伝えること自体が負担、と感じる場合は別の方を探すのが自然です。「合うカウンセラー」を探すことは、適切な医療機関を探すことと同じく、健全な行動です。</p>
+          <p className="text-stone-600 leading-[1.9]">伝えても変わらない、伝えること自体が負担、と感じるときは、別の方を探すのが自然です。合うカウンセラーを探すことは、自分に合う医療機関を探すのと同じく、健全な行動です。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">③一旦終結する</p>
-          <p className="text-stone-600 leading-[1.9]">特に新しいカウンセラーを今すぐ探す気力がない場合、一旦終結して時間を置くのも選択肢です。必要になればいつでも再開できます。</p>
+          <p className="font-medium text-stone-700">③いったん終える</p>
+          <p className="text-stone-600 leading-[1.9]">新しいカウンセラーを今すぐ探す気力がないときは、いったん終えて時間を置くのも選択肢です。</p>
         </div>
       </div>
 
+      <p className="text-sm text-stone-500 leading-relaxed">
+        やめたい気持ちが関係の問題から来ているのか、話の中身によるつらさから来ているのかを、もう少し詳しく整理したいときは
+        <Link to="/articles/counseling-quit-want" className={linkCls}>「カウンセリングをやめたい——合わない・効果を感じない・つらいときの整理」</Link>
+        も参考にしてください。
+      </p>
+
       <h2>終結後の「再開」もまた選択肢</h2>
       <p>
-        カウンセリングを終結したあと、状況が変わって再びサポートが必要になることは珍しくありません。<strong>「一度終結したから再開できない」ということはありません</strong>。
+        終結したあとで、状況が変わって再びサポートが必要になることは珍しくありません。
+        <strong>一度終えたからといって、再開できなくなるわけではありません</strong>。
       </p>
 
       <div className="card space-y-3 text-sm">
         <div>
           <p className="font-medium text-stone-700">同じカウンセラーに再開を相談する</p>
-          <p className="text-stone-600 leading-[1.9]">以前のカウンセリングで得た信頼関係をそのまま活用できます。状況の変化を一から説明する必要が少ないことが利点です。</p>
+          <p className="text-stone-600 leading-[1.9]">これまでの経過を知っている相手なので、状況の変化を一から説明する必要が少なくて済みます。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700">別のカウンセラーに新しく相談する</p>
-          <p className="text-stone-600 leading-[1.9]">新しい課題には新しい視点が必要な場合もあります。前のカウンセラーとは違う専門性を持つ方を選ぶことも有効です。</p>
+          <p className="text-stone-600 leading-[1.9]">新しい課題には、違う視点や専門性が合うこともあります。</p>
+        </div>
+        <div className="border-t border-stone-100 pt-3">
+          <p className="font-medium text-stone-700">終わること自体が不安なとき</p>
+          <p className="text-stone-600 leading-[1.9]">
+            楽になってきたのに、終わることを考えると心細くなる。それは、カウンセリングが支えになっていたからこそ起きる、自然な気持ちです。その不安を伝えて一緒に終わり方を考えたり、間隔をあけて少しずつ離れたりすることもできます。
+          </p>
         </div>
       </div>
 
@@ -252,18 +348,37 @@ export default function CounselingEndTiming() {
         ))}
       </div>
 
+      <p className="text-xs text-stone-400 leading-relaxed">
+        参考：American Psychological Association. Ethical Principles of Psychologists and Code of Conduct, Standard 10.10 ／
+        Eubanks, C. F., Muran, J. C., & Safran, J. D. (2018). Alliance rupture repair: A meta-analysis. Psychotherapy, 55(4), 508-519
+      </p>
+
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
         <p className="text-[10px] text-stone-500 mb-1">「やめるか続けるか」を一人で決めなくて大丈夫です</p>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-          カウンセリングの整理を、別のカウンセラーに相談したい方へ
+          {whenOpen("今後の選択肢を整理したい方へ", "一人で抱えないために")}
         </p>
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
-          「今のカウンセリングをやめるべきか」「別の場所を探した方がいいか」を整理することも、カウンセリングの活用方法のひとつです。支援職特有の構造を理解した上で、現状を一緒に整理します。
+          {whenOpen(
+            "続けるか、休むか、終えるか。決めるのはあなたです。迷っている考えを言葉にしてみたいときの場のひとつとして、ご利用いただけます。今のカウンセラーと話せる関係であれば、まずそちらで整理するのも一つの方法です。",
+            "現在、いしずえでは新規のご相談を休止しています。迷っていることは、話せる関係であれば今のカウンセラーに、話しにくければ医療機関や下にある相談窓口などに相談してみてください。受付を再開するときは、LINEでお知らせします。"
+          )}
         </p>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("現状を整理してみる" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
+      </div>
+
+      <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+        <p className="font-medium text-stone-800 mb-1">緊急時の相談窓口</p>
+        <p className="leading-relaxed mb-1">命の危険が差し迫っているときは、119番に連絡してください。</p>
+        <ul className="space-y-0.5 leading-relaxed">
+          <li>・<strong>よりそいホットライン</strong>：0120-279-338（24時間・無料）</li>
+          <li>・<strong>いのちの電話</strong>：0570-783-556（10時〜22時・通話料がかかります）</li>
+          <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
+          <li>・心療内科・精神科</li>
+        </ul>
       </div>
 
       <ArticleFooterLinks type="concept" exclude={["/articles/counseling-end-timing"]} />
