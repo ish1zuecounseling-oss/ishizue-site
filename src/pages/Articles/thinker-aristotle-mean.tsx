@@ -2,7 +2,7 @@ import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen } from "../../data/siteStatus"
 import LegacyRelated from "../../components/rec/LegacyRelated"
 
 const FAQ_ITEMS = [
@@ -61,6 +61,11 @@ export default function ThinkerAristotleMean() {
         かといって、少し引いてみると「冷たくなったのでは」と自分を責めてしまう——。
       </p>
       <p>
+        仕事の外でも、似たことは起こります。
+        家族の相談に毎晩遅くまで付き合う。友人の頼みを、疲れていても断れない。
+        相手を大切にしたい気持ちは本物なのに、気づけば自分のほうがすり減っている。
+      </p>
+      <p>
         思いやりは、多ければ多いほどいいのだろうか。
         この問いに、2300年以上前に答えを出そうとした哲学者がいます。
         <strong>アリストテレス</strong>です。
@@ -80,7 +85,7 @@ export default function ThinkerAristotleMean() {
       <h2>「しかるべき時に、しかるべき仕方で感じる」</h2>
       <p>
         アリストテレスは、感情そのものを良い・悪いで分けませんでした。
-        問題は、その量とタイミングだと考えたのです(拙訳)。
+        問題は、その量とタイミングだと考えたのです。
       </p>
       <div className="card">
         <p className="text-sm text-stone-700 leading-[2]" style={{ fontFamily: "'Noto Serif JP', serif" }}>
@@ -90,12 +95,14 @@ export default function ThinkerAristotleMean() {
           しかるべき仕方で感じること。それが中間であり、最善であり、徳にふさわしいことである。
         </p>
         <p className="text-[11px] text-stone-400 mt-2">
-          アリストテレス『ニコマコス倫理学』第2巻第6章より(ギリシャ語原文から筆者訳)
+          アリストテレス『ニコマコス倫理学』第2巻第6章(1106b)より・筆者による意訳
         </p>
       </div>
       <p>
         ここには「憐れむこと」も含まれています。
-        相手を思いやる気持ちでさえ、多すぎれば偏りになる。
+        相手のつらさに心を動かされる気持ちでさえ、多すぎれば偏りになる。
+        この記事のタイトル「思いやりにも『ちょうどいい量』がある」は、アリストテレスの言葉そのものではなく、
+        この考え方を人との関わりに当てはめた、記事としての言い換えです。
         アリストテレスにとって、よい人とは感情を消した人ではなく、
         <strong>感情の量とタイミングを、その場にふさわしく選べる人</strong>でした。
       </p>
@@ -103,6 +110,7 @@ export default function ThinkerAristotleMean() {
       <h2>「ちょうどいい量」は、人によって違う</h2>
       <p>
         アリストテレスは、中間は単純な真ん中ではないとも述べています。
+        彼はこれを「われわれにとっての中間」と呼びました。
         有名なレスラーのミロンにとっての適量の食事は、運動を始めたばかりの人には多すぎる。
         <strong>ちょうどよさは、その人にとってのちょうどよさ</strong>だというのです。
       </p>
@@ -118,14 +126,14 @@ export default function ThinkerAristotleMean() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           頼まれていないことまで先回りし、勤務時間外の連絡にも応じる。
           思いやりが「多すぎ」に傾くと、相手のためのつもりが、自分を削り続けることになります。
-          (<Link to="/articles/helper-empathy-overload" className={linkCls}>共感しすぎて疲れる理由</Link>もあわせてどうぞ)
+          (<Link to="/articles/helper-empathy-overload" className={linkCls}>共感しすぎて疲れる理由</Link>、<Link to="/articles/exhausted-by-being-nice" className={linkCls}>優しすぎる人ほど壊れる理由</Link>もあわせてどうぞ)
         </p>
       </div>
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">② 疲れきって、何も感じなくなる</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           与えすぎが続いた先で、今度は相手に何も感じなくなる。
-          これは「少なすぎ」への揺り戻しです。どちらの端も、もともとの思いやりの深さとは関係なく起こります。
+          この記事では、これを「少なすぎ」への揺り戻しとして見てみます。思いやりが浅いから起きる、とは限りません。
           (<Link to="/articles/compassion-fatigue-complete" className={linkCls}>共感疲労とは</Link>で詳しく扱っています)
         </p>
       </div>
@@ -139,7 +147,7 @@ export default function ThinkerAristotleMean() {
 
       <h2>自分の資源を手入れするのは、人を助け続けるため</h2>
       <p>
-        アリストテレスは、怒りについてもこう書いています(拙訳)。
+        アリストテレスは、怒りについてもこう書いています。
       </p>
       <div className="card">
         <p className="text-sm text-stone-700 leading-[2]" style={{ fontFamily: "'Noto Serif JP', serif" }}>
@@ -147,12 +155,18 @@ export default function ThinkerAristotleMean() {
           さらにしかるべき仕方で、しかるべき時に、しかるべき間だけ怒る人は、称賛される。
         </p>
         <p className="text-[11px] text-stone-400 mt-2">
-          アリストテレス『ニコマコス倫理学』第4巻第5章より(ギリシャ語原文から筆者訳)
+          アリストテレス『ニコマコス倫理学』第4巻第5章(1125b)より・筆者による意訳
         </p>
       </div>
       <p>
         また、人に気前よく与える徳についての章では、気前のよい人は自分の財産をおろそかにしない、と述べています。
         それによって、人を助け続けられるようにするためだ、と。
+        気前のよい人は、しかるべき人に、しかるべき量を、しかるべき時に与える人です。
+        アリストテレスは、与えることの「多すぎ」を、気前のよさとは区別して「浪費」と呼んでいます。
+      </p>
+      <p>
+        つまり、すべてを差し出すことは、気前のよさが極まった姿ではなく、別の偏りだということです。
+        相手を大切にすることと、自分を犠牲にすることは、同じものではありません。
       </p>
       <p>
         支援職に置き換えれば、<strong>自分の体力や時間、気持ちの余裕を手入れすることは、わがままではなく、支援を続けるための条件</strong>です。
@@ -198,7 +212,7 @@ export default function ThinkerAristotleMean() {
         <p className="text-sm font-medium text-stone-700 mb-2">③ 自分の「資源」を一つ手入れする</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           睡眠、食事、一人の時間など、支援を続けるための自分の資源を一つ選び、今週はそれを優先します。
-          人を助け続けるための準備だと考えてください。
+          自分のための時間であり、人と関わり続けるための準備にもなります。
         </p>
       </div>
 
@@ -236,21 +250,24 @@ export default function ThinkerAristotleMean() {
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
         <p className="text-[10px] text-stone-500 mb-1">与えすぎて、空になりかけている方へ</p>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-          あなたにとっての「ちょうどいい量」を一緒に
+          {whenOpen("あなたにとっての「ちょうどいい量」を一緒に", "自分にとっての「ちょうどいい量」を探すために")}
         </p>
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
-          どこで与えすぎ、どこで引きすぎているのか。関わり方の偏りを、責めずに整理していきます。
+          {whenOpen(
+            "どこで与えすぎ、どこで引きすぎているのか。関わり方の偏りを、責めずに整理していきます。",
+            "現在、いしずえでは新規のご相談を休止しています。関わり方の偏りに気づいたときは、職場の同僚や上司、スーパービジョンの場など、今話せる相手に相談してみてください。受付を再開するときは、LINEでお知らせします。"
+          )}
         </p>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("今の状態を整理してみる" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       <ArticleFooterLinks type="self-function" exclude={["/articles/thinker-aristotle-mean"]} />
 
       <div className="text-[11px] text-stone-400 mt-6 pt-4 border-t border-stone-100">
-        引用箇所は、著作権の保護期間が満了しているギリシャ語原典『ニコマコス倫理学』から筆者が翻訳したものです。ミロンの例と気前のよさの章(第4巻第1章)は筆者による要約です。本記事は思想を手がかりに支援職の心理を解説するもので、医学的な診断や治療に代わるものではありません。
+        引用箇所は、『ニコマコス倫理学』の該当箇所(第2巻第6章1106b、第4巻第5章1125b)の内容を、筆者が日本語に意訳したものです。ミロンの例(第2巻第6章)と気前のよさ・浪費の章(第4巻第1章)は筆者による要約です。本記事は思想を手がかりに支援職の心理を解説するもので、医学的な診断や治療に代わるものではありません。
       </div>
     </ArticleLayout>
   )
