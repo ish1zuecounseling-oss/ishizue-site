@@ -215,9 +215,10 @@ details.fold>summary .fold-s{font-size:.85em;color:var(--sub)}
 .mt-stage{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:1420/768;overflow:hidden;border-radius:10px}
 .mt-body{position:absolute;top:0;bottom:0;left:10%;right:10%;transform-origin:50% 92%;transition:transform .8s ease} /* 最も太ったとき(約1.24倍)でも枠に収まる幅 */
 .mt-body img,.mt-body video,.mt-body svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
-.mt-body video{opacity:0}
-.mt-body.playing video{opacity:1}
-.mt-body.playing img{opacity:0}
+.mt-body video{opacity:0;transition:opacity .6s ease} /* 終わりは待機の絵へゆっくり戻す */
+.mt-body.idle #mtIdle{opacity:1;transition:opacity .4s ease}
+.mt-body.playing #mtVid{opacity:1;transition:opacity .25s ease}
+.mt-body::after{content:"";position:absolute;inset:0;pointer-events:none;background:rgb(48,72,140);mix-blend-mode:lighten;opacity:.8} /* 絵の影(暗い部分)だけに青みを入れる。明るい部分は変わらない。静止画・動画の両方にかかる */
 .mt-fly{position:fixed;z-index:30;pointer-events:none;max-width:60vw;font-size:13px;line-height:1.5;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:6px 10px;box-shadow:0 2px 8px rgba(0,0,0,.12);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .mt-inner{display:flex;flex-direction:column;gap:14px;margin-top:8px}
 .mt-inner>.card{border:0;padding:0;border-radius:0}
@@ -258,7 +259,8 @@ details.fold>summary .fold-s{font-size:.85em;color:var(--sub)}
         <div class="mt-stage" id="mtStage">
           <div class="mt-body" id="mtBody">
             <img id="mtStill" src="/frog-pajama-still.webp" alt="パジャマを着て、葉の上に座っているアマガエル" decoding="async">
-            <video id="mtVid" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <video id="mtIdle" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+          <video id="mtVid" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           </div>
         </div>
         <div class="chips" role="group" aria-label="メモの種類">
@@ -1493,9 +1495,9 @@ try{const t=localStorage.getItem(KEY+'_tab');if(t&&t!=='day'){const b=document.q
 // 既存の記録(kokoro_note_v1)とは別の場所に保存する。外部には送らない。件数・連続記録は表示しない。
 (function(){
 const MT_KEY='kokoro_note_memotabe_v1';
-const STILL_SRC='/frog-pajama-still.webp', VIDEO_SRC='/frog-pajama-idle.mp4';
+const STILL_SRC='/frog-pajama-still.webp', VIDEO_SRC='/frog-pajama-eating.mp4', IDLE_SRC='/frog-pajama-idle.mp4'; // 何もしていないときは待機の動画を繰り返す。食べさせたときだけ食べる動画
 const FULL_AT=30, STAGES=4, MAX_W=0.24; // 累計30件で横幅約1.24倍(0〜4の5段階)
-const MOUTH=[0.62,0.42]; // 絵の中の口元の位置(横・縦の割合)
+const MOUTH=[0.64,0.31]; // 絵の中の口元の位置(横・縦の割合)
 const KINDS={thought:{name:'考え事・やり忘れ',hint:'明日の電話、買い物、ふと浮かんだ心配など。ひとことで大丈夫です。'},
              good:{name:'よかったこと',hint:'うれしかったこと、おめでたいこと、ありがとうと感じたこと。小さなことで大丈夫です。'}};
 const $=id=>document.getElementById(id);
@@ -1512,21 +1514,27 @@ function tlabel(iso){const d=new Date(iso);return pad(d.getHours())+':'+pad(d.ge
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 
 // カエルの絵。画像が読めないときは簡単な絵に置きかえる
-const body=$('mtBody'), still=$('mtStill'), vid=$('mtVid');
+const body=$('mtBody'), still=$('mtStill'), vid=$('mtVid'), idle=$('mtIdle');
 const FALLBACK='<svg viewBox="0 0 1136 768" role="img" aria-label="葉の上に座っているカエル"><ellipse cx="568" cy="690" rx="330" ry="52" fill="#8fb98a" opacity=".55"/><ellipse cx="568" cy="520" rx="230" ry="170" fill="#7cb46b"/><circle cx="480" cy="360" r="62" fill="#7cb46b"/><circle cx="656" cy="360" r="62" fill="#7cb46b"/><circle cx="480" cy="360" r="30" fill="#fff"/><circle cx="656" cy="360" r="30" fill="#fff"/><circle cx="486" cy="364" r="14" fill="#1f2a33"/><circle cx="650" cy="364" r="14" fill="#1f2a33"/><path d="M500 470 Q568 510 636 470" stroke="#1f2a33" stroke-width="8" fill="none" stroke-linecap="round"/></svg>';
 let canVideo=!reduce&&!!(vid.canPlayType&&vid.canPlayType('video/mp4'));
-function noStill(){if(!still.isConnected)return;still.remove();body.insertAdjacentHTML('afterbegin',FALLBACK);canVideo=false;vid.removeAttribute('src')}
+function noStill(){if(!still.isConnected)return;still.remove();body.insertAdjacentHTML('afterbegin',FALLBACK);canVideo=false;vid.removeAttribute('src');idle.removeAttribute('src');body.classList.remove('idle','playing')}
 still.addEventListener('error',noStill);
 if(still.complete&&!still.naturalWidth)noStill(); // 読み込みに失敗したあとでこの処理が動いた場合
 vid.addEventListener('error',()=>{canVideo=false;body.classList.remove('playing')});
-vid.addEventListener('ended',()=>body.classList.remove('playing'));
+vid.addEventListener('ended',()=>{body.classList.remove('playing');try{idle.currentTime=0}catch(e){}startIdle()}); // 食べ終わったら待機の動画へ
 vid.addEventListener('playing',()=>body.classList.add('playing'));
 function prepVideo(){if(canVideo&&!vid.getAttribute('src')){vid.preload='auto';vid.src=VIDEO_SRC}}
-function playOnce(){
-  if(!canVideo)return; prepVideo();
-  try{vid.pause();vid.currentTime=0}catch(e){}
-  const p=vid.play(); if(p&&p.catch)p.catch(()=>body.classList.remove('playing'));
+// 待機の動画:欄が開いていて、画面が見えていて、食べている最中でないときだけ流す
+let idleOK=true;
+idle.addEventListener('error',()=>{idleOK=false;body.classList.remove('idle')});
+idle.addEventListener('playing',()=>body.classList.add('idle'));
+function startIdle(){
+  if(!canVideo||!idleOK||!$('p-night').open||document.hidden||body.classList.contains('playing'))return;
+  if(!idle.getAttribute('src')){idle.preload='auto';idle.src=IDLE_SRC}
+  const p=idle.play(); if(p&&p.catch)p.catch(()=>body.classList.remove('idle'));
 }
+function stopIdle(){try{idle.pause()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{document.hidden?stopIdle():startIdle()});
 function applyGirth(){
   const stage=Math.min(STAGES,Math.floor(M.frog.totalFed/(FULL_AT/STAGES)));
   body.style.transform='scaleX('+(1+MAX_W*stage/STAGES).toFixed(3)+')';
@@ -1538,27 +1546,68 @@ function setKind(k){kind=k;document.querySelectorAll('[data-mk]').forEach(b=>b.s
 document.querySelectorAll('[data-mk]').forEach(b=>b.addEventListener('click',()=>setKind(b.dataset.mk)));
 
 // 食べさせる
+// 食べる動画(10秒)に合わせて、メモが舌の先にくっつき、口に運ばれるように動かす。
+// 位置は動画の再生位置(秒)で決めるので、読み込みが遅れても動画とずれない。
+// [動画の秒, 横, 縦](絵の幅・高さに対する割合)。動画のコマを見て決めた値
+const TONGUE=[[1.79,0.92,0.48],[1.875,0.93,0.55],[1.958,0.93,0.55],[2.042,0.97,0.33],[2.125,0.96,0.34],[2.208,0.88,0.52],[2.292,0.80,0.32],[2.375,0.74,0.32],[2.458,0.70,0.31],[2.55,0.64,0.31]];
+const CATCH=TONGUE[0][0], SWALLOW=TONGUE[TONGUE.length-1][0];
+function tip(t){
+  for(let i=1;i<TONGUE.length;i++){const a=TONGUE[i-1],b=TONGUE[i];
+    if(t<=b[0]){const k=(t-a[0])/(b[0]-a[0]);return[a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k]}}
+  const z=TONGUE[TONGUE.length-1];return[z[1],z[2]];
+}
 let busy=false;
-function fly(text,done){
+function mkFly(text){const el=document.createElement('div');el.className='mt-fly';el.textContent=text;document.body.appendChild(el);return el}
+function fly(text,done){ // 動画を使わないときの、短い動き
   if(reduce||!document.body.animate){done();return}
   const from=$('mtText').getBoundingClientRect(), to=body.getBoundingClientRect(); // 太り具合を含めた絵の位置
-  const el=document.createElement('div');el.className='mt-fly';el.textContent=text;document.body.appendChild(el);
+  const el=mkFly(text);
   const w=el.offsetWidth,h=el.offsetHeight;
   const x0=from.left+12,y0=from.top+8, x1=to.left+to.width*MOUTH[0]-w/2, y1=to.top+to.height*MOUTH[1]-h/2;
   el.style.left=x0+'px';el.style.top=y0+'px';
   const a=el.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${(x1-x0)*0.6}px,${(y1-y0)*0.6-40}px) scale(.7)`,opacity:1,offset:.6},{transform:`translate(${x1-x0}px,${y1-y0}px) scale(.15)`,opacity:0}],{duration:650,easing:'ease-in'});
   a.onfinish=()=>{el.remove();done()}; a.oncancel=()=>{el.remove();done()};
 }
+function eat(text,done){
+  prepVideo();
+  const from=$('mtText').getBoundingClientRect();
+  const el=mkFly(text); el.style.left='0';el.style.top='0';el.style.transformOrigin='0 50%'; // メモの左端を舌の先に合わせる
+  const h=el.offsetHeight, cx0=from.left+12, cy0=from.top+8+h/2;
+  el.style.transform=`translate(${cx0}px,${cy0-h/2}px)`;
+  let ended=false,last=-1,lastMove=performance.now();
+  const end=()=>{if(ended)return;ended=true;el.remove();done()};
+  try{vid.pause();vid.currentTime=0}catch(e){}
+  const p=vid.play(); if(p&&p.catch)p.catch(()=>{body.classList.remove('playing');end();startIdle()});
+  vid.addEventListener('playing',()=>setTimeout(()=>{if(body.classList.contains('playing'))stopIdle()},400),{once:true});
+  function frame(now){
+    if(ended)return;
+    const t=vid.currentTime||0;
+    if(t!==last){last=t;lastMove=now}else if(now-lastMove>8000){end();return} // 動画が止まったままのとき
+    const r=body.getBoundingClientRect(), stage=$('mtStage').getBoundingClientRect();
+    let x,y,s,o=1;
+    if(t<CATCH){ // 舌が伸びてくる位置まで、ふわっと運ぶ
+      const k=Math.min(1,t/(CATCH-0.25)), e=1-Math.pow(1-k,3);
+      const tx=r.left+r.width*TONGUE[0][1], ty=r.top+r.height*TONGUE[0][2];
+      x=cx0+(tx-cx0)*e; y=cy0+(ty-cy0)*e-Math.sin(Math.PI*e)*30; s=1-0.55*e;
+    }else if(t<SWALLOW){ // 舌の先について、口へ
+      const q=tip(t), k=(t-CATCH)/(SWALLOW-CATCH);
+      x=r.left+r.width*q[0]-2; y=r.top+r.height*q[1]; s=0.45-0.33*k; o=k>0.8?(1-k)/0.2:1;
+    }else{end();return}
+    x=Math.min(x,stage.right-6); // 太って舌の先が枠の外に出るときは、枠の端にとどめる
+    el.style.transform=`translate(${x}px,${y-h/2}px) scale(${s.toFixed(3)})`; el.style.opacity=o.toFixed(3);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
 $('mtFeed').addEventListener('click',()=>{
   if(busy)return; const t=$('mtText').value.trim();
   if(!t){flash('書いてから押してください');$('mtText').focus();return}
-  busy=true;
-  fly(t,()=>{
-    M.memos.unshift({id:uid(),kind,text:t,createdAt:new Date().toISOString(),done:false});
-    M.frog.totalFed+=1;
-    if(save()){$('mtText').value='';flash('預かりました');playOnce();applyGirth();render()}
-    busy=false;
-  });
+  M.memos.unshift({id:uid(),kind,text:t,createdAt:new Date().toISOString(),done:false});
+  M.frog.totalFed+=1;
+  if(!save()){M.memos.shift();M.frog.totalFed-=1;return} // 先に保存しておく(途中で閉じても残る)
+  $('mtText').value=''; busy=true;
+  const finish=()=>{busy=false;flash('預かりました');applyGirth();render()};
+  if(canVideo)eat(t,finish); else fly(t,finish);
 });
 
 // 一覧
@@ -1583,11 +1632,12 @@ $('p-night').addEventListener('click',e=>{const id=e.target.dataset&&e.target.da
 $('mtClear').addEventListener('click',()=>{M.memos=M.memos.filter(m=>!m.done);save();render();flash('済んだものを消しました')});
 const fold=$('p-night'), OPEN_KEY=MT_KEY+'_open';
 try{if(localStorage.getItem(OPEN_KEY)==='1')fold.open=true}catch(e){}
-fold.addEventListener('toggle',()=>{if(fold.open)prepVideo();try{localStorage.setItem(OPEN_KEY,fold.open?'1':'0')}catch(e){}});
+fold.addEventListener('toggle',()=>{if(fold.open)startIdle();else stopIdle();try{localStorage.setItem(OPEN_KEY,fold.open?'1':'0')}catch(e){}});
+$('mtText').addEventListener('focus',prepVideo); // 書き始めたら食べる動画を読み込む
 window.addEventListener('storage',e=>{if(e.key===MT_KEY){M=load();applyGirth();render()}});
 
 setKind('thought'); applyGirth(); render();
-if(fold.open)prepVideo();
+if(fold.open)startIdle();
 })();
 </script>
 
