@@ -68,7 +68,7 @@ export default function MessiahComplex() {
       <p>援助する人の心理を扱った近い考え方に、精神分析家シュミットバウアーの「<Link to="/articles/thinker-schmidbauer-helper-syndrome" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">ヘルパー症候群</Link>」があります。助けることで自分を保ち、自分が助けられることを受け入れにくい心理を指す言葉で、メサイア症候群と重なる部分があります。</p>
 
       <h2>よくみられる6つの特徴</h2>
-      <p>次のような特徴がみられることがあります。自分に当てはめても、身近な人を思い浮かべてもかまいません。当てはまる数で決めるものではありません。</p>
+      <p>次のような特徴がみられることがあります。自分に当てはまるものはありますか。当てはまる数で決めるものではありません。身近な人のことが気になる方は、後半の節もご覧ください。</p>
       <div className="card">
         <ul className="text-sm text-stone-600 space-y-1 leading-[1.9]">
           <li>・困っている人を見ると、頼まれていなくても助けようとしてしまう</li>
