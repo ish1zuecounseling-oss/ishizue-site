@@ -543,9 +543,9 @@ details.fold>summary .fold-s{font-size:.85em;color:var(--sub)}
   <div class="rep-bar no-print">
     <div class="head"><h2>提出用のまとめ</h2><button class="btn small ghost" id="repClose">閉じる</button></div>
     <div id="repOpts"></div>
-    <div class="row"><button class="btn small" id="repPrint">印刷・PDFにする</button><button class="btn small ghost" id="repCopy">文字でコピー</button><button class="btn small ghost" id="repFile">閲覧用ファイルを保存</button><span class="saved" aria-live="polite" id="sv-rep"></span></div>
+    <div class="row"><button class="btn small" id="repPdf">PDFを作る(URLなし)</button><button class="btn small" id="repPdfSave" hidden>できたPDFを保存・共有する</button><button class="btn small ghost" id="repPrint">印刷・PDFにする</button><button class="btn small ghost" id="repCopy">文字でコピー</button><button class="btn small ghost" id="repFile">閲覧用ファイルを保存</button><span class="saved" aria-live="polite" id="sv-rep"></span></div>
     <p class="note">主治医に見せるときは、PDFが確実です。「閲覧用ファイル」は、同じ内容を1つのHTMLファイルにしたもので、受け取る側のブラウザで開けます(記録の内容がそのまま入るので、送る相手に注意してください)。</p>
-    <p class="note">iPhoneでは「印刷・PDFにする」→ 共有ボタンから「ファイルに保存」でPDFになります。印刷画面でプレビューを2本指で広げても、PDFとして共有できます。</p>
+    <p class="note">「PDFを作る(URLなし)」は、ページのアドレスや日付が入らないPDFを作ります(記録は外へ送らず、この端末の中で作ります)。iPhoneでは、できたPDFを共有メニューから「ファイルに保存」できます。「印刷・PDFにする」は、iPhoneではアドレスが入ります。</p>
     <div class="item ai-box" id="aiBox"></div>
     <textarea id="repText" hidden aria-label="コピー用の文字"></textarea>
   </div>
@@ -954,6 +954,49 @@ function reportText(){const el=document.createElement('div');el.innerHTML=$('rep
   return el.textContent.replace(/[ \t]+\n/g,'\n').replace(/\n\s*\n/g,'\n').replace(/\n【/g,'\n\n【').trim()}
 $('repOpen').addEventListener('click',openReport);
 $('repPrint').addEventListener('click',()=>window.print());
+// ── URLの入らないPDF(印刷機能を使わず、ページの中で画像にしてPDFにする。記録は外へ送らない) ──
+function loadLib(src){return new Promise((res,rej)=>{if(document.querySelector('script[data-lib="'+src+'"]'))return res();const s=document.createElement('script');s.src=src;s.dataset.lib=src;s.onload=res;s.onerror=()=>rej(new Error(src));document.head.appendChild(s)})}
+async function makePdf(){
+  const btn=$('repPdf');if(btn.disabled)return;btn.disabled=true;const label=btn.textContent;btn.textContent='PDFを作っています…';
+  const W=703,H=1032; // 本文の幅と高さ(A4から上下左右12mmを除いた186mm×273mmを、96dpiの画素にしたもの)
+  const wrap=document.createElement('div');wrap.style.cssText='position:absolute;left:-20000px;top:0;width:'+W+'px;overflow:hidden;background:#fff';
+  const box=document.createElement('div');box.className='rep-doc-wrap';box.style.cssText='width:'+W+'px;max-width:none;margin:0;padding:0;border:0;background:#fff';
+  box.innerHTML=$('repDoc').innerHTML;box.dataset.src=$('repDoc').innerHTML;wrap.appendChild(box);document.body.appendChild(wrap);
+  try{
+    await loadLib('html2canvas.min.js');await loadLib('jspdf.umd.min.js');
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    box.querySelectorAll('.grid').forEach(g=>{g.style.overflow='visible'});
+    box.querySelectorAll('table').forEach(t=>{let fs=12;while(t.scrollWidth>W&&fs>6){fs-=0.5;t.style.fontSize=fs+'px';t.querySelectorAll('th,td').forEach(c=>{c.style.padding='2px 3px'})}});
+    const top0=box.getBoundingClientRect().top,blocks=[];
+    (function collect(el){for(const c of el.children){const r=c.getBoundingClientRect();if(r.height===0)continue;
+      if(r.height>H*0.5&&c.children.length>0&&c.tagName!=='svg'){if(c.tagName==='TABLE'){c.querySelectorAll('tr').forEach(tr=>{const q=tr.getBoundingClientRect();blocks.push([q.top-top0,q.bottom-top0,'TR'])})}else collect(c)}
+      else blocks.push([r.top-top0,r.bottom-top0,c.tagName])}})(box);
+    const total=box.getBoundingClientRect().height,pages=[];let start=0;
+    while(start<total-1){let end=Math.min(start+H,total);
+      if(end<total){const i=blocks.findIndex(b=>b[0]<end&&b[1]>end&&b[0]>start+20);
+        if(i>=0)end=blocks[i][0];
+        const inside=blocks.filter(b=>b[0]>=start&&b[1]<=end+0.5),last=inside[inside.length-1];
+        if(last&&/^H[1-4]$/.test(last[2])&&last[0]>start+20)end=last[0]}
+      pages.push([start,end]);start=end}
+    const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+    for(let n=0;n<pages.length;n++){const [a,b]=pages[n];
+      wrap.style.height=(b-a)+'px';box.style.marginTop=(-a)+'px';
+      const cv=await html2canvas(wrap,{scale:2,backgroundColor:'#ffffff',logging:false,useCORS:true,windowWidth:W+40});
+      if(n>0)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',12,12,186,(b-a)*186/W)}
+    pdfReady={src:box.dataset.src,name:'こころとからだの記録_'+TODAY.replace(/-/g,'')+'.pdf',blob:pdf.output('blob')};
+    $('repPdfSave').hidden=false;flash('sv-rep','PDFができました。「できたPDFを保存・共有する」を押してください');
+  }catch(e){flash('sv-rep','PDFを作れませんでした。通信状態を確かめて、もう一度試してください')}
+  finally{wrap.remove();btn.disabled=false;btn.textContent=label}
+}
+// 共有は、ボタンを押した直後でないと止められることがあるため、作成と保存を分けている
+let pdfReady=null;
+async function savePdf(){if(!pdfReady)return;if(pdfReady.src!==$('repDoc').innerHTML){pdfReady=null;$('repPdfSave').hidden=true;flash('sv-rep','まとめの内容が変わったので、もう一度「PDFを作る」を押してください');return}const {name,blob}=pdfReady;
+  try{const f=new File([blob],name,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});flash('sv-rep','PDFを共有しました');return}}
+  catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);flash('sv-rep','PDFを保存しました')}
+$('repPdf').addEventListener('click',()=>{pdfReady=null;$('repPdfSave').hidden=true;makePdf()});
+$('repPdfSave').addEventListener('click',savePdf);
 $('repClose').addEventListener('click',()=>{$('report').hidden=true;document.body.classList.remove('rep-open')});
 $('repCopy').addEventListener('click',()=>copyRep(reportText()));
 $('repFile').addEventListener('click',saveViewer);
