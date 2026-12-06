@@ -38,7 +38,7 @@ export default function EmpathyFatigueByJobType() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">似た言葉の使い分け（この記事での整理）</p>
         <ul className="space-y-1.5 text-sm text-stone-600 leading-[1.9]">
-          <li>・<strong className="text-stone-700">共感疲労</strong>：相手の苦しみに継続的に関わり、共感し続けることで生じる消耗。Figley（1995）が提唱した概念です。</li>
+          <li>・<strong className="text-stone-700">共感疲労</strong>：相手の苦しみに継続的に関わり、共感し続けることで生じる消耗。Figley（1995）によって、トラウマを抱えた人を支える人の消耗として広く論じられるようになりました。</li>
           <li>・<strong className="text-stone-700">二次受傷（代理受傷）</strong>：相手のトラウマ体験に関わることで、支援者自身にトラウマに似た反応が出ること。共感疲労の一部として扱われる場合と、別の概念として扱われる場合があります。</li>
           <li>・<strong className="text-stone-700">情緒的消耗（バーンアウト）</strong>：長く続く業務の負荷によって、気力が尽きていく状態。共感の有無にかかわらず起こります。</li>
         </ul>
@@ -164,6 +164,7 @@ export default function EmpathyFatigueByJobType() {
         このうちいくつかは、本人の心がけだけでは変えられない、職場や制度の側の条件です。
         消耗しているのは、あなたの共感の仕方が間違っているからとは限りません。
       </p>
+      <p>共感疲労とは何か、近い言葉との違いや、自分でできること・職場に求めてよいこと、相談先までの全体像は、<Link to="/articles/compassion-fatigue-complete" className={LINK}>共感疲労とは</Link>で整理しています。</p>
 
       <h2>自分の状態を見るための、3つの問い</h2>
       <p>
