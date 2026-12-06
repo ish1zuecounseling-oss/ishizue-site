@@ -32,12 +32,40 @@ const ALLOWED_DAYS = [7, 28, 90]
 const STEP_CAMPAIGN = "welcome_7day_2026_11"
 const STEP_START = "2026-10-29"
 
-/** タイトルを変えた記事。since = 変更の翌日(この日から集計する) */
-const TITLE_TESTS = [
-  { path: "/articles/self-value-unknown", since: "2026-10-30" },
-  { path: "/articles/exhausted-by-being-nice", since: "2026-10-30" },
-  { path: "/articles/abandonment-anxiety-check", since: "2026-10-31" },
-  { path: "/articles/helper-burnout-check", since: "2026-10-31" },
+/**
+ * タイトルや本文を変えた記事。since = 変更の翌日(この日から集計する)。
+ * kind: "title" = タイトル・説明文の変更、"rewrite" = 本文の改稿(タイトルを変えた場合を含む)。
+ * 同じ記事を別の時期に変えたときは、since を変えて行を足す(前の行は残す)。
+ */
+const TITLE_TESTS: { path: string; since: string; kind: "title" | "rewrite" }[] = [
+  { path: "/articles/self-value-unknown", since: "2026-10-30", kind: "title" },
+  { path: "/articles/exhausted-by-being-nice", since: "2026-10-30", kind: "title" },
+  { path: "/articles/abandonment-anxiety-check", since: "2026-10-31", kind: "title" },
+  { path: "/articles/helper-burnout-check", since: "2026-10-31", kind: "title" },
+  // 2026年12月の改稿
+  { path: "/articles/existential-emptiness", since: "2026-12-05", kind: "rewrite" },
+  { path: "/articles/exhausted-by-being-nice", since: "2026-12-05", kind: "rewrite" },
+  { path: "/articles/burnout-recovery-period", since: "2026-12-06", kind: "rewrite" },
+  { path: "/articles/burnout-recovery-stage-check", since: "2026-12-06", kind: "title" },
+  { path: "/articles/helper-retelling-memory", since: "2026-12-06", kind: "rewrite" },
+  { path: "/articles/helper-goal-adjustment", since: "2026-12-06", kind: "rewrite" },
+  { path: "/articles/empathy-fatigue-by-job-type", since: "2026-12-06", kind: "rewrite" },
+  { path: "/articles/thinker-aristotle-mean", since: "2026-12-06", kind: "rewrite" },
+  { path: "/articles/thinker-holmes-time", since: "2026-12-06", kind: "rewrite" },
+  { path: "/articles/thinker-socrates-midwife", since: "2026-12-06", kind: "rewrite" },
+  { path: "/articles/thinker-frankl-existential-vacuum", since: "2026-12-06", kind: "rewrite" },
+  { path: "/articles/counseling-end-timing", since: "2026-12-06", kind: "rewrite" },
+  { path: "/articles/helper-harassment-gray-zone", since: "2026-12-06", kind: "rewrite" },
+  { path: "/articles/helper-stop-self-sacrifice", since: "2026-12-06", kind: "rewrite" },
+  { path: "/articles/helper-self-effacement-family", since: "2026-12-06", kind: "rewrite" },
+  { path: "/articles/caregiver-grief", since: "2026-12-07", kind: "rewrite" },
+  { path: "/articles/compassion-fatigue-complete", since: "2026-12-07", kind: "rewrite" },
+  { path: "/articles/messiah-complex", since: "2026-12-07", kind: "rewrite" },
+  { path: "/articles/helper-case-overload", since: "2026-12-07", kind: "rewrite" },
+  { path: "/articles/helper-night-shift-mental-health", since: "2026-12-07", kind: "rewrite" },
+  { path: "/articles/helper-burnout-vs-depression", since: "2026-12-07", kind: "rewrite" },
+  { path: "/articles/feeling-nothing", since: "2026-12-07", kind: "rewrite" },
+  { path: "/articles/helper-team-fatigue", since: "2026-12-08", kind: "rewrite" },
 ]
 const SITE_HOST = "ishizue-counseling.jp"
 // LINEへのクリックとして数えるイベント(サイト内の各ボタン)と、チェック完了
@@ -889,29 +917,44 @@ export default async function handler(req: Req, res: Res) {
     }
 
     /* タイトルを変えた記事の、変更後の検索の数字(変更の翌日から、確定している日まで) */
-    let titleTests: { ok: boolean; message?: string; rows?: { path: string; since: string; until: string; days: number; clicks: number; impressions: number; position: number; before?: { clicks: number; impressions: number; position: number; days: number } }[] }
+    let titleTests: { ok: boolean; message?: string; rows?: { path: string; since: string; kind: "title" | "rewrite"; until: string; days: number; clicks: number; impressions: number; position: number; before?: { clicks: number; impressions: number; position: number; days: number } }[] }
     try {
       const site = await findGscSite(token)
       const until = jstDate(3)
       const ymd = (ms: number) => new Date(ms).toISOString().slice(0, 10)
+      // 同じ期間はページ別にまとめて1回だけ問い合わせる(記事が増えても問い合わせが増えすぎないように)
+      const byRange = new Map<string, Promise<Map<string, { clicks: number; impressions: number; posSum: number }>>>()
+      const rangeTotals = (startDate: string, endDate: string) => {
+        const key = `${startDate}|${endDate}`
+        let p = byRange.get(key)
+        if (!p) {
+          p = gscQuery(token, site, { startDate, endDate, dataState: "final", dimensions: ["page"], rowLimit: 25000 }).then((r) => {
+            const m = new Map<string, { clicks: number; impressions: number; posSum: number }>()
+            for (const x of r) {
+              let path: string
+              try { path = normPath(new URL(x.keys[0]).pathname) } catch { continue }
+              const t = m.get(path) ?? { clicks: 0, impressions: 0, posSum: 0 }
+              t.clicks += x.clicks; t.impressions += x.impressions; t.posSum += x.position * x.impressions
+              m.set(path, t)
+            }
+            return m
+          })
+          byRange.set(key, p)
+        }
+        return p
+      }
       const pageTotals = async (path: string, startDate: string, endDate: string) => {
-        const r = await gscQuery(token, site, {
-          startDate, endDate, dataState: "final", dimensions: ["page"],
-          dimensionFilterGroups: [{ filters: [{ dimension: "page", operator: "contains", expression: path }] }],
-          rowLimit: 10,
-        })
-        const own = r.filter((x) => { try { return normPath(new URL(x.keys[0]).pathname) === path } catch { return false } })
-        const clicks = own.reduce((n, x) => n + x.clicks, 0)
-        const impressions = own.reduce((n, x) => n + x.impressions, 0)
-        const position = impressions ? own.reduce((n, x) => n + x.position * x.impressions, 0) / impressions : 0
-        return { clicks, impressions, position: Math.round(position * 10) / 10 }
+        const t = (await rangeTotals(startDate, endDate)).get(path)
+        if (!t) return { clicks: 0, impressions: 0, position: 0 }
+        const position = t.impressions ? t.posSum / t.impressions : 0
+        return { clicks: t.clicks, impressions: t.impressions, position: Math.round(position * 10) / 10 }
       }
       const rows = await Promise.all(TITLE_TESTS.map(async (t) => {
         const days = Math.round((Date.parse(until) - Date.parse(t.since)) / 86400000) + 1
         // 変更前:変更日の前の28日間(自動で取る)
         const sinceMs = Date.parse(t.since)
         const before = await pageTotals(t.path, ymd(sinceMs - 28 * 86400000), ymd(sinceMs - 86400000))
-        const base = { path: t.path, since: t.since, until, before: { ...before, days: 28 } }
+        const base = { path: t.path, since: t.since, kind: t.kind, until, before: { ...before, days: 28 } }
         if (days < 1) return { ...base, days: 0, clicks: 0, impressions: 0, position: 0 }
         return { ...base, days, ...(await pageTotals(t.path, t.since, until)) }
       }))

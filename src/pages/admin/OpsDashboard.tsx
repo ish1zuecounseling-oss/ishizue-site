@@ -115,7 +115,7 @@ type ApiResult = {
   monthlyRecord?: Record<string, { users: number; lineClicks: number; reach: number | null; followers: number | null }>
   lineStep?: { ok: boolean; message?: string; since?: string; rows?: { day: string; sessions: number; users: number; engagedSessions: number }[] }
   aiAssistant?: { ok: boolean; message?: string; pageViews?: number; pageUsers?: number; events?: Record<string, { count: number; users: number }> }
-  titleTests?: { ok: boolean; message?: string; rows?: { path: string; since: string; until: string; days: number; clicks: number; impressions: number; position: number; before?: { clicks: number; impressions: number; position: number; days: number } }[] }
+  titleTests?: { ok: boolean; message?: string; rows?: { path: string; since: string; kind?: "title" | "rewrite"; until: string; days: number; clicks: number; impressions: number; position: number; before?: { clicks: number; impressions: number; position: number; days: number } }[] }
 }
 type LineInsight = { date: string; followers: number; targetedReaches: number; blocks: number }
 type Manual = {
@@ -1275,18 +1275,63 @@ function AIAssistantPanel({ data }: { data: ApiResult }) {
   )
 }
 
-/* ------------------------------ タイトル変更の効果 ------------------------------ */
-/** 変更前の数字(変更前28日間の Search Console) */
+/* ------------------------------ 記事を変えた効果(タイトル・本文) ------------------------------ */
+/** 変更前の数字(変更前28日間の Search Console)。キーは「パス@集計開始日」 */
 const TITLE_BASELINE: Record<string, { label: string; impressions: number; clicks: number; days: number }> = {
-  "/articles/self-value-unknown": { label: "自己価値とは？", impressions: 965, clicks: 42, days: 28 },
-  "/articles/exhausted-by-being-nice": { label: "優しすぎる人ほど壊れる理由", impressions: 1682, clicks: 58, days: 28 },
+  "/articles/self-value-unknown@2026-10-30": { label: "自己価値とは？", impressions: 965, clicks: 42, days: 28 },
+  "/articles/exhausted-by-being-nice@2026-10-30": { label: "優しすぎる人ほど壊れる理由", impressions: 1682, clicks: 58, days: 28 },
+}
+
+type TitleTestRow = NonNullable<NonNullable<ApiResult["titleTests"]>["rows"]>[number]
+
+function TitleTestCard({ r }: { r: TitleTestRow }) {
+  const hand = TITLE_BASELINE[`${r.path}@${r.since}`]
+  // 変更前の数字:手で控えた値があればそれを、なければ自動で取った変更前28日間を使う
+  const b = hand ?? (r.before ? { label: pageTitle(r.path), impressions: r.before.impressions, clicks: r.before.clicks, days: r.before.days } : null)
+  const label = b?.label ?? pageTitle(r.path)
+  const hasBefore = !!b && b.impressions > 0
+  const bi = hasBefore ? b.impressions / b.days : 0, bc = hasBefore ? b.clicks / b.days : 0, bctr = hasBefore ? b.clicks / b.impressions : 0
+  const ai = r.days ? r.impressions / r.days : 0, ac = r.days ? r.clicks / r.days : 0, actr = r.impressions ? r.clicks / r.impressions : 0
+  const diff = (a: number, base: number) => (base ? `${a >= base ? "+" : ""}${Math.round(((a - base) / base) * 100)}%` : "")
+  const md = r.since.slice(5).replace("-", "/")
+  return (
+    <div className="bg-white rounded-xl border border-stone-200 p-3">
+      <div className="flex justify-between gap-2 mb-2">
+        <a href={r.path} target="_blank" rel="noopener noreferrer" className="text-[12px] font-medium hover:underline min-w-0" style={{ color: INK }}>{label}</a>
+        <span className="text-[10px] text-stone-500 flex-shrink-0 text-right">
+          {r.kind === "rewrite" ? "本文の改稿" : "タイトル変更"}
+          <br />
+          {r.days < 1 ? `${md}から集計・まだデータなし` : `${md}〜 ${r.days}日分${r.days < 14 ? "(判断はまだ早い)" : ""}`}
+        </span>
+      </div>
+      {!hasBefore && <p className="text-[10px] text-stone-500 mb-1">変更前の28日間は、検索での表示がありませんでした。</p>}
+      {r.days >= 1 && (
+        <table className="w-full text-[11px] text-stone-600">
+          <thead><tr className="text-[10px] text-stone-500"><th className="text-left font-normal">1日あたり</th><th className="text-right font-normal">変更前</th><th className="text-right font-normal">変更後</th><th className="text-right font-normal">差</th></tr></thead>
+          <tbody>
+            <tr><td>表示回数</td><td className="text-right">{hasBefore ? bi.toFixed(1) : "—"}</td><td className="text-right">{ai.toFixed(1)}</td><td className="text-right">{diff(ai, bi)}</td></tr>
+            <tr><td>クリック</td><td className="text-right">{hasBefore ? bc.toFixed(2) : "—"}</td><td className="text-right">{ac.toFixed(2)}</td><td className="text-right">{diff(ac, bc)}</td></tr>
+            <tr><td>クリック率</td><td className="text-right">{hasBefore ? pct(bctr) : "—"}</td><td className="text-right">{pct(actr)}</td><td className="text-right">{diff(actr, bctr)}</td></tr>
+            <tr><td>平均順位</td><td className="text-right">{!hand && r.before?.position ? r.before.position.toFixed(1) : "—"}</td><td className="text-right">{r.position ? r.position.toFixed(1) : "—"}</td><td></td></tr>
+          </tbody>
+        </table>
+      )}
+    </div>
+  )
 }
 
 function TitleTests({ data }: { data: ApiResult }) {
   const tt = data.titleTests
+  // 変更した月ごとにまとめる(新しい月が上。いちばん新しい月だけ開いておく)
+  const groups = new Map<string, TitleTestRow[]>()
+  for (const r of tt?.rows ?? []) {
+    const ym = r.since.slice(0, 7)
+    groups.set(ym, [...(groups.get(ym) ?? []), r])
+  }
+  const months = [...groups.keys()].sort().reverse()
   return (
     <div>
-      <p className="text-xs font-medium text-stone-600 mb-1">タイトル変更の効果</p>
+      <p className="text-xs font-medium text-stone-600 mb-1">記事を変えた効果(タイトル・本文)</p>
       <p className="text-[10px] text-stone-500 mb-2 leading-relaxed">
         変更前の28日間と、変更後の1日あたりの数字を比べます。検索の数字は3日ほど遅れて確定し、14日分たまるまでは判断しません。
       </p>
@@ -1294,34 +1339,16 @@ function TitleTests({ data }: { data: ApiResult }) {
         <p className="text-[12px] text-stone-500">取得できませんでした{tt?.message ? `(${tt.message})` : ""}</p>
       ) : (
         <div className="space-y-2">
-          {(tt.rows ?? []).map((r) => {
-            const hand = TITLE_BASELINE[r.path]
-            // 変更前の数字:手で控えた値があればそれを、なければ自動で取った変更前28日間を使う
-            const b = hand ?? (r.before ? { label: pageTitle(r.path), impressions: r.before.impressions, clicks: r.before.clicks, days: r.before.days } : null)
-            if (!b || !b.impressions) return null
-            const bi = b.impressions / b.days, bc = b.clicks / b.days, bctr = b.clicks / b.impressions
-            const ai = r.days ? r.impressions / r.days : 0, ac = r.days ? r.clicks / r.days : 0, actr = r.impressions ? r.clicks / r.impressions : 0
-            const diff = (a: number, base: number) => (base ? `${a >= base ? "+" : ""}${Math.round(((a - base) / base) * 100)}%` : "")
-            return (
-              <div key={r.path} className="bg-white rounded-xl border border-stone-200 p-3">
-                <div className="flex justify-between gap-2 mb-2">
-                  <a href={r.path} target="_blank" rel="noopener noreferrer" className="text-[12px] font-medium hover:underline" style={{ color: INK }}>{b.label}</a>
-                  <span className="text-[10px] text-stone-500 flex-shrink-0">{r.days < 1 ? `${r.since.slice(5).replace("-", "/")}に変更・まだデータなし` : `${r.since.slice(5).replace("-", "/")}〜 ${r.days}日分${r.days < 14 ? "(判断はまだ早い)" : ""}`}</span>
-                </div>
-                {r.days >= 1 && (
-                  <table className="w-full text-[11px] text-stone-600">
-                    <thead><tr className="text-[10px] text-stone-500"><th className="text-left font-normal">1日あたり</th><th className="text-right font-normal">変更前</th><th className="text-right font-normal">変更後</th><th className="text-right font-normal">差</th></tr></thead>
-                    <tbody>
-                      <tr><td>表示回数</td><td className="text-right">{bi.toFixed(1)}</td><td className="text-right">{ai.toFixed(1)}</td><td className="text-right">{diff(ai, bi)}</td></tr>
-                      <tr><td>クリック</td><td className="text-right">{bc.toFixed(2)}</td><td className="text-right">{ac.toFixed(2)}</td><td className="text-right">{diff(ac, bc)}</td></tr>
-                      <tr><td>クリック率</td><td className="text-right">{pct(bctr)}</td><td className="text-right">{pct(actr)}</td><td className="text-right">{diff(actr, bctr)}</td></tr>
-                      <tr><td>平均順位</td><td className="text-right">{!hand && r.before?.position ? r.before.position.toFixed(1) : "—"}</td><td className="text-right">{r.position ? r.position.toFixed(1) : "—"}</td><td></td></tr>
-                    </tbody>
-                  </table>
-                )}
+          {months.map((ym, i) => (
+            <details key={ym} open={i === 0} className="rounded-xl">
+              <summary className="text-[12px] cursor-pointer py-1" style={{ color: INK }}>
+                {Number(ym.slice(0, 4))}年{Number(ym.slice(5, 7))}月に集計を始めた記事({groups.get(ym)!.length}本)
+              </summary>
+              <div className="space-y-2 mt-1">
+                {groups.get(ym)!.map((r) => <div key={`${r.path}@${r.since}`}><TitleTestCard r={r} /></div>)}
               </div>
-            )
-          })}
+            </details>
+          ))}
         </div>
       )}
     </div>
