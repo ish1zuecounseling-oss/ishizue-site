@@ -115,7 +115,7 @@ export default function CaregiverGrief() {
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">④ 感情を表に出せない</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">動揺しても、他の利用者の前では平静を保たなければならない。ご家族の前では、支える側でいなければならない。<Link to="/articles/emotional-labor-what-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感情労働</Link>の構造が、悲しみを内側に閉じ込めます。抑え込まれた悲嘆は、<Link to="/articles/feeling-nothing" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">何も感じない</Link>という形の麻痺として現れることもあります。</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">動揺しても、他の利用者の前では平静を保たなければならない。ご家族の前では、支える側でいなければならない。<Link to="/articles/emotional-labor-what-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感情労働</Link>の構造の中で、悲しみを内側に抱えたままになることがあります。抑え込まれた悲嘆は、<Link to="/articles/feeling-nothing" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">何も感じない</Link>という形の麻痺として現れることもあります。</p>
       </div>
 
       <h2>「もっと何かできたのでは」が離れないとき</h2>
