@@ -12,9 +12,8 @@
 import { type ReactNode } from "react";
 import { motion, type Variants } from "motion/react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Minus, ShieldCheck, BookOpen, Heart, Users, MessageCircle, Sparkles, ClipboardList } from "lucide-react";
+import { ArrowRight, Minus, ShieldCheck, Heart, Users, MessageCircle, Sparkles, ClipboardList } from "lucide-react";
 import { Helmet } from "react-helmet-async";
-import AudioPlayer from "../components/AudioPlayer";
 import { ACCEPTING_NEW_CLIENTS } from "../data/siteStatus";
 
 const SAGE = "#8FAF9F";
@@ -314,20 +313,6 @@ export default function Profile() {
                   <p className="text-stone-400 text-xs">公認心理師 ／ 構造整理型カウンセラー</p>
                 </div>
               </motion.div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* AUDIO */}
-        <section className="py-12 md:py-14 px-5 md:px-6 bg-[#F7F6F3] border-b border-stone-200">
-          <div className="max-w-3xl mx-auto">
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="space-y-4">
-              <motion.div variants={fadeUp} className="flex items-center gap-3">
-                <BookOpen className="w-4 h-4 text-[#8FAF9F]" />
-                <span className="text-[10px] tracking-[0.2em] uppercase text-stone-400 font-medium">音声で聴く — プロフィール紹介</span>
-              </motion.div>
-              <motion.div variants={fadeUp}><AudioPlayer src="/audio/Profile.mp3" /></motion.div>
-              <motion.p variants={fadeUp} className="text-stone-400 text-xs">※ テキストと同じ内容を音声でお届けしています</motion.p>
             </motion.div>
           </div>
         </section>
