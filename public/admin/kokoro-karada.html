@@ -150,6 +150,20 @@ body.rep-open{overflow:hidden}
 .rep-key{border:1px solid #ccc;border-radius:8px;padding:2px 12px 8px;margin:10px 0}
 .rep-key h2{margin-top:8px}
 .rep-sign{font-size:12.5px;margin:6px 0 0;padding:4px 8px;border-left:3px solid #9b3d3d;background:#fbf4f4;color:#1a1a1a}
+/* PDF(画像)用:文字を大きく、色を濃くして読みやすくする */
+.pdfmode{font-size:14.5px;line-height:1.75;color:#111}
+.pdfmode h1.rep-h{font-size:23px}
+.pdfmode h2{font-size:17.5px;margin:20px 0 8px;border-bottom:1.5px solid #888}
+.pdfmode h3.rep-ch{font-size:15px;margin:12px 0 4px}
+.pdfmode .rep-sub,.pdfmode .rep-note{color:#333}
+.pdfmode .rep-note{font-size:12.5px;line-height:1.65}
+.pdfmode .rep-sign{font-size:14px}
+.pdfmode .rep-t{font-size:13px}
+.pdfmode .rep-t th,.pdfmode .rep-t td{padding:4px 5px;border-color:#888;color:#111}
+.pdfmode .rep-t th small{font-size:11px}
+.pdfmode .rep-t td.c0{color:#888}
+.pdfmode .rep-list li{margin:2px 0}
+.pdfmode .rep-day td:first-child,.pdfmode .rep-day th:first-child{position:static}
 .rep-note{color:#555;font-size:11.5px;margin:6px 0 0}
 .rep-note-item{border-left:3px solid #ccc;padding:2px 0 2px 8px;margin:6px 0}
 .rep-doc{white-space:pre-wrap}
@@ -912,7 +926,7 @@ function chartSVG(ks,series,o){
 function repChartsHTML(ks,rec){
   const bm=rec.map(d=>typeof d.body==='number'?d.body:null), mm=rec.map(d=>typeof d.mind==='number'?d.mind:null), sl=rec.map(d=>{const h=sleepH(d);return h==null?null:h});
   const sd=repSignDays(ks),marks=sd.map(([k])=>ks.indexOf(k));
-  let h='<h2 class="rep-pb">グラフ</h2><div class="rep-chart">';
+  let h='<h2>グラフ</h2><div class="rep-chart">';
   if(bm.some(v=>v!=null)||mm.some(v=>v!=null))h+=`<h3 class="rep-ch">体と心の調子(1〜10、10が最もよい)</h3><p class="rep-note" style="margin:0">体=実線・丸 / 心=破線・四角${marks.length?' / ▲=気になるサインの記録がある日':''}</p>`+chartSVG(ks,[{vals:bm},{vals:mm}],{min:1,max:10,ticks:[1,5,10],weeks:true,marks,label:'体と心の調子の推移'});
   if(sd.length)h+=`<p class="rep-sign" style="margin:2px 0 0">▲気になるサインの記録:${sd.map(([k,L])=>`${md(k)} ${esc(L.join('、'))}`).join(' / ')}</p>`;
   if(sl.some(v=>v!=null))h+=`<h3 class="rep-ch">睡眠時間(眠っていた時間の目安・時間)</h3>`+chartSVG(ks,[{vals:sl}],{min:0,max:Math.max(12,Math.ceil(Math.max(...sl.filter(v=>v!=null)))),ticks:[0,4,8,12],bars:true,h:150,weeks:true,label:'睡眠時間の推移'});
@@ -1032,22 +1046,25 @@ $('repOpen').addEventListener('click',openReport);
 $('repPrint').addEventListener('click',()=>window.print());
 // ── URLの入らないPDF(印刷機能を使わず、ページの中で画像にしてPDFにする。記録は外へ送らない) ──
 function loadLib(src){return new Promise((res,rej)=>{if(document.querySelector('script[data-lib="'+src+'"]'))return res();const s=document.createElement('script');s.src=src;s.dataset.lib=src;s.onload=res;s.onerror=()=>rej(new Error(src));document.head.appendChild(s)})}
+// PDFは端末の標準フォントで組む(Webフォントの読み込み状況で、測った位置と描いた位置がずれないように)
+const PDF_FONT='font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif';
 async function makePdf(){
   const btn=$('repPdf');if(btn.disabled)return;btn.disabled=true;const label=btn.textContent;btn.textContent='PDFを作っています…';
   const W=703,H=1032; // 本文の幅と高さ(A4から上下左右12mmを除いた186mm×273mmを、96dpiの画素にしたもの)
   const wrap=document.createElement('div');wrap.style.cssText='position:absolute;left:-20000px;top:0;width:'+W+'px;overflow:hidden;background:#fff';
-  const box=document.createElement('div');box.className='rep-doc-wrap';box.style.cssText='width:'+W+'px;max-width:none;margin:0;padding:0;border:0;background:#fff';
+  const box=document.createElement('div');box.className='rep-doc-wrap pdfmode';box.style.cssText='width:'+W+'px;max-width:none;margin:0;padding:0;border:0;background:#fff;'+PDF_FONT;
   box.innerHTML=$('repDoc').innerHTML;box.dataset.src=$('repDoc').innerHTML;wrap.appendChild(box);document.body.appendChild(wrap);
   try{
     await loadLib('html2canvas.min.js');await loadLib('jspdf.umd.min.js');
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
     box.querySelectorAll('.grid').forEach(g=>{g.style.overflow='visible'});
-    box.querySelectorAll('table').forEach(t=>{let fs=12;while(t.scrollWidth>W&&fs>6){fs-=0.5;t.style.fontSize=fs+'px';t.querySelectorAll('th,td').forEach(c=>{c.style.padding='2px 3px'})}});
+    box.querySelectorAll('table').forEach(t=>{let fs=13;while(t.scrollWidth>W&&fs>9.5){fs-=0.5;t.style.fontSize=fs+'px';t.querySelectorAll('th,td').forEach(c=>{c.style.padding='3px 3px'})}
+      if(t.scrollWidth>W)t.querySelectorAll('th,td').forEach(c=>{c.style.whiteSpace='normal';c.style.wordBreak='break-all'})});
     const top0=box.getBoundingClientRect().top,blocks=[];
     // 区切りの候補:見出し・段落・リストの項目・表の行など(表の行は、表ごとに見出しの行かどうかも持つ)
     (function collect(el){for(const c of el.children){const r=c.getBoundingClientRect();if(r.height===0)continue;
-      if(r.height>H*0.5&&c.children.length>0&&c.tagName!=='svg'){if(c.tagName==='TABLE'){const th=c.tHead;c.querySelectorAll('tr').forEach(tr=>{const q=tr.getBoundingClientRect();blocks.push({t:q.top-top0,b:q.bottom-top0,tag:'TR',tbl:c,head:!!(th&&th.contains(tr)),wk:tr.classList.contains('rep-wk')})})}else collect(c)}
-      else blocks.push({t:r.top-top0,b:r.bottom-top0,tag:c.tagName,pb:c.classList.contains('rep-pb')})}})(box);
+      if((r.height>H*0.5&&c.children.length>0&&c.tagName!=='svg')||c.tagName==='UL'||c.tagName==='OL'){if(c.tagName==='TABLE'){const th=c.tHead;c.querySelectorAll('tr').forEach(tr=>{const q=tr.getBoundingClientRect();blocks.push({el:tr,t:q.top-top0,b:q.bottom-top0,tag:'TR',tbl:c,head:!!(th&&th.contains(tr)),wk:tr.classList.contains('rep-wk')})})}else collect(c)}
+      else blocks.push({el:c,t:r.top-top0,b:r.bottom-top0,tag:c.tagName,pb:c.classList.contains('rep-pb')})}})(box);
     const total=box.getBoundingClientRect().height,pages=[];let start=0;
     while(start<total-1){
       // 表の途中から始まるページは、その表の見出しの行を先頭に繰り返す
@@ -1062,12 +1079,27 @@ async function makePdf(){
     const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'}),mm=186/W;
     const period='こころとからだの記録 期間:'+mdj(repFrom)+'～'+mdj(repTo);
     const foot=(n,N)=>{const sc=3,c=document.createElement('canvas');c.width=W*sc;c.height=16*sc;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#555';x.font=(10.5*sc)+'px -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif';x.textBaseline='middle';x.fillText(period,0,c.height/2);x.textAlign='right';x.fillText(n+' / '+N,c.width,c.height/2);return c.toDataURL('image/png')};
-    const shot=async(a,b)=>{wrap.style.height=(b-a)+'px';box.style.marginTop=(-a)+'px';return html2canvas(wrap,{scale:2,backgroundColor:'#ffffff',logging:false,useCORS:true,windowWidth:W+40})};
-    for(let n=0;n<pages.length;n++){const P=pages[n];let y=12;
+    // ページごとに、そのページに入る要素だけを複製して組み直してから画像にする(前のページのずれが次のページに持ち越されない)
+    const pageDOM=P=>{const root=document.createElement('div');root.className='rep-doc-wrap pdfmode';root.style.cssText='position:absolute;left:-20000px;top:0;width:'+W+'px;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:#fff;'+PDF_FONT;
+      const M=new Map();
+      const up=el=>{if(el===box)return root;if(M.has(el))return M.get(el);const par=up(el.parentElement);const c=el.cloneNode(false);
+        if(el.tagName==='TABLE'&&P.hdr&&el.tHead&&!P.items.some(x=>x.tbl===el&&x.head))c.appendChild(el.tHead.cloneNode(true));
+        par.appendChild(c);M.set(el,c);return c};
+      P.items.forEach(x=>{up(x.el.parentElement).appendChild(x.el.cloneNode(true))});
+      root.querySelectorAll('.grid').forEach(g=>{g.style.overflow='visible'});
+      const f=root.firstElementChild;if(f)f.style.marginTop='0';
+      document.body.appendChild(root);return root};
+    pages.forEach(P=>{P.items=blocks.filter(x=>x.t>=P.a-0.5&&x.t<P.b-0.5);P.hdr=P.hdr&&P.items.some(x=>x.tag==='TR')});
+    let live=pages.filter(P=>P.items.length);
+    for(let i=1;i<live.length;i++){const P=live[i],Q=live[i-1],hP=P.items[P.items.length-1].b-P.items[0].t,hQ=Q.b-Q.a;
+      if(hP<90&&!P.items.some(x=>x.pb)&&hQ+hP<=H*1.1){Q.items=Q.items.concat(P.items);Q.b=P.b;live.splice(i,1);i--}}
+    for(let n=0;n<live.length;n++){const P=live[n];
       if(n>0)pdf.addPage();
-      if(P.hdr){const hc=await shot(P.hdr.t,P.hdr.b);pdf.addImage(hc.toDataURL('image/jpeg',0.92),'JPEG',12,y,186,(P.hdr.b-P.hdr.t)*mm);y+=(P.hdr.b-P.hdr.t)*mm}
-      const cv=await shot(P.a,P.b);pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',12,y,186,(P.b-P.a)*mm);
-      pdf.addImage(foot(n+1,pages.length),'PNG',12,287,186,16*mm)}
+      const root=pageDOM(P);let cv;
+      try{cv=await html2canvas(root,{scale:2,backgroundColor:'#ffffff',logging:false,useCORS:true,windowWidth:W+40})}finally{root.remove()}
+      let w=186,h=cv.height/2*mm;if(h>273){w=w*273/h;h=273}
+      pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',12+(186-w)/2,12,w,h);
+      pdf.addImage(foot(n+1,live.length),'PNG',12,287,186,16*mm)}
     pdfReady={src:box.dataset.src,name:'こころとからだの記録_'+TODAY.replace(/-/g,'')+'.pdf',blob:pdf.output('blob')};
     $('repPdfSave').hidden=false;flash('sv-rep','PDFができました。「できたPDFを保存・共有する」を押してください');
   }catch(e){flash('sv-rep','PDFを作れませんでした。通信状態を確かめて、もう一度試してください')}
