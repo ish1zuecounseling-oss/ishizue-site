@@ -146,7 +146,7 @@ body.rep-open{overflow:hidden}
 .rep-t th{background:#f0f2f4}
 .rep-t td.c0{color:#999}
 .rep-t tr.rep-wk td{background:#f3f5f6;text-align:left;font-weight:600;color:#333}
-@media screen{.rep-day td:first-child,.rep-day th:first-child{position:sticky;left:0;z-index:1;background:#fff}.rep-day th:first-child{background:#f0f2f4}.rep-day tr.rep-wk td:first-child{position:static;background:#f3f5f6}}
+@media screen{.rep-day td:first-child,.rep-day th:first-child{position:sticky;left:0;z-index:1;background:#fff}.rep-day tr.rep-ev td:first-child{position:static}.rep-day th:first-child{background:#f0f2f4}.rep-day tr.rep-wk td:first-child{position:static;background:#f3f5f6}}
 .rep-key{border:1px solid #ccc;border-radius:8px;padding:2px 12px 8px;margin:10px 0}
 .rep-key h2{margin-top:8px}
 .rep-sign{font-size:12.5px;margin:6px 0 0;padding:4px 8px;border-left:3px solid #9b3d3d;background:#fbf4f4;color:#1a1a1a}
@@ -164,6 +164,21 @@ body.rep-open{overflow:hidden}
 .pdfmode .rep-t td.c0{color:#888}
 .pdfmode .rep-list li{margin:2px 0}
 .pdfmode .rep-day td:first-child,.pdfmode .rep-day th:first-child{position:static}
+.rep-t tr.rep-ev td{text-align:left;white-space:normal;font-size:.95em;color:#333;border-top:0;padding-top:1px}
+.rep-free .rep-dh{font-weight:700;margin:8px 0 2px;padding-bottom:1px;border-bottom:1px dotted #bbb}
+.rep-free .rep-fe{margin:0 0 4px;padding-left:.6em}
+.rep-free .rep-fl{display:inline-block;font-size:.85em;color:#444;border:1px solid #bbb;border-radius:4px;padding:0 4px;margin-right:6px;line-height:1.5}
+.pdfmode{line-height:1.65}
+.pdfmode h2{margin:14px 0 6px}
+.pdfmode h3.rep-ch{margin:8px 0 2px}
+.pdfmode .rep-list li{margin:1px 0}
+.pdfmode .rep-note-item{margin:4px 0}
+.pdfmode .rep-flow ol{column-count:2;column-gap:22px}
+.pdfmode .rep-flow ol li{break-inside:avoid}
+.pdfmode .rep-t.rep-scale th,.pdfmode .rep-t.rep-scale td{padding:2px 4px;line-height:1.4}
+.pdfmode .rep-defs{column-count:2;column-gap:22px;line-height:1.5}
+.pdfmode .rep-defs li{break-inside:avoid}
+.pdfmode .rep-num td:first-child{min-width:17em}
 .rep-note{color:#555;font-size:11.5px;margin:6px 0 0}
 .rep-note-item{border-left:3px solid #ccc;padding:2px 0 2px 8px;margin:6px 0}
 .rep-doc{white-space:pre-wrap}
@@ -179,7 +194,9 @@ body.rep-open{overflow:hidden}
   .rep-t tr{break-inside:avoid}
   .rep-chart{break-inside:avoid}
   .rep-pb{break-before:page}
-  .rep-list li,.rep-key,.rep-sign{break-inside:avoid}
+  .rep-list li,.rep-key,.rep-sign,.rep-free .rep-fe{break-inside:avoid}
+  .rep-free .rep-dh{break-after:avoid}
+  .rep-t tr.rep-ev{break-before:avoid}
   .rep-t thead{display:table-header-group}
   .rep-doc-wrap h2,.rep-doc-wrap h3{break-after:avoid}
   .rep-note-item{break-inside:avoid}
@@ -927,13 +944,13 @@ function repChartsHTML(ks,rec){
   const bm=rec.map(d=>typeof d.body==='number'?d.body:null), mm=rec.map(d=>typeof d.mind==='number'?d.mind:null), sl=rec.map(d=>{const h=sleepH(d);return h==null?null:h});
   const sd=repSignDays(ks),marks=sd.map(([k])=>ks.indexOf(k));
   let h='<h2>グラフ</h2><div class="rep-chart">';
-  if(bm.some(v=>v!=null)||mm.some(v=>v!=null))h+=`<h3 class="rep-ch">体と心の調子(1〜10、10が最もよい)</h3><p class="rep-note" style="margin:0">体=実線・丸 / 心=破線・四角${marks.length?' / ▲=気になるサインの記録がある日':''}</p>`+chartSVG(ks,[{vals:bm},{vals:mm}],{min:1,max:10,ticks:[1,5,10],weeks:true,marks,label:'体と心の調子の推移'});
+  if(bm.some(v=>v!=null)||mm.some(v=>v!=null))h+=`<h3 class="rep-ch">体と心の調子(1〜10、10が最もよい)</h3><p class="rep-note" style="margin:0">体=実線・丸 / 心=破線・四角${marks.length?' / ▲=気になるサインの記録がある日':''}</p>`+chartSVG(ks,[{vals:bm},{vals:mm}],{min:1,max:10,ticks:[1,5,10],h:160,weeks:true,marks,label:'体と心の調子の推移'});
   if(sd.length)h+=`<p class="rep-sign" style="margin:2px 0 0">▲気になるサインの記録:${sd.map(([k,L])=>`${md(k)} ${esc(L.join('、'))}`).join(' / ')}</p>`;
-  if(sl.some(v=>v!=null))h+=`<h3 class="rep-ch">睡眠時間(眠っていた時間の目安・時間)</h3>`+chartSVG(ks,[{vals:sl}],{min:0,max:Math.max(12,Math.ceil(Math.max(...sl.filter(v=>v!=null)))),ticks:[0,4,8,12],bars:true,h:150,weeks:true,label:'睡眠時間の推移'});
+  if(sl.some(v=>v!=null))h+=`<h3 class="rep-ch">睡眠時間(眠っていた時間の目安・時間)</h3>`+chartSVG(ks,[{vals:sl}],{min:0,max:Math.max(12,Math.ceil(Math.max(...sl.filter(v=>v!=null)))),ticks:[0,4,8,12],bars:true,h:130,weeks:true,label:'睡眠時間の推移'});
   S.symNames.forEach((n,i)=>{if(!n)return;
     const lv=rec.map(d=>{const x=(d.sym||[])[i]||{};return typeof x.lv==='number'?x.lv:null}),ds=rec.map(d=>{const x=(d.sym||[])[i]||{};return typeof x.dis==='number'?x.dis:null});
-    if(lv.some(v=>v!=null))h+=`<h3 class="rep-ch">身体症状「${esc(n)}」の強さ(0〜10、0がなし)</h3>`+chartSVG(ks,[{vals:lv}],{min:0,max:10,ticks:[0,5,10],h:130,weeks:true,label:'身体症状「'+n+'」の強さの推移'});
-    if(ds.some(v=>v!=null))h+=`<h3 class="rep-ch">身体症状「${esc(n)}」による生活への支障(0〜10、0が普段どおり)</h3>`+chartSVG(ks,[{vals:ds}],{min:0,max:10,ticks:[0,5,10],h:130,weeks:true,label:'身体症状「'+n+'」による生活への支障の推移'})});
+    if(lv.some(v=>v!=null))h+=`<h3 class="rep-ch">身体症状「${esc(n)}」の強さ(0〜10、0がなし)</h3>`+chartSVG(ks,[{vals:lv}],{min:0,max:10,ticks:[0,5,10],h:110,weeks:true,label:'身体症状「'+n+'」の強さの推移'});
+    if(ds.some(v=>v!=null))h+=`<h3 class="rep-ch">身体症状「${esc(n)}」による生活への支障(0〜10、0が普段どおり)</h3>`+chartSVG(ks,[{vals:ds}],{min:0,max:10,ticks:[0,5,10],h:110,weeks:true,label:'身体症状「'+n+'」による生活への支障の推移'})});
   if(h.endsWith('<div class="rep-chart">'))return '';
   return h+'<p class="rep-note">点がない日は記録がない日で、0や前日の値で埋めていません。線は、記録のある日どうしだけをつないでいます。縦の薄い線は月曜日です。</p></div>';
 }
@@ -973,7 +990,7 @@ function repTableHTML(ks){
     num('身体症状「'+esc(n)+'」による生活への支障(0〜10、0が普段どおり)',d=>((d.sym||[])[i]||{}).dis,false)});
   const p1=A.length?md(A[0])+'〜'+md(A[A.length-1]):'',p2=B.length?md(B[0])+'〜'+md(B[B.length-1]):'';
   let h=`<h2>期間内の数値一覧</h2>`;
-  if(rows.length)h+=`<div class="grid"><table class="rep-t"><thead><tr><th>項目</th><th>全期間の平均</th><th>前半の平均<br><small>${p1}</small></th><th>後半の平均<br><small>${p2}</small></th><th>最も低い値／<br>最も高い値</th><th>記録した日数</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  if(rows.length)h+=`<div class="grid"><table class="rep-t rep-num"><thead><tr><th>項目</th><th>全期間の平均</th><th>前半の平均<br><small>${p1}</small></th><th>後半の平均<br><small>${p2}</small></th><th>最も低い値／<br>最も高い値</th><th>記録した日数</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
   const covered=['記録した日','睡眠時間','睡眠の質','体の調子','心の調子','中途覚醒','気になるサイン',...BASICS.map(b=>b.q.split(':')[0]+'「できた」'),...S.symNames.filter(n=>n).map(n=>n+':')];
   const rest=sumLines(ks).slice(1).filter(l=>!covered.some(c=>l.startsWith(c))).filter(l=>repSel.thought||!l.startsWith('思考の癖メモ'));
   if(rest.length)h+=`<ul class="rep-list" style="margin-top:6px">${rest.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`;
@@ -985,10 +1002,10 @@ function repByWeek(items){if(!items.length)return '<p class="rep-note">記録な
 function scaleGuideCompactHTML(){
 
   const td=t=>`<td style="text-align:left;white-space:normal">${esc(t||'')}</td>`;
-  let h=`<h2>数字の見方(点数の基準)</h2><div class="grid"><table class="rep-t" style="font-size:11px"><thead><tr><th>点</th><th>体の調子</th><th>心の調子</th><th>睡眠の質</th></tr></thead>`+[10,9,8,7,6,5,4,3,2,1].map(n=>`<tr><td>${n}</td>${td(SCALE.body[n])}${td(SCALE.mind[n])}${td(n<=5?SQ[n]:'')}</tr>`).join('')+`</table></div>`;
-  if(S.symNames.some(n=>n))h+=`<div class="grid" style="margin-top:6px"><table class="rep-t" style="font-size:11px"><thead><tr><th>点</th><th>症状の強さ(0がなし)</th><th>生活への支障(0が普段どおり)</th></tr></thead>`+[10,9,8,7,6,5,4,3,2,1,0].map(n=>`<tr><td>${n}</td>${td(SYM_LV[n])}${td(SYM_DIS[n])}</tr>`).join('')+`</table></div>`;
+  let h=`<h2>数字の見方(点数の基準)</h2><div class="grid"><table class="rep-t rep-scale" style="font-size:11px"><thead><tr><th>点</th><th>体の調子</th><th>心の調子</th><th>睡眠の質</th></tr></thead>`+[10,9,8,7,6,5,4,3,2,1].map(n=>`<tr><td>${n}</td>${td(SCALE.body[n])}${td(SCALE.mind[n])}${td(n<=5?SQ[n]:'')}</tr>`).join('')+`</table></div>`;
+  if(S.symNames.some(n=>n))h+=`<div class="grid" style="margin-top:6px"><table class="rep-t rep-scale" style="font-size:11px"><thead><tr><th>点</th><th>症状の強さ(0がなし)</th><th>生活への支障(0が普段どおり)</th></tr></thead>`+[10,9,8,7,6,5,4,3,2,1,0].map(n=>`<tr><td>${n}</td>${td(SYM_LV[n])}${td(SYM_DIS[n])}</tr>`).join('')+`</table></div>`;
   const skip=/^(体の調子|心の調子|睡眠の質|症状の強さ|症状による生活への支障)/;
-  h+=`<ul class="rep-list" style="margin-top:6px;font-size:11.5px">`+scaleGuideRows().filter(([t])=>!skip.test(t)).map(([t,L])=>`<li><b>${esc(t)}</b>:${esc(L.join(' '))}</li>`).join('')+`</ul>`;
+  h+=`<ul class="rep-list rep-defs" style="margin-top:6px;font-size:11.5px">`+scaleGuideRows().filter(([t])=>!skip.test(t)).map(([t,L])=>`<li><b>${esc(t)}</b>:${esc(L.join(' '))}</li>`).join('')+`</ul>`;
   return h}
 function buildReport(){
   const ks=repDays(), rec=ks.map(k=>S.days[k]||{});
@@ -1001,12 +1018,13 @@ function buildReport(){
   if(repSel.chart)h+=repChartsHTML(ks,rec);
   if(repSel.table){
     const sy=S.symNames.map((n,i)=>[n,i]).filter(([n])=>n);
-    const B4=repSel.basics,cols=8+sy.length+(S.meds.length?1:0)+(B4?1:0);
+    const B4=repSel.basics,cols=8+sy.length+(S.meds.length?1:0)+(B4?1:0),EV=repSel.events;
+    const evText=d=>(d.events||[]).map(e=>(EVENTS.find(x=>x[0]===e)||[0,e])[1]).join('、');
     const b4=d=>{const v=BASICS.map(b=>d[b.id]);return v.every(x=>typeof x!=='number')?'':v.map(x=>x===2?'○':x===1?'△':x===0?'—':'・').join('')};
-    h+=`<h2>日ごとの記録</h2><p class="rep-note" style="margin:0 0 4px">睡眠:眠っていた時間の目安(かっこは布団にいた時間。目が覚めた時間が未記入で算出できない日)。質:1〜5(5が最もよい)。覚醒:夜中に目が覚めた回数。体・心:1〜10(10が最もよい)。身体症状:強さ/生活への支障(0〜10)。昼寝:長さ(15時以降は表示あり)。食事:抜いた食事。${B4?'今日の4つ:食事・休憩・区切り・気晴らしの順に ○できた △少し —まだ。':''}サイン:▲と種類。・は記録なし。</p><div class="grid"><table class="rep-t rep-day"><thead><tr><th>日付</th><th>睡眠</th><th>質</th><th>覚醒</th><th>体</th><th>心</th>${sy.map(([n])=>`<th>${esc(n.slice(0,8))}<br><small>強/支障</small></th>`).join('')}${S.meds.length?'<th>服薬<br><small>飲み忘れ</small></th>':''}<th>昼寝</th><th>食事<br><small>抜いた</small></th>${B4?'<th>今日の4つ<br><small>食・休・区・気</small></th>':''}<th>サイン</th></tr></thead><tbody>`+
+    h+=`<h2>日ごとの記録</h2><p class="rep-note" style="margin:0 0 4px">睡眠:眠っていた時間の目安(かっこは布団にいた時間。目が覚めた時間が未記入で算出できない日)。質:1〜5(5が最もよい)。覚醒:夜中に目が覚めた回数。体・心:1〜10(10が最もよい)。身体症状:強さ/生活への支障(0〜10)。昼寝:長さ(15時以降は表示あり)。食事:抜いた食事。${B4?'今日の4つ:食事・休憩・区切り・気晴らしの順に ○できた △少し —まだ。':''}サイン:▲と種類。${EV?'「今日あったこと」は、その日の行の下に表示。':''}・は記録なし。</p><div class="grid"><table class="rep-t rep-day"><thead><tr><th>日付</th><th>睡眠</th><th>質</th><th>覚醒</th><th>体</th><th>心</th>${sy.map(([n])=>`<th>${esc(n.slice(0,8))}<br><small>強/支障</small></th>`).join('')}${S.meds.length?'<th>服薬<br><small>飲み忘れ</small></th>':''}<th>昼寝</th><th>食事<br><small>抜いた</small></th>${B4?'<th>今日の4つ<br><small>食・休・区・気</small></th>':''}<th>サイン</th></tr></thead><tbody>`+
     ks.map((k,j)=>{const d=rec[j];const sh=sleepH(d);const wk=(j===0||new Date(k+'T00:00:00').getDay()===1)?`<tr class="rep-wk"><td colspan="${cols}">${md(monday(new Date(k+'T00:00:00')))}からの週</td></tr>`:'';
       const sg=(d.signs||[]).map(s=>(SIGNS.find(x=>x[0]===s)||[0,s])[1]);const m=d.meals||{};const sk=['am','noon','pm'].filter(x=>m[x]===false).map(x=>({am:'朝',noon:'昼',pm:'夜'})[x]).join('');
-      return wk+`<tr><td>${md(k)}</td>${cell(sh!=null?fmtH(sh):bedH(d)!=null?'('+fmtH(bedH(d))+')':'')}${cell(d.sq)}${cell(typeof d.wakeN==='number'?(d.wakeN===3?'3+':d.wakeN):'')}${cell(d.body)}${cell(d.mind)}${sy.map(([,i])=>{const x=(d.sym||[])[i]||{};return cell(typeof x.lv==='number'||typeof x.dis==='number'?(x.lv??'-')+'/'+(x.dis??'-'):'')}).join('')}${S.meds.length?cell((()=>{const L=medSlots(d);const f=L.filter(x=>x[2]===false);const prn=S.meds.filter(m=>m.prn&&((d.med||{})[m.id]||{}).prn>0).map(m=>'頓服'+(d.med[m.id].prn===3?'3+':d.med[m.id].prn));const r=L.some(x=>typeof x[2]==='boolean')?(f.length?f.map(x=>x[0].name.slice(0,6)+MSLOT.find(y=>y[0]===x[1])[1]).join(' '):'なし'):'';return [r,...prn].filter(Boolean).join(' ')})()):''}${cell(typeof d.nap==='number'?(d.nap===0?'なし':['','〜20分','〜60分','60分+'][d.nap]+(d.napLate?'(15時〜)':'')):'')}${cell(sk)}${B4?cell(b4(d)):''}${sg.length?`<td style="text-align:left;white-space:normal;min-width:7em">▲${esc(sg.join('、'))}</td>`:cell('')}</tr>`}).join('')+
+      return wk+`<tr><td>${md(k)}</td>${cell(sh!=null?fmtH(sh):bedH(d)!=null?'('+fmtH(bedH(d))+')':'')}${cell(d.sq)}${cell(typeof d.wakeN==='number'?(d.wakeN===3?'3+':d.wakeN):'')}${cell(d.body)}${cell(d.mind)}${sy.map(([,i])=>{const x=(d.sym||[])[i]||{};return cell(typeof x.lv==='number'||typeof x.dis==='number'?(x.lv??'-')+'/'+(x.dis??'-'):'')}).join('')}${S.meds.length?cell((()=>{const L=medSlots(d);const f=L.filter(x=>x[2]===false);const prn=S.meds.filter(m=>m.prn&&((d.med||{})[m.id]||{}).prn>0).map(m=>'頓服'+(d.med[m.id].prn===3?'3+':d.med[m.id].prn));const r=L.some(x=>typeof x[2]==='boolean')?(f.length?f.map(x=>x[0].name.slice(0,6)+MSLOT.find(y=>y[0]===x[1])[1]).join(' '):'なし'):'';return [r,...prn].filter(Boolean).join(' ')})()):''}${cell(typeof d.nap==='number'?(d.nap===0?'なし':['','〜20分','〜60分','60分+'][d.nap]+(d.napLate?'(15時〜)':'')):'')}${cell(sk)}${B4?cell(b4(d)):''}${sg.length?`<td style="text-align:left;white-space:normal;min-width:7em">▲${esc(sg.join('、'))}</td>`:cell('')}</tr>`+(EV&&evText(d)?`<tr class="rep-ev"><td></td><td colspan="${cols-1}">今日あったこと:${esc(evText(d))}</td></tr>`:'')}).join('')+
     `</tbody></table></div>`;
   }
   if(repSel.exp){
@@ -1021,18 +1039,25 @@ function buildReport(){
   // ── 付録(新しいページから) ──
   let ap='';
   const li=(k,v)=>`<ul class="rep-list"><li><b>${md(k)}</b> ${v}</li></ul>`;
-  if(repSel.meals){const L=daysWith(d=>{const m=d.meals||{};const t=['am','noon','pm'].map(x=>({am:'朝',noon:'昼',pm:'夜'})[x]+':'+(m[x]===false?'抜いた':m[x]||'・')).join(' / ')+(m.snack===false?' / 間食:なし':m.snack?' / 間食:'+m.snack:'');return Object.keys(m).length?t:''});ap+=`<h2>食事の内容</h2>`+repByWeek(L.map(([k,v])=>[k,li(k,esc(v))]))}
-  if(repSel.events){const L=daysWith(d=>(d.events||[]).map(e=>(EVENTS.find(x=>x[0]===e)||[0,e])[1]).join('、'));ap+=`<h2>今日あったこと</h2>`+repByWeek(L.map(([k,v])=>[k,li(k,esc(v))]))}
-  if(repSel.memo){const L=daysWith(d=>(d.memo||'').trim());ap+=`<h2>ひとこと</h2>`+repByWeek(L.map(([k,v])=>[k,li(k,esc(v))]))}
   const TL=t=>(TAGS.find(x=>x[0]===t)||[0,t])[1];
   const notesOf=t=>S.notes.filter(n=>n.type===t&&ks.includes(n.date)).sort((a,b)=>(a.date+a.at).localeCompare(b.date+b.at));
-  if(repSel.thought)ap+=`<h2>思考の癖メモ</h2>`+repByWeek(notesOf('thought').map(n=>[n.date,`<div class="rep-note-item"><b>${md(n.date)} ${n.at}</b>${n.scene?`<div>場面:${esc(n.scene)}</div>`:''}${n.thought?`<div>浮かんだ考え:${esc(n.thought)}</div>`:''}${n.tags&&n.tags.length?`<div>考えの癖:${n.tags.map(TL).join('・')}</div>`:''}${n.alt?`<div>別の見方:${esc(n.alt)}</div>`:''}</div>`]));
-  if(repSel.sort)ap+=`<h2>こころの整理</h2>`+repByWeek(notesOf('sort').map(n=>[n.date,`<ul class="rep-list"><li><b>${md(n.date)} ${n.at}</b> ${esc(SORT_CTRL[n.ctrl]||'')}:${esc(n.text||'(言葉にしなかった)')}(${(n.feel||[]).map(f=>(SORT_FEEL.find(x=>x[0]===f)||[0,0,0,f])[3]).join('/')})</li></ul>`]));
-  if(repSel.aware)ap+=`<h2>気づいたこと</h2>`+repByWeek(notesOf('aware').map(n=>[n.date,li(n.date,esc(n.text))]));
+  const evIn=repSel.events&&repSel.table; // 今日あったことは日ごとの表へ統合済み
+  const FREE=[];const fe=(k,label,html)=>FREE.push([k,`<p class="rep-fe"><span class="rep-fl">${label}</span>${html}</p>`]);
+  ks.forEach((k,j)=>{const d=rec[j];
+    if(repSel.events&&!evIn){const v=(d.events||[]).map(e=>(EVENTS.find(x=>x[0]===e)||[0,e])[1]).join('、');if(v)fe(k,'今日あったこと',esc(v))}
+    if(repSel.memo&&(d.memo||'').trim())fe(k,'ひとこと',esc(d.memo.trim()));
+    if(repSel.meals){const m=d.meals||{};if(Object.keys(m).length)fe(k,'食事',esc(['am','noon','pm'].map(x=>({am:'朝',noon:'昼',pm:'夜'})[x]+':'+(m[x]===false?'抜いた':m[x]||'・')).join(' / ')+(m.snack===false?' / 間食:なし':m.snack?' / 間食:'+m.snack:'')))}
+    if(repSel.thought)notesOf('thought').filter(n=>n.date===k).forEach(n=>fe(k,'思考の癖メモ '+n.at,[n.scene?'場面:'+esc(n.scene):'',n.thought?'浮かんだ考え:'+esc(n.thought):'',n.tags&&n.tags.length?'考えの癖:'+n.tags.map(TL).join('・'):'',n.alt?'別の見方:'+esc(n.alt):''].filter(Boolean).join('<br>')));
+    if(repSel.sort)notesOf('sort').filter(n=>n.date===k).forEach(n=>fe(k,'こころの整理 '+n.at,esc(SORT_CTRL[n.ctrl]||'')+':'+esc(n.text||'(言葉にしなかった)')+'('+(n.feel||[]).map(f=>(SORT_FEEL.find(x=>x[0]===f)||[0,0,0,f])[3]).join('/')+')'));
+    if(repSel.aware)notesOf('aware').filter(n=>n.date===k).forEach(n=>fe(k,'気づいたこと',esc(n.text)))});
+  const anyFree=(repSel.events&&!evIn)||repSel.memo||repSel.meals||repSel.thought||repSel.sort||repSel.aware;
+  if(anyFree){const kinds=[repSel.events&&!evIn?'今日あったこと':'',repSel.memo?'ひとこと':'',repSel.meals?'食事の内容':'',repSel.thought?'思考の癖メモ':'',repSel.sort?'こころの整理':'',repSel.aware?'気づいたこと':''].filter(Boolean);
+    let fr='';let lastW='',lastK='';FREE.forEach(([k,html])=>{const w=monday(new Date(k+'T00:00:00'));if(w!==lastW){fr+=`<h3 class="rep-ch">${md(w)}からの週</h3>`;lastW=w;lastK=''}if(k!==lastK){fr+=`<p class="rep-dh">${md(k)}</p>`;lastK=k}fr+=html});
+    ap+=`<h2>自由記述(日付ごと)</h2><p class="rep-note">${kinds.join('・')}を、日付ごとにまとめています。本文は記録のままです。</p>`+(fr?`<div class="rep-free">${fr}</div>`:'<p class="rep-note">記録なし</p>')}
   if(repSel.wx){const wx=S.wx||{};const L=ks.filter(k=>wx[k]);ap+=`<h2>天気</h2>${L.length?`<div class="grid"><table class="rep-t"><thead><tr><th>日付</th><th>天気</th><th>最高/最低℃</th><th>湿度%</th><th>気圧差hPa</th></tr></thead>${L.map(k=>{const w=wx[k];return `<tr><td>${md(k)}</td><td>${WMO(w.code)}</td><td>${w.tmax}/${w.tmin}</td>${cell(w.hm)}${cell(w.dp)}</tr>`}).join('')}</table></div>`:'<p class="rep-note">記録なし</p>'}`}
   if(repSel.flow)ap+=`<div class="rep-flow"><h2>この記録ページについて</h2><p style="margin:0 0 4px">本人が自分用に作った、スマートフォンのブラウザで使う記録ページです。記録は本人の端末の中だけに保存され、外部には送られません。使い方の流れは次のとおりです。</p><ol style="margin:0;padding-left:1.4em"><li>朝と夜に、睡眠・体と心の調子(10段階)・症状・食事・服薬などを記録する。点数には基準の言葉がついており、数字の意味を後から説明できる。</li><li>記録から、いつもと違う日や同じ日に起きていた傾向を見つける(原因の断定はしない)。</li><li>小さな工夫を最大3つまで選んで試し、毎日「使えた/使えなかった」を記録する。</li><li>1週間ほどで役立ち度(0〜10)をつけ、続ける・変える・やめるを決める。</li><li>役立つと分かったものを「自分の対処リスト」に残し、しんどい日に使う。</li><li>週に1回、3つの問いでふりかえる。気になるサインがある日は、工夫より先に相談先を案内する。</li></ol><p class="rep-note">診断や治療の判断を目的としたものではなく、日々の記録と、自分でできる工夫の管理のために使っています。</p></div>`;
   if(repSel.scale)ap+=scaleGuideCompactHTML();
-  if(ap)h+=`<h2 class="rep-pb rep-apx">付録</h2><p class="rep-note">自由記述の全文(週ごと)、記録についての説明、点数の基準です。主要部分だけを渡す場合は、この前のページまでを使ってください。</p>`+ap;
+  if(ap)h+=`<h2 class="rep-pb rep-apx">付録</h2><p class="rep-note">自由記述の全文(日付ごと)、記録についての説明、点数の基準です。主要部分だけを渡す場合は、この前のページまでを使ってください。</p>`+ap;
   return h;
 }
 function reportText(){const el=document.createElement('div');el.innerHTML=$('repDoc').innerHTML;el.querySelectorAll('.rep-chart,.rep-flow').forEach(x=>x.remove());el.querySelectorAll('h2').forEach(x=>{if(x.textContent==='グラフ')x.remove()});
@@ -1063,8 +1088,8 @@ async function makePdf(){
     const top0=box.getBoundingClientRect().top,blocks=[];
     // 区切りの候補:見出し・段落・リストの項目・表の行など(表の行は、表ごとに見出しの行かどうかも持つ)
     (function collect(el){for(const c of el.children){const r=c.getBoundingClientRect();if(r.height===0)continue;
-      if((r.height>H*0.5&&c.children.length>0&&c.tagName!=='svg')||c.tagName==='UL'||c.tagName==='OL'){if(c.tagName==='TABLE'){const th=c.tHead;c.querySelectorAll('tr').forEach(tr=>{const q=tr.getBoundingClientRect();blocks.push({el:tr,t:q.top-top0,b:q.bottom-top0,tag:'TR',tbl:c,head:!!(th&&th.contains(tr)),wk:tr.classList.contains('rep-wk')})})}else collect(c)}
-      else blocks.push({el:c,t:r.top-top0,b:r.bottom-top0,tag:c.tagName,pb:c.classList.contains('rep-pb')})}})(box);
+      if((r.height>H*0.5&&c.children.length>0&&c.tagName!=='svg')||c.tagName==='UL'||c.tagName==='OL'||c.classList.contains('rep-free')){if(c.tagName==='TABLE'){const th=c.tHead;c.querySelectorAll('tr').forEach(tr=>{const q=tr.getBoundingClientRect();blocks.push({el:tr,t:q.top-top0,b:q.bottom-top0,tag:'TR',tbl:c,head:!!(th&&th.contains(tr)),wk:tr.classList.contains('rep-wk'),ev:tr.classList.contains('rep-ev')})})}else collect(c)}
+      else blocks.push({el:c,t:r.top-top0,b:r.bottom-top0,tag:c.tagName,pb:c.classList.contains('rep-pb'),kn:c.classList.contains('rep-dh')})}})(box);
     const total=box.getBoundingClientRect().height,pages=[];let start=0;
     while(start<total-1){
       // 表の途中から始まるページは、その表の見出しの行を先頭に繰り返す
@@ -1074,7 +1099,11 @@ async function makePdf(){
       const pb=blocks.find(x=>x.pb&&x.t>start+20&&x.t<end);if(pb){pages.push({a:start,b:pb.t,hdr});start=pb.t;continue}
       if(end<total){const cr=blocks.find(x=>x.t<end&&x.b>end&&x.t>start+20);if(cr)end=cr.t;
         const inside=blocks.filter(x=>x.t>=start&&x.b<=end+0.5),last=inside[inside.length-1];
-        if(last&&(/^H[1-4]$/.test(last.tag)||last.head||last.wk)&&last.t>start+20)end=last.t}
+        if(last&&(/^H[1-4]$/.test(last.tag)||last.head||last.wk||last.kn)&&last.t>start+20)end=last.t;
+        // 今日あったことの行は、その日の行と同じページに置く
+        const ni=blocks.findIndex(x=>x.t>=end-0.5);if(ni>0&&blocks[ni].ev&&blocks[ni-1].t>start+20)end=blocks[ni-1].t;
+        // 日付の見出しの直後で切らない(週の見出しと日付の見出しが続く場合も)
+        const in2=blocks.filter(x=>x.t>=start&&x.b<=end+0.5),l2=in2[in2.length-1];if(l2&&(l2.kn||/^H[1-4]$/.test(l2.tag))&&l2.t>start+20){end=l2.t;const p2=in2[in2.length-2];if(p2&&/^H[1-4]$/.test(p2.tag)&&p2.t>start+20)end=p2.t}}
       pages.push({a:start,b:end,hdr});start=end}
     const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'}),mm=186/W;
     const period='こころとからだの記録 期間:'+mdj(repFrom)+'～'+mdj(repTo);
@@ -1118,7 +1147,7 @@ $('repClose').addEventListener('click',()=>{$('report').hidden=true;document.bod
 $('repCopy').addEventListener('click',()=>copyRep(reportText()));
 $('repFile').addEventListener('click',saveViewer);
 function viewerHTML(){
-  const css=`body{margin:0;background:#f3f5f6;color:#1a1a1a;font:14px/1.7 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}.bar{background:#2f4a6b;color:#fff;padding:8px 14px;font-size:12.5px}.doc{max-width:760px;margin:12px auto;background:#fff;padding:18px;border-radius:8px}h1.rep-h{font-size:20px;margin:0}h2{font-size:15px;margin:18px 0 6px;border-bottom:1px solid #ccc;padding-bottom:2px}h3{font-size:13px;margin:10px 0 2px}.rep-sub{margin:4px 0 0;color:#555}.rep-list{margin:0;padding-left:1.2em}.grid{overflow-x:auto}.rep-t{font-size:12px;border-collapse:collapse;width:100%}.rep-t th,.rep-t td{border:1px solid #bbb;padding:3px 5px;text-align:center;white-space:nowrap}.rep-t th{background:#f0f2f4}.rep-t td.c0,.c0{color:#999}.rep-note{color:#555;font-size:11.5px;margin:6px 0 0}.rep-note-item{border-left:3px solid #ccc;padding:2px 0 2px 8px;margin:6px 0}.rep-doc{white-space:pre-wrap}@page{size:A4;margin:0}@media print{h2,h3{break-after:avoid}.rep-note-item,.rep-chart{break-inside:avoid}body{background:#fff}.bar{display:none}.doc{margin:0;padding:12mm;max-width:none;border-radius:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}.grid{overflow:visible}.rep-t tr{break-inside:avoid}.rep-pb{break-before:page}.rep-list li,.rep-key,.rep-sign{break-inside:avoid}.rep-t thead{display:table-header-group}}.rep-t tr.rep-wk td{background:#f3f5f6;text-align:left;font-weight:600}.rep-key{border:1px solid #ccc;border-radius:8px;padding:2px 12px 8px;margin:10px 0}.rep-sign{font-size:12.5px;margin:6px 0 0;padding:4px 8px;border-left:3px solid #9b3d3d;background:#fbf4f4}`;
+  const css=`body{margin:0;background:#f3f5f6;color:#1a1a1a;font:14px/1.7 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}.bar{background:#2f4a6b;color:#fff;padding:8px 14px;font-size:12.5px}.doc{max-width:760px;margin:12px auto;background:#fff;padding:18px;border-radius:8px}h1.rep-h{font-size:20px;margin:0}h2{font-size:15px;margin:18px 0 6px;border-bottom:1px solid #ccc;padding-bottom:2px}h3{font-size:13px;margin:10px 0 2px}.rep-sub{margin:4px 0 0;color:#555}.rep-list{margin:0;padding-left:1.2em}.grid{overflow-x:auto}.rep-t{font-size:12px;border-collapse:collapse;width:100%}.rep-t th,.rep-t td{border:1px solid #bbb;padding:3px 5px;text-align:center;white-space:nowrap}.rep-t th{background:#f0f2f4}.rep-t td.c0,.c0{color:#999}.rep-note{color:#555;font-size:11.5px;margin:6px 0 0}.rep-note-item{border-left:3px solid #ccc;padding:2px 0 2px 8px;margin:6px 0}.rep-doc{white-space:pre-wrap}@page{size:A4;margin:0}@media print{h2,h3{break-after:avoid}.rep-note-item,.rep-chart{break-inside:avoid}body{background:#fff}.bar{display:none}.doc{margin:0;padding:12mm;max-width:none;border-radius:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}.grid{overflow:visible}.rep-t tr{break-inside:avoid}.rep-pb{break-before:page}.rep-list li,.rep-key,.rep-sign{break-inside:avoid}.rep-t thead{display:table-header-group}}.rep-t tr.rep-wk td{background:#f3f5f6;text-align:left;font-weight:600}.rep-key{border:1px solid #ccc;border-radius:8px;padding:2px 12px 8px;margin:10px 0}.rep-sign{font-size:12.5px;margin:6px 0 0;padding:4px 8px;border-left:3px solid #9b3d3d;background:#fbf4f4}.rep-t tr.rep-ev td{text-align:left;white-space:normal;color:#333}.rep-free .rep-dh{font-weight:700;margin:8px 0 2px;border-bottom:1px dotted #bbb}.rep-free .rep-fe{margin:0 0 4px;padding-left:.6em}.rep-free .rep-fl{font-size:.85em;color:#444;border:1px solid #bbb;border-radius:4px;padding:0 4px;margin-right:6px}`;
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>こころとからだの記録(閲覧用)</title><style>${css}</style></head><body><div class="bar">閲覧用のコピーです(${mdj(TODAY)}時点の記録)。この画面から記録を書き換えることはできません。</div><div class="doc">${buildReport()}</div></body></html>`;
 }
 async function saveViewer(){
