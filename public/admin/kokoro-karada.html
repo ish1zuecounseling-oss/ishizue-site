@@ -179,6 +179,11 @@ body.rep-open{overflow:hidden}
 .pdfmode .rep-defs{column-count:2;column-gap:22px;line-height:1.5}
 .pdfmode .rep-defs li{break-inside:avoid}
 .pdfmode .rep-num td:first-child{min-width:17em}
+.rep-t td.rep-evc{text-align:left;white-space:normal;min-width:7em;font-size:.92em}
+.rep-free .rep-dv{font-weight:400;font-size:.85em;color:#444;margin-left:8px}
+.pdfmode .rep-t.rep-day{font-size:11.3px}
+.pdfmode .rep-t.rep-day th,.pdfmode .rep-t.rep-day td{padding:2px 3px;line-height:1.35}
+.pdfmode .rep-t.rep-day tr.rep-wk td{padding:1px 4px}
 .rep-note{color:#555;font-size:11.5px;margin:6px 0 0}
 .rep-note-item{border-left:3px solid #ccc;padding:2px 0 2px 8px;margin:6px 0}
 .rep-doc{white-space:pre-wrap}
@@ -582,9 +587,9 @@ details.fold>summary .fold-s{font-size:.85em;color:var(--sub)}
   <div class="rep-bar no-print">
     <div class="head"><h2>提出用のまとめ</h2><button class="btn small ghost" id="repClose">閉じる</button></div>
     <div id="repOpts"></div>
-    <div class="row"><button class="btn small" id="repPdf">PDFを作る(URLなし)</button><button class="btn small" id="repPdfSave" hidden>できたPDFを保存・共有する</button><button class="btn small ghost" id="repPrint">印刷・PDFにする</button><button class="btn small ghost" id="repCopy">文字でコピー</button><button class="btn small ghost" id="repFile">閲覧用ファイルを保存</button><span class="saved" aria-live="polite" id="sv-rep"></span></div>
+    <div class="row"><button class="btn small" id="repPdf">PDFを作る(本体・URLなし)</button><button class="btn small ghost" id="repPdfApx">別紙のPDFを作る</button><button class="btn small" id="repPdfSave" hidden>できたPDFを保存・共有する</button><button class="btn small ghost" id="repPrint">印刷・PDFにする</button><button class="btn small ghost" id="repCopy">文字でコピー</button><button class="btn small ghost" id="repFile">閲覧用ファイルを保存</button><span class="saved" aria-live="polite" id="sv-rep"></span></div>
     <p class="note">主治医に見せるときは、PDFが確実です。「閲覧用ファイル」は、同じ内容を1つのHTMLファイルにしたもので、受け取る側のブラウザで開けます(記録の内容がそのまま入るので、送る相手に注意してください)。</p>
-    <p class="note">「PDFを作る(URLなし)」は、ページのアドレスや日付が入らないPDFを作ります(記録は外へ送らず、この端末の中で作ります)。iPhoneでは、できたPDFを共有メニューから「ファイルに保存」できます。「印刷・PDFにする」は、iPhoneではアドレスが入ります。</p>
+    <p class="note">「PDFを作る(本体・URLなし)」は、ページのアドレスや日付が入らないPDFを作ります(記録は外へ送らず、この端末の中で作ります)。自由記述の全文と点数の基準は「別紙のPDFを作る」で別のファイルになります。iPhoneでは、できたPDFを共有メニューから「ファイルに保存」できます。「印刷・PDFにする」は、iPhoneではアドレスが入ります。</p>
     <div class="item ai-box" id="aiBox"></div>
     <textarea id="repText" hidden aria-label="コピー用の文字"></textarea>
   </div>
@@ -949,8 +954,7 @@ function repChartsHTML(ks,rec){
   if(sl.some(v=>v!=null))h+=`<h3 class="rep-ch">睡眠時間(眠っていた時間の目安・時間)</h3>`+chartSVG(ks,[{vals:sl}],{min:0,max:Math.max(12,Math.ceil(Math.max(...sl.filter(v=>v!=null)))),ticks:[0,4,8,12],bars:true,h:130,weeks:true,label:'睡眠時間の推移'});
   S.symNames.forEach((n,i)=>{if(!n)return;
     const lv=rec.map(d=>{const x=(d.sym||[])[i]||{};return typeof x.lv==='number'?x.lv:null}),ds=rec.map(d=>{const x=(d.sym||[])[i]||{};return typeof x.dis==='number'?x.dis:null});
-    if(lv.some(v=>v!=null))h+=`<h3 class="rep-ch">身体症状「${esc(n)}」の強さ(0〜10、0がなし)</h3>`+chartSVG(ks,[{vals:lv}],{min:0,max:10,ticks:[0,5,10],h:110,weeks:true,label:'身体症状「'+n+'」の強さの推移'});
-    if(ds.some(v=>v!=null))h+=`<h3 class="rep-ch">身体症状「${esc(n)}」による生活への支障(0〜10、0が普段どおり)</h3>`+chartSVG(ks,[{vals:ds}],{min:0,max:10,ticks:[0,5,10],h:110,weeks:true,label:'身体症状「'+n+'」による生活への支障の推移'})});
+    if(lv.some(v=>v!=null)||ds.some(v=>v!=null))h+=`<h3 class="rep-ch">身体症状「${esc(n)}」(0〜10)</h3><p class="rep-note" style="margin:0">強さ(0がなし)=実線・丸 / 生活への支障(0が普段どおり)=破線・四角</p>`+chartSVG(ks,[{vals:lv},{vals:ds}],{min:0,max:10,ticks:[0,5,10],h:120,weeks:true,label:'身体症状「'+n+'」の強さと生活への支障の推移'})});
   if(h.endsWith('<div class="rep-chart">'))return '';
   return h+'<p class="rep-note">点がない日は記録がない日で、0や前日の値で埋めていません。線は、記録のある日どうしだけをつないでいます。縦の薄い線は月曜日です。</p></div>';
 }
@@ -1018,13 +1022,14 @@ function buildReport(){
   if(repSel.chart)h+=repChartsHTML(ks,rec);
   if(repSel.table){
     const sy=S.symNames.map((n,i)=>[n,i]).filter(([n])=>n);
-    const B4=repSel.basics,cols=8+sy.length+(S.meds.length?1:0)+(B4?1:0),EV=repSel.events;
+    const B4=repSel.basics,EV=repSel.events,cols=8+sy.length+(S.meds.length?1:0)+(B4?1:0)+(EV?1:0);
+    const tks=ks.slice(-28),off=ks.length-tks.length; // 日ごとの表は直近28日分まで
     const evText=d=>(d.events||[]).map(e=>(EVENTS.find(x=>x[0]===e)||[0,e])[1]).join('、');
     const b4=d=>{const v=BASICS.map(b=>d[b.id]);return v.every(x=>typeof x!=='number')?'':v.map(x=>x===2?'○':x===1?'△':x===0?'—':'・').join('')};
-    h+=`<h2>日ごとの記録</h2><p class="rep-note" style="margin:0 0 4px">睡眠:眠っていた時間の目安(かっこは布団にいた時間。目が覚めた時間が未記入で算出できない日)。質:1〜5(5が最もよい)。覚醒:夜中に目が覚めた回数。体・心:1〜10(10が最もよい)。身体症状:強さ/生活への支障(0〜10)。昼寝:長さ(15時以降は表示あり)。食事:抜いた食事。${B4?'今日の4つ:食事・休憩・区切り・気晴らしの順に ○できた △少し —まだ。':''}サイン:▲と種類。${EV?'「今日あったこと」は、その日の行の下に表示。':''}・は記録なし。</p><div class="grid"><table class="rep-t rep-day"><thead><tr><th>日付</th><th>睡眠</th><th>質</th><th>覚醒</th><th>体</th><th>心</th>${sy.map(([n])=>`<th>${esc(n.slice(0,8))}<br><small>強/支障</small></th>`).join('')}${S.meds.length?'<th>服薬<br><small>飲み忘れ</small></th>':''}<th>昼寝</th><th>食事<br><small>抜いた</small></th>${B4?'<th>今日の4つ<br><small>食・休・区・気</small></th>':''}<th>サイン</th></tr></thead><tbody>`+
-    ks.map((k,j)=>{const d=rec[j];const sh=sleepH(d);const wk=(j===0||new Date(k+'T00:00:00').getDay()===1)?`<tr class="rep-wk"><td colspan="${cols}">${md(monday(new Date(k+'T00:00:00')))}からの週</td></tr>`:'';
+    h+=`<h2>日ごとの記録</h2>${off?`<p class="rep-note" style="margin:0 0 2px"><b>日ごとの表は直近28日分(${md(tks[0])}〜${md(tks[tks.length-1])})です。</b>要約・数値一覧・グラフは期間全体(${ks.length}日)です。</p>`:''}<p class="rep-note" style="margin:0 0 4px">睡眠:眠っていた時間の目安(かっこは布団にいた時間。目が覚めた時間が未記入で算出できない日)。質:1〜5(5が最もよい)。覚醒:夜中に目が覚めた回数。体・心:1〜10(10が最もよい)。身体症状:強さ/生活への支障(0〜10)。昼寝:長さ(15時以降は表示あり)。食事:抜いた食事。${B4?'今日の4つ:食事・休憩・区切り・気晴らしの順に ○できた △少し —まだ。':''}サイン:▲と種類。${EV?'今日あった:今日あったこと(選択した項目)。':''}・は記録なし。</p><div class="grid"><table class="rep-t rep-day"><thead><tr><th>日付</th><th>睡眠</th><th>質</th><th>覚醒</th><th>体</th><th>心</th>${sy.map(([n])=>`<th>${esc(n.slice(0,8))}<br><small>強/支障</small></th>`).join('')}${S.meds.length?'<th>服薬<br><small>飲み忘れ</small></th>':''}<th>昼寝</th><th>食事<br><small>抜いた</small></th>${B4?'<th>今日の4つ<br><small>食・休・区・気</small></th>':''}<th>サイン</th>${EV?'<th>今日あった</th>':''}</tr></thead><tbody>`+
+    tks.map((k,jj)=>{const j=jj+off,d=rec[j];const sh=sleepH(d);const wk=(jj===0||new Date(k+'T00:00:00').getDay()===1)?`<tr class="rep-wk"><td colspan="${cols}">${md(monday(new Date(k+'T00:00:00')))}からの週</td></tr>`:'';
       const sg=(d.signs||[]).map(s=>(SIGNS.find(x=>x[0]===s)||[0,s])[1]);const m=d.meals||{};const sk=['am','noon','pm'].filter(x=>m[x]===false).map(x=>({am:'朝',noon:'昼',pm:'夜'})[x]).join('');
-      return wk+`<tr><td>${md(k)}</td>${cell(sh!=null?fmtH(sh):bedH(d)!=null?'('+fmtH(bedH(d))+')':'')}${cell(d.sq)}${cell(typeof d.wakeN==='number'?(d.wakeN===3?'3+':d.wakeN):'')}${cell(d.body)}${cell(d.mind)}${sy.map(([,i])=>{const x=(d.sym||[])[i]||{};return cell(typeof x.lv==='number'||typeof x.dis==='number'?(x.lv??'-')+'/'+(x.dis??'-'):'')}).join('')}${S.meds.length?cell((()=>{const L=medSlots(d);const f=L.filter(x=>x[2]===false);const prn=S.meds.filter(m=>m.prn&&((d.med||{})[m.id]||{}).prn>0).map(m=>'頓服'+(d.med[m.id].prn===3?'3+':d.med[m.id].prn));const r=L.some(x=>typeof x[2]==='boolean')?(f.length?f.map(x=>x[0].name.slice(0,6)+MSLOT.find(y=>y[0]===x[1])[1]).join(' '):'なし'):'';return [r,...prn].filter(Boolean).join(' ')})()):''}${cell(typeof d.nap==='number'?(d.nap===0?'なし':['','〜20分','〜60分','60分+'][d.nap]+(d.napLate?'(15時〜)':'')):'')}${cell(sk)}${B4?cell(b4(d)):''}${sg.length?`<td style="text-align:left;white-space:normal;min-width:7em">▲${esc(sg.join('、'))}</td>`:cell('')}</tr>`+(EV&&evText(d)?`<tr class="rep-ev"><td></td><td colspan="${cols-1}">今日あったこと:${esc(evText(d))}</td></tr>`:'')}).join('')+
+      return wk+`<tr><td>${md(k)}</td>${cell(sh!=null?fmtH(sh):bedH(d)!=null?'('+fmtH(bedH(d))+')':'')}${cell(d.sq)}${cell(typeof d.wakeN==='number'?(d.wakeN===3?'3+':d.wakeN):'')}${cell(d.body)}${cell(d.mind)}${sy.map(([,i])=>{const x=(d.sym||[])[i]||{};return cell(typeof x.lv==='number'||typeof x.dis==='number'?(x.lv??'-')+'/'+(x.dis??'-'):'')}).join('')}${S.meds.length?cell((()=>{const L=medSlots(d);const f=L.filter(x=>x[2]===false);const prn=S.meds.filter(m=>m.prn&&((d.med||{})[m.id]||{}).prn>0).map(m=>'頓服'+(d.med[m.id].prn===3?'3+':d.med[m.id].prn));const r=L.some(x=>typeof x[2]==='boolean')?(f.length?f.map(x=>x[0].name.slice(0,6)+MSLOT.find(y=>y[0]===x[1])[1]).join(' '):'なし'):'';return [r,...prn].filter(Boolean).join(' ')})()):''}${cell(typeof d.nap==='number'?(d.nap===0?'なし':['','〜20分','〜60分','60分+'][d.nap]+(d.napLate?'(15時〜)':'')):'')}${cell(sk)}${B4?cell(b4(d)):''}${sg.length?`<td style="text-align:left;white-space:normal;min-width:7em">▲${esc(sg.join('、'))}</td>`:cell('')}${EV?(evText(d)?`<td class="rep-evc">${esc(evText(d))}</td>`:cell('')):''}</tr>`}).join('')+
     `</tbody></table></div>`;
   }
   if(repSel.exp){
@@ -1035,6 +1040,15 @@ function buildReport(){
   if(repSel.cope){const L=keepItems();if(L.length)h+=`<h2>自分の対処リスト</h2><ul class="rep-list">${L.map(k=>`<li>${esc(k.text)}<small>(${esc(k.tag)})</small></li>`).join('')}</ul><p class="rep-note">試して役立つと本人が判断したもの、または本人が書き足したものです。</p>`}
   if(repSel.week){const w0=monday(new Date(ks[0]+'T00:00:00')),W=S.weeks||{};const L=Object.keys(W).filter(k=>k>=w0&&k<=ks[ks.length-1]&&(W[k].good||W[k].much||W[k].next)).sort();h+=`<h2>週のふりかえり</h2>`+(L.length?L.map(k=>{const x=W[k];return `<div class="rep-note-item"><b>${md(k)}からの週</b><div>うまくいったこと:${esc(x.good||'—')}</div><div>無理をしたこと:${esc(x.much||'—')}</div><div>変えること:${esc(x.next||'—')}</div></div>`}).join(''):'<p class="rep-note">記録なし</p>')}
   if(repSel.mednote&&S.meds.length){const L=daysWith(d=>(d.medNote||'').trim());if(L.length)h+=`<h2>薬のことで気になる体の変化</h2><ul class="rep-list">${L.map(([k,v])=>`<li><b>${md(k)}</b> ${esc(v)}</li>`).join('')}</ul>`}
+  if(repSel.memo||repSel.aware){
+    const hit=ks.filter(k=>{const d=S.days[k]||{};return (typeof d.body==='number'&&d.body<=5)||(typeof d.mind==='number'&&d.mind<=6)});
+    const withText=hit.filter(k=>{const d=S.days[k]||{};return (repSel.memo&&(d.memo||'').trim())||(repSel.aware&&S.notes.some(n=>n.type==='aware'&&n.date===k))});
+    const pick=withText.slice(-10),kinds=[repSel.memo?'ひとこと':'',repSel.aware?'気づいたこと':''].filter(Boolean).join('・');
+    let ex='';pick.forEach(k=>{const d=S.days[k]||{};ex+=`<p class="rep-dh">${md(k)}<span class="rep-dv">体 ${d.body??'・'} / 心 ${d.mind??'・'}</span></p>`;
+      if(repSel.memo&&(d.memo||'').trim())ex+=`<p class="rep-fe"><span class="rep-fl">ひとこと</span>${esc(d.memo.trim())}</p>`;
+      if(repSel.aware)S.notes.filter(n=>n.type==='aware'&&n.date===k).sort((a,b)=>(a.at||'').localeCompare(b.at||'')).forEach(n=>{ex+=`<p class="rep-fe"><span class="rep-fl">気づいたこと</span>${esc(n.text)}</p>`})});
+    h+=`<h2>自由記述の抜粋</h2><p class="rep-note">体の調子が5以下、または心の調子が6以下だった日の「${kinds}」です(該当${withText.length}日${withText.length>10?'。10日を超えるため、新しい日から10日分':''})。本文は記録のままです。全文は別紙にあります。</p>`+(pick.length?`<div class="rep-free">${ex}</div>`:'<p class="rep-note">該当する日の記述はありませんでした。</p>');
+  }
   h+=`<p class="rep-note">ここまでが主要部分です。本人がスマートフォンで記録した内容をまとめたもので、点数は本人の主観による評価です。</p>`;
   // ── 付録(新しいページから) ──
   let ap='';
@@ -1057,7 +1071,7 @@ function buildReport(){
   if(repSel.wx){const wx=S.wx||{};const L=ks.filter(k=>wx[k]);ap+=`<h2>天気</h2>${L.length?`<div class="grid"><table class="rep-t"><thead><tr><th>日付</th><th>天気</th><th>最高/最低℃</th><th>湿度%</th><th>気圧差hPa</th></tr></thead>${L.map(k=>{const w=wx[k];return `<tr><td>${md(k)}</td><td>${WMO(w.code)}</td><td>${w.tmax}/${w.tmin}</td>${cell(w.hm)}${cell(w.dp)}</tr>`}).join('')}</table></div>`:'<p class="rep-note">記録なし</p>'}`}
   if(repSel.flow)ap+=`<div class="rep-flow"><h2>この記録ページについて</h2><p style="margin:0 0 4px">本人が自分用に作った、スマートフォンのブラウザで使う記録ページです。記録は本人の端末の中だけに保存され、外部には送られません。使い方の流れは次のとおりです。</p><ol style="margin:0;padding-left:1.4em"><li>朝と夜に、睡眠・体と心の調子(10段階)・症状・食事・服薬などを記録する。点数には基準の言葉がついており、数字の意味を後から説明できる。</li><li>記録から、いつもと違う日や同じ日に起きていた傾向を見つける(原因の断定はしない)。</li><li>小さな工夫を最大3つまで選んで試し、毎日「使えた/使えなかった」を記録する。</li><li>1週間ほどで役立ち度(0〜10)をつけ、続ける・変える・やめるを決める。</li><li>役立つと分かったものを「自分の対処リスト」に残し、しんどい日に使う。</li><li>週に1回、3つの問いでふりかえる。気になるサインがある日は、工夫より先に相談先を案内する。</li></ol><p class="rep-note">診断や治療の判断を目的としたものではなく、日々の記録と、自分でできる工夫の管理のために使っています。</p></div>`;
   if(repSel.scale)ap+=scaleGuideCompactHTML();
-  if(ap)h+=`<h2 class="rep-pb rep-apx">付録</h2><p class="rep-note">自由記述の全文(日付ごと)、記録についての説明、点数の基準です。主要部分だけを渡す場合は、この前のページまでを使ってください。</p>`+ap;
+  if(ap)h+=`<div class="rep-apxwrap"><h2 class="rep-pb rep-apx">別紙</h2><p class="rep-note">自由記述の全文(日付ごと)、記録についての説明、点数の基準です。PDFでは「別紙のPDFを作る」で、本体とは別のファイルにできます。</p>`+ap+`</div>`;
   return h;
 }
 function reportText(){const el=document.createElement('div');el.innerHTML=$('repDoc').innerHTML;el.querySelectorAll('.rep-chart,.rep-flow').forEach(x=>x.remove());el.querySelectorAll('h2').forEach(x=>{if(x.textContent==='グラフ')x.remove()});
@@ -1073,12 +1087,17 @@ $('repPrint').addEventListener('click',()=>window.print());
 function loadLib(src){return new Promise((res,rej)=>{if(document.querySelector('script[data-lib="'+src+'"]'))return res();const s=document.createElement('script');s.src=src;s.dataset.lib=src;s.onload=res;s.onerror=()=>rej(new Error(src));document.head.appendChild(s)})}
 // PDFは端末の標準フォントで組む(Webフォントの読み込み状況で、測った位置と描いた位置がずれないように)
 const PDF_FONT='font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif';
-async function makePdf(){
-  const btn=$('repPdf');if(btn.disabled)return;btn.disabled=true;const label=btn.textContent;btn.textContent='PDFを作っています…';
+async function makePdf(part){
+  const btn=part==='apx'?$('repPdfApx'):$('repPdf'),other=part==='apx'?$('repPdf'):$('repPdfApx');if(btn.disabled||other.disabled)return;btn.disabled=true;other.disabled=true;const label=btn.textContent;btn.textContent='PDFを作っています…';
   const W=703,H=1032; // 本文の幅と高さ(A4から上下左右12mmを除いた186mm×273mmを、96dpiの画素にしたもの)
   const wrap=document.createElement('div');wrap.style.cssText='position:absolute;left:-20000px;top:0;width:'+W+'px;overflow:hidden;background:#fff';
   const box=document.createElement('div');box.className='rep-doc-wrap pdfmode';box.style.cssText='width:'+W+'px;max-width:none;margin:0;padding:0;border:0;background:#fff;'+PDF_FONT;
   box.innerHTML=$('repDoc').innerHTML;box.dataset.src=$('repDoc').innerHTML;wrap.appendChild(box);document.body.appendChild(wrap);
+  // 本体=別紙を除いたもの。別紙=表題と別紙の部分だけ
+  {const w=box.querySelector('.rep-apxwrap');
+    if(part==='apx'){if(!w){wrap.remove();btn.disabled=false;other.disabled=false;btn.textContent=label;flash('sv-rep','別紙に入る項目(自由記述・使い方・点数の基準)が選ばれていません');return}
+      const t=box.querySelector('h1.rep-h'),sb=box.querySelector('.rep-sub');box.innerHTML='';[t,sb,w].forEach(x=>x&&box.appendChild(x));w.querySelectorAll('.rep-pb').forEach(x=>x.classList.remove('rep-pb'))}
+    else if(w)w.remove()}
   try{
     await loadLib('html2canvas.min.js');await loadLib('jspdf.umd.min.js');
     if(document.fonts&&document.fonts.ready)await document.fonts.ready;
@@ -1105,9 +1124,9 @@ async function makePdf(){
         // 日付の見出しの直後で切らない(週の見出しと日付の見出しが続く場合も)
         const in2=blocks.filter(x=>x.t>=start&&x.b<=end+0.5),l2=in2[in2.length-1];if(l2&&(l2.kn||/^H[1-4]$/.test(l2.tag))&&l2.t>start+20){end=l2.t;const p2=in2[in2.length-2];if(p2&&/^H[1-4]$/.test(p2.tag)&&p2.t>start+20)end=p2.t}}
       pages.push({a:start,b:end,hdr});start=end}
-    const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'}),mm=186/W;
-    const period='こころとからだの記録 期間:'+mdj(repFrom)+'～'+mdj(repTo);
-    const foot=(n,N)=>{const sc=3,c=document.createElement('canvas');c.width=W*sc;c.height=16*sc;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#555';x.font=(10.5*sc)+'px -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif';x.textBaseline='middle';x.fillText(period,0,c.height/2);x.textAlign='right';x.fillText(n+' / '+N,c.width,c.height/2);return c.toDataURL('image/png')};
+    const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true}),mm=186/W,SC=1.6; // 画像の倍率と画質は、ファイルを軽くするため控えめにしている
+    const period='こころとからだの記録'+(part==='apx'?'(別紙)':'(本体)')+' 期間:'+mdj(repFrom)+'～'+mdj(repTo);
+    const foot=(n,N)=>{const sc=2,c=document.createElement('canvas');c.width=W*sc;c.height=16*sc;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#555';x.font=(10.5*sc)+'px -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif';x.textBaseline='middle';x.fillText(period,0,c.height/2);x.textAlign='right';x.fillText(n+' / '+N,c.width,c.height/2);return c.toDataURL('image/jpeg',0.85)};
     // ページごとに、そのページに入る要素だけを複製して組み直してから画像にする(前のページのずれが次のページに持ち越されない)
     const pageDOM=P=>{const root=document.createElement('div');root.className='rep-doc-wrap pdfmode';root.style.cssText='position:absolute;left:-20000px;top:0;width:'+W+'px;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:#fff;'+PDF_FONT;
       const M=new Map();
@@ -1125,14 +1144,14 @@ async function makePdf(){
     for(let n=0;n<live.length;n++){const P=live[n];
       if(n>0)pdf.addPage();
       const root=pageDOM(P);let cv;
-      try{cv=await html2canvas(root,{scale:2,backgroundColor:'#ffffff',logging:false,useCORS:true,windowWidth:W+40})}finally{root.remove()}
-      let w=186,h=cv.height/2*mm;if(h>273){w=w*273/h;h=273}
-      pdf.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',12+(186-w)/2,12,w,h);
-      pdf.addImage(foot(n+1,live.length),'PNG',12,287,186,16*mm)}
-    pdfReady={src:box.dataset.src,name:'こころとからだの記録_'+TODAY.replace(/-/g,'')+'.pdf',blob:pdf.output('blob')};
+      try{cv=await html2canvas(root,{scale:SC,backgroundColor:'#ffffff',logging:false,useCORS:true,windowWidth:W+40})}finally{root.remove()}
+      let w=186,h=cv.height/SC*mm;if(h>273){w=w*273/h;h=273}
+      pdf.addImage(cv.toDataURL('image/jpeg',0.8),'JPEG',12+(186-w)/2,12,w,h);
+      pdf.addImage(foot(n+1,live.length),'JPEG',12,287,186,16*mm)}
+    pdfReady={src:box.dataset.src,name:'こころとからだの記録_'+TODAY.replace(/-/g,'')+(part==='apx'?'_別紙':'_本体')+'.pdf',blob:pdf.output('blob')};
     $('repPdfSave').hidden=false;flash('sv-rep','PDFができました。「できたPDFを保存・共有する」を押してください');
   }catch(e){flash('sv-rep','PDFを作れませんでした。通信状態を確かめて、もう一度試してください')}
-  finally{wrap.remove();btn.disabled=false;btn.textContent=label}
+  finally{wrap.remove();btn.disabled=false;other.disabled=false;btn.textContent=label}
 }
 // 共有は、ボタンを押した直後でないと止められることがあるため、作成と保存を分けている
 let pdfReady=null;
@@ -1141,7 +1160,8 @@ async function savePdf(){if(!pdfReady)return;if(pdfReady.src!==$('repDoc').inner
     if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});flash('sv-rep','PDFを共有しました');return}}
   catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);flash('sv-rep','PDFを保存しました')}
-$('repPdf').addEventListener('click',()=>{pdfReady=null;$('repPdfSave').hidden=true;makePdf()});
+$('repPdf').addEventListener('click',()=>{pdfReady=null;$('repPdfSave').hidden=true;makePdf('main')});
+$('repPdfApx').addEventListener('click',()=>{pdfReady=null;$('repPdfSave').hidden=true;makePdf('apx')});
 $('repPdfSave').addEventListener('click',savePdf);
 $('repClose').addEventListener('click',()=>{$('report').hidden=true;document.body.classList.remove('rep-open')});
 $('repCopy').addEventListener('click',()=>copyRep(reportText()));
