@@ -7,7 +7,6 @@ export default function HelperOverwork() {
       description="支援職が仕事を抱え込みやすくなる背景には、感情労働・共感疲労・境界線の問題があります。その構造を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-overwork"
       date="2026-03-22"
-      audio="/audio/helper-overwork.mp3"
     >
       <p>
         支援職が仕事を抱え込みやすい理由とは、

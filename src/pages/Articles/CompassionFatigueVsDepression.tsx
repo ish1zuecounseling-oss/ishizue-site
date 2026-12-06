@@ -35,7 +35,6 @@ export default function CompassionFatigueVsDepression() {
       description="「ただの疲れ？それともうつ？」が判断できない状態が続いていませんか。共感疲労とうつの違い・両者が重なるケース・相談先までを、支援職15年・累計300名以上の公認心理師が整理します。"
       url="https://www.ishizue-counseling.jp/articles/compassion-fatigue-vs-depression"
       date="2026-04-12"
-      audio="/audio/compassion-fatigue-vs-depression.mp3"
       faq={FAQ_ITEMS}
     >
       {/* ▼ 監修者ボックス（E-E-A-T 強化） */}

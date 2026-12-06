@@ -29,7 +29,6 @@ export default function HelperBurnoutVsDepression() {
       description="バーンアウトとうつは症状が似ており混同されやすいですが、原因・影響の範囲・回復のプロセスが異なります。支援職として自分や同僚の状態を理解するための整理です。"
       url="https://www.ishizue-counseling.jp/articles/helper-burnout-vs-depression"
       date="2026-03-29"
-      audio="/audio/helper-burnout-vs-depression.mp3"
       tags={["burnout", "compassion"]}
       faq={FAQ_ITEMS}
     >

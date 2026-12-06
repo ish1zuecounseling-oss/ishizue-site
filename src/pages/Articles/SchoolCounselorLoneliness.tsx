@@ -6,7 +6,6 @@ export default function SchoolCounselorLoneliness() {
       description="学校にいながら、学校に完全には属せない。スクールカウンセラーの孤独感の構造的な背景と、その孤立を緩めるための視点を整理します。"
       url="https://www.ishizue-counseling.jp/articles/school-counselor-loneliness"
       date="2026-03-29"
-      audio="/audio/school-counselor-loneliness.mp3"
     >
       <p>
         スクールカウンセラーの孤独感とは、学校という組織の中に配置されながら、

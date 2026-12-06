@@ -6,7 +6,6 @@ export default function HelperPulledByClient() {
       description="「引っ張られている」という感覚は、共感力の豊かさから生まれています。利用者に巻き込まれる状態の心理的な構造と、自分の軸を取り戻すための視点を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-pulled-by-client"
       date="2026-04-05"
-      audio="/audio/helper-pulled-by-client.mp3"
     >
       <p>
         支援職において利用者に引っ張られて苦しいとは、利用者の感情・問題・状況に強く巻き込まれることで、

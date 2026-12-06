@@ -10,7 +10,6 @@ export default function HelperReturnToWorkFear() {
       description="復職が怖いのは、弱さでも回復不足でもありません。「戻りたい」と「怖い」が同時に存在する状態の心理的な構造と、その恐れへの向き合い方を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-return-to-work-fear"
       date="2026-03-29"
-      audio="/audio/helper-return-to-work-fear.mp3"
       tags={["burnout", "self-function"]}
     >
 

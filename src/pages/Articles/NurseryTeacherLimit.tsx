@@ -6,7 +6,6 @@ export default function NurseryTeacherLimit() {
       description="子どもが好きで選んだ仕事なのに、もう限界かもしれない。保育士の限界の構造的な背景と、消耗を生む心理的メカニズムを整理します。"
       url="https://www.ishizue-counseling.jp/articles/nursery-teacher-limit"
       date="2026-03-29"
-      audio="/audio/nursery-teacher-limit.mp3"
     >
       <p>
         保育士の限界とは、子どもへの愛情や使命感を持って働き続けた結果、心身のエネルギーが枯渇し、

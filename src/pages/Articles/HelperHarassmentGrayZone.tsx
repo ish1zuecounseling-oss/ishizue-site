@@ -86,7 +86,6 @@ export default function HelperHarassmentGrayZone() {
       description="「これってハラスメント？」と迷うとき、自分で白黒を決めなくて大丈夫です。法律での考え方、場面ごとの整理の問い、記録の残し方、相談先を、支援職の職場の場面に沿ってまとめます。"
       url="https://www.ishizue-counseling.jp/articles/helper-harassment-gray-zone"
       date="2026-03-29"
-      audio="/audio/helper-harassment-gray-zone.mp3"
       faq={FAQ_ITEMS}
     >
       <p className="text-stone-600 text-sm leading-relaxed mb-2 pl-4 border-l-2 border-stone-200">

@@ -6,7 +6,6 @@ export default function HelperResistanceToCounseling() {
       description="利用者にはカウンセリングを勧める立場でありながら、自分では行けない。その逆説の背景にある心理的な構造を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-resistance-to-counseling"
       date="2026-03-29"
-      audio="/audio/helper-resistance-to-counseling.mp3"
     >
       <p>
         支援職におけるカウンセリングへの抵抗感とは、自分自身がカウンセリングや心理的サポートを

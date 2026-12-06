@@ -6,7 +6,6 @@ export default function HelperCaseManagerBurden() {
       description="利用者・家族・関係機関・行政など多方面との調整を担う相談支援専門員。その見えにくい消耗の構造と心理的背景を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-case-manager-burden"
       date="2026-03-29"
-      audio="/audio/helper-case-manager-burden.mp3"
     >
       <p>
         相談支援専門員の精神的負荷とは、利用者・家族・関係機関・行政など多方面との調整を担いながら、

@@ -6,7 +6,6 @@ export default function HelperJobHopping() {
       description="職場を変えても同じような困難が繰り返される。転職の繰り返しの背景にある心理的パターンと構造を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-job-hopping"
       date="2026-03-29"
-      audio="/audio/helper-job-hopping.mp3"
     >
       <p>
         転職を繰り返す心理的背景とは、職場を変えても同じような困難・消耗・違和感が繰り返されるとき、

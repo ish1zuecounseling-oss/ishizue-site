@@ -6,7 +6,6 @@ export default function TeacherOnlineCounseling() {
       description="相談したいのに、時間も場所も確保できない。多忙な教員が抱える固有の障壁と、オンラインカウンセリングがどのような場所になり得るかを整理します。"
       url="https://www.ishizue-counseling.jp/articles/teacher-online-counseling"
       date="2026-04-05"
-      audio="/audio/teacher-online-counseling.mp3"
     >
       <p>
         教師のストレスに対してオンラインカウンセリングを活用することとは、多忙な教員が時間・場所・プライバシーの

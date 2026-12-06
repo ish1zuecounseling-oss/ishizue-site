@@ -137,7 +137,6 @@ export default function HelperEmotionalLaborCheck() {
       description="本音と違う感情を出し続ける感情労働の消耗セルフチェック。感情抑制・共感過多・境界線の消耗・感情切替困難の4軸で今の状態を確認。支援職・看護師・介護士向け。"
       url="https://www.ishizue-counseling.jp/articles/helper-emotional-labor-check"
       date="2026-05-03"
-      audio="/audio/helper-emotional-labor-check.mp3"
       faq={FAQ_ITEMS}
     >
 

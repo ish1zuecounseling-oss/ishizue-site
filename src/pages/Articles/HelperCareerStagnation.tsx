@@ -6,7 +6,6 @@ export default function HelperCareerStagnation() {
       description="成長の実感がない、先が見えない。キャリア閉塞感の構造的な背景と、「この先どこへも行けない」という感覚に向き合うための視点を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-career-stagnation"
       date="2026-03-29"
-      audio="/audio/helper-career-stagnation.mp3"
     >
       <p>
         キャリア閉塞感とは、現在の職場・職種・役割の中で、成長・変化・前進の可能性が

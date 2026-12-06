@@ -6,7 +6,6 @@ export default function HelperNightShiftMentalHealth() {
       description="「なんとなくしんどい」「気分が不安定」という感覚の背景に、夜勤・不規則勤務による身体的な負荷が関係していることがあります。体と心のつながりから整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-night-shift-mental-health"
       date="2026-03-29"
-      audio="/audio/helper-night-shift-mental-health.mp3"
     >
       <p>
         夜勤・不規則勤務とメンタルヘルスの関係とは、睡眠・体内時計・自律神経系の乱れが、

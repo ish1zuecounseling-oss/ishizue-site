@@ -6,7 +6,6 @@ export default function HelperComplaintDamage() {
       description="クレームを受けた後の傷つきは、支援者として弱いのではなく、人として自然な反応です。その心理的ダメージの構造と向き合い方を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-complaint-damage"
       date="2026-03-29"
-      audio="/audio/helper-complaint-damage.mp3"
     >
       <p>
         利用者・保護者からのクレームによる心理的ダメージとは、支援の現場において利用者や保護者から

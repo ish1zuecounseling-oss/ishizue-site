@@ -68,7 +68,6 @@ export default function HelperCaseOverload() {
       description="休むとケースが止まる気がする。上司にどこまで話していいか分からない——ケースを一人で抱えているとき、抱えているのは「情報・判断・責任・連絡」のどれなのか。守秘義務を守りながら共有・相談・引き継ぎをするための考え方と具体例を、公認心理師が整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-case-overload"
       date="2026-04-05"
-      audio="/audio/helper-case-overload.mp3"
       faq={FAQ_ITEMS}
     >
       <p className="text-stone-600 text-sm leading-relaxed mb-2 pl-4 border-l-2 border-stone-200">

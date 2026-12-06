@@ -6,7 +6,6 @@ export default function NurseEmotionalExhaustion() {
       description="患者のそばにいるほど、自分が削られていく。看護師の感情的消耗の構造的な背景と、ケアする側がケアされるための視点を整理します。"
       url="https://www.ishizue-counseling.jp/articles/nurse-emotional-exhaustion"
       date="2026-03-29"
-      audio="/audio/nurse-emotional-exhaustion.mp3"
     >
       <p>
         看護師の感情的消耗とは、患者・家族・医療チームとの関わりの中で継続的に感情を使い続けることで

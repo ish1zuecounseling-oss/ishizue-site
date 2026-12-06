@@ -6,7 +6,6 @@ export default function NurseBurnoutCounseling() {
       description="バーンアウトした看護師に、カウンセリングという選択肢があるとしたら。看護師のバーンアウトの背景と、カウンセリングがどのような場所として機能しうるかを整理します。"
       url="https://www.ishizue-counseling.jp/articles/nurse-burnout-counseling"
       date="2026-04-05"
-      audio="/audio/nurse-burnout-counseling.mp3"
     >
       <p>
         看護師のバーンアウトにカウンセリングを活用することとは、長期にわたる過負荷・感情労働・共感疲労によって

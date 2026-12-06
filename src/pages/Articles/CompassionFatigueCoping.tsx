@@ -11,7 +11,6 @@ export default function CompassionFatigueCoping() {
       description="「セルフケアが続かない」「休んでも回復しない」——共感疲労の対処法と回復方法を、7つの視点で支援職向けに解説。回復を妨げる3つの落とし穴、回復の正しい順番、チェックの点数別に次にすること、今日からできるケアまで公認心理師がまとめました。"
       url="https://www.ishizue-counseling.jp/articles/compassion-fatigue-coping"
       date="2026-03-29"
-      audio="/audio/compassion-fatigue-coping.mp3"
     >
 
       {/* ① 検索ニーズ直撃の導入（リード先出し） */}

@@ -6,7 +6,6 @@ export default function WelfareWorkerRelationshipCounseling() {
       description="職場の人間関係のしんどさを、安全に話せる場所があるとしたら。福祉職の人間関係ストレスの特徴と、カウンセリングがどのように役立つのかを整理します。"
       url="https://www.ishizue-counseling.jp/articles/welfare-worker-relationship-counseling"
       date="2026-03-29"
-      audio="/audio/welfare-worker-relationship-counseling.mp3"
     >
       <p>
         福祉職における人間関係のストレスにカウンセリングを活用することとは、職場内の対人関係から生じる消耗・

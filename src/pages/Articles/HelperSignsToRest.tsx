@@ -6,7 +6,6 @@ export default function HelperSignsToRest() {
       description="支援職が休むべきサインは、思っているより早く現れています。「まだ大丈夫」という感覚が消耗を見えにくくする構造と、身体・感情・思考・行動からのサインを整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-signs-to-rest"
       date="2026-04-12"
-      audio="/audio/helper-signs-to-rest.mp3"
     >
       <p>
         支援職が休むべきサインとは、心身の消耗が「休息によって回復できる段階」を示す身体・感情・思考・行動からの

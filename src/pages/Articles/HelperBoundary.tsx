@@ -29,7 +29,6 @@ export default function HelperBoundary() {
       description="「寄り添う」と「抱え込む」は違います。支援職が消耗しないための心理的境界線（バウンダリー）とは何か、なぜ曖昧になるのか、どう引くのかを公認心理師が解説。境界線は冷たさではなく、長く支援を続けるための技術です。"
       url="https://www.ishizue-counseling.jp/articles/helper-boundary"
       date="2026-03-16"
-      audio="/audio/helper-boundary.mp3"
       tags={["boundary", "compassion"]}
       faq={FAQ_ITEMS}
     >

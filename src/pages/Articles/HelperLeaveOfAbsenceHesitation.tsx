@@ -7,7 +7,6 @@ export default function HelperLeaveOfAbsenceHesitation() {
       description="休職を迷っているなら、それはすでに限界に近いサインかもしれません。「まだ大丈夫」という感覚が過小評価を生む構造と、迷いを整理するための視点を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-leave-of-absence-hesitation"
       date="2026-03-29"
-      audio="/audio/helper-leave-of-absence-hesitation.mp3"
     >
       <p>
         支援職が休職するかどうかを迷う状態とは、心身の消耗が「続けることが難しい水準」に達しながらも、

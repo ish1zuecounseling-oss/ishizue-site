@@ -6,7 +6,6 @@ export default function HelperDecisionFatigue() {
       description="「些細なことを決めるのも億劫になってきた」という感覚の背景に、判断コストの蓄積が関与していることがあります。支援職に判断コストが蓄積しやすい構造を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-decision-fatigue"
       date="2026-04-07"
-      audio="/audio/helper-decision-fatigue.mp3"
     >
       <p>
         判断コストが重たいとは、日常的に多くの判断・意思決定・選択を繰り返すことで生じる、認知的・感情的な

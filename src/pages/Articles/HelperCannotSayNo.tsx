@@ -10,7 +10,6 @@ export default function HelperCannotSayNo() {
       description="支援職が断れない・NOと言えないのは意志の弱さではありません。過剰適応・バウンダリーの曖昧さ・見捨てられ不安など、断れない心理的な構造と今日からできる対処法を解説します。"
       url="https://www.ishizue-counseling.jp/articles/helper-cannot-say-no"
       date="2026-03-29"
-      audio="/audio/helper-cannot-say-no.mp3"
     >
       <p>
         支援職において「No」と言えない心理とは、断ることへの強い抵抗感・罪悪感・恐れによって、

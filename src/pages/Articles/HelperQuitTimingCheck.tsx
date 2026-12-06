@@ -97,7 +97,6 @@ export default function HelperQuitTimingCheck() {
       description="「辞めたいけど、辞めていいのか分からない」支援職のための辞め時チェック。今の状態を客観的に確認して、次の一歩を考えましょう。"
       url="https://www.ishizue-counseling.jp/articles/helper-quit-timing-check"
       date="2026-03-29"
-      audio="/audio/helper-quit-timing-check.mp3"
     >
 <p>
         「辞めたい」という気持ちはあるけれど、「本当に辞めていいのか」「もう少し頑張れるのか」が分からない。

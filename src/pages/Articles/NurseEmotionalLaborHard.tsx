@@ -6,7 +6,6 @@ export default function NurseEmotionalLaborHard() {
       description="看護の仕事が「しんどい」のは、気持ちの問題ではありません。看護師の感情労働がしんどさを生む構造と、その消耗を正しく理解するための視点を整理します。"
       url="https://www.ishizue-counseling.jp/articles/nurse-emotional-labor-hard"
       date="2026-04-05"
-      audio="/audio/nurse-emotional-labor-hard.mp3"
     >
       <p>
         看護師の感情労働がしんどいとは、患者・家族・医療チームとの関わりの中で、感情をコントロールしながら

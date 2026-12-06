@@ -6,7 +6,6 @@ export default function HelperSelfCare() {
       description="セルフケアが続かないのは意志の問題ではありません。支援職の消耗の構造に合った7つのアプローチと、セルフケアを妨げる心理的な背景を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-self-care"
       date="2026-03-29"
-      audio="/audio/helper-self-care.mp3"
     >
       <p>
         支援職のセルフケア方法とは、対人援助職が感情労働・共感疲労・バーンアウトなどの消耗から回復し、

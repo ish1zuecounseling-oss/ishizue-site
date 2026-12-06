@@ -6,7 +6,6 @@ export default function HelperOnlineCounseling() {
       description="時間・場所・プライバシーの面で支援職に活用しやすいオンラインカウンセリング。その特徴・活用法・注意点を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-online-counseling"
       date="2026-03-29"
-      audio="/audio/helper-online-counseling.mp3"
     >
       <p>
         オンラインカウンセリングとは、インターネットを通じてビデオ通話・チャット・電話などの手段で行う

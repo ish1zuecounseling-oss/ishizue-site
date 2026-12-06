@@ -6,7 +6,6 @@ export default function NurseryTeacherRelationshipStress() {
       description="子どもとの関係より、大人との関係のほうがつらい。保育士の人間関係ストレスの構造と、消耗を一人で抱えないための相談先を整理します。"
       url="https://www.ishizue-counseling.jp/articles/nursery-teacher-relationship-stress"
       date="2026-03-29"
-      audio="/audio/nursery-teacher-relationship-stress.mp3"
     >
       <p>
         保育士の人間関係ストレスとは、職場の同僚・先輩・主任・園長・保護者など、子ども以外の大人との関係から

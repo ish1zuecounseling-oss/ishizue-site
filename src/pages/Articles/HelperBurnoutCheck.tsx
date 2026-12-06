@@ -149,7 +149,6 @@ export default function HelperBurnoutCheck() {
       description="支援職・看護師・介護士・福祉職向けのバーンアウト(燃え尽き症候群)セルフチェック。情緒的消耗・脱人格化・達成感の低下の3軸で今の状態を確認できます。"
       url="https://www.ishizue-counseling.jp/articles/helper-burnout-check"
       date="2026-03-29"
-      audio="/audio/helper-burnout-check.mp3"
       faq={FAQ_ITEMS}
     >
 

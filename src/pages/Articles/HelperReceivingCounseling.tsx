@@ -6,7 +6,6 @@ export default function HelperReceivingCounseling() {
       description="支援する立場の人が、支援を受けてもいい。支援職がカウンセリングを受けることの意味と、その一歩を妨げる心理的な障壁を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-receiving-counseling"
       date="2026-03-29"
-      audio="/audio/helper-receiving-counseling.mp3"
     >
       <p>
         支援職がカウンセリングを受けることとは、日常的に他者を支援する立場にある人が、

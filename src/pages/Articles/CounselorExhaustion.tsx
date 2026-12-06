@@ -10,7 +10,6 @@ export default function CounselorExhaustion() {
       description="話を聴くだけなのに、なぜこんなに消耗するのか。相談員の疲れの構造的な背景と、「聴くこと」が持つ深い心理的負荷を整理します。"
       url="https://www.ishizue-counseling.jp/articles/counselor-exhaustion"
       date="2026-03-29"
-      audio="/audio/counselor-exhaustion.mp3"
       tags={["compassion", "burnout", "self-function"]}
     >
 

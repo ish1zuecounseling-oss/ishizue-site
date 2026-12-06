@@ -10,7 +10,6 @@ export default function HelperRumination() {
       description="休んでいるのに頭の中では仕事が続いている——ツァイガルニク効果・DMN・共感疲労など、支援職が考え続けてしまう心理の構造と、状態を緩めるための視点を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-rumination"
       date="2026-03-29"
-      audio="/audio/helper-rumination.mp3"
     >
       <p>
         支援職において仕事のことが頭から離れない状態とは、勤務時間が終わっても利用者のこと・

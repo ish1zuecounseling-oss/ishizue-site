@@ -7,7 +7,6 @@ export default function HelperWorkplaceStress() {
       description="支援職の職場では、利用者支援よりも職場内の人間関係が消耗の原因になることがあります。その構造的な背景を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-workplace-stress"
       date="2026-03-29"
-      audio="/audio/helper-workplace-stress.mp3"
     >
       <p>
         職場の人間関係ストレスとは、同僚・上司・チームとの関わりの中で生じる心理的な負荷のことです。

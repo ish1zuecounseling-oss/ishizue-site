@@ -6,7 +6,6 @@ export default function HelperBoundary() {
       description="バウンダリーを引くことは、冷たさではなく誠実さです。支援職がバウンダリーを引きにくい心理的な構造と、長く誠実に関わり続けるための具体的な視点を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-boundary-how-to"
       date="2026-04-05"
-      audio="/audio/helper-boundary-how-to.mp3"
     >
       <p>
         支援職におけるバウンダリー（境界線）の引き方とは、利用者・相談者・職場の同僚との関係において、

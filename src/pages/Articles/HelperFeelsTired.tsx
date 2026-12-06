@@ -6,7 +6,6 @@ export default function HelperFeelsTired() {
       description="支援する側がしんどいのは、当然の反応かもしれません。「助ける人」がしんどくなる構造的な理由と、そのしんどさを正当なものとして受け取るための視点を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-feels-tired"
       date="2026-04-05"
-      audio="/audio/helper-feels-tired.mp3"
     >
       <p>
         支援する側がしんどいとは、福祉職・相談員・カウンセラー・支援員など、日常的に他者を支援する立場にある人が、

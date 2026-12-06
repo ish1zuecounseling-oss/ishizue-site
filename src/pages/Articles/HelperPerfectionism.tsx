@@ -6,7 +6,6 @@ export default function HelperPerfectionism() {
       description="支援職における完璧主義は、誠実さの表れである一方で、静かに消耗を生む要因になります。その心理的な構造と向き合い方を整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-perfectionism"
       date="2026-03-29"
-      audio="/audio/helper-perfectionism.mp3"
     >
       <p>
         完璧主義とは、自分や他者に対して高すぎる基準を設定し、

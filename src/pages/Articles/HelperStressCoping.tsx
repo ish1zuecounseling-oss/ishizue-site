@@ -7,7 +7,6 @@ export default function HelperStressCoping() {
       description="支援職のストレス対処とは、共感疲労・感情労働・境界線といった心理的負担の仕組みを理解し、適切に距離を取りながら関わる力のことを指します。"
       url="https://www.ishizue-counseling.jp/articles/helper-stress-coping"
       date="2026-03-22"
-      audio="/audio/helper-stress.mp3"
     >
       <h2>支援職のストレスとは何か</h2>
 

@@ -6,7 +6,6 @@ export default function SecondaryTraumaCoping() {
       description="二次受傷に気づいたとき、まず知っておいてほしいこと。回復と予防のための7つの視点と、対処を「知識だけ」では難しくする構造的な理由を整理します。"
       url="https://www.ishizue-counseling.jp/articles/secondary-trauma-coping"
       date="2026-03-29"
-      audio="/audio/secondary-trauma-coping.mp3"
     >
       <p>
         二次受傷の対処法とは、他者のトラウマや苦しみに継続的にさらされることで生じた心理的な傷つきに対して、

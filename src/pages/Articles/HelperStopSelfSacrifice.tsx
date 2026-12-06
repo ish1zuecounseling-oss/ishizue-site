@@ -90,7 +90,6 @@ export default function HelperStopSelfSacrifice() {
       description="自己犠牲をやめたい。でも申し訳ないし、職場も回らない——そんなとき、何から、どこまで手放せるかを整理します。自分が担うこと・職場が担うこと・自分の中の「こうしなければ」を分けて、場面ごとの問いと伝え方の例を紹介します。"
       url="https://www.ishizue-counseling.jp/articles/helper-stop-self-sacrifice"
       date="2026-04-05"
-      audio="/audio/helper-stop-self-sacrifice.mp3"
       faq={FAQ_ITEMS}
     >
       <p className="text-stone-600 text-sm leading-relaxed mb-2 pl-4 border-l-2 border-stone-200">

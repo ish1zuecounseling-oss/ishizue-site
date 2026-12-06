@@ -168,7 +168,6 @@ export default function HelperEmpathyCheck() {
       description="共感疲労を20項目・3分で無料セルフチェック。看護師・介護士・福祉職など支援職に多い消耗度を確認し、結果別に原因の構造(他人軸・境界線・感情労働)と次のステップを解説。公認心理師・松本龍児監修。"
       url="https://www.ishizue-counseling.jp/articles/helper-empathy-check"
       date="2026-03-22"
-      audio="/audio/helper-fatigue-check.mp3"
       tags={["compassion", "check"]}
       faq={FAQ_ITEMS}
     >

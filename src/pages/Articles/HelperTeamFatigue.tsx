@@ -6,7 +6,6 @@ export default function HelperTeamFatigue() {
       description="連携しているはずなのに孤独を感じる。チーム連携疲れの構造的な背景と、孤立感を生む心理的メカニズムを整理します。"
       url="https://www.ishizue-counseling.jp/articles/helper-team-fatigue"
       date="2026-03-29"
-      audio="/audio/helper-team-fatigue.mp3"
     >
       <p>
         チーム連携疲れとは、多職種・多機関との協働や職場内のチームワークを維持しようとする中で生じる、
