@@ -349,7 +349,7 @@ export default function CounselingEndTiming() {
       </div>
 
       <p className="text-xs text-stone-400 leading-relaxed">
-        参考：American Psychological Association. Ethical Principles of Psychologists and Code of Conduct, Standard 10.10 ／
+        参考：American Psychological Association. Ethical Principles of Psychologists and Code of Conduct（2002年版、2010・2016年改正）, Standard 10.10 ／
         Eubanks, C. F., Muran, J. C., & Safran, J. D. (2018). Alliance rupture repair: A meta-analysis. Psychotherapy, 55(4), 508-519
       </p>
 
@@ -374,7 +374,7 @@ export default function CounselingEndTiming() {
         <p className="font-medium text-stone-800 mb-1">緊急時の相談窓口</p>
         <p className="leading-relaxed mb-1">命の危険が差し迫っているときは、119番に連絡してください。</p>
         <ul className="space-y-0.5 leading-relaxed">
-          <li>・<strong>よりそいホットライン</strong>：0120-279-338（24時間・無料）</li>
+          <li>・<strong>よりそいホットライン</strong>：0120-279-338（24時間・無料。IP電話からは050-3655-0279）</li>
           <li>・<strong>いのちの電話</strong>：0570-783-556（10時〜22時・通話料がかかります）</li>
           <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
           <li>・心療内科・精神科</li>
