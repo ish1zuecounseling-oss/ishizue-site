@@ -491,6 +491,14 @@ details.fold>summary .fold-s{font-size:.85em;color:var(--sub)}
       <div class="item"><label class="q" for="w-next">来週、1つだけ変えること</label><textarea id="w-next"></textarea></div>
       <details><summary>前の週の記録</summary><div id="pastWeeks" style="display:flex;flex-direction:column;gap:10px;margin-top:8px"></div></details>
     </div>
+    <!-- 出来事の振り返り(event-review.html)への入口。記録は別ページ・別キー(kokoro_karada_events_v1)。ここでは件数を読むだけで、書き込まない -->
+    <div class="card" id="evCard">
+      <h2>出来事の振り返り</h2>
+      <p class="note">引っかかった出来事を、事実・感情・解釈などに分けて振り返る別のページです。AIと話した会話を貼って、整理を作ることもできます。</p>
+      <p class="note" id="evCount"></p>
+      <div class="row"><a class="btn" id="evOpen" href="event-review.html" style="display:inline-block;text-decoration:none">出来事の振り返りを開く</a></div>
+      <p class="note">記録はこのノートとは別に保存されます。このノートの「書き出す」には入らないので、控えは出来事の振り返りの「データ管理」から書き出してください。</p>
+    </div>
   </section>
 
   <!-- よくある質問 -->
@@ -1890,6 +1898,23 @@ window.addEventListener('storage',e=>{if(e.key===MT_KEY){M=load();applyGirth();r
 
 setKind('thought'); applyGirth(); render();
 if(fold.open)startIdle();
+})();
+</script>
+<script>
+// 出来事の振り返りの件数(読むだけ。kokoro_karada_events_v1 には書き込まない)
+(function(){
+  function evCount(){
+    var el=document.getElementById('evCount'); if(!el) return;
+    var t='';
+    try{
+      var raw=localStorage.getItem('kokoro_karada_events_v1');
+      if(raw===null) t='まだ記録はありません。';
+      else{var v=JSON.parse(raw); if(v&&Array.isArray(v.entries)) t='これまでの記録:'+v.entries.length+'件';}
+    }catch(e){t='';}
+    el.textContent=t; el.hidden=!t;
+  }
+  evCount();
+  window.addEventListener('pageshow',evCount); // 戻るボタンで戻ったときも数え直す
 })();
 </script>
 

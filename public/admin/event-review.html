@@ -7,9 +7,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>出来事の振り返り</title>
 <!--
-  出来事の振り返り(運営者の個人用)v1.1 / 2026-12-07
+  出来事の振り返り(運営者の個人用)v1.2 / 2026-12-07
   v1.0.1:AI回答の見出しの取り違えを修正
   v1.1:AIとの会話を貼るだけで整理を作れる入口(#/talk)を追加。整理結果は中身のある項目だけを表示し、対話記録・振り返りは必要なときだけ開く形にした
+  v1.2:こころとからだの記録(運営者用)の「ふりかえり」タブから開く形にし、一覧の上に記録へ戻るリンクを置いた(保存キー・データの形は変えていない)
   ・こころとからだの記録(kokoro-karada.html)とは別のページ。既存の保存キー(kokoro_karada_v1 など)は読みも書きもしない。
   ・保存先:kokoro_karada_events_v1 / _before_import / _draft(この端末のブラウザの中だけ)
   ・外部のスクリプト・フォント・通信を使わない(上のCSPで通信を禁止している)。AIは「コピーして外部AIに貼る」方式。
@@ -76,6 +77,7 @@ details>summary{cursor:pointer;color:var(--ai);font-size:14px;margin:6px 0}
 .cat pre.box{margin:4px 0 6px}
 details.fold>summary{color:var(--ink);font-size:17px;margin:0;list-style-position:inside}
 .fold-h{font-weight:700}
+.back{display:inline-flex;align-items:center;min-height:40px;color:var(--ai);font-size:14px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -478,6 +480,7 @@ function renderList(app) {
   const s = backupState();
   const list = [...D.entries].sort((a, b) => (b.date.localeCompare(a.date)) || (b.createdAt.localeCompare(a.createdAt)));
   put(app, 
+    h('a', { class: 'back', id: 'toNote', href: 'kokoro-karada.html' }, '← こころとからだの記録へ'),
     h('h1', null, '出来事の振り返り'),
     h('p', { class: 'sub' }, 'AIと話した内容から、整理を作ります。項目を埋める必要はありません。どこで終えてもかまいません。'),
     h('div', { class: 'row' },
