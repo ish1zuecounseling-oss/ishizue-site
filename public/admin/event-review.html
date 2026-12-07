@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>出来事の振り返り</title>
+<!--
+  出来事の振り返り(運営者の個人用)v1.0 / 2026-12-07
+  ・こころとからだの記録(kokoro-karada.html)とは別のページ。既存の保存キー(kokoro_karada_v1 など)は読みも書きもしない。
+  ・保存先:kokoro_karada_events_v1 / _before_import / _draft(この端末のブラウザの中だけ)
+  ・外部のスクリプト・フォント・通信を使わない(上のCSPで通信を禁止している)。AIは「コピーして外部AIに貼る」方式。
+  ・入力された文字は、すべて textContent で表示する(HTMLとして解釈しない)。
+-->
+<style>
+:root{
+  --bg:#f3f5f6; --paper:#ffffff; --ink:#1f2a33; --sub:#5d6b76; --line:#d9e0e5;
+  --ai:#2f4a6b; --ai-soft:#e3eaf2; --moss:#5f7d5a; --moss-soft:#e6efe3; --ochre:#a7792b; --ochre-soft:#f6ecd9;
+  --warn:#9b3d3d; --warn-soft:#f6e4e4;
+  --body:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7}
+main{max-width:680px;margin:0 auto;padding:12px 14px 80px}
+h1{font-size:20px;margin:6px 0 2px}
+h2{font-size:17px;margin:0 0 6px}
+h3{font-size:15px;margin:14px 0 4px}
+p{margin:6px 0}
+.sub{color:var(--sub);font-size:13px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+button,.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;min-height:42px}
+button.primary{background:var(--ai);border-color:var(--ai);color:#fff}
+button.danger{border-color:var(--warn);color:var(--warn)}
+button.armed{background:var(--warn);border-color:var(--warn);color:#fff}
+button.small{font-size:13px;padding:6px 10px;min-height:34px}
+button:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+textarea.big{min-height:240px}
+pre.box{white-space:pre-wrap;word-break:break-word;background:#f8fafb;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:var(--body);font-size:14px;margin:8px 0;max-height:360px;overflow:auto}
+.note{font-size:13px;color:var(--sub)}
+.warnbox{background:var(--warn-soft);border:1px solid #e7c6c6;border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
+.infobox{background:var(--ai-soft);border:1px solid #c9d6e5;border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
+.okbox{background:var(--moss-soft);border:1px solid #cfdec9;border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
+.list{list-style:none;padding:0;margin:0}
+.list li{border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list a{display:block;padding:10px 4px;color:var(--ink);text-decoration:none}
+.list .t{display:block;font-weight:700;word-break:break-word}
+.list .m{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub)}
+.chip{display:inline-block;font-size:12px;border-radius:999px;padding:1px 8px;border:1px solid var(--line);background:#fff;color:var(--sub);white-space:nowrap}
+.chip.ai{background:var(--ai-soft);border-color:#c9d6e5;color:var(--ai)}
+.chip.mod{background:var(--ochre-soft);border-color:#e5d1a8;color:#7a5718}
+.chip.done{background:var(--moss-soft);border-color:#cfdec9;color:var(--moss)}
+.field-head{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:12px}
+.field-head label{margin:0}
+details>summary{cursor:pointer;color:var(--ai);font-size:14px;margin:6px 0}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:92vw;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;font-size:14px;box-shadow:0 4px 18px rgba(0,0,0,.2);z-index:20}
+#toast[hidden]{display:none}
+#fatal{display:none}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:400;margin:12px 0 0}
+.check input{width:22px;height:22px;margin-top:2px}
+.dlg{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+  <div id="fatal" class="warnbox"></div>
+  <div id="app"></div>
+</main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+'use strict';
+// ───────────────────────── 定数 ─────────────────────────
+const KEY = 'kokoro_karada_events_v1';
+const BACKUP_KEY = KEY + '_before_import';
+const DRAFT_KEY = KEY + '_draft';
+const SCHEMA = 1;
+const EXPORT_WARN_DAYS = 7;          // 最後の書き出しからこの日数を過ぎたら注意を出す
+const MAX_TEXT = 50000;              // 1欄の文字数の上限(読み込み時の検査)
+const MAX_ENTRIES = 5000;
+const MAX_DIALOGUE = 500;
+
+// 7分類(表示順)。キーは保存用、label は画面と指示文の見出し
+const CATS = [
+  ['fact', '事実'],
+  ['feeling', '感情'],
+  ['interp', '解釈'],
+  ['self', '自分の対応'],
+  ['other', '相手の対応'],
+  ['body', '身体の反応'],
+  ['unknown', '不明なこと'],
+];
+const CAT_KEYS = CATS.map(c => c[0]);
+const REVIEW = [
+  ['summary', '出来事の概要', ''],
+  ['valid', '自分の判断や対応で、妥当だったと思うこと', ''],
+  ['insight', '気づいたこと', ''],
+  ['keep', '次も大切にしたいこと', ''],
+  ['hint', '次回の自分へのヒント', '無理に作らなくてかまいません'],
+];
+const REVIEW_KEYS = REVIEW.map(r => r[0]);
+
+// ───────────────────────── 外部AIへの指示文 ─────────────────────────
+const RULES = [
+  'ユーザーに迎合しないでください。',
+  '感情や経験を否定しないでください。',
+  '事実・感情・解釈を区別してください。',
+  '自分・相手・第三者の視点を検討してください。',
+  '相手の意図や人格を決めつけないでください。',
+  '双方の責任を無理に同じにしないでください。',
+  '自分の対応について、妥当だった点と、次に変えられる点を公平に検討してください。',
+  '分からないことは、分からないと明示してください。推測を書くときは「(推測)」と付けてください。',
+  '改善点がないという結論も認めてください。',
+  '質問は一度に一つにしてください。',
+  'ユーザーが終えたいと言ったら、その意思を尊重してください。',
+  '最終的な判断はユーザーに委ねてください。あなたの整理は、確定した事実や診断ではなく、修正できる仮説として示してください。',
+];
+function sortPrompt(raw) {
+  return [
+    'あなたは、出来事の振り返りを手伝う、公平な整理役です。',
+    '次の文章は、私が出来事について思いつくまま書いたものです。内容を整理してください。',
+    '',
+    '# 守ってほしいこと',
+    ...RULES.map(r => '・' + r),
+    '・文章に書かれていないことは足さないでください。',
+    '',
+    '# 出力の形式',
+    '次の7つの見出しを、この表記のまま、この順で使ってください。見出しの行には見出しだけを書き、内容は次の行から書いてください。該当する内容がなければ「なし」と書いてください。全部を埋める必要はありません。',
+    ...CATS.map(c => '【' + c[1] + '】'),
+    '整理のあとに、質問はしないでください(対話は別に行います)。',
+    '',
+    '# 私が書いた文章',
+    raw,
+  ].join('\n');
+}
+function dialoguePrompt(e) {
+  const v = mergedCats(e);
+  const lines = [
+    'あなたは、出来事の振り返りを手伝う、公平な対話の相手です。',
+    '次の出来事について、私が考えを整理できるよう、質問をしながら一緒に振り返ってください。',
+    '',
+    '# 守ってほしいこと',
+    ...RULES.map(r => '・' + r),
+    '・私には、質問に答えなくてもよい自由があります。答えたくない様子なら、別の問いに移るか、終えてください。',
+    '・改善点が見つからない場合は「今回は特になし」で終えてかまいません。改善点を無理に作らないでください。',
+    '・私が「終わります」などと言ったら、それまでの内容を短くまとめて終えてください。',
+    '',
+    '# 私が書いた文章',
+    e.rawCurrent,
+  ];
+  const has = CATS.filter(c => (v[c[0]] || '').trim());
+  if (has.length) {
+    lines.push('', '# これまでの整理(仮のもの。違っていれば指摘してください)');
+    has.forEach(c => lines.push('【' + c[1] + '】', v[c[0]].trim()));
+  }
+  lines.push('', '最初の質問を、一つだけしてください。');
+  return lines.join('\n');
+}
+
+// ───────────────────────── 小さな道具 ─────────────────────────
+const $ = id => document.getElementById(id);
+// 要素を作る。文字列の子はすべて textNode にする(HTMLとして解釈しない)
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else if (k === 'value') el.value = v;
+    else if (k === 'checked') el.checked = !!v;
+    else el.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const c of kids.flat(Infinity)) {
+    if (c == null || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+// 中身を入れ替える(null や false は置かない。文字列は textNode にする)
+function put(el, ...kids) { el.replaceChildren(...kids.flat(Infinity).filter(k => k != null && k !== false).map(k => k instanceof Node ? k : document.createTextNode(String(k)))); }
+const pad = n => String(n).padStart(2, '0');
+function today() { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function fmtAt(iso) {
+  if (!iso) return '';
+  const d = new Date(iso); if (isNaN(d)) return '';
+  return d.getFullYear() + '/' + pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+function fmtDate(ymd) { return (ymd || '').replace(/-/g, '/'); }
+function newId(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+let toastTimer = null;
+function toast(msg, ms) {
+  const t = $('toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms || 3500);
+}
+// 2回押しで実行するボタン(誤操作の防止)
+function armButton(label, armedLabel, onConfirm, cls) {
+  let armed = false, timer = null;
+  const b = h('button', { type: 'button', class: cls || 'danger' }, label);
+  b.addEventListener('click', () => {
+    if (!armed) {
+      armed = true; b.textContent = armedLabel; b.classList.add('armed');
+      timer = setTimeout(() => { armed = false; b.textContent = label; b.classList.remove('armed'); }, 6000);
+      return;
+    }
+    clearTimeout(timer); armed = false; b.textContent = label; b.classList.remove('armed');
+    onConfirm();
+  });
+  return b;
+}
+async function copyText(text, fallbackHost) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); toast('コピーしました'); return true; }
+  } catch (e) { /* 下の手作業に切り替える */ }
+  if (fallbackHost) {
+    put(fallbackHost, 
+      h('p', { class: 'note' }, '自動でコピーできなかったので、下の欄の文字を長押しして、すべて選択してコピーしてください。'),
+      (() => { const t = h('textarea', { class: 'big', readonly: true }); t.value = text; setTimeout(() => { t.focus(); t.select(); }, 0); return t; })()
+    );
+  }
+  toast('自動でコピーできませんでした');
+  return false;
+}
+
+// ───────────────────────── 保存 ─────────────────────────
+function emptyData() { return { schema: SCHEMA, meta: { lastExportAt: null }, entries: [] }; }
+let D = emptyData();
+let loadError = null;    // 保存データが壊れていたときの内容(上書きしないため)
+
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function lsDel(k) { try { localStorage.removeItem(k); return true; } catch (e) { return false; } }
+
+function load() {
+  let raw;
+  try { raw = localStorage.getItem(KEY); }
+  catch (e) { showFatal('この画面では、ブラウザの保存機能が使えません。プライベートブラウズや設定を確かめてください。記録は保存されません。'); return; }
+  if (raw == null) { D = emptyData(); return; }
+  let v;
+  try { v = JSON.parse(raw); } catch (e) { v = null; }
+  const bad = v ? validData(v) : '保存データを読み取れません';
+  if (bad) {
+    loadError = raw;
+    showFatal('保存されている記録の形式が正しくありません(' + bad + ')。上書きしないよう、保存を止めています。「データ管理」で、今の保存データをコピーして控えるか、バックアップから復元してください。');
+    D = emptyData();
+    return;
+  }
+  normalize(v); D = v;
+}
+function save() {
+  if (loadError != null) { toast('保存データに問題があるため、保存を止めています(データ管理を確認してください)', 6000); return false; }
+  const ok = lsSet(KEY, JSON.stringify(D));
+  if (!ok) { showSaveError(); return false; }
+  return true;
+}
+function showSaveError() {
+  toast('保存できませんでした。容量がいっぱいか、保存が使えない状態です。データ管理から書き出して控えてください。', 8000);
+}
+function showFatal(msg) { const f = $('fatal'); f.textContent = msg; f.style.display = 'block'; }
+
+// 読み込み時・起動時の形式の検査。問題があれば理由の文字列、なければ null
+function isObj(x) { return x != null && typeof x === 'object' && !Array.isArray(x); }
+function isStr(x, max) { return typeof x === 'string' && x.length <= (max || MAX_TEXT); }
+function isIso(x) { return typeof x === 'string' && x.length <= 40 && !isNaN(Date.parse(x)); }
+function isYmd(x) { if (typeof x !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(x)) return false; const [y, m, d] = x.split('-').map(Number); const t = new Date(y, m - 1, d); return t.getFullYear() === y && t.getMonth() === m - 1 && t.getDate() === d; }
+function onlyKeys(o, keys) { return Object.keys(o).every(k => keys.includes(k)); }
+function validData(v) {
+  if (!isObj(v)) return '全体の形式が違います';
+  if (v.schema !== SCHEMA) return '版の番号が違います(この画面は ' + SCHEMA + ' に対応)';
+  if (v.meta != null) {
+    if (!isObj(v.meta)) return '管理情報の形式が違います';
+    if (v.meta.lastExportAt != null && !isIso(v.meta.lastExportAt)) return '書き出し日時の形式が違います';
+  }
+  if (!Array.isArray(v.entries)) return '記録の一覧がありません';
+  if (v.entries.length > MAX_ENTRIES) return '記録の数が多すぎます';
+  const ids = new Set();
+  for (const e of v.entries) {
+    if (!isObj(e)) return '記録の形式が違います';
+    if (typeof e.id !== 'string' || !/^e[0-9a-z]{4,40}$/.test(e.id)) return '記録のIDが違います';
+    if (ids.has(e.id)) return '同じIDの記録が重なっています';
+    ids.add(e.id);
+    if (!isIso(e.createdAt) || !isIso(e.updatedAt)) return '記録の日時の形式が違います';
+    if (!isYmd(e.date)) return '出来事の日付の形式が違います';
+    if (e.title != null && !isStr(e.title, 200)) return '題名の形式が違います';
+    if (!isStr(e.rawOriginal) || !isStr(e.rawCurrent)) return '原文の形式が違います';
+    if (e.ai != null) {
+      if (!isObj(e.ai) || !isStr(e.ai.text) || !isIso(e.ai.pastedAt)) return 'AI整理の形式が違います';
+      if (e.ai.parsed != null) {
+        if (!isObj(e.ai.parsed) || !onlyKeys(e.ai.parsed, CAT_KEYS)) return 'AI整理の分類の形式が違います';
+        for (const k of Object.keys(e.ai.parsed)) if (!isStr(e.ai.parsed[k])) return 'AI整理の分類の形式が違います';
+      }
+    }
+    if (e.user != null) {
+      if (!isObj(e.user) || !onlyKeys(e.user, CAT_KEYS)) return '整理の修正の形式が違います';
+      for (const k of Object.keys(e.user)) if (!isStr(e.user[k])) return '整理の修正の形式が違います';
+    }
+    if (e.dialogue != null) {
+      if (!Array.isArray(e.dialogue) || e.dialogue.length > MAX_DIALOGUE) return '対話記録の形式が違います';
+      for (const d of e.dialogue) if (!isObj(d) || typeof d.id !== 'string' || d.id.length > 60 || !isIso(d.at) || !isStr(d.text)) return '対話記録の形式が違います';
+    }
+    if (e.review != null) {
+      if (!isObj(e.review) || !onlyKeys(e.review, [...REVIEW_KEYS, 'none'])) return '振り返りの形式が違います';
+      for (const k of REVIEW_KEYS) if (e.review[k] != null && !isStr(e.review[k])) return '振り返りの形式が違います';
+      if (e.review.none != null && typeof e.review.none !== 'boolean') return '振り返りの形式が違います';
+    }
+  }
+  return null;
+}
+function normalize(v) {
+  v.meta = isObj(v.meta) ? v.meta : { lastExportAt: null };
+  if (!('lastExportAt' in v.meta)) v.meta.lastExportAt = null;
+  for (const e of v.entries) {
+    if (e.title == null) e.title = '';
+    if (e.ai === undefined) e.ai = null;
+    if (!isObj(e.user)) e.user = {};
+    if (!Array.isArray(e.dialogue)) e.dialogue = [];
+    if (!isObj(e.review)) e.review = {};
+  }
+}
+function findEntry(id) { return D.entries.find(e => e.id === id) || null; }
+function touch(e) { e.updatedAt = new Date().toISOString(); }
+
+// ───────────────────────── 整理の扱い ─────────────────────────
+// AIの回答から【事実】などの見出しを探して振り分ける。見出しが2つ以上見つかったときだけ成功とする
+const LABEL_TO_KEY = Object.fromEntries(CATS.map(c => [c[1], c[0]]));
+const HEAD_RE = new RegExp('^\\s*(?:#{1,6}\\s*)?(?:\\d+[.)．]\\s*)?(?:[■●◆・*\\-]\\s*)?(?:\\*\\*)?[【\\[]?\\s*(' + CATS.map(c => c[1]).join('|') + ')\\s*[】\\]]?(?:\\*\\*)?\\s*[:：]?\\s*(.*)$');
+function parseAi(text) {
+  const out = {}; let cur = null; let found = 0;
+  for (const line of text.split(/\r?\n/)) {
+    const m = line.match(HEAD_RE);
+    if (m) {
+      cur = LABEL_TO_KEY[m[1]];
+      if (!(cur in out)) { out[cur] = []; found++; }
+      if (m[2] && m[2].trim()) out[cur].push(m[2].trim());
+      continue;
+    }
+    if (cur) out[cur].push(line);
+  }
+  if (found < 2) return null;
+  const parsed = {};
+  for (const k of CAT_KEYS) {
+    if (!(k in out)) continue;
+    let s = out[k].join('\n').trim();
+    if (/^(なし|該当なし|特になし|ありません|該当する内容はありません)[。.]?$/.test(s)) s = '';
+    parsed[k] = s;
+  }
+  return parsed;
+}
+function aiCat(e, k) { return (e.ai && e.ai.parsed && typeof e.ai.parsed[k] === 'string') ? e.ai.parsed[k] : ''; }
+function mergedCats(e) { const o = {}; for (const k of CAT_KEYS) o[k] = (k in e.user) ? e.user[k] : aiCat(e, k); return o; }
+function hasReview(e) { const r = e.review || {}; return !!r.none || REVIEW_KEYS.some(k => (r[k] || '').trim()); }
+function hasSort(e) { return !!e.ai || CAT_KEYS.some(k => (e.user[k] || '').trim()); }
+function statusOf(e) { if (hasReview(e)) return ['振り返り済み', 'done']; if (hasSort(e)) return ['整理済み', 'ai']; return ['書いただけ', '']; }
+
+// ───────────────────────── バックアップの案内 ─────────────────────────
+function lastChange() { let t = 0; for (const e of D.entries) { const x = Date.parse(e.updatedAt); if (x > t) t = x; } return t; }
+function backupState() {
+  const last = D.meta.lastExportAt ? Date.parse(D.meta.lastExportAt) : 0;
+  const changed = lastChange();
+  const unsaved = D.entries.length > 0 && changed > last;
+  const old = last > 0 && (Date.now() - last) > EXPORT_WARN_DAYS * 864e5;
+  return { last, unsaved, old };
+}
+function backupNudge() {
+  const s = backupState();
+  if (!s.unsaved) return null;
+  if (!s.last) return h('div', { class: 'warnbox' }, 'まだJSONを書き出していません。Safariの保存データは消えることがあるので、データ管理から書き出して、iCloud Driveなど別の場所に保管しておくと安心です。');
+  if (s.old) return h('div', { class: 'warnbox' }, '前回の書き出しから' + EXPORT_WARN_DAYS + '日以上たち、その後に追加・修正した記録があります。データ管理から書き出しておくと安心です。');
+  return h('p', { class: 'note' }, '前回の書き出しのあとに追加・修正した記録があります。区切りのよいところで書き出しておくと安心です。');
+}
+const PRIVATE_NOTE = 'プライベートブラウズでは、ページを閉じると記録が消えることがあります。通常のタブで使ってください。';
+
+// ───────────────────────── 画面の切り替え ─────────────────────────
+function route() {
+  const hash = location.hash || '#/';
+  const app = $('app');
+  window.scrollTo(0, 0);
+  if (hash === '#/new') return renderNew(app);
+  if (hash === '#/data') return renderData(app);
+  const m = hash.match(/^#\/e\/([0-9a-z]+)$/);
+  if (m) { const e = findEntry(m[1]); if (e) return renderDetail(app, e); toast('記録が見つかりませんでした'); }
+  renderList(app);
+}
+window.addEventListener('hashchange', route);
+function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
+
+// ───────────────────────── ① 一覧 ─────────────────────────
+function renderList(app) {
+  const s = backupState();
+  const list = [...D.entries].sort((a, b) => (b.date.localeCompare(a.date)) || (b.createdAt.localeCompare(a.createdAt)));
+  put(app, 
+    h('h1', null, '出来事の振り返り'),
+    h('p', { class: 'sub' }, '思いついたまま書いて、必要なときだけ整理します。どこで終えてもかまいません。'),
+    h('div', { class: 'row' },
+      h('button', { type: 'button', class: 'primary', onclick: () => go('#/new') }, '新しい出来事を書く'),
+      h('button', { type: 'button', onclick: () => go('#/data') }, 'データ管理')),
+    h('p', { class: 'note' }, '最後にJSONを書き出した日時:' + (s.last ? fmtAt(D.meta.lastExportAt) : 'まだ書き出していません')),
+    backupNudge(),
+    h('div', { class: 'card' },
+      h('h2', null, 'これまでの記録(' + list.length + '件)'),
+      list.length ? h('ul', { class: 'list' }, list.map(e => {
+        const st = statusOf(e);
+        const title = (e.title || '').trim() || (e.rawCurrent.replace(/\s+/g, ' ').trim().slice(0, 20) || '(本文なし)');
+        return h('li', null, h('a', { href: '#/e/' + e.id },
+          h('span', { class: 't' }, title),
+          h('span', { class: 'm' }, fmtDate(e.date), h('span', { class: 'chip ' + st[1] }, st[0]))));
+      })) : h('p', { class: 'note' }, 'まだ記録はありません。')),
+    h('p', { class: 'note' }, PRIVATE_NOTE),
+    h('p', { class: 'note' }, '記録は、このiPhoneのSafariの中だけに保存されます。サーバーには送りません。')
+  );
+}
+
+// ───────────────────────── ② 書く ─────────────────────────
+function loadDraft() { try { const v = JSON.parse(lsGet(DRAFT_KEY) || 'null'); return isObj(v) ? v : null; } catch (e) { return null; } }
+function renderNew(app) {
+  const dr = loadDraft();
+  const title = h('input', { type: 'text', id: 'nTitle', maxlength: '200', placeholder: '(なくてもかまいません)', autocomplete: 'off' });
+  const date = h('input', { type: 'date', id: 'nDate', value: today() });
+  const raw = h('textarea', { class: 'big', id: 'nRaw', placeholder: 'あったこと、感じたこと、考えたことを、整理せずにそのまま書いてください。' });
+  const draftMsg = h('p', { class: 'note', id: 'nDraftMsg' });
+  if (dr) {
+    title.value = isStr(dr.title, 200) ? dr.title : '';
+    if (isYmd(dr.date)) date.value = dr.date;
+    raw.value = isStr(dr.raw) ? dr.raw : '';
+    if (raw.value || title.value) draftMsg.textContent = '前回の書きかけを戻しました(' + (dr.at ? fmtAt(dr.at) : '') + ')。';
+  }
+  let timer = null;
+  const saveDraft = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (!raw.value && !title.value) { lsDel(DRAFT_KEY); draftMsg.textContent = ''; return; }
+      const ok = lsSet(DRAFT_KEY, JSON.stringify({ title: title.value, date: date.value, raw: raw.value, at: new Date().toISOString() }));
+      draftMsg.textContent = ok ? '書きかけを自動で保存しました' : '書きかけを保存できませんでした';
+    }, 600);
+  };
+  [title, date, raw].forEach(x => x.addEventListener('input', saveDraft));
+  const doSave = () => {
+    const text = raw.value;
+    if (!text.trim()) { toast('本文を書いてから保存してください'); raw.focus(); return; }
+    if (text.length > MAX_TEXT) { toast('長すぎるため保存できません(' + MAX_TEXT + '文字まで)'); return; }
+    const now = new Date().toISOString();
+    const e = { id: newId('e'), createdAt: now, updatedAt: now, date: isYmd(date.value) ? date.value : today(), title: title.value.trim().slice(0, 200),
+      rawOriginal: text, rawCurrent: text, ai: null, user: {}, dialogue: [], review: {} };
+    D.entries.push(e);
+    if (!save()) { D.entries.pop(); return; }
+    clearTimeout(timer); lsDel(DRAFT_KEY);
+    toast(backupState().unsaved ? '保存しました。区切りのよいところで、データ管理からJSONを書き出しておくと安心です。' : '保存しました', 6000);
+    go('#/e/' + e.id);
+  };
+  put(app, 
+    h('div', { class: 'bar' }, h('button', { type: 'button', onclick: () => go('#/') }, '← 一覧'), h('span', { class: 'sub' }, '書く')),
+    h('div', { class: 'card' },
+      h('label', { for: 'nRaw' }, '出来事'),
+      raw,
+      h('label', { for: 'nTitle' }, '題名(任意)'), title,
+      h('label', { for: 'nDate' }, '出来事の日付'), date,
+      draftMsg,
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'primary', id: 'nSave', onclick: doSave }, '保存する'),
+        armButton('書きかけを消す', 'もう一度押すと消えます', () => { clearTimeout(timer); lsDel(DRAFT_KEY); title.value = ''; raw.value = ''; date.value = today(); draftMsg.textContent = '書きかけを消しました'; })),
+      h('p', { class: 'note' }, '分類や整理は、あとからでも、しなくてもかまいません。'))
+  );
+}
+
+// ───────────────────────── ③ 詳細 ─────────────────────────
+function renderDetail(app, e) {
+  const saveEntry = (msg) => { touch(e); if (save()) { toast(msg || '保存しました'); return true; } return false; };
+  put(app, 
+    h('div', { class: 'bar' },
+      h('button', { type: 'button', onclick: () => go('#/') }, '← 一覧'),
+      h('button', { type: 'button', id: 'endBtn', onclick: () => { toast('ここまでで終えました。書いた内容は保存されています。'); go('#/'); } }, 'ここで終える')),
+    h('p', { class: 'sub' }, fmtDate(e.date) + (e.title ? ' ' + e.title : '')),
+    backupNudge(),
+    secRaw(e, saveEntry),
+    secAi(e, saveEntry),
+    secSort(e, saveEntry),
+    secDialogue(e, saveEntry),
+    secReview(e, saveEntry),
+    h('div', { class: 'card' },
+      h('h2', null, 'この記録'),
+      h('p', { class: 'note' }, '作成:' + fmtAt(e.createdAt) + ' / 最終更新:' + fmtAt(e.updatedAt)),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', onclick: () => editMeta(e, saveEntry) }, '題名・日付を直す'),
+        armButton('この記録を削除', 'もう一度押すと削除します', () => {
+          const i = D.entries.indexOf(e); if (i < 0) return;
+          D.entries.splice(i, 1);
+          if (!save()) { D.entries.splice(i, 0, e); return; }
+          toast('削除しました'); go('#/');
+        })),
+      h('div', { id: 'metaEdit' }))
+  );
+}
+function editMeta(e, saveEntry) {
+  const host = $('metaEdit');
+  const t = h('input', { type: 'text', maxlength: '200', value: e.title || '', id: 'mTitle' });
+  const d = h('input', { type: 'date', value: e.date, id: 'mDate' });
+  put(host, h('label', { for: 'mTitle' }, '題名'), t, h('label', { for: 'mDate' }, '出来事の日付'), d,
+    h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', onclick: () => {
+      const old = [e.title, e.date];
+      e.title = t.value.trim().slice(0, 200); if (isYmd(d.value)) e.date = d.value;
+      if (!saveEntry()) { [e.title, e.date] = old; return; }
+      route();
+    } }, '保存する')));
+}
+
+// 1. 原文
+function secRaw(e, saveEntry) {
+  const changed = e.rawCurrent !== e.rawOriginal;
+  const body = h('div');
+  const show = () => put(body, 
+    h('pre', { class: 'box', id: 'rawCur' }, e.rawCurrent),
+    changed ? h('details', null, h('summary', null, '最初に書いた原文を見る'), h('pre', { class: 'box', id: 'rawOrig' }, e.rawOriginal)) : null,
+    h('div', { class: 'row' }, h('button', { type: 'button', class: 'small', id: 'rawEdit', onclick: edit }, '原文を直す・書き足す')));
+  const edit = () => {
+    const ta = h('textarea', { class: 'big', id: 'rawTa' }); ta.value = e.rawCurrent;
+    put(body, ta,
+      h('p', { class: 'note' }, '最初に書いた原文は、別に残ります。'),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'primary', id: 'rawSave', onclick: () => {
+          if (!ta.value.trim()) { toast('空にはできません'); return; }
+          if (ta.value.length > MAX_TEXT) { toast('長すぎます'); return; }
+          const old = e.rawCurrent; e.rawCurrent = ta.value;
+          if (!saveEntry('原文を保存しました')) { e.rawCurrent = old; return; }
+          route();
+        } }, '保存する'),
+        h('button', { type: 'button', onclick: show }, 'やめる')));
+  };
+  show();
+  return h('div', { class: 'card', id: 'secRaw' },
+    h('div', { class: 'field-head' }, h('h2', null, '1. 原文'), changed ? h('span', { class: 'chip mod' }, '書き直しあり') : h('span', { class: 'chip' }, '最初のまま')),
+    body);
+}
+
+// 2. AI整理(コピーして外部AIへ → 回答を貼り戻す)
+function secAi(e, saveEntry) {
+  const prev = h('div', { id: 'aiPrev' });
+  const paste = h('textarea', { id: 'aiPaste', placeholder: '外部AIの回答を、ここに貼り付けます' });
+  const status = h('div');
+  if (e.ai) {
+    status.append(e.ai.parsed
+      ? h('div', { class: 'okbox' }, '見出しを見つけて、' + Object.keys(e.ai.parsed).length + 'つの分類に振り分けました(' + fmtAt(e.ai.pastedAt) + ')。下の「3. 整理」で確かめ、直してください。')
+      : h('div', { class: 'infobox' }, '決まった見出しが見つからなかったので、回答の全文をそのまま保存しました(' + fmtAt(e.ai.pastedAt) + ')。必要なら「3. 整理」に自分で書き分けてください。'),
+      h('details', null, h('summary', null, '貼り付けたAIの回答(全文)を見る'), h('pre', { class: 'box', id: 'aiText' }, e.ai.text)));
+  }
+  const openPreview = () => {
+    const text = sortPrompt(e.rawCurrent);
+    put(prev, 
+      h('div', { class: 'warnbox' }, 'コピーして外部のAI(ChatGPTやClaudeなど)に貼ると、この文章はそのAIの事業者に送信されます。氏名・住所・勤務先・利用者の名前など、個人が特定できる情報が入っていないか確かめてください。'),
+      h('p', { class: 'note' }, '送る内容(指示文と、現在の原文)の全文です:'),
+      h('pre', { class: 'box', id: 'aiPrompt' }, text),
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', id: 'aiCopy', onclick: () => copyText(text, fb) }, 'この内容をコピーする')),
+      fb);
+  };
+  const fb = h('div');
+  const doPaste = () => {
+    const text = paste.value;
+    if (!text.trim()) { toast('回答を貼り付けてから保存してください'); return; }
+    if (text.length > MAX_TEXT) { toast('長すぎます(' + MAX_TEXT + '文字まで)'); return; }
+    const old = e.ai;
+    e.ai = { pastedAt: new Date().toISOString(), text, parsed: parseAi(text) };
+    if (!saveEntry(e.ai.parsed ? '分類に振り分けて保存しました' : '全文をそのまま保存しました')) { e.ai = old; return; }
+    route();
+  };
+  const pasteBtn = e.ai
+    ? armButton('貼り付けた回答で置き換える', 'もう一度押すと置き換えます(前の回答は消えます)', doPaste, 'primary')
+    : h('button', { type: 'button', class: 'primary', id: 'aiSave', onclick: doPaste }, '貼り付けた回答を保存する');
+  if (!e.ai) pasteBtn.id = 'aiSave'; else pasteBtn.id = 'aiReplace';
+  return h('div', { class: 'card', id: 'secAi' },
+    h('h2', null, '2. AI整理'),
+    h('p', { class: 'note' }, 'AIの整理は仮のものです。確定した事実や診断ではありません。'),
+    status,
+    h('div', { class: 'row' }, h('button', { type: 'button', id: 'aiOpen', onclick: openPreview }, '送る内容を確認')),
+    prev,
+    h('label', { for: 'aiPaste' }, e.ai ? 'AIの回答を貼り直す' : 'AIの回答を貼り付ける'),
+    paste,
+    h('div', { class: 'row' }, pasteBtn));
+}
+
+// 3. 整理結果の編集(AIの案と本人の修正を分けて保存)
+function secSort(e, saveEntry) {
+  const wrap = h('div');
+  for (const [k, label] of CATS) {
+    const ai = aiCat(e, k);
+    const edited = k in e.user;
+    const ta = h('textarea', { id: 'cat-' + k, rows: '3' }); ta.value = edited ? e.user[k] : ai;
+    const chip = edited ? h('span', { class: 'chip mod' }, '修正済み') : (ai ? h('span', { class: 'chip ai' }, 'AIの案') : h('span', { class: 'chip' }, '空欄'));
+    const back = (edited && e.ai && e.ai.parsed) ? h('button', { type: 'button', class: 'small', id: 'back-' + k, onclick: () => {
+      const old = e.user[k]; delete e.user[k];
+      if (!saveEntry('AIの案に戻しました')) { e.user[k] = old; return; }
+      route();
+    } }, 'AIの案に戻す') : null;
+    ta.addEventListener('change', () => {
+      const v = ta.value;
+      if (v.length > MAX_TEXT) { toast('長すぎます'); return; }
+      const had = k in e.user, old = e.user[k];
+      // AIの案があるときは「AIの案と違うか」、ないときは「空でないか」で修正済みを決める
+      const same = (e.ai && e.ai.parsed) ? (v === ai) : (v === '');
+      if (same) delete e.user[k]; else e.user[k] = v;
+      if (!saveEntry('整理を保存しました')) { if (had) e.user[k] = old; else delete e.user[k]; return; }
+      route();
+    });
+    wrap.append(h('div', { class: 'field-head' }, h('label', { for: 'cat-' + k }, label), h('span', { class: 'row', style: 'margin:0' }, chip, back)), ta);
+  }
+  return h('div', { class: 'card', id: 'secSort' },
+    h('h2', null, '3. 整理'),
+    h('p', { class: 'note' }, '書き換えた欄は「修正済み」になり、AIの案とは別に保存されます。該当がない欄は空のままでかまいません。入力欄から離れると保存します。'),
+    wrap);
+}
+
+// 4. 対話記録(外部AIとの対話を貼り付けて保存)
+function secDialogue(e, saveEntry) {
+  const fb = h('div');
+  const prev = h('div');
+  const ta = h('textarea', { id: 'dlgPaste', placeholder: '外部AIとの対話を、ここに貼り付けます' });
+  const list = h('div', { id: 'dlgList' }, e.dialogue.length ? e.dialogue.map((d, i) => h('div', { class: 'dlg' },
+    h('div', { class: 'field-head' }, h('span', { class: 'sub' }, (i + 1) + '回目 ' + fmtAt(d.at)),
+      armButton('削除', 'もう一度押すと削除', () => {
+        const j = e.dialogue.indexOf(d); if (j < 0) return; e.dialogue.splice(j, 1);
+        if (!saveEntry('対話記録を削除しました')) { e.dialogue.splice(j, 0, d); return; }
+        route();
+      }, 'small danger')),
+    h('pre', { class: 'box' }, d.text))) : h('p', { class: 'note' }, 'まだ対話記録はありません。'));
+  return h('div', { class: 'card', id: 'secDlg' },
+    h('h2', null, '4. 対話記録'),
+    h('p', { class: 'note' }, '外部のAIと対話したいときだけ使います。この画面の中でAIと対話する機能はありません。'),
+    h('div', { class: 'row' }, h('button', { type: 'button', id: 'dlgOpen', onclick: () => {
+      const text = dialoguePrompt(e);
+      put(prev, 
+        h('div', { class: 'warnbox' }, 'コピーして外部のAIに貼ると、原文と整理の内容がそのAIの事業者に送信されます。個人が特定できる情報が入っていないか確かめてください。'),
+        h('pre', { class: 'box', id: 'dlgPrompt' }, text),
+        h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', id: 'dlgCopy', onclick: () => copyText(text, fb) }, '対話用の指示文をコピーする')),
+        fb);
+    } }, '対話用の指示文を確認')),
+    prev,
+    list,
+    h('label', { for: 'dlgPaste' }, '対話を貼り付けて追加'),
+    ta,
+    h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', id: 'dlgAdd', onclick: () => {
+      const v = ta.value;
+      if (!v.trim()) { toast('貼り付けてから追加してください'); return; }
+      if (v.length > MAX_TEXT) { toast('長すぎます'); return; }
+      if (e.dialogue.length >= MAX_DIALOGUE) { toast('これ以上追加できません'); return; }
+      const d = { id: newId('d'), at: new Date().toISOString(), text: v };
+      e.dialogue.push(d);
+      if (!saveEntry('対話記録を追加しました')) { e.dialogue.pop(); return; }
+      route();
+    } }, '追加する')));
+}
+
+// 5. 振り返り
+function secReview(e, saveEntry) {
+  const r = e.review;
+  const fields = REVIEW.map(([k, label, hint]) => {
+    const ta = h('textarea', { id: 'rv-' + k, rows: '3', placeholder: hint }); ta.value = r[k] || '';
+    return [k, ta, label];
+  });
+  const none = h('input', { type: 'checkbox', id: 'rv-none', checked: !!r.none });
+  return h('div', { class: 'card', id: 'secReview' },
+    h('h2', null, '5. 振り返り'),
+    h('p', { class: 'note' }, '書きたい欄だけでかまいません。改善点を無理に作る必要はありません。'),
+    fields.map(([k, ta, label]) => [h('label', { for: 'rv-' + k }, label), ta]),
+    h('label', { class: 'check', for: 'rv-none' }, none, h('span', null, '今回は特になし(このままで終えてよい)')),
+    h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', id: 'rvSave', onclick: () => {
+      for (const [, ta] of fields) if (ta.value.length > MAX_TEXT) { toast('長すぎる欄があります'); return; }
+      const old = JSON.parse(JSON.stringify(e.review));
+      const nr = {}; for (const [k, ta] of fields) if (ta.value.trim()) nr[k] = ta.value;
+      if (none.checked) nr.none = true;
+      e.review = nr;
+      if (!saveEntry('振り返りを保存しました')) { e.review = old; return; }
+      route();
+    } }, '振り返りを保存する')));
+}
+
+// ───────────────────────── ④ データ管理 ─────────────────────────
+function readBackup() {
+  try { const b = JSON.parse(lsGet(BACKUP_KEY) || 'null'); if (isObj(b) && isIso(b.at) && isObj(b.data) && !validData(b.data)) return b; } catch (e) { }
+  return null;
+}
+function writeBackup(reason) {
+  // 今の記録を控えとして残す(1世代)。保存データが壊れていた場合は、その元の文字をそのまま残す
+  const payload = { at: new Date().toISOString(), reason, data: loadError != null ? null : D, rawBroken: loadError != null ? loadError : undefined };
+  return lsSet(BACKUP_KEY, JSON.stringify(payload));
+}
+function exportJson() {
+  const out = JSON.parse(JSON.stringify(D));
+  const at = new Date().toISOString();
+  out.exportedAt = at; out.meta.lastExportAt = at;
+  return { text: JSON.stringify(out, null, 1), at };
+}
+function markExported(at) { D.meta.lastExportAt = at; save(); }
+function sizeText() {
+  const n = (lsGet(KEY) || '').length + (lsGet(BACKUP_KEY) || '').length + (lsGet(DRAFT_KEY) || '').length;
+  return n < 1024 ? n + '文字' : '約' + Math.round(n / 1024) + 'K文字';
+}
+function renderData(app) {
+  const fb = h('div');
+  const msg = h('div', { id: 'ioMsg' });
+  const say = (cls, t) => put(msg, h('div', { class: cls }, t));
+  const bk = readBackup();
+  const importArea = h('textarea', { id: 'impText', placeholder: '書き出したJSONの文字を、ここに貼り付けます' });
+  const file = h('input', { type: 'file', id: 'impFile', accept: 'application/json,.json,text/plain' });
+  let pending = null;    // 検査を通った読み込み候補
+  const confirmBox = h('div', { id: 'impConfirm' });
+  const prepare = (text) => {
+    pending = null; put(confirmBox, );
+    let v; try { v = JSON.parse(text); } catch (err) { say('warnbox', '読み込めませんでした。JSONの形式になっていません。'); return; }
+    if (isObj(v) && 'exportedAt' in v) { if (v.exportedAt != null && !isIso(v.exportedAt)) { say('warnbox', '読み込めませんでした:書き出し日時の形式が違います'); return; } }
+    const copy = JSON.parse(JSON.stringify(v)); delete copy.exportedAt;
+    const bad = validData(copy);
+    if (bad) { say('warnbox', '読み込めませんでした:' + bad); return; }
+    pending = copy;
+    say('infobox', (v.exportedAt ? fmtAt(v.exportedAt) + ' に書き出した記録です。' : '') + copy.entries.length + '件の記録が入っています。読み込むと、今の記録(' + D.entries.length + '件)と置き換わります。今の記録は、置き換える前にバックアップとして残します。');
+    put(confirmBox, h('div', { class: 'row' }, armButton('今の記録と置き換える', 'もう一度押すと置き換えます', doImport, 'primary')));
+  };
+  const doImport = () => {
+    if (!pending) return;
+    if (!writeBackup('import')) { say('warnbox', '今の記録のバックアップを保存できなかったので、読み込みを中止しました。今の記録はそのままです。'); return; }
+    const prev = D, prevErr = loadError;
+    normalize(pending); D = pending; loadError = null;
+    if (!save()) { D = prev; loadError = prevErr; say('warnbox', '保存できなかったので、読み込みを中止しました。今の記録はそのままです。'); return; }
+    pending = null; $('fatal').style.display = 'none';
+    toast('読み込みました'); route();
+  };
+  file.addEventListener('change', () => {
+    const f = file.files && file.files[0]; if (!f) return;
+    if (f.size > 20 * 1024 * 1024) { say('warnbox', 'ファイルが大きすぎます'); return; }
+    const rd = new FileReader();
+    rd.onload = () => prepare(String(rd.result || ''));
+    rd.onerror = () => say('warnbox', 'ファイルを読めませんでした');
+    rd.readAsText(f);
+  });
+  const doRestore = () => {
+    const b = readBackup(); if (!b) { say('warnbox', 'バックアップが見つかりません'); return; }
+    const prev = D, prevErr = loadError;
+    D = JSON.parse(JSON.stringify(b.data)); normalize(D); loadError = null;
+    if (!save()) { D = prev; loadError = prevErr; say('warnbox', '保存できなかったので、復元を中止しました'); return; }
+    $('fatal').style.display = 'none';
+    toast('バックアップから復元しました'); route();
+  };
+  const doDeleteAll = () => {
+    if (!writeBackup('delete')) { say('warnbox', 'バックアップを保存できなかったので、削除を中止しました'); return; }
+    const prev = D, prevErr = loadError;
+    D = emptyData(); D.meta.lastExportAt = prev.meta ? prev.meta.lastExportAt : null; loadError = null;
+    if (!save()) { D = prev; loadError = prevErr; say('warnbox', '削除を保存できませんでした'); return; }
+    lsDel(DRAFT_KEY);
+    $('fatal').style.display = 'none';
+    toast('すべて削除しました(バックアップから戻せます)'); route();
+  };
+  const reasonText = r => r === 'import' ? '読み込みの前' : r === 'delete' ? '全削除の前' : '';
+  put(app, 
+    h('div', { class: 'bar' }, h('button', { type: 'button', onclick: () => go('#/') }, '← 一覧'), h('span', { class: 'sub' }, 'データ管理')),
+    loadError != null ? h('div', { class: 'card' },
+      h('h2', null, '保存データに問題があります'),
+      h('p', { class: 'note' }, '今の保存データを、そのままの文字でコピーして控えられます。'),
+      h('div', { class: 'row' }, h('button', { type: 'button', onclick: () => copyText(loadError, fb) }, '壊れた保存データをコピー'))) : null,
+    h('div', { class: 'card' },
+      h('h2', null, '書き出し(バックアップ)'),
+      h('p', { class: 'note' }, '記録の数:' + D.entries.length + '件 / 保存量の目安:' + sizeText()),
+      h('p', { class: 'note' }, '最後に書き出した日時:' + (D.meta.lastExportAt ? fmtAt(D.meta.lastExportAt) : 'まだ書き出していません')),
+      h('p', { class: 'note' }, 'ふだんの記録は、このSafariの中に保存されています。Safariのデータは、消去や機種変更、長く使わない期間などで消えることがあります。書き出したJSONファイルは、iCloud Driveなど別の場所に保管してください。'),
+      h('div', { class: 'row' },
+        h('button', { type: 'button', class: 'primary', id: 'expFile', onclick: async () => {
+          const { text, at } = exportJson();
+          const name = 'event-review-' + at.slice(0, 10) + '.json';
+          const blob = new Blob([text], { type: 'application/json' });
+          try {
+            if (navigator.canShare && typeof File === 'function') {
+              const f = new File([blob], name, { type: 'application/json' });
+              if (navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); markExported(at); toast('書き出しました'); route(); return; }
+            }
+          } catch (err) { if (err && err.name === 'AbortError') { toast('書き出しを取りやめました'); return; } }
+          const a = h('a', { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+          markExported(at); toast('ファイルを保存しました'); route();
+        } }, 'JSONファイルで書き出す'),
+        h('button', { type: 'button', id: 'expCopy', onclick: async () => {
+          const { text, at } = exportJson();
+          const ok = await copyText(text, fb);
+          if (ok) { markExported(at); route(); }
+        } }, 'JSONの文字をコピー')),
+      fb),
+    h('div', { class: 'card' },
+      h('h2', null, '読み込み'),
+      h('p', { class: 'note' }, '書き出したJSONを読み込むと、今の記録と置き換わります。置き換える前に、今の記録をバックアップとして残します。'),
+      h('label', { for: 'impFile' }, 'ファイルから'), file,
+      h('label', { for: 'impText' }, '文字を貼り付けて'), importArea,
+      h('div', { class: 'row' }, h('button', { type: 'button', id: 'impCheck', onclick: () => prepare(importArea.value) }, '内容を確かめる')),
+      msg, confirmBox),
+    h('div', { class: 'card' },
+      h('h2', null, 'バックアップからの復元'),
+      bk ? h('p', { class: 'note', id: 'bkInfo' }, fmtAt(bk.at) + '(' + reasonText(bk.reason) + ')に残したバックアップがあります:' + bk.data.entries.length + '件')
+         : h('p', { class: 'note', id: 'bkInfo' }, 'バックアップはありません(読み込み・全削除の前に自動で残ります)。'),
+      bk ? h('div', { class: 'row' }, armButton('バックアップの内容に戻す', 'もう一度押すと、今の記録がバックアップの内容に置き換わります', doRestore, 'primary')) : null),
+    h('div', { class: 'card' },
+      h('h2', null, 'すべて削除'),
+      h('p', { class: 'note' }, '削除の前に、今の記録をバックアップとして残します(それまでのバックアップは置き換わります)。'),
+      h('div', { class: 'row' }, armButton('すべての記録を削除', 'もう一度押すと、すべて削除します', doDeleteAll))),
+    h('p', { class: 'note' }, PRIVATE_NOTE),
+    h('p', { class: 'note' }, 'このページは、外部のサーバーと通信しません。こころとからだの記録のデータには触れません。')
+  );
+}
+
+// ───────────────────────── 起動 ─────────────────────────
+load();
+route();
+</script>
+</body>
+</html>
