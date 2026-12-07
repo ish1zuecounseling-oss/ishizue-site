@@ -7,7 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>出来事の振り返り</title>
 <!--
-  出来事の振り返り(運営者の個人用)v1.0 / 2026-12-07
+  出来事の振り返り(運営者の個人用)v1.1 / 2026-12-07
+  v1.0.1:AI回答の見出しの取り違えを修正
+  v1.1:AIとの会話を貼るだけで整理を作れる入口(#/talk)を追加。整理結果は中身のある項目だけを表示し、対話記録・振り返りは必要なときだけ開く形にした
   ・こころとからだの記録(kokoro-karada.html)とは別のページ。既存の保存キー(kokoro_karada_v1 など)は読みも書きもしない。
   ・保存先:kokoro_karada_events_v1 / _before_import / _draft(この端末のブラウザの中だけ)
   ・外部のスクリプト・フォント・通信を使わない(上のCSPで通信を禁止している)。AIは「コピーして外部AIに貼る」方式。
@@ -68,6 +70,12 @@ details>summary{cursor:pointer;color:var(--ai);font-size:14px;margin:6px 0}
 .check{display:flex;gap:8px;align-items:flex-start;font-size:15px;font-weight:400;margin:12px 0 0}
 .check input{width:22px;height:22px;margin-top:2px}
 .dlg{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.cat{border-top:1px solid var(--line);padding:8px 0 4px}
+.cat:first-of-type{border-top:0}
+.cat-label{font-weight:700;font-size:15px}
+.cat pre.box{margin:4px 0 6px}
+details.fold>summary{color:var(--ink);font-size:17px;margin:0;list-style-position:inside}
+.fold-h{font-weight:700}
 </style>
 </head>
 <body>
@@ -109,7 +117,8 @@ const REVIEW = [
 const REVIEW_KEYS = REVIEW.map(r => r[0]);
 
 // ───────────────────────── 外部AIへの指示文 ─────────────────────────
-const RULES = [
+// 整理と対話の両方に使う決まり
+const RULES_BASE = [
   'ユーザーに迎合しないでください。',
   '感情や経験を否定しないでください。',
   '事実・感情・解釈を区別してください。',
@@ -119,26 +128,77 @@ const RULES = [
   '自分の対応について、妥当だった点と、次に変えられる点を公平に検討してください。',
   '分からないことは、分からないと明示してください。推測を書くときは「(推測)」と付けてください。',
   '改善点がないという結論も認めてください。',
-  '質問は一度に一つにしてください。',
-  'ユーザーが終えたいと言ったら、その意思を尊重してください。',
   '最終的な判断はユーザーに委ねてください。あなたの整理は、確定した事実や診断ではなく、修正できる仮説として示してください。',
 ];
+// 対話のときだけの決まり
+const RULES_DIALOGUE = [
+  '質問は一度に一つにしてください。',
+  'ユーザーが終えたいと言ったら、その意思を尊重してください。',
+];
+// 整理のときだけの決まり(v1.1)
+const RULES_SORT = [
+  '書かれていない情報は足さないでください。情報がない見出しは、推測で補わずに「なし」と書いてください。',
+  '私が言葉にしていない感情を、断定して書かないでください。文章の表現から読み取れるものを書くときは「(推測)」と付けてください。',
+  '私が述べた「相手の意図の見方」は、事実ではなく【解釈】に書いてください。複数の見方を述べている場合は、どれかに決めずに並べてください。',
+  '各見出しの内容は、短い箇条書きで3つまでにしてください。',
+];
+const RULES = [...RULES_BASE, ...RULES_DIALOGUE];   // v1.0 と同じ並び(対話用の指示文で使う)
+function formatLines() {
+  return [
+    '# 出力の形式',
+    '次の7つの見出しを、この表記のまま、この順で使ってください。見出しの行には見出しだけを書き、内容は次の行から書いてください。該当する内容がなければ「なし」と書いてください。全部を埋める必要はありません。',
+    ...CATS.map(c => '【' + c[1] + '】'),
+    '整理のあとに、質問や助言、感想は書かないでください。',
+  ];
+}
+// 自分で書いた文章を整理してもらう
 function sortPrompt(raw) {
   return [
     'あなたは、出来事の振り返りを手伝う、公平な整理役です。',
     '次の文章は、私が出来事について思いつくまま書いたものです。内容を整理してください。',
     '',
     '# 守ってほしいこと',
-    ...RULES.map(r => '・' + r),
-    '・文章に書かれていないことは足さないでください。',
+    ...RULES_BASE.map(r => '・' + r),
+    ...RULES_SORT.map(r => '・' + r),
     '',
-    '# 出力の形式',
-    '次の7つの見出しを、この表記のまま、この順で使ってください。見出しの行には見出しだけを書き、内容は次の行から書いてください。該当する内容がなければ「なし」と書いてください。全部を埋める必要はありません。',
-    ...CATS.map(c => '【' + c[1] + '】'),
-    '整理のあとに、質問はしないでください(対話は別に行います)。',
+    ...formatLines(),
     '',
     '# 私が書いた文章',
     raw,
+  ].join('\n');
+}
+// 会話の決まり(会話を整理するときの追加)
+const RULES_TALK = [
+  '会話の中でAIが述べた意見・推測・助言は、私の事実・感情・解釈として書かないでください。私が書いた内容をもとに整理してください。',
+];
+// 話していたAIの画面で、会話の続きとして送る依頼文
+function talkRequest() {
+  return [
+    'ここまでの会話を、振り返りのために整理してください。あなたは、出来事の振り返りを手伝う、公平な整理役として整理してください。',
+    '',
+    '# 守ってほしいこと',
+    ...RULES_BASE.map(r => '・' + r),
+    ...RULES_SORT.map(r => '・' + r),
+    ...RULES_TALK.map(r => '・' + r),
+    '',
+    ...formatLines(),
+  ].join('\n');
+}
+// 会話を貼って、別のAIの画面で整理してもらう
+function talkPrompt(conv) {
+  return [
+    'あなたは、出来事の振り返りを手伝う、公平な整理役です。',
+    '次は、私とAIの会話です。会話全体を読んで、私が経験した出来事を整理してください。',
+    '',
+    '# 守ってほしいこと',
+    ...RULES_BASE.map(r => '・' + r),
+    ...RULES_SORT.map(r => '・' + r),
+    ...RULES_TALK.map(r => '・' + r),
+    '',
+    ...formatLines(),
+    '',
+    '# 会話',
+    conv,
   ].join('\n');
 }
 function dialoguePrompt(e) {
@@ -329,16 +389,30 @@ function touch(e) { e.updatedAt = new Date().toISOString(); }
 
 // ───────────────────────── 整理の扱い ─────────────────────────
 // AIの回答から【事実】などの見出しを探して振り分ける。見出しが2つ以上見つかったときだけ成功とする
+// 見出しとして認めるのは次の形だけ(v1.0.1で限定。「感情的になった」のような普通の文を見出しと取り違えないため)
+//  ・【事実】/[事実] のように括弧で囲んだもの(括弧のあとに内容が続く「【事実】会議で…」も可。括弧があれば見出しとはっきり分かるため)
+//  ・行全体が「事実」だけ、または「事実:」「事実：」だけのもの
+//  どちらも、行頭の「#」「1.」「・」「**」などの飾りは無視する
 const LABEL_TO_KEY = Object.fromEntries(CATS.map(c => [c[1], c[0]]));
-const HEAD_RE = new RegExp('^\\s*(?:#{1,6}\\s*)?(?:\\d+[.)．]\\s*)?(?:[■●◆・*\\-]\\s*)?(?:\\*\\*)?[【\\[]?\\s*(' + CATS.map(c => c[1]).join('|') + ')\\s*[】\\]]?(?:\\*\\*)?\\s*[:：]?\\s*(.*)$');
+const LABELS = CATS.map(c => c[1]).join('|');
+const DECO = '^\\s*(?:#{1,6}\\s*)?(?:\\d+[.)．]\\s*)?(?:[■●◆・*\\-]\\s*)?(?:\\*\\*)?\\s*';
+const HEAD_BRACKET_RE = new RegExp(DECO + '(?:【\\s*(' + LABELS + ')\\s*】|\\[\\s*(' + LABELS + ')\\s*\\])\\s*(?:\\*\\*)?\\s*[:：]?\\s*(.*)$');
+const HEAD_BARE_RE = new RegExp(DECO + '(' + LABELS + ')\\s*(?:\\*\\*)?\\s*[:：]?\\s*(?:\\*\\*)?\\s*$');
+function matchHead(line) {
+  let m = line.match(HEAD_BRACKET_RE);
+  if (m) return [m[1] || m[2], m[3] || ''];
+  m = line.match(HEAD_BARE_RE);
+  if (m) return [m[1], ''];
+  return null;
+}
 function parseAi(text) {
   const out = {}; let cur = null; let found = 0;
   for (const line of text.split(/\r?\n/)) {
-    const m = line.match(HEAD_RE);
+    const m = matchHead(line);
     if (m) {
-      cur = LABEL_TO_KEY[m[1]];
+      cur = LABEL_TO_KEY[m[0]];
       if (!(cur in out)) { out[cur] = []; found++; }
-      if (m[2] && m[2].trim()) out[cur].push(m[2].trim());
+      if (m[1].trim()) out[cur].push(m[1].trim());
       continue;
     }
     if (cur) out[cur].push(line);
@@ -348,7 +422,8 @@ function parseAi(text) {
   for (const k of CAT_KEYS) {
     if (!(k in out)) continue;
     let s = out[k].join('\n').trim();
-    if (/^(なし|該当なし|特になし|ありません|該当する内容はありません)[。.]?$/.test(s)) s = '';
+    // 「なし」「・なし」「- 該当なし。」などは空欄にする(v1.1:行頭の箇条書きの記号も許す)
+    if (/^(?:[・\-*•]\s*)?(なし|該当なし|特になし|ありません|該当する内容はありません|記載なし|書かれていない)[。.]?$/.test(s)) s = '';
     parsed[k] = s;
   }
   return parsed;
@@ -368,21 +443,28 @@ function backupState() {
   const old = last > 0 && (Date.now() - last) > EXPORT_WARN_DAYS * 864e5;
   return { last, unsaved, old };
 }
-function backupNudge() {
+function backupNudge(where) {
   const s = backupState();
   if (!s.unsaved) return null;
-  if (!s.last) return h('div', { class: 'warnbox' }, 'まだJSONを書き出していません。Safariの保存データは消えることがあるので、データ管理から書き出して、iCloud Driveなど別の場所に保管しておくと安心です。');
+  const urgent = s.old;   // 前回の書き出しから7日以上(上に強めに出すのはこの場合だけ)
+  if (where === 'top' && !urgent) return null;
+  if (where === 'bottom' && urgent) return null;
+  if (!s.last) return h('div', { class: 'infobox' }, 'まだJSONを書き出していません。Safariの保存データは消えることがあるので、データ管理から書き出して、iCloud Driveなど別の場所に保管しておくと安心です。');
   if (s.old) return h('div', { class: 'warnbox' }, '前回の書き出しから' + EXPORT_WARN_DAYS + '日以上たち、その後に追加・修正した記録があります。データ管理から書き出しておくと安心です。');
   return h('p', { class: 'note' }, '前回の書き出しのあとに追加・修正した記録があります。区切りのよいところで書き出しておくと安心です。');
 }
 const PRIVATE_NOTE = 'プライベートブラウズでは、ページを閉じると記録が消えることがあります。通常のタブで使ってください。';
 
 // ───────────────────────── 画面の切り替え ─────────────────────────
+let lastHash = null;
 function route() {
   const hash = location.hash || '#/';
   const app = $('app');
-  window.scrollTo(0, 0);
+  const same = hash === lastHash, y = window.scrollY;
+  lastHash = hash;
+  if (same) requestAnimationFrame(() => window.scrollTo(0, y)); else window.scrollTo(0, 0);
   if (hash === '#/new') return renderNew(app);
+  if (hash === '#/talk') return renderTalk(app);
   if (hash === '#/data') return renderData(app);
   const m = hash.match(/^#\/e\/([0-9a-z]+)$/);
   if (m) { const e = findEntry(m[1]); if (e) return renderDetail(app, e); toast('記録が見つかりませんでした'); }
@@ -397,28 +479,129 @@ function renderList(app) {
   const list = [...D.entries].sort((a, b) => (b.date.localeCompare(a.date)) || (b.createdAt.localeCompare(a.createdAt)));
   put(app, 
     h('h1', null, '出来事の振り返り'),
-    h('p', { class: 'sub' }, '思いついたまま書いて、必要なときだけ整理します。どこで終えてもかまいません。'),
+    h('p', { class: 'sub' }, 'AIと話した内容から、整理を作ります。項目を埋める必要はありません。どこで終えてもかまいません。'),
     h('div', { class: 'row' },
-      h('button', { type: 'button', class: 'primary', onclick: () => go('#/new') }, '新しい出来事を書く'),
+      h('button', { type: 'button', class: 'primary', id: 'goTalk', onclick: () => go('#/talk') }, 'AIとの会話から振り返る')),
+    h('div', { class: 'row' },
+      h('button', { type: 'button', id: 'goNew', onclick: () => go('#/new') }, '自分で書いて振り返る'),
       h('button', { type: 'button', onclick: () => go('#/data') }, 'データ管理')),
     h('p', { class: 'note' }, '最後にJSONを書き出した日時:' + (s.last ? fmtAt(D.meta.lastExportAt) : 'まだ書き出していません')),
-    backupNudge(),
+    backupNudge('top'),
     h('div', { class: 'card' },
       h('h2', null, 'これまでの記録(' + list.length + '件)'),
       list.length ? h('ul', { class: 'list' }, list.map(e => {
         const st = statusOf(e);
-        const title = (e.title || '').trim() || (e.rawCurrent.replace(/\s+/g, ' ').trim().slice(0, 20) || '(本文なし)');
+        const title = listTitle(e);
         return h('li', null, h('a', { href: '#/e/' + e.id },
           h('span', { class: 't' }, title),
           h('span', { class: 'm' }, fmtDate(e.date), h('span', { class: 'chip ' + st[1] }, st[0]))));
       })) : h('p', { class: 'note' }, 'まだ記録はありません。')),
+    backupNudge('bottom'),
+    h('p', { class: 'note' }, 'このページの中でAIは動きません。AIの画面に貼る文をコピーし、返ってきた整理をここに貼り戻す方式です。'),
     h('p', { class: 'note' }, PRIVATE_NOTE),
     h('p', { class: 'note' }, '記録は、このiPhoneのSafariの中だけに保存されます。サーバーには送りません。')
   );
 }
 
 // ───────────────────────── ② 書く ─────────────────────────
-function loadDraft() { try { const v = JSON.parse(lsGet(DRAFT_KEY) || 'null'); return isObj(v) ? v : null; } catch (e) { return null; } }
+// 書きかけ。v1.1 から「自分で書く」(note)と「会話から」(talk)を1つのキーに分けて持つ。v1.0 の形({title,date,raw,at})も読める
+function readDrafts() {
+  let v = null; try { v = JSON.parse(lsGet(DRAFT_KEY) || 'null'); } catch (e) { v = null; }
+  if (!isObj(v)) return { note: null, talk: null };
+  if ('raw' in v || 'title' in v) return { note: v, talk: null };
+  return { note: isObj(v.note) ? v.note : null, talk: isObj(v.talk) ? v.talk : null };
+}
+function writeDraft(part, val) {
+  const d = readDrafts(); d[part] = val;
+  if (!d.note && !d.talk) return lsDel(DRAFT_KEY);
+  return lsSet(DRAFT_KEY, JSON.stringify({ v: 2, note: d.note, talk: d.talk }));
+}
+function loadDraft() { return readDrafts().note; }
+function listTitle(e) {
+  const t = (e.title || '').trim(); if (t) return t;
+  const r = e.rawCurrent.replace(/\s+/g, ' ').trim(); if (r) return r.slice(0, 20);
+  const v = mergedCats(e);
+  for (const k of ['fact', 'feeling', 'interp']) { const x = (v[k] || '').replace(/^[\s・\-*]+/, '').replace(/\s+/g, ' ').trim(); if (x) return x.slice(0, 20); }
+  return '(AIとの会話の整理)';
+}
+
+// ───────────────────────── ②' AIとの会話から振り返る ─────────────────────────
+function renderTalk(app) {
+  const dr = readDrafts().talk;
+  const conv = h('textarea', { class: 'big', id: 'talkConv', placeholder: '振り返りたいAIとの会話を、そのまま貼り付けます' });
+  const ans = h('textarea', { class: 'big', id: 'talkAns', placeholder: 'AIが返した整理を、そのまま貼り付けます' });
+  const title = h('input', { type: 'text', id: 'talkTitle', maxlength: '200', placeholder: '(なくてもかまいません)', autocomplete: 'off' });
+  const date = h('input', { type: 'date', id: 'talkDate', value: today() });
+  const msg = h('p', { class: 'note', id: 'talkDraftMsg' });
+  const convBox = h('details', { id: 'talkConvBox' });
+  if (dr) {
+    conv.value = isStr(dr.conv) ? dr.conv : ''; ans.value = isStr(dr.ans) ? dr.ans : '';
+    title.value = isStr(dr.title, 200) ? dr.title : ''; if (isYmd(dr.date)) date.value = dr.date;
+    if (conv.value || ans.value || title.value) msg.textContent = '前回の書きかけを戻しました(' + (dr.at ? fmtAt(dr.at) : '') + ')。';
+    if (conv.value) convBox.open = true;
+  }
+  let timer = null;
+  const keep = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (!conv.value && !ans.value && !title.value) { writeDraft('talk', null); msg.textContent = ''; return; }
+      const ok = writeDraft('talk', { conv: conv.value, ans: ans.value, title: title.value, date: date.value, at: new Date().toISOString() });
+      msg.textContent = ok ? '書きかけを自動で保存しました' : '書きかけを保存できませんでした';
+    }, 600);
+  };
+  [conv, ans, title, date].forEach(x => x.addEventListener('input', keep));
+  const fbA = h('div'), fbB = h('div'), prevB = h('div');
+  const req = talkRequest();
+  const doSave = () => {
+    const a = ans.value, c = conv.value;
+    if (!a.trim()) { toast('AIの整理を貼り付けてから保存してください'); ans.focus(); return; }
+    if (a.length > MAX_TEXT || c.length > MAX_TEXT) { toast('長すぎるため保存できません(' + MAX_TEXT + '文字まで)'); return; }
+    const now = new Date().toISOString();
+    const e = { id: newId('e'), createdAt: now, updatedAt: now, date: isYmd(date.value) ? date.value : today(), title: title.value.trim().slice(0, 200),
+      rawOriginal: c, rawCurrent: c, ai: { pastedAt: now, text: a, parsed: parseAi(a) }, user: {}, dialogue: [], review: {} };
+    D.entries.push(e);
+    if (!save()) { D.entries.pop(); return; }
+    clearTimeout(timer); writeDraft('talk', null);
+    const head = e.ai.parsed ? '整理を保存しました' : '見出しが見つからなかったので、全文をそのまま保存しました';
+    toast(backupState().unsaved ? head + '。区切りのよいところで、データ管理からJSONを書き出しておくと安心です。' : head, 6000);
+    go('#/e/' + e.id);
+  };
+  put(app,
+    h('div', { class: 'bar' }, h('button', { type: 'button', onclick: () => go('#/') }, '← 一覧'), h('span', { class: 'sub' }, 'AIとの会話から')),
+    h('p', { class: 'sub' }, 'いつものようにAIと話したあと、その会話から整理を作ります。質問に答えたり、項目を埋めたりする必要はありません。'),
+    h('div', { class: 'card', id: 'talkStep1' },
+      h('h2', null, '1. AIに整理を頼む'),
+      h('p', null, '話していたAIの画面で、会話の続きとして次の依頼文を送ってください。'),
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', id: 'talkReqCopy', onclick: () => copyText(req, fbA) }, '依頼文をコピーする')),
+      fbA,
+      h('details', null, h('summary', null, '依頼文を見る'), h('pre', { class: 'box', id: 'talkReq' }, req)),
+      convBox),
+    h('div', { class: 'card', id: 'talkStep2' },
+      h('h2', null, '2. AIの整理を貼り付ける'),
+      ans,
+      h('details', null, h('summary', null, '題名・日付(任意)'),
+        h('label', { for: 'talkTitle' }, '題名'), title,
+        h('label', { for: 'talkDate' }, '出来事の日付'), date),
+      msg,
+      h('div', { class: 'row' }, h('button', { type: 'button', class: 'primary', id: 'talkSave', onclick: doSave }, '保存して確認する')),
+      h('p', { class: 'note' }, 'AIの整理は仮のものです。保存したあと、違うところだけ直せます。')),
+    h('p', { class: 'note' }, 'AIとの会話の内容は、そのAIの事業者に送られています。氏名・住所・勤務先・利用者の名前など、個人が特定できる情報は書かないようにしてください。'),
+    h('div', { class: 'row' }, armButton('書きかけを消す', 'もう一度押すと消えます', () => { clearTimeout(timer); writeDraft('talk', null); conv.value = ''; ans.value = ''; title.value = ''; date.value = today(); msg.textContent = '書きかけを消しました'; }))
+  );
+  put(convBox,
+    h('summary', null, '別のAIの画面で整理したいとき(会話を貼る)'),
+    h('p', { class: 'note' }, '会話をここに貼ると、整理を頼む文と一緒にコピーできます。新しいAIの画面に貼って送ってください。貼った会話は、この記録に一緒に保存されます。'),
+    conv,
+    h('div', { class: 'row' }, h('button', { type: 'button', id: 'talkConvCopy', onclick: () => {
+      if (!conv.value.trim()) { toast('会話を貼り付けてから押してください'); return; }
+      const text = talkPrompt(conv.value);
+      put(prevB,
+        h('div', { class: 'warnbox' }, 'コピーして外部のAIに貼ると、この会話はそのAIの事業者に送信されます。個人が特定できる情報が入っていないか確かめてください。'),
+        h('details', null, h('summary', null, '送る内容の全文を見る'), h('pre', { class: 'box', id: 'talkPrompt' }, text)));
+      copyText(text, fbB);
+    } }, '会話と依頼文をコピーする')),
+    prevB, fbB);
+}
 function renderNew(app) {
   const dr = loadDraft();
   const title = h('input', { type: 'text', id: 'nTitle', maxlength: '200', placeholder: '(なくてもかまいません)', autocomplete: 'off' });
@@ -435,8 +618,8 @@ function renderNew(app) {
   const saveDraft = () => {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      if (!raw.value && !title.value) { lsDel(DRAFT_KEY); draftMsg.textContent = ''; return; }
-      const ok = lsSet(DRAFT_KEY, JSON.stringify({ title: title.value, date: date.value, raw: raw.value, at: new Date().toISOString() }));
+      if (!raw.value && !title.value) { writeDraft('note', null); draftMsg.textContent = ''; return; }
+      const ok = writeDraft('note', { title: title.value, date: date.value, raw: raw.value, at: new Date().toISOString() });
       draftMsg.textContent = ok ? '書きかけを自動で保存しました' : '書きかけを保存できませんでした';
     }, 600);
   };
@@ -450,7 +633,7 @@ function renderNew(app) {
       rawOriginal: text, rawCurrent: text, ai: null, user: {}, dialogue: [], review: {} };
     D.entries.push(e);
     if (!save()) { D.entries.pop(); return; }
-    clearTimeout(timer); lsDel(DRAFT_KEY);
+    clearTimeout(timer); writeDraft('note', null);
     toast(backupState().unsaved ? '保存しました。区切りのよいところで、データ管理からJSONを書き出しておくと安心です。' : '保存しました', 6000);
     go('#/e/' + e.id);
   };
@@ -464,7 +647,7 @@ function renderNew(app) {
       draftMsg,
       h('div', { class: 'row' },
         h('button', { type: 'button', class: 'primary', id: 'nSave', onclick: doSave }, '保存する'),
-        armButton('書きかけを消す', 'もう一度押すと消えます', () => { clearTimeout(timer); lsDel(DRAFT_KEY); title.value = ''; raw.value = ''; date.value = today(); draftMsg.textContent = '書きかけを消しました'; })),
+        armButton('書きかけを消す', 'もう一度押すと消えます', () => { clearTimeout(timer); writeDraft('note', null); title.value = ''; raw.value = ''; date.value = today(); draftMsg.textContent = '書きかけを消しました'; })),
       h('p', { class: 'note' }, '分類や整理は、あとからでも、しなくてもかまいません。'))
   );
 }
@@ -477,10 +660,10 @@ function renderDetail(app, e) {
       h('button', { type: 'button', onclick: () => go('#/') }, '← 一覧'),
       h('button', { type: 'button', id: 'endBtn', onclick: () => { toast('ここまでで終えました。書いた内容は保存されています。'); go('#/'); } }, 'ここで終える')),
     h('p', { class: 'sub' }, fmtDate(e.date) + (e.title ? ' ' + e.title : '')),
-    backupNudge(),
-    secRaw(e, saveEntry),
-    secAi(e, saveEntry),
-    secSort(e, saveEntry),
+    progressLine(e),
+    backupNudge('top'),
+    // AIの整理があるときは、整理結果をいちばん上に出す(確認と修正が主な作業のため)
+    e.ai ? [secSort(e, saveEntry), secRaw(e, saveEntry), secAi(e, saveEntry)] : [secRaw(e, saveEntry), secAi(e, saveEntry), secSort(e, saveEntry)],
     secDialogue(e, saveEntry),
     secReview(e, saveEntry),
     h('div', { class: 'card' },
@@ -494,8 +677,20 @@ function renderDetail(app, e) {
           if (!save()) { D.entries.splice(i, 0, e); return; }
           toast('削除しました'); go('#/');
         })),
-      h('div', { id: 'metaEdit' }))
+      h('div', { id: 'metaEdit' })),
+    backupNudge('bottom')
   );
+}
+// 3. 今どこまで書いたかを一行で示す(どこで終えてもよいので、点数や達成率にはしない)
+function progressLine(e) {
+  const v = mergedCats(e);
+  const n = CAT_KEYS.filter(k => (v[k] || '').trim()).length;
+  const parts = [
+    n ? '整理 ' + n + '項目' : (e.ai ? '整理 全文のみ' : '整理 なし'),
+    e.dialogue.length ? '対話記録 ' + e.dialogue.length + '件' : '対話記録 なし',
+    hasReview(e) ? '振り返り あり' : '振り返り なし',
+  ];
+  return h('p', { class: 'note', id: 'progress' }, 'この記録:' + parts.join(' / '));
 }
 function editMeta(e, saveEntry) {
   const host = $('metaEdit');
@@ -514,14 +709,14 @@ function editMeta(e, saveEntry) {
 function secRaw(e, saveEntry) {
   const changed = e.rawCurrent !== e.rawOriginal;
   const body = h('div');
-  const show = () => put(body, 
-    h('pre', { class: 'box', id: 'rawCur' }, e.rawCurrent),
+  const show = () => put(body,
+    e.rawCurrent ? h('pre', { class: 'box', id: 'rawCur' }, e.rawCurrent) : h('p', { class: 'note', id: 'rawCur' }, '会話・原文は保存していません(AIの整理だけを保存した記録です)。'),
     changed ? h('details', null, h('summary', null, '最初に書いた原文を見る'), h('pre', { class: 'box', id: 'rawOrig' }, e.rawOriginal)) : null,
-    h('div', { class: 'row' }, h('button', { type: 'button', class: 'small', id: 'rawEdit', onclick: edit }, '原文を直す・書き足す')));
+    h('div', { class: 'row' }, h('button', { type: 'button', class: 'small', id: 'rawEdit', onclick: edit }, e.rawCurrent ? '原文を直す・書き足す' : '会話・原文を貼っておく')));
   const edit = () => {
     const ta = h('textarea', { class: 'big', id: 'rawTa' }); ta.value = e.rawCurrent;
     put(body, ta,
-      h('p', { class: 'note' }, '最初に書いた原文は、別に残ります。'),
+      e.rawOriginal ? h('p', { class: 'note' }, '最初に書いた原文は、別に残ります。') : null,
       h('div', { class: 'row' },
         h('button', { type: 'button', class: 'primary', id: 'rawSave', onclick: () => {
           if (!ta.value.trim()) { toast('空にはできません'); return; }
@@ -534,7 +729,7 @@ function secRaw(e, saveEntry) {
   };
   show();
   return h('div', { class: 'card', id: 'secRaw' },
-    h('div', { class: 'field-head' }, h('h2', null, '1. 原文'), changed ? h('span', { class: 'chip mod' }, '書き直しあり') : h('span', { class: 'chip' }, '最初のまま')),
+    h('div', { class: 'field-head' }, h('h2', null, '原文・会話'), changed ? h('span', { class: 'chip mod' }, e.rawOriginal ? '書き直しあり' : 'あとから追加') : (e.rawCurrent ? h('span', { class: 'chip' }, '最初のまま') : null)),
     body);
 }
 
@@ -545,8 +740,8 @@ function secAi(e, saveEntry) {
   const status = h('div');
   if (e.ai) {
     status.append(e.ai.parsed
-      ? h('div', { class: 'okbox' }, '見出しを見つけて、' + Object.keys(e.ai.parsed).length + 'つの分類に振り分けました(' + fmtAt(e.ai.pastedAt) + ')。下の「3. 整理」で確かめ、直してください。')
-      : h('div', { class: 'infobox' }, '決まった見出しが見つからなかったので、回答の全文をそのまま保存しました(' + fmtAt(e.ai.pastedAt) + ')。必要なら「3. 整理」に自分で書き分けてください。'),
+      ? h('div', { class: 'okbox' }, '見出しを見つけて振り分けました(' + fmtAt(e.ai.pastedAt) + ')。結果は「整理結果」にあります。')
+      : h('div', { class: 'infobox' }, '決まった見出しが見つからなかったので、回答の全文をそのまま保存しました(' + fmtAt(e.ai.pastedAt) + ')。必要なら「整理結果」に自分で書き分けてください。'),
       h('details', null, h('summary', null, '貼り付けたAIの回答(全文)を見る'), h('pre', { class: 'box', id: 'aiText' }, e.ai.text)));
   }
   const openPreview = () => {
@@ -573,45 +768,63 @@ function secAi(e, saveEntry) {
     : h('button', { type: 'button', class: 'primary', id: 'aiSave', onclick: doPaste }, '貼り付けた回答を保存する');
   if (!e.ai) pasteBtn.id = 'aiSave'; else pasteBtn.id = 'aiReplace';
   return h('div', { class: 'card', id: 'secAi' },
-    h('h2', null, '2. AI整理'),
+    h('h2', null, e.ai ? 'AIの整理(貼り直し)' : 'AI整理'),
     h('p', { class: 'note' }, 'AIの整理は仮のものです。確定した事実や診断ではありません。'),
     status,
-    h('div', { class: 'row' }, h('button', { type: 'button', id: 'aiOpen', onclick: openPreview }, '送る内容を確認')),
+    e.rawCurrent ? h('div', { class: 'row' }, h('button', { type: 'button', id: 'aiOpen', onclick: openPreview }, '送る内容を確認'))
+      : h('p', { class: 'note' }, '会話・原文を保存していないので、ここから整理を頼む文は作れません。AIの画面で作った整理を、下に貼り直すことはできます。'),
     prev,
     h('label', { for: 'aiPaste' }, e.ai ? 'AIの回答を貼り直す' : 'AIの回答を貼り付ける'),
     paste,
     h('div', { class: 'row' }, pasteBtn));
 }
 
-// 3. 整理結果の編集(AIの案と本人の修正を分けて保存)
+// 整理結果(AIの案と本人の修正を分けて保存)。中身のある項目だけを表示し、空の項目はまとめて畳んでおく
 function secSort(e, saveEntry) {
-  const wrap = h('div');
-  for (const [k, label] of CATS) {
+  const filled = [], empty = [];
+  const v = mergedCats(e);
+  for (const c of CATS) ((v[c[0]] || '').trim() ? filled : empty).push(c);
+  const item = ([k, label], isEmpty) => {
     const ai = aiCat(e, k);
     const edited = k in e.user;
-    const ta = h('textarea', { id: 'cat-' + k, rows: '3' }); ta.value = edited ? e.user[k] : ai;
-    const chip = edited ? h('span', { class: 'chip mod' }, '修正済み') : (ai ? h('span', { class: 'chip ai' }, 'AIの案') : h('span', { class: 'chip' }, '空欄'));
+    const box = h('div', { class: 'cat', id: 'catbox-' + k });
+    const chip = edited ? h('span', { class: 'chip mod' }, '修正済み') : (ai ? h('span', { class: 'chip ai' }, 'AIの案') : null);
     const back = (edited && e.ai && e.ai.parsed) ? h('button', { type: 'button', class: 'small', id: 'back-' + k, onclick: () => {
       const old = e.user[k]; delete e.user[k];
       if (!saveEntry('AIの案に戻しました')) { e.user[k] = old; return; }
       route();
     } }, 'AIの案に戻す') : null;
-    ta.addEventListener('change', () => {
-      const v = ta.value;
-      if (v.length > MAX_TEXT) { toast('長すぎます'); return; }
-      const had = k in e.user, old = e.user[k];
-      // AIの案があるときは「AIの案と違うか」、ないときは「空でないか」で修正済みを決める
-      const same = (e.ai && e.ai.parsed) ? (v === ai) : (v === '');
-      if (same) delete e.user[k]; else e.user[k] = v;
-      if (!saveEntry('整理を保存しました')) { if (had) e.user[k] = old; else delete e.user[k]; return; }
-      route();
-    });
-    wrap.append(h('div', { class: 'field-head' }, h('label', { for: 'cat-' + k }, label), h('span', { class: 'row', style: 'margin:0' }, chip, back)), ta);
-  }
+    const view = () => put(box,
+      h('div', { class: 'field-head' }, h('span', { class: 'cat-label' }, label), h('span', { class: 'row', style: 'margin:0' }, chip, back,
+        h('button', { type: 'button', class: 'small', id: 'edit-' + k, onclick: edit }, isEmpty ? '書き足す' : '直す'))),
+      isEmpty ? null : h('pre', { class: 'box', id: 'catview-' + k }, v[k]));
+    const edit = () => {
+      const ta = h('textarea', { id: 'cat-' + k, rows: '4' }); ta.value = v[k] || '';
+      put(box, h('label', { for: 'cat-' + k }, label), ta,
+        h('div', { class: 'row' },
+          h('button', { type: 'button', class: 'primary small', id: 'catsave-' + k, onclick: () => {
+            const nv = ta.value;
+            if (nv.length > MAX_TEXT) { toast('長すぎます'); return; }
+            const had = k in e.user, old = e.user[k];
+            // AIの案があるときは「AIの案と違うか」、ないときは「空でないか」で修正済みを決める
+            const same = (e.ai && e.ai.parsed) ? (nv === ai) : (nv === '');
+            if (same) delete e.user[k]; else e.user[k] = nv;
+            if (!saveEntry('整理を保存しました')) { if (had) e.user[k] = old; else delete e.user[k]; return; }
+            route();
+          } }, '保存'),
+          h('button', { type: 'button', class: 'small', onclick: view }, 'やめる')));
+      ta.focus();
+    };
+    view();
+    return box;
+  };
+  const parsedFail = e.ai && !e.ai.parsed;
   return h('div', { class: 'card', id: 'secSort' },
-    h('h2', null, '3. 整理'),
-    h('p', { class: 'note' }, '書き換えた欄は「修正済み」になり、AIの案とは別に保存されます。該当がない欄は空のままでかまいません。入力欄から離れると保存します。'),
-    wrap);
+    h('h2', null, '整理結果'),
+    filled.length ? h('p', { class: 'note' }, 'AIの整理は仮のものです。違うところだけ「直す」で直せます。直した項目は「修正済み」になり、AIの案とは別に保存されます。')
+      : h('p', { class: 'note' }, parsedFail ? 'AIの回答から見出しが見つからなかったので、項目には分けていません。回答の全文は下の「AIの整理(貼り直し)」で見られます。必要なら項目に書き足してください。' : 'まだ整理はありません。必要な項目だけ書き足せます。'),
+    filled.map(c => item(c, false)),
+    empty.length ? h('details', { id: 'emptyCats' }, h('summary', null, (filled.length ? '空の項目' : '項目') + '(' + empty.length + ')を見る・書き足す'), empty.map(c => item(c, true))) : null);
 }
 
 // 4. 対話記録(外部AIとの対話を貼り付けて保存)
@@ -627,8 +840,8 @@ function secDialogue(e, saveEntry) {
         route();
       }, 'small danger')),
     h('pre', { class: 'box' }, d.text))) : h('p', { class: 'note' }, 'まだ対話記録はありません。'));
-  return h('div', { class: 'card', id: 'secDlg' },
-    h('h2', null, '4. 対話記録'),
+  return h('details', { class: 'card fold', id: 'secDlg', open: e.dialogue.length > 0 },
+    h('summary', null, h('span', { class: 'fold-h' }, '対話記録'), h('span', { class: 'note' }, e.dialogue.length ? ' ' + e.dialogue.length + '件' : ' 必要なときだけ')),
     h('p', { class: 'note' }, '外部のAIと対話したいときだけ使います。この画面の中でAIと対話する機能はありません。'),
     h('div', { class: 'row' }, h('button', { type: 'button', id: 'dlgOpen', onclick: () => {
       const text = dialoguePrompt(e);
@@ -662,8 +875,8 @@ function secReview(e, saveEntry) {
     return [k, ta, label];
   });
   const none = h('input', { type: 'checkbox', id: 'rv-none', checked: !!r.none });
-  return h('div', { class: 'card', id: 'secReview' },
-    h('h2', null, '5. 振り返り'),
+  return h('details', { class: 'card fold', id: 'secReview', open: hasReview(e) },
+    h('summary', null, h('span', { class: 'fold-h' }, '振り返り'), h('span', { class: 'note' }, hasReview(e) ? ' 記入あり' : ' 書きたいときだけ')),
     h('p', { class: 'note' }, '書きたい欄だけでかまいません。改善点を無理に作る必要はありません。'),
     fields.map(([k, ta, label]) => [h('label', { for: 'rv-' + k }, label), ta]),
     h('label', { class: 'check', for: 'rv-none' }, none, h('span', null, '今回は特になし(このままで終えてよい)')),
