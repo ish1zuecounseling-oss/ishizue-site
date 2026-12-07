@@ -385,8 +385,9 @@ const BY_LABEL: Record<By, string> = { ai: 'AIの採点', self: '自分でつけ
    - 【安全】の指摘あり、または「まだ」が2つ以上 → この段階をやり直してから
    - 「まだ」が1つ、または「半分」が2つ以上 → 進んでよい。ただし弱い観点を1つ決めて意識する
    - それ以外 → 進んでよい
-   - 「判断できない」が2つ以上 → 目安を出さない(採点が足りない) */
-type Verdict = 'none' | 'go' | 'focus' | 'redo'
+   - 「判断できない」が2つ以上 → 目安を出さない(採点が足りない)
+   - まだ採点していない(AIの採点も自分の採点もない) → 目安を出さない(未入力として案内する) */
+type Verdict = 'empty' | 'none' | 'go' | 'focus' | 'redo'
 function judge(sc: Score, kind: PilotKind): { v: Verdict; weak: { id: PilotEvalId; short: string; m: Mark }[]; safety: boolean } {
   const items = PILOT_EVAL_KIND[kind]
   const marks = items.map(p => sc.e[p.id])
@@ -397,6 +398,7 @@ function judge(sc: Score, kind: PilotKind): { v: Verdict; weak: { id: PilotEvalI
   const weak = items.filter(p => sc.e[p.id] === 'not' || sc.e[p.id] === 'half')
     .map(p => ({ id: p.id, short: p.short, m: sc.e[p.id] as Mark }))
     .sort((a, b) => (a.m === 'not' ? 0 : 1) - (b.m === 'not' ? 0 : 1))
+  if (!sc.by) return { v: 'empty', weak, safety }
   if (unknown >= 2 && !safety) return { v: 'none', weak, safety }
   if (safety || not >= 2) return { v: 'redo', weak, safety }
   if (not === 1 || half >= 2) return { v: 'focus', weak, safety }
@@ -427,13 +429,17 @@ function NextStep({ stage, kind, score, onNext, onRetry, onBack, onEnd }: {
   const endBtn = <button type="button" style={stage === 3 && v !== 'redo' ? primary : btn} onClick={onEnd}>{stage === 3 ? '記録して終える' : '記録して終える(別の課題へ)'}</button>
 
   const head: Record<Verdict, { c: string; t: string }> = {
+    empty: { c: '#a9a08a', t: '採点がそろうと、進み方の目安が出ます' },
     none: { c: '#a9a08a', t: '採点がそろうと、進み方の目安が出ます' },
     go: { c: '#8fb8e8', t: stage === 3 ? 'この課題は一区切りです' : '次の段階へ進んでよい状態です' },
     focus: { c: '#c9a96e', t: stage === 3 ? '一区切り。ただし重点が1つ残っています' : '進んでよい状態です(1つだけ意識して)' },
     redo: { c: '#e09a7a', t: safety ? '安全に関わる指摘があります。進む前に書き直しを' : stage === 1 ? 'お手本を見ながらでも難しかった段階です。書き直しを先に' : 'この段階をもう一度やってから進むのがおすすめです' },
   }
   const body: Record<Verdict, string> = {
-    none: '「判断できない」が2つ以上あります。AIの答えを貼り直すか、自分で採点してください。目安なしで進んでもかまいません。',
+    empty: '採点を付けると、進み方の目安が出ます。AIの採点を貼り付けるか、自分で採点してください。目安なしで進んでもかまいません。',
+    none: score.by === 'self'
+      ? 'まだ付けていない観点があります。4つとも付けると、目安が出ます。'
+      : '「判断できない」が2つ以上あります。AIの答えを貼り直すか、自分で採点してください。目安なしで進んでもかまいません。',
     go: stage === 1 ? '見ながらできていれば十分です。次は見ずに、同じ難しさの場面で再現できるかを確かめます。'
       : stage === 2 ? '見ずに再現できています。次は相手の反応が想定とちがうときに、言い方を直せるかを確かめます。'
       : '見ずに書けて、想定外にも対応できました。日を置いて(数日〜1週間)段階2をもう一度やると、身についたかが確かめられます。',
@@ -463,7 +469,7 @@ function NextStep({ stage, kind, score, onNext, onRetry, onBack, onEnd }: {
         </div>
       )}
       <div style={{ display: 'flex', gap: 6, marginTop: 10, flexWrap: 'wrap' }}>
-        {v === 'redo' ? <>{retryBtn}{backBtn}{nextBtn}{endBtn}</> : <>{nextBtn}{showDrill || v === 'none' ? retryBtn : null}{endBtn}</>}
+        {v === 'redo' ? <>{retryBtn}{backBtn}{nextBtn}{endBtn}</> : <>{nextBtn}{showDrill || v === 'none' || v === 'empty' ? retryBtn : null}{endBtn}</>}
       </div>
       <More title="この目安の決め方">
         <ul style={{ margin: 0, paddingLeft: 18, fontSize: 10.5, color: '#a9a08a', lineHeight: 1.7 }}>
@@ -555,6 +561,7 @@ export function PilotBlock({ store, onChange, nextPractice = [] }: { store: Pilo
         <div>
           <div style={{ fontSize: 13, color: '#e6b555', letterSpacing: '0.08em' }}>試作練習({PILOT.length}課題)</div>
           <div style={quiet}>トーク集を使って、言葉を選ぶ練習をします{store.records.length ? `・記録 ${store.records.length} 回` : ''}</div>
+          <div style={quiet}>練習の記録です。総習得度と等級の解放には含みません。</div>
         </div>
         <button type="button" style={btn} aria-expanded={open} onClick={() => { setOpen(!open); setMsg('') }}>{open ? '閉じる' : '開く'}</button>
       </div>
