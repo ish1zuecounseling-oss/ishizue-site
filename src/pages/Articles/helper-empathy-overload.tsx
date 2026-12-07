@@ -1,243 +1,162 @@
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
-import { LineCtaSmall } from "../../components/LineCta"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import ArticleFooterLinks from "../../components/ArticleFooterLinks"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen, ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus"
+
+const LINK = "underline underline-offset-2 text-stone-600 hover:text-stone-900"
+
+const FAQ_ITEMS = [
+  {
+    q: "共感しすぎる性格は直したほうがいいですか？",
+    a: "直す必要はありません。相手の気持ちに気づけることは、支援の力そのものです。見直したいのは共感の強さではなく、相手のつらさを自分のものとして抱え続けてしまう状態のほうです。",
+  },
+  {
+    q: "共感を抑えると、冷たい支援者になりませんか？",
+    a: "目指すのは、共感を抑えることではありません。相手の気持ちに気づいたまま、「この人のために今何ができるか」に注意を向けることです。相手を気遣う気持ちは、そのまま残ります。",
+  },
+  {
+    q: "HSPだから疲れやすいのでしょうか？",
+    a: "HSPは気質を表す言葉で、診断名ではありません。気質にかかわらず、人のつらさに毎日関わる仕事では誰でも疲れが出ます。HSPと共感疲労の関係は「HSPと共感疲労の関係」の記事で扱っています。",
+  },
+  {
+    q: "引きずった気持ちを誰かに話したいけれど、守秘義務があります。どうすればいいですか？",
+    a: "職場のケース検討やスーパービジョンは、守秘義務を守りながら支援者が気持ちを話せる場です。職場の外で話すときは、名前や地域、細かな経緯を伏せ、個人が特定されない形にしてください。話す内容は、利用者の情報より、自分が何を感じたかを中心にすると扱いやすくなります。",
+  },
+];
 
 export default function HelperEmpathyFatigue() {
   return (
     <ArticleLayout
-      title="共感しすぎて疲れる｜なぜ感情移入すると消耗するのか・楽になる方法"
-      description="人の話を聞くと疲れる、感情移入しすぎてしまう——この消耗には理由があります。共感しすぎて疲れる仕組み・HSPとの違い・支援職に多い理由・楽になるための対処法を解説します。"
+      title="共感しすぎて疲れる支援職へ｜相手の気持ちを引きずる理由と、共感をやめずに消耗を減らす方法"
+      description="利用者のつらさを受け止めるほど、自分まで苦しくなる。共感しないようにすると冷たくなる気がする——そんな支援職に向けて、共感と『引きずる』ことの違いを研究から整理し、面談中・直後・帰宅後にできる工夫を紹介します。"
       url="https://www.ishizue-counseling.jp/articles/helper-empathy-overload"
       date="2026-05-03"
       tags={["compassion", "burnout", "boundary"]}
+      faq={FAQ_ITEMS}
     >
 
-      <p className="text-stone-600 text-sm leading-relaxed mb-2 pl-4 border-l-2 border-stone-200">
-        「人の話を聞くと疲れてしまう」「感情移入しすぎて自分がしんどくなる」——それには理由があります。
-      </p>
+      {/* ▼ 監修者ボックス */}
+      <div className="my-4 p-4 rounded-2xl border border-stone-200 bg-white">
+        <div className="flex items-start gap-3">
+          <div className="flex-shrink-0 w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center">
+            <span className="text-[10px] text-stone-500 tracking-wider">監修</span>
+          </div>
+          <div className="flex-1">
+            <p className="text-sm font-medium text-stone-800 mb-0.5">公認心理師による解説</p>
+            <p className="text-[11px] text-stone-500 leading-relaxed">
+              障害福祉15年・カウンセリング累計300名以上の臨床経験／こころの相談室いしずえ運営
+            </p>
+          </div>
+        </div>
+      </div>
 
-      <p>
-        人の悩みを聞いた後に、どっと疲れる。
-        相手の感情が自分の中に入ってくるような感覚がある。
-        帰宅しても頭の中でその人のことを考え続けてしまう——
-      </p>
-      <p>
-        これは「共感力が高すぎる性格の問題」ではありません。
-        <strong>共感しすぎて疲れることには、神経系・感情労働・境界線の消耗という明確なメカニズム</strong>があります。
-      </p>
+      <p>支援の仕事をしていると、こんなことはありませんか。</p>
+      <div className="card space-y-2">
+        <p>「面談が終わっても、利用者さんのつらさが自分の中に残っている」</p>
+        <p>「相手の気持ちを受け止めようとするほど、自分まで苦しくなる」</p>
+        <p>「共感しすぎないようにしたら、冷たい支援者になってしまう気がする」</p>
+        <p>「次の利用者さんに会う前に、気持ちを切り替えられない」</p>
+      </div>
+      <p>相手の気持ちに気づけることは、支援の大切な力です。この記事では、その力を手放さずに、自分まで抱え込まないための考え方と工夫を、面談の流れに沿って整理します。</p>
+      <p className="text-sm text-stone-600 leading-relaxed">消耗が長く続いている状態の全体像やサインは、<Link to="/articles/compassion-fatigue-complete" className={LINK}>共感疲労とは</Link>で扱っています。</p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">こんな経験はありますか</p>
-        <ul className="text-sm text-stone-600 space-y-1">
-          <li>・人の話を聞いた後、どっと疲れる</li>
-          <li>・相手の感情が自分の中に入ってくるような感覚がある</li>
-          <li>・誰かが悲しんでいると、自分も引きずってしまう</li>
-          <li>・人と関わった後に、強い消耗感がある</li>
-          <li>・「感情移入しすぎ」とよく言われる</li>
+      <h2>「共感すること」と「引きずること」は同じではない</h2>
+      <p>相手のつらさに触れたときの心の動きには、いくつかの種類があります。どれかが良い・悪いというものではなく、誰にでも起こる動きです。</p>
+      <ul className="space-y-2">
+        <li><strong>情動伝染</strong>：相手の表情や声につられるように、気持ちが自分にも移ってくること。</li>
+        <li><strong>共感</strong>：相手と同じような気持ちを、自分の中でも感じること。</li>
+        <li><strong>共感的苦痛</strong>：相手の苦しみに触れて、自分自身が苦しくなること。苦しさから離れたくなる気持ちも伴いやすい。</li>
+        <li><strong>コンパッション</strong>：相手の苦しみを気にかけ、その人が少しでも楽になることを願う気持ち。相手と同じ感情を共有するのとは別の体験とされる。</li>
+      </ul>
+      <p>共感・共感的苦痛・コンパッションの区別は、Klimeckiらの研究で使われているものです（参考文献）。「共感しすぎて疲れる」ときに起きているのは、多くの場合、共感の先にある共感的苦痛だと考えられます。共感をやめることと、苦しさを抱え込まないことは、別の話です。</p>
+
+      <h2>研究でわかっていること、わかっていないこと</h2>
+      <p className="text-xs text-stone-500">【研究で示されていること】</p>
+      <p>Klimeckiら（2014）は、成人女性を対象に、短期間の心のトレーニングの前後で、苦しんでいる人の映像を見たときの気持ちと脳の働きを調べました。共感を深めるトレーニングのあとでは、映像を見たときの否定的な気持ちが強くなりました。続けて、相手を思いやるコンパッションのトレーニングをすると、否定的な気持ちは元の程度に戻り、肯定的な気持ちが増えました。</p>
+      <p>ただし、対象は女性のみで、トレーニングを受けた人は25人です。実験室で映像を見る課題で調べたもので、支援職の実際の面談で同じことが起きるかは確かめられていません。この研究から言えるのは、共感とコンパッションは区別して考えられる、ということまでです。コンパッションを意識すれば疲れなくなる、とは言えません。</p>
+
+      <h2>支援の場面で起きていること</h2>
+      <p className="text-xs text-stone-500">【筆者の考え】</p>
+      <p>支援の現場では、「相手の気持ちをしっかり受け止めなければ」という責任感が強い人ほど、相手のつらさを自分の中にそのまま運び込みやすいと感じています。相手の話を聞きながら「自分が何とかしなければ」と考え続けると、相手の苦しさと自分の無力感が重なり、面談が終わったあとも重さが残ります。</p>
+      <p>以下で紹介するのは、共感をやめるのではなく、注意の向け先を「相手と同じ苦しさを感じること」から「この人のために今できること」へ少し移すための工夫です。研究で効果が確かめられた方法ではなく、筆者の実践上の提案です。合うものを選んで試してください。</p>
+
+      <h2>場面ごとにできること</h2>
+      <h3>■ 面談中：巻き込まれそうなとき</h3>
+      <p>胸が詰まる、息が浅くなる、肩に力が入るといった自分の体の変化に気づいたら、それを合図にします。ゆっくり息を吐く、座り直すなど、相手に気づかれない小さな動作で一呼吸おくのも選択肢の一つです。</p>
+      <p>そのうえで、心の中で三つを整理してみてください。「相手は今、何を感じているか」「自分は今、何を感じているか」「自分の役割として、この時間にできることは何か」。相手の気持ちを切り捨てるのではなく、それぞれを置き場所に戻す作業です。</p>
+      <p>面談の最初に終わりの時間を伝え、その時間を守ることも助けになります。時間の枠は、自分を守るだけでなく、相手にとっての安心にもつながります。</p>
+      <h3>■ 面談直後</h3>
+      <p>次の予定に移る前に、1分でも区切りの時間を取ります。席を立つ、手を洗う、水を飲むなど、何でもかまいません。重い面談が続く日は、間隔の取り方や順番を上司と相談してください。一人の工夫だけで組み立てる必要はありません。</p>
+      <h3>■ 記録や次の業務に移るとき</h3>
+      <p>記録は、事実と支援の内容に絞ります。自分の気持ちの整理は、記録とは別の場所で行います。メモに残すなら「自分が感じたこと」「次にすること」を一言ずつにし、利用者の氏名など個人が特定できる情報は書かないでください。</p>
+      <h3>■ 帰宅後</h3>
+      <p>帰宅後に思い出したときは、「明日の自分に申し送ること」を1行だけ書いて閉じる方法もあります。それでも頭から離れない日が続くときは、<Link to="/articles/helper-client-stuck-in-head" className={LINK}>利用者の話が頭から離れない</Link>を参考にしてください。</p>
+
+      <h2>工夫だけでは足りないとき</h2>
+      <p>担当するケースが多すぎる、重いケースが一人に集中している、振り返る時間がない——こうした負担は、個人の工夫では解決できません。ケース検討の場をつくる、スーパービジョンを受ける、担当の数や組み合わせを調整してもらうなど、職場の運用として求めてよいことです。</p>
+      <p>スーパービジョンの使い方は<Link to="/articles/helper-supervision-compassion-fatigue" className={LINK}>スーパービジョンは意味ある？</Link>で紹介しています。今の消耗の程度を確かめたいときは<Link to="/articles/helper-empathy-check" className={LINK}>共感疲労チェック</Link>も使えます。</p>
+
+      <h2>相談を考える目安</h2>
+      <p>次のような状態が続くときは、工夫で乗り切ろうとせず、医療機関に相談してください。</p>
+      <ul className="space-y-2">
+        <li>眠れない、食べられない日が続く</li>
+        <li>何を見ても気持ちが動かない、または涙が止まらない</li>
+        <li>仕事に行くのがつらく、生活に支障が出ている</li>
+      </ul>
+      <p>バーンアウトかうつかで迷うときは<Link to="/articles/helper-burnout-vs-depression" className={LINK}>バーンアウトとうつの違い</Link>、受診先に迷うときは<Link to="/articles/burnout-which-clinic" className={LINK}>燃え尽き症候群は何科に行くべき？</Link>を参考にしてください。</p>
+
+      <h2>よくある質問</h2>
+      <div className="space-y-4">
+        {FAQ_ITEMS.map((item, i) => (
+          <div key={i} className="card">
+            <p className="font-medium text-stone-900 mb-2 text-sm">Q. {item.q}</p>
+            <p className="text-stone-600 text-sm leading-[1.85]">A. {item.a}</p>
+          </div>
+        ))}
+      </div>
+      <p className="text-sm text-stone-600 leading-relaxed">HSPについては<Link to="/articles/hsp-compassion-fatigue" className={LINK}>HSPと共感疲労の関係</Link>で扱っています。</p>
+
+      <h2>まとめ</h2>
+      <p>共感しすぎて疲れるのは、共感する力が強すぎるからではありません。相手のつらさに触れたとき、それを自分の苦しさとして抱え込んでしまうことがあるからです。相手の気持ち、自分の気持ち、自分の役割を分けて見ることで、共感を手放さずに支援を続ける余地が生まれます。それでも重さが続くなら、それは一人で抱えるものではなく、職場で分け合ってよい負担です。</p>
+
+      <div className="my-8 p-5 rounded-2xl bg-stone-50 border border-stone-200">
+        <p className="text-xs text-stone-500 mb-2">{whenOpen("「共感しすぎる消耗」を整理したい方へ", "現在、新規のご相談は休止しています。")}</p>
+        <p className="text-sm font-medium text-stone-800 mb-2">{whenOpen("抱え込んでいる重さを、外から一緒に整理する時間を", "一人で抱えないために")}</p>
+        <p className="text-xs text-stone-600 leading-relaxed mb-4">
+          {whenOpen(
+            "支援の中で抱えている重さを、一緒に整理する時間です。眠れない・食べられない状態が続くときや、消えたい気持ちがあるときは、医療機関への相談を優先してください。",
+            "心身の不調が続くときは、かかりつけ医や心療内科・精神科に相談してください。"
+          )}
+        </p>
+        {ACCEPTING_NEW_CLIENTS && (
+          <>
+            <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
+              {ctaText("今の状態を整理してみる" + FREE_FIRST)}
+            </a>
+            <p className="text-[10px] text-stone-400 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし")}</p>
+          </>
+        )}
+      </div>
+
+      <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+        <p className="font-medium text-stone-800 mb-1">つらいときの電話相談・相談先</p>
+        <p className="mb-1">命の危険が差し迫っているときは、119番（または110番）に連絡してください。以下の電話相談は、気持ちを聞いてもらう窓口です。</p>
+        <ul className="space-y-0.5 leading-relaxed">
+          <li>・<strong>よりそいホットライン</strong>：0120-279-338（24時間・無料。IP電話からは050-3655-0279）</li>
+          <li>・<strong>#いのちSOS</strong>：0120-061-338（無料。当面9:00〜23:00、受付は22:30まで）</li>
+          <li>・<strong>いのちの電話</strong>：0570-783-556（10時〜22時・通話料がかかります）</li>
+          <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
+          <li>・心療内科・精神科</li>
         </ul>
       </div>
 
-      <h2>なぜ共感しすぎると疲れるのか</h2>
-      <p>
-        共感するとき、脳内では自分が同じ体験をしているときと類似した反応が起きます。
-        神経科学では「ミラーニューロン」と呼ばれる仕組みが関わっており、
-        <strong>他者の痛みや苦しみに共感することは、脳レベルでは自分が痛みを感じているのと似た状態</strong>になります。
-      </p>
-      <p>
-        つまり、共感は脳と神経系にとって「作業」です。
-        その作業を繰り返すほど、感情的エネルギーが消耗します。
-        これが「共感しすぎて疲れる」の正体です。
-      </p>
+      <ArticleFooterLinks type="concept" exclude={["/articles/helper-empathy-overload"]} />
 
-      <h2>情動感染（情動伝染）とは——相手の感情が勝手に移ってくる仕組み</h2>
-      <p>
-        相手の不安や怒りに、気づいたら自分まで飲み込まれている。その背景にあるのが「情動感染」です。
-      </p>
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">相手の感情は「勝手に移ってくる」</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          相手の感情が、意識する前に自分にも移ってくる現象を、心理学では<strong>情動感染（情動伝染）</strong>と呼びます(Hatfield・Cacioppo・Rapson らが体系化)。
-          相手の表情や声のトーンを無意識に真似る → その表情や姿勢が自分の感情に影響する → 相手と似た感情状態になる、という流れで、瞬時に起こります。
-        </p>
-        <p className="text-sm text-stone-600 leading-[1.9] mt-2">
-          感じ取る力が高い人ほど、相手の感情と自分の感情の境目が薄くなりやすく、
-          相手の不安や苦しみを「受け取る」だけでなく「自分のものとして抱えてしまう」ことが起こります。
-          「気にしすぎ」なのではなく、仕組みとしてそうなっているのです。
-        </p>
-      </div>
-
-      <h2>HSP（繊細さん）との違い</h2>
-      <div className="card">
-        <div className="space-y-3 text-sm">
-          <div>
-            <p className="font-medium text-stone-700 mb-1">HSP（Highly Sensitive Person）</p>
-            <p className="text-stone-600 leading-[1.9]">感覚的な刺激（音・光・人混みなど）や感情的な情報に対して、生まれつき敏感に反応しやすい気質。先天的な神経系の特性で、疲れやすさは「刺激への反応しやすさ」から来る。</p>
-          </div>
-          <div className="border-t border-stone-100 pt-3">
-            <p className="font-medium text-stone-700 mb-1">共感疲労による「共感しすぎ」</p>
-            <p className="text-stone-600 leading-[1.9]">他者の苦しみに継続的に関わることで生じる後天的な消耗状態。感情的エネルギーの枯渇から来る。HSPでなくても起きる。支援職・医療職・介護職に多い。</p>
-          </div>
-        </div>
-        <p className="text-xs text-stone-400 mt-3 pt-3 border-t border-stone-100">※両方重なっている場合もあります。どちらが原因かより「今の状態への対処」を優先してください。</p>
-      </div>
-
-      <h2>支援職に「共感しすぎる消耗」が多い理由</h2>
-
-      <div className="card space-y-3 text-sm">
-        <div>
-          <p className="font-medium text-stone-700">① 他者の苦しみに「プロとして」向き合う構造</p>
-          <p className="text-stone-600 leading-[1.9]">支援職は他者の苦しみに継続的に関わることが仕事の中心です。一般的な人間関係より深く、かつ繰り返し関わるため、共感による消耗が蓄積しやすい構造があります。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">② 「境界線（バウンダリー）」が溶けやすい</p>
-          <p className="text-stone-600 leading-[1.9]">「相手の立場になって考える」ことが求められる支援職では、相手の問題と自分の問題の境界が曖昧になりやすくなります。これが「帰宅後も頭から離れない」「感情を引きずる」状態を生みます。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">③ 感情を「管理する」ことのコスト</p>
-          <p className="text-stone-600 leading-[1.9]">悲しみを押し込めながら寄り添う、怒りを抑えながら笑顔で接するという「感情労働」は、見えない消耗を蓄積させます。この消耗が共感疲労の主な原因の一つです。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">④ 「助けたい」という使命感が境界を溶かす</p>
-          <p className="text-stone-600 leading-[1.9]">「この人を何とかしなければ」という強い使命感が、適切な距離を保つことを難しくします。真剣に向き合うほど、消耗が深まりやすくなります。</p>
-        </div>
-      </div>
-
-      <h2>「共感しすぎる消耗」を放置すると起きること</h2>
-      <p>
-        最初は「人の話を聞いた後に少し疲れる」程度でも、放置すると以下の段階へ進みやすくなります。
-      </p>
-
-      <div className="card">
-        <div className="space-y-2 text-sm">
-          {[
-            { arrow: "→", text: "仕事後も利用者のことが頭から離れない", link: "/articles/helper-client-stuck-in-head", label: "侵入症状" },
-            { arrow: "→", text: "眠れない・夢に仕事の場面が出る", link: "/articles/cannot-sleep-thinking-work", label: "過覚醒" },
-            { arrow: "→", text: "感情が麻痺して、以前のように感じられなくなる", link: "/articles/helper-emotional-numbness", label: "感情麻痺" },
-            { arrow: "→", text: "休んでも回復しない・休日も休まらない", link: "/articles/helper-cannot-rest-on-days-off", label: "慢性消耗" },
-            { arrow: "→", text: "向いていない・辞めたいという気持ちが出てくる", link: "/articles/helper-aptitude-doubt", label: "燃え尽き" },
-          ].map(({ arrow, text, link, label }) => (
-            <div key={label} className="flex items-start gap-2">
-              <span style={{ color: "#9f3a3a" }} className="flex-shrink-0 text-xs mt-1">{arrow}</span>
-              <Link to={link} className="text-stone-600 hover:text-stone-900 underline underline-offset-2">{text}</Link>
-              <span className="text-xs text-stone-400 flex-shrink-0">（{label}）</span>
-            </div>
-          ))}
-        </div>
-        <p className="text-xs text-stone-400 mt-3 pt-3 border-t border-stone-100">最初の「少し疲れる」段階で整えることが、深刻化を防ぎます。</p>
-      </div>
-
-      <p className="text-sm text-stone-500">
-        今の消耗の深さを確認→ <Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック（20項目・3分）</Link>
-      </p>
-
-      <LineCtaSmall />
-
-      <h2>「共感しすぎる消耗」と共感疲労の関係</h2>
-      <p>
-        「共感しすぎて疲れる」状態が慢性化した状態を、心理学では<strong>共感疲労（Compassion Fatigue）</strong>と呼びます。
-        心理士チャールズ・フィグリーが定義した概念で、
-        「他者の外傷的な体験への共感的な関与から生じる、自然な・予測可能な・治療可能な・そして予防可能な反応」とされています。
-      </p>
-      <p>
-        つまり、共感疲労は「なるべくしてなる状態」であり、<strong>適切な対処で回復できます</strong>。
-      </p>
-      <p className="text-sm text-stone-500">
-        詳しく→ <Link to="/articles/compassion-fatigue-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労とは——症状・原因・診断・対処法・回復を総合解説</Link>
-      </p>
-
-      <h2>今日からできること：楽になるための対処</h2>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 「境界線（バウンダリー）」を意識する</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「相手の問題は相手のもの、自分の問題は自分のもの」という意識的な区別が、
-          感情の引きずりを軽減します。「共感する」ことと「抱え込む」ことは違います。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 「切り替え儀式」を作る</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          仕事を終えるときに「今日の仕事はここで終わり」を身体に伝える儀式を作ります。
-          着替え・シャワー・深呼吸など何でも構いません。
-          繰り返すことで、脳が「ここから切り替わる」と学習します。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 「書き出す」ことで外に出す</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          頭の中で繰り返す思考・感情を紙に書き出すことで、
-          脳の処理負荷が下がります。正しく書かなくていい。3行でいいです。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 「感情規則のない時間」を作る</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          仕事中は常に感情を管理しています。
-          仕事を離れたら「感情を管理しなくていい時間・場所」を意識的に作ることが、
-          感情的エネルギーの回復を助けます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">⑤ 「これは相手の感情」と心の中で分ける</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          気持ちが重くなったとき、「これは自分の落ち込みか、相手の感情を受け取ったのか」と問い直します。
-          そのうえで「今感じている重さは相手のもの」と心の中でラベルを貼ります。
-          感じないようにするのではなく、<strong>自分の感情と相手の感情を分ける</strong>練習です。気づくだけでも、飲まれる勢いは少し弱まります。
-        </p>
-      </div>
-
-      <h2>よくある質問</h2>
-
-      <details className="rounded-xl border border-stone-200 overflow-hidden mb-2">
-        <summary className="px-4 py-3 text-sm font-medium text-stone-700 cursor-pointer hover:bg-stone-50">共感しすぎる性格は直せますか？</summary>
-        <div className="px-4 pb-4 pt-2 text-sm text-stone-600 leading-[1.9]">性格を「直す」より、消耗の仕組みを理解して対処することが重要です。共感力は支援職にとって強みでもあります。「共感しながら、抱え込まない」というスキルを身につけることが現実的な対処です。</div>
-      </details>
-      <details className="rounded-xl border border-stone-200 overflow-hidden mb-2">
-        <summary className="px-4 py-3 text-sm font-medium text-stone-700 cursor-pointer hover:bg-stone-50">HSPなので、共感疲労になりやすいですか？</summary>
-        <div className="px-4 pb-4 pt-2 text-sm text-stone-600 leading-[1.9]">HSPの方は刺激への感受性が高いため、感情的な情報にも影響を受けやすい傾向があります。そのため共感疲労が深まりやすい面があります。ただし共感疲労はHSPでなくても起きます。対処の方向性は同じです。</div>
-      </details>
-      <details className="rounded-xl border border-stone-200 overflow-hidden mb-2">
-        <summary className="px-4 py-3 text-sm font-medium text-stone-700 cursor-pointer hover:bg-stone-50">感情移入しないようにするには？</summary>
-        <div className="px-4 pb-4 pt-2 text-sm text-stone-600 leading-[1.9]">「感情移入しない」ことを目指すより「感情移入した後の切り替え」を整えることが現実的です。仕事後の儀式・書き出す習慣・話せる場所を持つことが、感情移入による消耗を軽減します。</div>
-      </details>
-
-      {/* CV導線 */}
-      <div className="my-8 p-5 rounded-2xl bg-stone-50 border border-stone-200">
-        <p className="text-xs text-stone-500 mb-2">相談するか迷っている段階でも大丈夫です。</p>
-        <p className="text-sm font-medium text-stone-800 mb-2">「共感しすぎる消耗」を整理したいとき</p>
-        <p className="text-xs text-stone-600 leading-relaxed mb-4">
-          「なぜこんなに疲れるのか」「どうすれば楽になるのか」——
-          消耗の構造を外から整理することで、次の一手が見えてきます。
-          支援職として働く中での消耗を前提にした相談を行っています。
-        </p>
-        <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
-          {ctaText("支援職専門カウンセリングに相談する" + FREE_FIRST)}
-        </a>
-        <p className="text-[10px] text-stone-400 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
-      </div>
-
-      {/* 内部リンク */}
-      <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
-        <p className="text-xs font-medium text-stone-600 mb-3">共感疲労クラスター——あわせて読む</p>
-        <div className="flex flex-col gap-2">
-          <Link to="/articles/helper-empathy-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 共感疲労チェック（20項目・3分）——今の消耗度を確認</Link>
-          <Link to="/articles/compassion-fatigue-complete" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 共感疲労とは——症状・原因・診断・対処法・回復を総合解説</Link>
-          <Link to="/articles/helper-client-stuck-in-head" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 利用者の話が頭から離れない（侵入症状）</Link>
-          <Link to="/articles/helper-emotional-numbness" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 感情が麻痺している——原因と回復</Link>
-          <Link to="/articles/cannot-sleep-thinking-work" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 支援職が眠れない——仕事が頭から離れず眠れない原因</Link>
-          <Link to="/articles/empathy-fatigue-vs-secondary-trauma" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 二次受傷とは？｜共感疲労・PTSDとの違い</Link>
-        </div>
-      </div>
+      <p className="text-xs text-stone-500 leading-relaxed mt-6">参考文献：Klimecki, O. M., Leiberg, S., Ricard, M., & Singer, T. (2014). Differential pattern of functional brain plasticity after compassion and empathy training. Social Cognitive and Affective Neuroscience, 9(6), 873-879. ／ Klimecki, O. M., & Singer, T. (2015). Compassion. In A. W. Toga (Ed.), Brain Mapping: An Encyclopedic Reference (Vol. 3, pp. 195-199). Academic Press.</p>
 
       <div className="text-[11px] text-stone-400 mt-6 pt-4 border-t border-stone-100">
-        本記事は支援職支援の臨床経験（公認心理師・障害福祉15年・累計300名以上）と、共感疲労・感情労働に関する心理学的知見（Figley, 1995ほか）をもとに作成しています。医学的な診断ではありません。
+        この記事は、こころの相談室 いしずえ(公認心理師・松本 龍児)が執筆しています。医学的な診断ではありません。
       </div>
-
     </ArticleLayout>
   )
 }
