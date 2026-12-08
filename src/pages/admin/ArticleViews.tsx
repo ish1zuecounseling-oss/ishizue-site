@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from "react"
 import { adminFetch } from "../../lib/adminFetch"
 import { Helmet } from "react-helmet-async"
 import { articles } from "../../data/articles"
+import { RENEWED_ARTICLES } from "../../data/renewedArticles"
 
 const KEY_STORAGE = "ishizue_views_key"
 const SAGE = "#7C9A8A"
@@ -14,9 +15,42 @@ const INK = "#2C1F14"
 
 type ApiRow = { path: string; views: number; users: number; engagementSec: number; prevViews: number }
 type ApiResult = { days: number; fetchedAt: string; rows: ApiRow[] }
-type Row = ApiRow & { title: string; date: string; thinker: boolean }
+type Row = ApiRow & { title: string; date: string; thinker: boolean; renewedAt: string }
 type SortKey = "views" | "change" | "date"
-type Scope = "all" | "normal" | "thinker"
+type Scope = "all" | "normal" | "thinker" | "renewed"
+type DailyResult = { mode: "daily"; start: string; fetchedAt: string; rows: { path: string; date: string; views: number }[] }
+/** リニューアル前後の比較:リニューアル当日を除き、翌日〜昨日(N日)と、前日までの同じN日を比べる。最長90日 */
+type Renewal = { days: number; before: number; after: number }
+
+const RENEWED = new Map(RENEWED_ARTICLES.map((r) => [r.path, r.renewedAt]))
+const COMPARE_MAX_DAYS = 90
+
+/** 日本時間の今日から n 日ずらした日付(YYYY-MM-DD) */
+function jstDate(offsetDays: number, from?: string): string {
+  const base = from ? Date.parse(from + "T00:00:00Z") : Date.parse(new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10) + "T00:00:00Z")
+  return new Date(base + offsetDays * 86400_000).toISOString().slice(0, 10)
+}
+function daysBetween(a: string, b: string): number {
+  return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400_000)
+}
+/** リニューアル日から、比べる2つの期間を決める */
+function renewalWindow(renewedAt: string) {
+  const yesterday = jstDate(-1)
+  const days = Math.min(COMPARE_MAX_DAYS, Math.max(0, daysBetween(renewedAt, yesterday)))
+  return {
+    days,
+    afterFrom: jstDate(1, renewedAt), afterTo: jstDate(days, renewedAt),
+    beforeFrom: jstDate(-days, renewedAt), beforeTo: jstDate(-1, renewedAt),
+  }
+}
+/** 前後の比較のラベル(前が0のときは「新規」ではなく「前は0」と出す) */
+function renewalLabel(after: number, before: number): { text: string; color: string } {
+  if (before === 0 && after > 0) return { text: "前は0", color: "#0369a1" }
+  return changeLabel(after, before)
+}
+function fmtAvg(n: number): string {
+  return n >= 10 ? String(Math.round(n)) : (Math.round(n * 10) / 10).toFixed(1)
+}
 
 function readKey(): string {
   try { return localStorage.getItem(KEY_STORAGE) ?? "" } catch { return "" }
@@ -71,6 +105,9 @@ export default function ArticleViews() {
   const [sort, setSort] = useState<SortKey>("views")
   const [q, setQ] = useState("")
   const [zeroOnly, setZeroOnly] = useState(false)
+  const [daily, setDaily] = useState<DailyResult | null>(null)
+  const [dailyLoading, setDailyLoading] = useState(false)
+  const [dailyError, setDailyError] = useState("")
 
   useEffect(() => {
     if (!key) return
@@ -90,6 +127,43 @@ export default function ArticleViews() {
     return () => { alive = false }
   }, [key, days])
 
+  // リニューアル前後の比較用に、日ごとの閲覧数を取る(「リニューアル」を選んだときだけ・1回だけ)
+  useEffect(() => {
+    if (!key || scope !== "renewed" || daily || !RENEWED_ARTICLES.length) return
+    let alive = true
+    const start = RENEWED_ARTICLES.map((r) => renewalWindow(r.renewedAt).beforeFrom).sort()[0]
+    const paths = RENEWED_ARTICLES.map((r) => r.path).join(",")
+    setDailyLoading(true)
+    setDailyError("")
+    adminFetch(`/api/article-views?mode=daily&start=${start}&paths=${encodeURIComponent(paths)}`, { headers: { "x-admin-key": key } }, "article-views-daily")
+      .then(async (r) => {
+        const body = await r.json().catch(() => ({}))
+        if (r.status === 401) { saveKey(""); if (alive) { setKey(""); setError("閲覧キーが違います") } return }
+        if (!r.ok) throw new Error(body.message ?? `エラー(${r.status})`)
+        if (alive) setDaily(body as DailyResult)
+      })
+      .catch((e) => { if (alive) setDailyError(e instanceof Error ? e.message : "前後の比較を取得できませんでした") })
+      .finally(() => { if (alive) setDailyLoading(false) })
+    return () => { alive = false }
+  }, [key, scope, daily])
+
+  // 記事ごとの、リニューアル前後の閲覧数
+  const renewal = useMemo(() => {
+    const out = new Map<string, Renewal>()
+    if (!daily) return out
+    for (const r of RENEWED_ARTICLES) {
+      const w = renewalWindow(r.renewedAt)
+      let before = 0, after = 0
+      for (const d of daily.rows) {
+        if (d.path !== r.path) continue
+        if (d.date >= w.afterFrom && d.date <= w.afterTo) after += d.views
+        else if (d.date >= w.beforeFrom && d.date <= w.beforeTo) before += d.views
+      }
+      out.set(r.path, { days: w.days, before: w.days ? before : 0, after: w.days ? after : 0 })
+    }
+    return out
+  }, [daily])
+
   // サイトの全記事と GA4 の数字を突き合わせる(閲覧0の記事も出す)
   const rows: Row[] = useMemo(() => {
     const byPath = new Map<string, ApiRow>((data?.rows ?? []).map((r) => [r.path, r]))
@@ -102,6 +176,7 @@ export default function ArticleViews() {
           title: a.title,
           date: (a as { updatedAt?: string }).updatedAt ?? "",
           thinker: a.path.startsWith("/articles/thinker-"),
+          renewedAt: RENEWED.get(a.path) ?? "",
           views: r?.views ?? 0,
           users: r?.users ?? 0,
           engagementSec: r?.engagementSec ?? 0,
@@ -114,7 +189,7 @@ export default function ArticleViews() {
   const base = useMemo(() => {
     const kw = q.trim()
     const list = rows.filter((r) =>
-      (scope === "all" || (scope === "thinker" ? r.thinker : !r.thinker)) &&
+      (scope === "all" || (scope === "renewed" ? !!r.renewedAt : scope === "thinker" ? r.thinker : !r.thinker)) &&
       (!kw || r.title.includes(kw) || r.path.includes(kw))
     )
     const diff = (r: Row) => r.views - r.prevViews
@@ -130,11 +205,15 @@ export default function ArticleViews() {
   // 表示中の一覧をCSVで保存(Excelで文字化けしないようBOM付き)
   const downloadCsv = () => {
     const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`
-    const header = ["path", "title", "views", "prev_views", "users", "avg_engagement_sec", "date", "thinker"]
-    const lines = shown.map((r) => [
-      r.path, r.title, r.views, r.prevViews, r.users,
-      r.users ? Math.round(r.engagementSec / r.users) : 0, r.date, r.thinker ? 1 : 0,
-    ].map(esc).join(","))
+    const header = ["path", "title", "views", "prev_views", "users", "avg_engagement_sec", "date", "thinker", "renewed_at", "renewal_days", "renewal_before", "renewal_after"]
+    const lines = shown.map((r) => {
+      const rn = renewal.get(r.path)
+      return [
+        r.path, r.title, r.views, r.prevViews, r.users,
+        r.users ? Math.round(r.engagementSec / r.users) : 0, r.date, r.thinker ? 1 : 0,
+        r.renewedAt, rn ? rn.days : "", rn ? rn.before : "", rn ? rn.after : "",
+      ].map(esc).join(",")
+    })
     const blob = new Blob(["\uFEFF" + [header.join(","), ...lines].join("\n")], { type: "text/csv;charset=utf-8" })
     const url = URL.createObjectURL(blob)
     const a = document.createElement("a")
@@ -150,6 +229,13 @@ export default function ArticleViews() {
   const prevTotal = base.reduce((n, r) => n + r.prevViews, 0)
   const zero = base.filter((r) => r.views === 0).length
   const totalChange = changeLabel(total, prevTotal)
+  // リニューアルした記事の合計(記事ごとに、それぞれの前後N日を足す)
+  const renewedShown = base.filter((r) => r.renewedAt)
+  const rnTotal = renewedShown.reduce((acc, r) => {
+    const rn = renewal.get(r.path)
+    if (rn && rn.days > 0) { acc.before += rn.before; acc.after += rn.after; acc.n++ }
+    return acc
+  }, { before: 0, after: 0, n: 0 })
 
   const chip = (active: boolean) =>
     active ? { background: SAGE, color: "white", borderColor: SAGE } : { borderColor: "#d6d3d1", color: "#57534e" }
@@ -203,7 +289,7 @@ export default function ArticleViews() {
           className="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-sm mb-2 focus:outline-none"
         />
         <div className="flex flex-wrap gap-1.5 mb-2 text-xs">
-          {([["all", "すべて"], ["normal", "通常の記事"], ["thinker", "偉人・学者"]] as [Scope, string][]).map(([v, l]) => (
+          {([["all", "すべて"], ["normal", "通常の記事"], ["thinker", "偉人・学者"], ["renewed", `リニューアル(${RENEWED_ARTICLES.length})`]] as [Scope, string][]).map(([v, l]) => (
             <button key={v} onClick={() => setScope(v)} className="px-3 py-1 rounded-full border" style={chip(scope === v)}>{l}</button>
           ))}
         </div>
@@ -220,6 +306,31 @@ export default function ArticleViews() {
 
         {error && <p className="text-sm text-red-600 mb-3">{error}</p>}
 
+        {/* リニューアル前後の比較(「リニューアル」を選んだときだけ) */}
+        {scope === "renewed" && (
+          <div className="bg-white rounded-xl border border-stone-200 p-3 mb-4">
+            <p className="text-[11px] text-stone-500 mb-1">リニューアル前後の比較(上の期間ボタンとは別の数え方)</p>
+            {dailyLoading ? (
+              <p className="text-sm"><span className="ish-skel" aria-label="読み込み中" /></p>
+            ) : dailyError ? (
+              <p className="text-xs text-red-600">{dailyError}</p>
+            ) : daily ? (
+              rnTotal.n ? (
+                <p className="text-sm" style={{ color: INK }}>
+                  前 {rnTotal.before.toLocaleString()} → 後 {rnTotal.after.toLocaleString()}
+                  <span className="text-xs ml-2" style={{ color: renewalLabel(rnTotal.after, rnTotal.before).color }}>{renewalLabel(rnTotal.after, rnTotal.before).text}</span>
+                  <span className="text-[10px] text-stone-400 ml-2">(比べられる{rnTotal.n}本の合計)</span>
+                </p>
+              ) : (
+                <p className="text-xs text-stone-500">まだ比べられる記事がありません(リニューアルの翌日以降の数字が必要です)。</p>
+              )
+            ) : null}
+            <p className="text-[10px] text-stone-400 mt-1.5 leading-relaxed">
+              記事ごとに、リニューアルした日の翌日から昨日までのN日間(後)と、その日の前日までの同じN日間(前)を比べます。リニューアル当日は含めません。N日は最長{COMPARE_MAX_DAYS}日。日数が少ないうちは、曜日や季節の影響が大きいので参考程度に見てください。
+            </p>
+          </div>
+        )}
+
         {/* 一覧 */}
         <div className="space-y-2">
           {shown.map((r, i) => {
@@ -234,7 +345,20 @@ export default function ArticleViews() {
                     </a>
                     <p className="text-[10px] text-stone-400 mt-1">
                       公開/更新 {r.date || "—"} ／ 閲覧者 {r.users.toLocaleString()} ／ 平均閲覧時間 {fmtTime(r.users ? r.engagementSec / r.users : 0)}
+                      {r.renewedAt && <> ／ <span style={{ color: SAGE }}>リニューアル {r.renewedAt}</span></>}
                     </p>
+                    {r.renewedAt && scope === "renewed" && (() => {
+                      const rn = renewal.get(r.path)
+                      if (dailyLoading || !rn) return null
+                      if (!rn.days) return <p className="text-[10px] text-stone-400 mt-0.5">前後の比較:翌日以降の数字がまだありません</p>
+                      const ch2 = renewalLabel(rn.after, rn.before)
+                      return (
+                        <p className="text-[10px] mt-0.5" style={{ color: "#57534e" }}>
+                          前後{rn.days}日:前 {rn.before} → 後 {rn.after}(1日平均 {fmtAvg(rn.before / rn.days)} → {fmtAvg(rn.after / rn.days)})
+                          <span className="ml-1" style={{ color: ch2.color }}>{ch2.text}</span>
+                        </p>
+                      )
+                    })()}
                   </div>
                   <div className="text-right flex-shrink-0">
                     <p className="text-sm font-medium" style={{ color: INK }}>{loading ? <span className="ish-skel" aria-label="読み込み中" /> : r.views.toLocaleString()}</p>

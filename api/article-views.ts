@@ -13,6 +13,8 @@
  *   ADMIN_VIEW_KEY                           … このページを開くための閲覧キー(自分で決めた文字列)
  *
  * 呼び出し: GET /api/article-views?days=28   ヘッダー x-admin-key: <閲覧キー>
+ *          GET /api/article-views?mode=daily&start=YYYY-MM-DD&paths=/articles/a,/articles/b
+ *            … 指定した記事の、start から昨日までの日ごとの閲覧数(リニューアル前後の比較用。記事は60本まで)
  */
 
 import { timingSafeEqual } from "node:crypto"
@@ -174,6 +176,56 @@ export default async function handler(req: Req, res: Res) {
       providerId: GCP_WORKLOAD_IDENTITY_POOL_PROVIDER_ID,
       serviceAccount: GCP_SERVICE_ACCOUNT_EMAIL,
     })
+    // 日ごとの閲覧数(リニューアル前後の比較用)
+    const q1 = (k: string) => { const v = req.query[k]; return Array.isArray(v) ? v[0] : v }
+    if (q1("mode") === "daily") {
+      const start = q1("start") ?? ""
+      const paths = [...new Set((q1("paths") ?? "").split(",").map((p) => p.trim()).filter(Boolean))]
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || start < "2026-01-01") {
+        res.status(400).json({ error: "bad_start", message: "start の形が違います" })
+        return
+      }
+      if (!paths.length || paths.length > 60 || !paths.every((p) => /^\/articles\/[a-z0-9-]+$/.test(p))) {
+        res.status(400).json({ error: "bad_paths", message: "paths の形が違います" })
+        return
+      }
+      const dailyBody = {
+        dateRanges: [{ startDate: start, endDate: "yesterday" }],
+        dimensions: [{ name: "date" }, { name: "pagePath" }],
+        metrics: [{ name: "screenPageViews" }],
+        dimensionFilter: {
+          orGroup: {
+            expressions: paths.map((p) => ({ filter: { fieldName: "pagePath", stringFilter: { matchType: "BEGINS_WITH", value: p } } })),
+          },
+        },
+        limit: 100000,
+      }
+      let dailyRows: Ga4Row[]
+      try {
+        dailyRows = await ga4(token, GA4_PROPERTY_ID, dailyBody)
+      } catch (e) {
+        res.status(502).json({ error: "ga4", message: e instanceof Error ? e.message.replace(/^GA4: /, "") : "unknown" })
+        return
+      }
+      // ?付き・末尾/付きを同じ記事にまとめ、指定した記事と完全に一致するものだけを数える
+      const wanted = new Set(paths)
+      const daily = new Map<string, number>()
+      for (const row of dailyRows) {
+        const d = row.dimensionValues[0].value
+        const path = row.dimensionValues[1].value.split("?")[0].replace(/\/$/, "")
+        if (!wanted.has(path) || !/^\d{8}$/.test(d)) continue
+        const key = `${path}|${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`
+        daily.set(key, (daily.get(key) ?? 0) + (Number(row.metricValues[0].value) || 0))
+      }
+      res.status(200).json({
+        mode: "daily",
+        start,
+        fetchedAt: new Date().toISOString(),
+        rows: [...daily.entries()].map(([k, views]) => { const [path, date] = k.split("|"); return { path, date, views } }),
+      })
+      return
+    }
+
     const body = {
       // 今の期間と、その直前の同じ長さの期間を比べる
       dateRanges: [

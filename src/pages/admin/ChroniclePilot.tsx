@@ -144,7 +144,7 @@ function Bubble({ who, text, mine }: { who: string; text: string; mine?: boolean
     <div style={{ display: 'flex', justifyContent: mine ? 'flex-end' : 'flex-start', marginTop: 6 }}>
       <div style={{ maxWidth: '88%' }}>
         <div style={{ fontSize: 10, color: '#8a6a3a', textAlign: mine ? 'right' : 'left' }}>{who}</div>
-        <div style={{ fontSize: 13, lineHeight: 1.7, color: mine ? '#d8c7a4' : '#f0e6d0', background: mine ? '#1c160c' : '#2a1f0e', border: '1px solid #3d2a12', borderRadius: mine ? '10px 10px 2px 10px' : '10px 10px 10px 2px', padding: '7px 11px' }}>{text}</div>
+        <div style={{ fontSize: 13, lineHeight: 1.7, color: mine ? '#d8c7a4' : '#f0e6d0', background: mine ? '#1c160c' : '#2a1f0e', border: '1px solid #3d2a12', borderRadius: mine ? '10px 10px 2px 10px' : '10px 10px 10px 2px', padding: '7px 11px', whiteSpace: 'pre-wrap' }}>{text}</div>
       </div>
     </div>
   )
