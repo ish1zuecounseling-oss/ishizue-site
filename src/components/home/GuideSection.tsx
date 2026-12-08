@@ -14,7 +14,8 @@ import { flowItems, notes } from "./homeData";
 const LINE_URL = "https://lin.ee/6H8Pzo6";
 declare function gtag(...args: unknown[]): void;
 
-export default function GuideSection({ accepting = false }: { accepting?: boolean }) {
+// anchorId:トップページで開閉式(Fold)の中に置くときは null を渡し、id を外側に任せる(2026-12)
+export default function GuideSection({ accepting = false, anchorId = "guide" }: { accepting?: boolean; anchorId?: string | null }) {
   // ご利用の流れ:画面に入ったら一度だけ、STEPをつなぐ線を描く(2026-11-29)。中身は最初から表示している
   const flowRef = useRef<HTMLOListElement>(null);
   useEffect(() => {
@@ -28,7 +29,7 @@ export default function GuideSection({ accepting = false }: { accepting?: boolea
     return () => io.disconnect();
   }, []);
   return (
-    <section id="guide" className="py-16 md:py-24 px-5 md:px-6 bg-[#1A110A]">
+    <section id={anchorId ?? undefined} className="py-16 md:py-24 px-5 md:px-6 bg-[#1A110A]">
       <div className="max-w-4xl mx-auto">
         <motion.div
           initial="hidden" whileInView="visible"

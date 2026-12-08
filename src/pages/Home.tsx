@@ -43,6 +43,11 @@ import InformationSection from "../components/home/InformationSection";
 import FaqSection        from "../components/home/FaqSection";
 import ContactSection    from "../components/home/ContactSection";
 import FooterSection     from "../components/home/FooterSection";
+// ★ 2026-12 試作:最初の画面を場面の切り替え+受付状況カードに。長いセクションは要約+開閉式に
+import StoryHero         from "../components/home/StoryHero";
+import StartRow          from "../components/home/StartRow";
+import Fold              from "../components/home/Fold";
+import { voices }        from "../components/home/homeData";
 import { ACCEPTING_NEW_CLIENTS, LINE_SUBTEXT } from "../data/siteStatus";
 
 const SAGE = "#8FAF9F";
@@ -456,26 +461,89 @@ function Home() {
 
       <a href="#main-content" className="sr-only focus:not-sr-only px-4 py-2 bg-white text-blue-600">メインコンテンツへスキップ</a>
 
-      {/* 受付停止ステータスバー(常時表示) */}
-      <StatusBar />
+      {/* 受付停止ステータスバーは、最初の画面の受付状況カードに置き換えた(2026-12 試作)。StatusBar は残してある */}
 
       <main id="main-content">
-        {/* ★ 2026-06: accepting prop追加 — 停止中はHeroのCTAがLINE/チェックに自動切替 */}
-        <HeroSection       heroCTARef={heroCTARef} accepting={ACCEPTING_NEW_CLIENTS} />
-        <PainPointsSection />
+        {/* ★ 2026-12 試作:HeroSection・PainPointsSection・BridgeSection を StoryHero・StartRow に置き換え(元のファイルは残してある) */}
+        <StoryHero accepting={ACCEPTING_NEW_CLIENTS} />
+        <StartRow />
         <TrustBarSection   />
-
-        {/* ★ Bridge Section 新規追加(PainPoints後・Profile前):AI/記事/診断/LINEへの導線 */}
-        <BridgeSection />
 
         {/* ★ 2026-11-30 いしずえからのお知らせ(最新3件。中身は src/data/news.ts) */}
         <InformationSection />
 
-        <ProfileSection    />
-        {/* ★ 2026-06: 旧Featuresを統合したApproach。停止中はCTA自動切替 */}
-        <ApproachSection   accepting={ACCEPTING_NEW_CLIENTS} />
-        <VoicesSection     />
-        <GuideSection      accepting={ACCEPTING_NEW_CLIENTS} />
+        <Fold
+          id="profile"
+          label="Profile"
+          title="なぜ、支援職の支援をしているのか"
+          openLabel="経歴と、この仕事を始めた理由を読む"
+          summary={<>
+            <p className="text-stone-800 font-medium" style={{ fontFamily: "'Noto Serif JP', serif" }}>松本 龍児<span className="ml-2 text-xs text-stone-500 font-normal">公認心理師 ／ 構造整理型カウンセラー</span></p>
+            <p className="mt-2">15年間、障害福祉の現場で支援者として働いてきました。300名以上、6,000時間を超える支援の中でずっと気になっていたことがあります。</p>
+            <p className="mt-2 pl-3 border-l-2 border-[#8FAF9F] text-stone-800 font-medium" style={{ fontFamily: "'Noto Serif JP', serif" }}>支援者自身が、誰にも頼れていない。</p>
+          </>}
+        >
+          <ProfileSection anchorId={null} expandAll />
+        </Fold>
+
+        <Fold
+          label="Approach"
+          title="構造整理型カウンセリングとは"
+          openLabel="4つの構造と、変わることを読む"
+          className="bg-stone-50"
+          summary={<>
+            <p className="text-stone-800 font-medium">なぜ消耗するのかを、構造として解きほぐす。</p>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {["役割の過剰化", "責任の抱え込み", "思考のループ", "境界の曖昧さ"].map((t) => (
+                <span key={t} className="px-2.5 py-1 rounded-full bg-white border border-stone-200 text-xs text-stone-600">{t}</span>
+              ))}
+            </div>
+            <p className="mt-3">これらを一緒に言葉にして、負荷がどこから来ているのかを整理します。</p>
+            <p className="mt-2 text-stone-800">目的は「強くなること」ではなく、消耗を減らすこと。</p>
+          </>}
+        >
+          <ApproachSection   accepting={ACCEPTING_NEW_CLIENTS} />
+        </Fold>
+
+        <Fold
+          id="voices"
+          label="Voices"
+          title="相談された方の声"
+          openLabel={`ほかの声を読む（全${voices.length}件）`}
+          summary={<>
+            <p className="text-stone-400 text-xs italic" style={{ fontFamily: "'Noto Serif JP', serif" }}>{voices[0].before}</p>
+            <p className="mt-2 text-stone-700" style={{ fontFamily: "'Noto Serif JP', serif" }}>{voices[0].after}</p>
+            <p className="mt-1 text-xs text-stone-400">{voices[0].role}</p>
+            <p className="mt-2 text-[11px] text-stone-400">※ 掲載にあたりご本人の同意を得ています。個人が特定されないよう一部を変更しています。</p>
+          </>}
+        >
+          <VoicesSection anchorId={null} expandAll />
+        </Fold>
+
+        <Fold
+          id="guide"
+          label="Guide"
+          title="ご利用案内（料金・流れ）"
+          openLabel="料金と流れをくわしく見る"
+          className="bg-stone-50"
+          summary={<>
+            {!ACCEPTING_NEW_CLIENTS && <p className="text-xs text-stone-500 mb-2">現在、新規ご相談の受付を一時休止しております。以下は受付再開時の料金です。</p>}
+            <dl className="divide-y divide-stone-200 border-y border-stone-200">
+              {[
+                ["初回メール相談（1往復・状況整理）", "無料"],
+                ["オンライン面談　初回体験 30分", "5,000円（税込）"],
+                ["オンライン面談　通常 30分", "8,000円（税込）"],
+                ["オンライン面談　通常 60分", "12,000円（税込）"],
+                ["メールカウンセリング　2週間プラン", "8,000円（税込）"],
+                ["メールカウンセリング　4週間プラン", "15,000円（税込）"],
+              ].map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-3 py-2"><dt className="text-stone-500 text-xs">{k}</dt><dd className="text-stone-800 text-sm">{v}</dd></div>
+              ))}
+            </dl>
+          </>}
+        >
+          <GuideSection      accepting={ACCEPTING_NEW_CLIENTS} anchorId={null} />
+        </Fold>
         <FaqSection        />
 
         {/* ★ 2026-06: Closingを最終CV直前に移動。停止中はCTA自動切替 */}

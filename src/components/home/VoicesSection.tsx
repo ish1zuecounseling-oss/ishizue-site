@@ -4,8 +4,9 @@ import { SectionLabel, stagger, fadeUp, VoiceCard, CtaButton } from "./homeShare
 import { voices } from "./homeData";
 import { ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus";
 
-function VoicesGrid() {
-  const [expanded, setExpanded] = useBackState("expanded", false);
+function VoicesGrid({ showAll = false }: { showAll?: boolean }) {
+  const [expandedState, setExpanded] = useBackState("expanded", false);
+  const expanded = showAll || expandedState;
   const visible = expanded ? voices : voices.slice(0, 2);
   return (
     <div className="space-y-4">
@@ -29,16 +30,18 @@ function VoicesGrid() {
   );
 }
 
-export default function VoicesSection() {
+// anchorId:トップページで開閉式(Fold)の中に置くときは null を渡し、id を外側に任せる(2026-12)
+// expandAll:true のとき「残り○件の声を見る」を出さず全件を表示する。指定しなければ今と同じ
+export default function VoicesSection({ anchorId = "voices", expandAll = false }: { anchorId?: string | null; expandAll?: boolean } = {}) {
   return (
-    <section id="voices" className="py-16 md:py-20 px-5 md:px-6 bg-stone-50">
+    <section id={anchorId ?? undefined} className="py-16 md:py-20 px-5 md:px-6 bg-stone-50">
       <div className="max-w-4xl mx-auto">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} variants={stagger} className="space-y-10">
           <motion.div variants={fadeUp}>
             <SectionLabel en="Voices" ja="相談された方の声" />
             <p className="text-stone-400 text-xs mt-2">※ 掲載にあたりご本人の同意を得ています。個人が特定されないよう一部を変更しています。</p>
           </motion.div>
-          <VoicesGrid />
+          <VoicesGrid showAll={expandAll} />
           <motion.div variants={fadeUp} className="text-center space-y-6">
             <p className="text-stone-600 text-sm md:text-base leading-[2]" style={{ fontFamily: "'Noto Serif JP', serif" }}>
               みなさんに共通しているのは、<strong className="text-stone-800">「相談するほどじゃないかも」と思いながら来た</strong>ことです。<br />

@@ -1,11 +1,20 @@
+import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { Minus } from "lucide-react";
 import { SectionLabel, BlockQuote, ProfileExpand, SafeImg, stagger, fadeUp } from "./homeShared";
 import { qualifications } from "./homeData";
 
-export default function ProfileSection() {
+// 開閉式(Fold)の中で使うとき、続きを最初から全文表示する(2026-12)
+function AllShown({ children }: { children: ReactNode }) {
+  return <div className="space-y-6">{children}</div>;
+}
+
+// anchorId:トップページで開閉式(Fold)の中に置くときは null を渡し、id を外側に任せる(2026-12)
+// expandAll:true のとき「続きを読む」を出さず全文を表示する。指定しなければ今と同じ
+export default function ProfileSection({ anchorId = "profile", expandAll = false }: { anchorId?: string | null; expandAll?: boolean } = {}) {
+  const More = expandAll ? AllShown : ProfileExpand;
   return (
-    <section id="profile" className="py-16 md:py-24 px-5 md:px-6 bg-white">
+    <section id={anchorId ?? undefined} className="py-16 md:py-24 px-5 md:px-6 bg-white">
       <div className="max-w-4xl mx-auto">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.1 }} variants={stagger} className="space-y-10 md:space-y-14">
           <motion.div variants={fadeUp}><SectionLabel en="Profile" ja="なぜ、支援職の支援をしているのか" /></motion.div>
@@ -28,11 +37,11 @@ export default function ProfileSection() {
               <div className="text-stone-600 leading-[2.1] text-sm md:text-base space-y-6" style={{ fontFamily: "'Noto Serif JP', serif" }}>
                 <p>15年間、障害福祉の現場で支援者として働いてきました。300名以上、6,000時間を超える支援の中でずっと気になっていたことがあります。</p>
                 <BlockQuote><p className="text-stone-800 font-medium text-base md:text-lg leading-[1.8]">支援者自身が、誰にも頼れていない。</p></BlockQuote>
-                <ProfileExpand>
+                <More>
                   <p>責任を抱え、感情を押し込め、疲弊しながらも「自分が弱いから」と思い込んでいる人を、何度も目の前で見てきました。</p>
                   <p>正直に言えば、かつての私自身もそうでした。「支援する側が頼ってはいけない」という無言の圧力を感じながら、気づかないふりをしていた時期があります。</p>
                   <p>感情を吐き出す場所ではなく、<strong className="text-stone-800 font-medium">整理して、持続可能な状態に戻す</strong>ための時間を作ること。それがこのカウンセリングです。</p>
-                </ProfileExpand>
+                </More>
                 <div className="pt-4 border-t border-stone-200">
                   <p className="text-xs tracking-[0.2em] uppercase text-stone-400 mb-3">資格・経歴</p>
                   <ul className="space-y-2 text-xs text-stone-500">
