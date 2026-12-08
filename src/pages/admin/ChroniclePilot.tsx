@@ -256,6 +256,8 @@ export function buildScorePrompt(t: PilotTask, stage: 1 | 2 | 3, a: Answers): st
     `お手本の言い回し:${t.phrases.join(' / ')}`, `この課題で特に見る点:${t.look.join(' / ')}`,
     `考え方の手順:観察=${t.observe.obs} / 仮説=${t.observe.hyp} / 確認=${t.observe.check} / 対応=${t.observe.act}`)
   if (stage === 3) lines.push(`相手の反応がちがうときの言い回し:${t.apply.join(' / ')}`)
+  // 課題ごとの採点上の注意(scoreNote)。採点用の文章にだけ入れ、画面には出さない。ない課題では何も足さない(採点用の文章は今までと同じ)
+  if (t.scoreNote) lines.push('', '## この課題の採点上の注意', t.scoreNote)
   lines.push('', '## 出力形式(この形のまま)', '【採点】')
   EV.forEach((p, i) => lines.push(`${i + 1}. ${p.short}:(できた・半分・まだ・判断できない のどれか1つ)|「引用」|理由を一文で`))
   lines.push('【安全】なし', '【次の一歩】次に意識するとよいことを一文で')
@@ -658,7 +660,9 @@ export function PilotBlock({ store, onChange, nextPractice = [] }: { store: Pilo
                     {t.avoid.length > 0 && <More title="避けたい言い方"><List items={t.avoid} /></More>}
                     <More title="考え方の手順(観察 → 仮説 → 確認 → 対応)"><Observe t={t} /></More>
                     <More title="相手の反応がちがうとき"><List items={t.apply} /></More>
-                    {talk && <More title="この課題のトーク集(全文)"><TalkCard e={talk} lvName={t.lv} /></More>}
+                    {talk && (t.own.phrases || t.own.apply
+                      ? <More title="トーク集の汎用の参考例(この課題のお手本とは別の文)"><p style={{ ...quiet, margin: '4px 0 6px' }}>この課題のお手本と相手の反応ごとの言い回しは、上の欄のものです。ここは、同じテーマのトーク集の汎用の例です。</p><TalkCard e={talk} lvName={t.lv} /></More>
+                      : <More title="この課題のトーク集(全文)"><TalkCard e={talk} lvName={t.lv} /></More>)}
                   </Card>
                   <Card role="answer">
                     <Field label={K.ans} hint={K.hint} value={r1} onChange={setR1} />
@@ -720,7 +724,9 @@ export function PilotBlock({ store, onChange, nextPractice = [] }: { store: Pilo
                       <div style={{ fontSize: 11.5, color: '#8fb8e8', fontWeight: 700 }}>相手の反応がちがうときの言い回し</div>
                       <List items={t.apply} />
                       <More title="この課題で特に見る点"><List items={t.look} /></More>
-                      {talk?.byType && <More title="トーク集:反応タイプ別"><TalkCard e={talk} lvName={t.lv} /></More>}
+                      {talk?.byType && (t.own.apply
+                        ? <More title="トーク集の汎用の参考例(この課題の言い回しとは別の文)"><p style={{ ...quiet, margin: '4px 0 6px' }}>この課題の相手の反応ごとの言い回しは、上のものです。ここは、同じテーマのトーク集の汎用の例です。</p><TalkCard e={talk} lvName={t.lv} /></More>
+                        : <More title="トーク集:反応タイプ別"><TalkCard e={talk} lvName={t.lv} /></More>)}
                       <ScoreBox stage={3} kind={t.kind} prompt={buildScorePrompt(t, 3, answers)} value={s3} onChange={setS3} />
                       <Field label="ひとことメモ(なくてもよい)" hint="詰まったところ、お手本がないと出てこなかった言葉など" value={memo} onChange={setMemo} rows={2} />
                       <NextStep stage={3} kind={t.kind} score={s3} onRetry={() => retry(3)} onEnd={() => save(3)} />
