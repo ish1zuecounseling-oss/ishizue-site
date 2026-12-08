@@ -6,7 +6,7 @@
  * - 受付状況は ACCEPTING_NEW_CLIENTS(accepting)で表示を切り替える
  * - スクロール後のナビ(sticky)は HeroSection と同じ動き(試作のため複製。採用時に共通化する)
  */
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject, type CSSProperties } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight, MessageCircle, ClipboardList, Pause, Play, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -21,15 +21,16 @@ const SAGE = "#8FAF9F";
 // 絵は伊藤さん作(2026-12)。img=絵、pos=絵のどこを見せるか(object-position)、voice=吹き出しの話し手
 type Voice = "dog" | "owl" | "narr";
 // 1枚の絵(場面)に、吹き出し(文)を1つ以上のせる。文が長い場面は、絵はそのままで文だけ順に切り替える
-type Scene = { lines: string[]; tone: string; img: string; pos: string; voice: Voice; alt: string };
+// posLg:PC(1280px以上)で絵の枠が縦長に近くなるときに見せる位置。なければ pos と同じ
+type Scene = { lines: string[]; tone: string; img: string; pos: string; posLg?: string; voice: Voice; alt: string };
 
 // 文面は松本さんの指定(2026-12-08)。吹き出し1つは2〜3行に収まる長さで区切る
 const SCENES: Scene[] = [
   { lines: ["仕事が終わっても、利用者のことが頭から離れない。"], tone: "#EEF1EC", img: "/home-story/scene-1.webp", pos: "50% 55%", voice: "dog", alt: "夜、自宅のソファに座る犬のキャラクター。頭の上には、仕事で関わる利用者の姿が浮かんでいる" },
   { lines: ["以前は感じていた仕事のやりがいが、少しずつ薄れてきた。"], tone: "#F1EEEA", img: "/home-story/scene-2.webp", pos: "50% 55%", voice: "dog", alt: "介護や看護の道具が並ぶ机の前で、うつむいて座る犬のキャラクター" },
-  { lines: ["同僚には弱みを見せられない。家族に話しても、なかなか伝わらない。"], tone: "#ECEEF1", img: "/home-story/scene-3.webp", pos: "50% 55%", voice: "dog", alt: "楽しそうに話す同僚たちから少し離れて、ひとりで立つ犬のキャラクター" },
+  { lines: ["同僚には弱みを見せられない。家族に話しても、なかなか伝わらない。"], tone: "#ECEEF1", img: "/home-story/scene-3.webp", pos: "50% 55%", posLg: "75% 50%", voice: "dog", alt: "楽しそうに話す同僚たちから少し離れて、ひとりで立つ犬のキャラクター" },
   { lines: ["休んでいても、「休んでいていいのだろうか」という気持ちが消えない。"], tone: "#EDEBF0", img: "/home-story/scene-4.webp", pos: "50% 55%", voice: "dog", alt: "休みの日、お茶を手にソファに座るが、浮かない顔の犬のキャラクター" },
-  { lines: ["それは、あなたが弱いからではありません。", "支援職という仕事には、知らず知らずのうちに消耗を重ねてしまう構造があります。"], tone: "#F3EFE6", img: "/home-story/scene-5.webp", pos: "50% 55%", voice: "narr", alt: "フクロウの相談相手と向かい合って座る犬のキャラクター" },
+  { lines: ["それは、あなたが弱いからではありません。", "支援職という仕事には、知らず知らずのうちに消耗を重ねてしまう構造があります。"], tone: "#F3EFE6", img: "/home-story/scene-5.webp", pos: "50% 55%", posLg: "62% 50%", voice: "narr", alt: "フクロウの相談相手と向かい合って座る犬のキャラクター" },
   { lines: ["役割を引き受けすぎていないか。責任を一人で抱え込んでいないか。", "同じことを考え続けていないか。仕事と自分の生活との境界が曖昧になっていないか。", "こうした負荷の背景を一緒に言葉にしながら、何が消耗につながっているのかを整理していきます。"], tone: "#EAF0EC", img: "/home-story/scene-6.webp", pos: "50% 42%", voice: "owl", alt: "フクロウの相談相手と一緒に、絡まった毛糸をほどいて並べ直す犬のキャラクター" },
   { lines: ["目指すのは、もっと強くなることではありません。今ある消耗を少しずつ減らしていくこと。", "「なぜ、こんなに疲れてしまうのか」を、一緒に整理していきます。"], tone: "#EEF1EC", img: "/home-story/scene-7.webp", pos: "50% 60%", voice: "narr", alt: "明るい小道を、フクロウと並んで歩く犬のキャラクター" },
 ];
@@ -75,7 +76,7 @@ function SceneCarousel() {
 
   return (
     <div
-      className="relative rounded-3xl overflow-hidden border border-stone-200/70 shadow-sm"
+      className="relative rounded-3xl overflow-hidden border border-stone-200/70 shadow-sm xl:h-full"
       role="region"
       aria-roledescription="carousel"
       aria-label="支援職の消耗と、ここで整理すること"
@@ -83,7 +84,7 @@ function SceneCarousel() {
       onFocus={(e) => { if ((e.target as HTMLElement).matches?.(":focus-visible")) setHold(true); }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHold(false); }}
     >
-      <ol className="relative h-[250px] [@media(max-width:767px)_and_(max-height:620px)]:h-[200px] md:h-[420px] m-0 p-0 list-none" aria-live={running ? "off" : "polite"}>
+      <ol className="relative h-[250px] [@media(max-width:767px)_and_(max-height:620px)]:h-[200px] md:h-[420px] xl:h-full xl:min-h-[420px] m-0 p-0 list-none" aria-live={running ? "off" : "polite"}>
         {/* 絵:場面ごとに1枚。同じ場面の文が続くあいだは、絵は切り替えない */}
         {SCENES.map((s, i) => (
           <li
@@ -95,7 +96,7 @@ function SceneCarousel() {
             className={`absolute inset-0 ${reduced ? "" : "transition-opacity duration-700"} ${i === cur.scene ? "opacity-100" : "opacity-0 pointer-events-none"}`}
             style={{ background: s.tone }}
           >
-            <img src={s.img} alt={s.alt} loading={i === 0 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: s.pos }} />
+            <img src={s.img} alt={s.alt} loading={i === 0 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 w-full h-full object-cover [object-position:var(--pos)] xl:[object-position:var(--pos-lg)]" style={{ ["--pos" as string]: s.pos, ["--pos-lg" as string]: s.posLg ?? s.pos } as CSSProperties} />
             {/* 文はすべてHTMLに残す(検索・読み上げ用)。見た目は下の吹き出しで1つずつ出す */}
             <p className="sr-only">{s.lines.join("")}</p>
           </li>
@@ -104,7 +105,7 @@ function SceneCarousel() {
       {/* 吹き出し:1〜4は本人(犬)の心の声、6は相談相手(フクロウ)、5・7はナレーション(しっぽなし) */}
       <div aria-hidden="true">
         {BEATS.map((bt, i) => (
-          <div key={i} className={`absolute top-3 left-3 max-w-[80%] md:max-w-[62%] ${reduced ? "" : "transition-opacity duration-500"} ${i === idx ? "opacity-100" : "opacity-0"}`}>
+          <div key={i} className={`absolute top-3 left-3 xl:top-5 xl:left-5 max-w-[80%] md:max-w-[62%] ${reduced ? "" : "transition-opacity duration-500"} ${i === idx ? "opacity-100" : "opacity-0"}`}>
             <div className={`relative rounded-2xl px-3.5 py-2.5 shadow-sm border ${bt.voice === "narr" ? "bg-[#FBFAF8]/95 border-stone-200" : "bg-white/95 border-stone-200"}`}>
               <p className="text-stone-800 text-[15px] [@media(max-width:767px)_and_(max-height:620px)]:text-[14px] md:text-lg leading-[1.65] tracking-wide" style={{ fontFamily: SERIF }}>{bt.text}</p>
               {bt.voice !== "narr" && (
@@ -177,7 +178,7 @@ function StatusCard({ accepting, ctaRef }: { accepting: boolean; ctaRef: RefObje
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("hero_line_click")}
-              className="flex items-center justify-center gap-2 w-full px-6 py-3.5 text-white text-sm font-bold rounded-full"
+              className="flex items-center justify-center gap-2 w-full px-6 py-3.5 xl:py-3 text-white text-sm font-bold rounded-full"
               style={{ background: "#06C755" }}
             >
               <MessageCircle className="w-4 h-4" />
@@ -188,8 +189,8 @@ function StatusCard({ accepting, ctaRef }: { accepting: boolean; ctaRef: RefObje
               いまの状態をチェックする（無料）
             </Link>
           </div>
-          <p className="text-stone-400 text-[11px] leading-[1.7]">{LINE_SUBTEXT}</p>
-          <p className="text-stone-500 text-[11px] leading-[1.7] border-t border-stone-100 pt-2">
+          <p className="text-stone-400 text-[11px] xl:text-[12px] leading-[1.7] xl:text-balance">{LINE_SUBTEXT}</p>
+          <p className="text-stone-500 text-[11px] xl:text-[12px] leading-[1.7] border-t border-stone-100 pt-2 xl:border-t-0 xl:pt-0 xl:!mt-1 xl:text-balance">
             眠れない、食べられないなど体調に影響が出ているときは、医療機関に相談してください。
           </p>
         </div>
@@ -260,7 +261,7 @@ export default function StoryHero({ accepting = false }: { accepting?: boolean }
       <StickyNav accepting={accepting} show={showSticky} />
       <section className="px-4 md:px-8 pt-3 [@media(max-width:767px)_and_(max-height:620px)]:pt-2 pb-8 md:py-14 bg-[#F7F6F3]">
         {/* 並び:スマホは 見出し → 場面 → 受付状況 / PCは 左に見出しと受付状況、右に場面 */}
-        <div className="max-w-5xl mx-auto grid grid-cols-1 gap-2.5 [@media(max-width:767px)_and_(max-height:620px)]:gap-2 md:grid-cols-[1fr_1.1fr] md:gap-x-10 md:gap-y-5 md:items-start">
+        <div className="max-w-5xl xl:max-w-[1120px] mx-auto grid grid-cols-1 gap-2.5 [@media(max-width:767px)_and_(max-height:620px)]:gap-2 md:grid-cols-[1fr_1.1fr] xl:grid-cols-[490fr_560fr] md:gap-x-10 xl:gap-x-[60px] md:gap-y-5 md:items-start xl:items-stretch">
           <div className="space-y-2.5 [@media(max-width:767px)_and_(max-height:620px)]:space-y-1.5 md:space-y-5 md:col-start-1 md:row-start-1">
             <div className="flex flex-wrap gap-1.5">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-stone-200 bg-white text-[10.5px] text-stone-500">
@@ -268,14 +269,15 @@ export default function StoryHero({ accepting = false }: { accepting?: boolean }
               </span>
               <span className="inline-flex items-center px-2.5 py-1 rounded-full border border-stone-200 bg-white text-[10.5px] text-stone-500">障害福祉15年 ／ 累計300名以上</span>
             </div>
-            <h1 className="text-[1.35rem] leading-[1.6] [@media(max-width:767px)_and_(max-height:620px)]:text-[1.2rem] [@media(max-width:767px)_and_(max-height:620px)]:leading-[1.5] md:text-4xl md:leading-[1.55] font-light text-stone-900 tracking-wide" style={{ fontFamily: SERIF }}>
+            <h1 className="text-[1.35rem] leading-[1.6] [@media(max-width:767px)_and_(max-height:620px)]:text-[1.2rem] [@media(max-width:767px)_and_(max-height:620px)]:leading-[1.5] md:text-4xl xl:text-[42px] md:leading-[1.55] font-light text-stone-900 tracking-wide" style={{ fontFamily: SERIF }}>
               支援職の「消耗」を、<br /><span className="text-stone-500">構造から整理する。</span>
             </h1>
-            <p className="text-[11px] md:text-sm text-[#6F8F7F] leading-[1.7]">
+            <p className="text-[11px] md:text-sm xl:text-[15px] text-[#6F8F7F] leading-[1.7]">
               看護師・介護士・福祉職・教員など対人援助職の方へ｜公認心理師によるオンラインカウンセリング
             </p>
           </div>
-          <div className="md:col-start-2 md:row-start-1 md:row-span-2"><SceneCarousel /></div>
+          {/* PC(1280px以上):絵の上端を見出し「支援職の…」の文字の上端にそろえる(バッジの行の高さ+間隔+行の上の余白 ≒ 60px)。下端は左の列とそろう */}
+          <div className="md:col-start-2 md:row-start-1 md:row-span-2 xl:flex xl:flex-col xl:mt-[60px]"><SceneCarousel /></div>
           <div className="md:col-start-1 md:row-start-2"><StatusCard accepting={accepting} ctaRef={ctaRef} /></div>
         </div>
       </section>
