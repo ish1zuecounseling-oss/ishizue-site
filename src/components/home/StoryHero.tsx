@@ -25,19 +25,26 @@ type Voice = "dog" | "owl" | "narr";
 type Scene = { lines: string[]; tone: string; img: string; pos: string; posLg?: string; voice: Voice; alt: string };
 
 // 文面は松本さんの指定(2026-12-08)。吹き出し1つは2〜3行に収まる長さで区切る
+// 「|」は改行してよい位置(文節の切れ目)。表示では <wbr> に置き換え、それ以外の位置では改行しない(単語の途中で折り返さないため)。読み上げ・HTMLの文には「|」を残さない
 const SCENES: Scene[] = [
-  { lines: ["仕事が終わっても、利用者のことが頭から離れない。"], tone: "#EEF1EC", img: "/home-story/scene-1.webp", pos: "50% 55%", voice: "dog", alt: "夜、自宅のソファに座る犬のキャラクター。頭の上には、仕事で関わる利用者の姿が浮かんでいる" },
-  { lines: ["以前は感じていた仕事のやりがいが、少しずつ薄れてきた。"], tone: "#F1EEEA", img: "/home-story/scene-2.webp", pos: "50% 55%", voice: "dog", alt: "介護や看護の道具が並ぶ机の前で、うつむいて座る犬のキャラクター" },
-  { lines: ["同僚には弱みを見せられない。家族に話しても、なかなか伝わらない。"], tone: "#ECEEF1", img: "/home-story/scene-3.webp", pos: "50% 55%", posLg: "75% 50%", voice: "dog", alt: "楽しそうに話す同僚たちから少し離れて、ひとりで立つ犬のキャラクター" },
-  { lines: ["休んでいても、「休んでいていいのだろうか」という気持ちが消えない。"], tone: "#EDEBF0", img: "/home-story/scene-4.webp", pos: "50% 55%", voice: "dog", alt: "休みの日、お茶を手にソファに座るが、浮かない顔の犬のキャラクター" },
-  { lines: ["それは、あなたが弱いからではありません。", "支援職という仕事には、知らず知らずのうちに消耗を重ねてしまう構造があります。"], tone: "#F3EFE6", img: "/home-story/scene-5.webp", pos: "50% 55%", posLg: "62% 50%", voice: "narr", alt: "フクロウの相談相手と向かい合って座る犬のキャラクター" },
-  { lines: ["役割を引き受けすぎていないか。責任を一人で抱え込んでいないか。", "同じことを考え続けていないか。仕事と自分の生活との境界が曖昧になっていないか。", "こうした負荷の背景を一緒に言葉にしながら、何が消耗につながっているのかを整理していきます。"], tone: "#EAF0EC", img: "/home-story/scene-6.webp", pos: "50% 42%", voice: "owl", alt: "フクロウの相談相手と一緒に、絡まった毛糸をほどいて並べ直す犬のキャラクター" },
-  { lines: ["目指すのは、もっと強くなることではありません。今ある消耗を少しずつ減らしていくこと。", "「なぜ、こんなに疲れてしまうのか」を、一緒に整理していきます。"], tone: "#EEF1EC", img: "/home-story/scene-7.webp", pos: "50% 60%", voice: "narr", alt: "明るい小道を、フクロウと並んで歩く犬のキャラクター" },
+  { lines: ["仕事が|終わっても、|利用者のことが|頭から|離れない。"], tone: "#EEF1EC", img: "/home-story/scene-1.webp", pos: "50% 55%", voice: "dog", alt: "夜、自宅のソファに座る犬のキャラクター。頭の上には、仕事で関わる利用者の姿が浮かんでいる" },
+  { lines: ["以前は|感じていた|仕事の|やりがいが、|少しずつ|薄れてきた。"], tone: "#F1EEEA", img: "/home-story/scene-2.webp", pos: "50% 55%", voice: "dog", alt: "介護や看護の道具が並ぶ机の前で、うつむいて座る犬のキャラクター" },
+  { lines: ["同僚には|弱みを|見せられない。|家族に|話しても、|なかなか|伝わらない。"], tone: "#ECEEF1", img: "/home-story/scene-3.webp", pos: "50% 55%", posLg: "75% 50%", voice: "dog", alt: "楽しそうに話す同僚たちから少し離れて、ひとりで立つ犬のキャラクター" },
+  { lines: ["休んでいても、|「休んでいて|いいのだろうか」|という|気持ちが|消えない。"], tone: "#EDEBF0", img: "/home-story/scene-4.webp", pos: "50% 55%", voice: "dog", alt: "休みの日、お茶を手にソファに座るが、浮かない顔の犬のキャラクター" },
+  { lines: ["それは、|あなたが|弱いから|ではありません。", "支援職という|仕事には、|知らず知らずの|うちに|消耗を|重ねてしまう|構造が|あります。"], tone: "#F3EFE6", img: "/home-story/scene-5.webp", pos: "50% 55%", posLg: "62% 50%", voice: "narr", alt: "フクロウの相談相手と向かい合って座る犬のキャラクター" },
+  { lines: ["役割を|引き受けすぎて|いないか。|責任を|一人で|抱え込んで|いないか。", "同じことを|考え続けて|いないか。|仕事と|自分の|生活との|境界が|曖昧に|なって|いないか。", "こうした|負荷の|背景を|一緒に|言葉に|しながら、|何が|消耗に|つながって|いるのかを|整理して|いきます。"], tone: "#EAF0EC", img: "/home-story/scene-6.webp", pos: "50% 42%", voice: "owl", alt: "フクロウの相談相手と一緒に、絡まった毛糸をほどいて並べ直す犬のキャラクター" },
+  { lines: ["目指すのは、|もっと|強くなる|ことでは|ありません。|今ある|消耗を|少しずつ|減らしていく|こと。", "「なぜ、|こんなに|疲れてしまうのか」を、|一緒に|整理して|いきます。"], tone: "#EEF1EC", img: "/home-story/scene-7.webp", pos: "50% 60%", voice: "narr", alt: "明るい小道を、フクロウと並んで歩く犬のキャラクター" },
 ];
+
+const plain = (s: string) => s.split("|").join("");
+function Phrased({ text }: { text: string }) {
+  const parts = text.split("|");
+  return <>{parts.map((p, i) => <span key={i}>{p}{i < parts.length - 1 && <wbr />}</span>)}</>;
+}
 
 // 再生の単位(吹き出し1つ)。表示時間は文の長さに合わせる(短い文は4.5秒、長い文はそれ以上)
 type Beat = { scene: number; text: string; voice: Voice; ms: number };
-const BEATS: Beat[] = SCENES.flatMap((s, si) => s.lines.map((text) => ({ scene: si, text, voice: s.voice, ms: Math.max(4500, 2500 + text.length * 110) })));
+const BEATS: Beat[] = SCENES.flatMap((s, si) => s.lines.map((text) => ({ scene: si, text, voice: s.voice, ms: Math.max(4500, 2500 + plain(text).length * 110) })));
 
 function usePrefersReducedMotion() {
   const [v, setV] = useState(false);
@@ -98,7 +105,7 @@ function SceneCarousel() {
           >
             <img src={s.img} alt={s.alt} loading={i === 0 ? "eager" : "lazy"} decoding="async" className="absolute inset-0 w-full h-full object-cover [object-position:var(--pos)] xl:[object-position:var(--pos-lg)]" style={{ ["--pos" as string]: s.pos, ["--pos-lg" as string]: s.posLg ?? s.pos } as CSSProperties} />
             {/* 文はすべてHTMLに残す(検索・読み上げ用)。見た目は下の吹き出しで1つずつ出す */}
-            <p className="sr-only">{s.lines.join("")}</p>
+            <p className="sr-only">{s.lines.map(plain).join("")}</p>
           </li>
         ))}
       </ol>
@@ -107,7 +114,7 @@ function SceneCarousel() {
         {BEATS.map((bt, i) => (
           <div key={i} className={`absolute top-3 left-3 xl:top-5 xl:left-5 max-w-[80%] md:max-w-[62%] ${reduced ? "" : "transition-opacity duration-500"} ${i === idx ? "opacity-100" : "opacity-0"}`}>
             <div className={`relative rounded-2xl px-3.5 py-2.5 shadow-sm border ${bt.voice === "narr" ? "bg-[#FBFAF8]/95 border-stone-200" : "bg-white/95 border-stone-200"}`}>
-              <p className="text-stone-800 text-[15px] [@media(max-width:767px)_and_(max-height:620px)]:text-[14px] md:text-lg leading-[1.65] tracking-wide" style={{ fontFamily: SERIF }}>{bt.text}</p>
+              <p className="text-stone-800 text-[15px] [@media(max-width:767px)_and_(max-height:620px)]:text-[14px] md:text-lg leading-[1.65] tracking-wide [word-break:keep-all] [overflow-wrap:anywhere]" style={{ fontFamily: SERIF }}><Phrased text={bt.text} /></p>
               {bt.voice !== "narr" && (
                 <span aria-hidden="true" className={`absolute -bottom-[7px] ${bt.voice === "owl" ? "right-8" : "left-10"} w-3.5 h-3.5 rotate-45 bg-white border-r border-b border-stone-200`} />
               )}
@@ -189,9 +196,9 @@ function StatusCard({ accepting, ctaRef }: { accepting: boolean; ctaRef: RefObje
               いまの状態をチェックする（無料）
             </Link>
           </div>
-          <p className="text-stone-400 text-[11px] xl:text-[12px] leading-[1.7] xl:text-balance">{LINE_SUBTEXT}</p>
-          <p className="text-stone-500 text-[11px] xl:text-[12px] leading-[1.7] border-t border-stone-100 pt-2 xl:border-t-0 xl:pt-0 xl:!mt-1 xl:text-balance">
-            眠れない、食べられないなど体調に影響が出ているときは、医療機関に相談してください。
+          <p className="text-stone-400 text-[11px] xl:text-[12px] leading-[1.7]">{LINE_SUBTEXT.split(" ／ ").map((s, i) => <span key={i}>{i > 0 && " ／ "}<span className="inline-block">{s}</span></span>)}</p>
+          <p className="text-stone-500 text-[11px] xl:text-[12px] leading-[1.7] border-t border-stone-100 pt-2 xl:border-t-0 xl:pt-0 xl:!mt-1 [word-break:keep-all]">
+            眠れない、<wbr />食べられないなど<wbr />体調に影響が<wbr />出ているときは、<wbr />医療機関に<wbr />相談してください。
           </p>
         </div>
       )}
@@ -273,7 +280,8 @@ export default function StoryHero({ accepting = false }: { accepting?: boolean }
               支援職の「消耗」を、<br /><span className="text-stone-500">構造から整理する。</span>
             </h1>
             <p className="text-[11px] md:text-sm xl:text-[15px] text-[#6F8F7F] leading-[1.7]">
-              看護師・介護士・福祉職・教員など対人援助職の方へ｜公認心理師によるオンラインカウンセリング
+              {/* 「｜」が行頭に来ないよう、2つの句をそれぞれ途中で折り返さない */}
+              <span className="inline-block">看護師・介護士・福祉職・教員など対人援助職の方へ</span><span className="hidden md:inline">｜</span><span className="inline-block">公認心理師によるオンラインカウンセリング</span>
             </p>
           </div>
           {/* PC(1280px以上):絵の上端を見出し「支援職の…」の文字の上端にそろえる(バッジの行の高さ+間隔+行の上の余白 ≒ 60px)。下端は左の列とそろう */}
