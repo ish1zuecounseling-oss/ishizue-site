@@ -661,7 +661,7 @@ export function PilotBlock({ store, onChange, nextPractice = [] }: { store: Pilo
                     <More title="考え方の手順(観察 → 仮説 → 確認 → 対応)"><Observe t={t} /></More>
                     <More title="相手の反応がちがうとき"><List items={t.apply} /></More>
                     {talk && (t.own.phrases || t.own.apply
-                      ? <More title="トーク集の汎用の参考例(この課題のお手本とは別の文)"><p style={{ ...quiet, margin: '4px 0 6px' }}>この課題のお手本と相手の反応ごとの言い回しは、上の欄のものです。ここは、同じテーマのトーク集の汎用の例です。</p><TalkCard e={talk} lvName={t.lv} /></More>
+                      ? <More title="トーク集の汎用の参考例"><p style={{ ...quiet, margin: '4px 0 6px' }}>この課題で使うのは、上の欄のお手本（言い回し）です。迷ったときは上の欄を優先してください。ここには同じテーマのトーク集の例を掲載しています。上の欄と同じ文が含まれる場合もあります。</p><TalkCard e={talk} lvName={t.lv} /></More>
                       : <More title="この課題のトーク集(全文)"><TalkCard e={talk} lvName={t.lv} /></More>)}
                   </Card>
                   <Card role="answer">
@@ -725,7 +725,7 @@ export function PilotBlock({ store, onChange, nextPractice = [] }: { store: Pilo
                       <List items={t.apply} />
                       <More title="この課題で特に見る点"><List items={t.look} /></More>
                       {talk?.byType && (t.own.apply
-                        ? <More title="トーク集の汎用の参考例(この課題の言い回しとは別の文)"><p style={{ ...quiet, margin: '4px 0 6px' }}>この課題の相手の反応ごとの言い回しは、上のものです。ここは、同じテーマのトーク集の汎用の例です。</p><TalkCard e={talk} lvName={t.lv} /></More>
+                        ? <More title="トーク集の汎用の参考例"><p style={{ ...quiet, margin: '4px 0 6px' }}>この課題で使うのは、上の欄のお手本（言い回し）です。迷ったときは上の欄を優先してください。ここには同じテーマのトーク集の例を掲載しています。上の欄と同じ文が含まれる場合もあります。</p><TalkCard e={talk} lvName={t.lv} /></More>
                         : <More title="トーク集:反応タイプ別"><TalkCard e={talk} lvName={t.lv} /></More>)}
                       <ScoreBox stage={3} kind={t.kind} prompt={buildScorePrompt(t, 3, answers)} value={s3} onChange={setS3} />
                       <Field label="ひとことメモ(なくてもよい)" hint="詰まったところ、お手本がないと出てこなかった言葉など" value={memo} onChange={setMemo} rows={2} />
