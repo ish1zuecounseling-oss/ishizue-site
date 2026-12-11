@@ -34,6 +34,7 @@ h3{font-size:14px;margin:0;color:var(--sub);font-weight:700;letter-spacing:.04em
 .tabs{display:flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
 .tabs button{border:0;background:transparent;color:var(--sub);font:inherit;font-size:clamp(10.5px,3.1vw,13px);font-weight:700;padding:10px 0;min-height:44px;white-space:nowrap;letter-spacing:-.02em;flex:1 1 auto;padding-inline:4px;border-radius:9px;cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--ai);color:var(--paper)}
+@media (max-width:350px){.tabs{gap:2px;padding:3px}.tabs button{padding-inline:2px;letter-spacing:-.05em}}
 section.panel{display:flex;flex-direction:column;gap:14px}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
 .note{font-size:13px;color:var(--sub);margin:0}
@@ -255,6 +256,63 @@ details.fold>summary .fold-t{font-weight:700;color:var(--ink)}
 details.fold>summary .fold-t::before{content:"＋ ";color:var(--sub)}
 details.fold[open]>summary .fold-t::before{content:"− "}
 details.fold>summary .fold-s{font-size:.85em;color:var(--sub)}
+/* 第一段階の追加(2026-12):音声の練習・自分の相談先・次の予定。データは kokoro_karada_plus_v1 に分けて保存。回数や連続記録は出さない */
+.ex-list{display:flex;flex-direction:column;gap:10px}
+.ex{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.ex audio{width:100%;max-width:100%;margin-top:4px}
+.ex ol,.ex ul{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.ex h3{font-size:14px;margin:6px 0 2px;color:var(--ink)}
+.ex .refs{font-size:12px;color:var(--sub)}
+.ex .warnbox{border:1px solid var(--warn);background:var(--warn-soft);border-radius:10px;padding:8px 10px;font-size:13px}
+.ex .warnbox p{margin:0}
+.plus-list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.plus-list li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}
+.plus-form{display:flex;flex-direction:column;gap:8px;border:1px dashed var(--line);border-radius:10px;padding:10px}
+.plus-form label{font-size:13px;color:var(--sub)}
+.plus-form .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plus-form .two>*{min-width:0}
+input[type=tel]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+#ctList a.tel,#homeCt a.tel{color:var(--ai)}
+#nextAppt{border-color:var(--ai)}
+#nextAppt h2{font-size:15px}
+.ex-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ex-tile{font:inherit;font-family:var(--display);font-weight:700;font-size:16px;line-height:1.4;color:var(--ai);background:var(--ai-soft);border:1px solid var(--line);border-radius:14px;min-height:96px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.ex-tile small{font-family:var(--body);font-weight:500;font-size:12px;color:var(--sub)}
+.ex-view{gap:12px}
+#exView,#exHome{scroll-margin-top:72px}
+.plus-list li.ap-fold{border:0;padding:0}
+.ap-fold summary{font-size:13.5px;font-weight:700;color:var(--ai);padding:8px 10px;border:1px dashed var(--line);border-radius:10px;list-style:none}
+.ap-fold summary::-webkit-details-marker{display:none}
+.ap-fold summary::before{content:"＋ "}
+.ap-fold details[open]>summary::before{content:"− "}
+.cal{border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--paper)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.cal-head .btn{min-width:44px;font-size:18px;padding:4px 10px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.cal-wd{font-size:11.5px;color:var(--sub);padding:2px 0}
+.cal-d{position:relative;font:inherit;font-size:14px;font-variant-numeric:tabular-nums;min-height:40px;border:1px solid transparent;border-radius:9px;background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
+.cal-d.today{border-color:var(--ai)}
+.cal-d.sel{background:var(--ai);color:var(--paper)}
+.cal-d i{position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ochre)}
+.cal-d.sel i{background:var(--paper)}
+.cal .sun{color:var(--warn)}.cal .sat{color:var(--ai)}
+.cal-d.sel.sun,.cal-d.sel.sat{color:var(--paper)}
+.ex-figs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ex-fig{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ex-fig img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.ex-fig .cap{font-size:12.5px;color:var(--ink);line-height:1.5;display:flex;gap:6px;align-items:flex-start}
+.ex-fig .cap b{flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ai);color:var(--paper);font-size:11.5px;margin-top:1px}
+.ex-player{position:sticky;bottom:0;z-index:4;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px;box-shadow:0 -4px 14px rgba(0,0,0,.06)}
+.ex-player .bar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.ex-player input[type=range]{flex:1;min-width:0;accent-color:var(--ai)}
+.ex-player .ctl{display:flex;align-items:center;justify-content:center;gap:16px}
+.ex-play{width:60px;height:60px;border-radius:50%;border:0;background:var(--ai);color:var(--paper);font-size:22px;cursor:pointer;display:grid;place-items:center}
+.ex-mode{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ex-mode button{font:inherit;font-size:13.5px;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:10px;padding:6px 4px;min-height:44px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.3}
+.ex-mode button small{font-size:11px;font-weight:500}
+.ex-mode button[aria-pressed="true"]{background:var(--ai);border-color:var(--ai);color:var(--paper)}
+.ex-player .amsg{font-size:12px;color:var(--warn);text-align:center}
+#nextAppt .when{font-weight:700;font-variant-numeric:tabular-nums}
 /* 夜のメモたべ:考え事やよかったことをカエルに預ける。データは kokoro_note_memotabe_v1 に分けて保存。件数や連続記録は出さない */
 .mt-stage{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:1420/768;overflow:hidden;border-radius:10px}
 .mt-body{position:absolute;top:0;bottom:0;left:10%;right:10%;transform-origin:50% 92%;transition:transform .8s ease} /* 最も太ったとき(約1.24倍)でも枠に収まる幅 */
@@ -283,50 +341,23 @@ details.fold>summary .fold-s{font-size:.85em;color:var(--sub)}
   <div class="head"><h1>こころとからだの記録</h1><span class="date" id="today"></span></div>
   <div class="word" id="word"></div>
 
+  <!-- 自分の相談先と次の予定(自分用。この端末の中だけに保存) -->
+  <div class="card" id="nextAppt">
+    <div class="head"><h2>次の予定</h2><button class="btn small ghost" id="apptGo">予定を登録・直す</button></div>
+    <div id="nextApptBody"></div>
+    <div class="head" style="margin-top:4px"><h2>自分の相談先</h2><button class="btn small ghost" id="ctGo">相談先を登録・直す</button></div>
+    <div id="homeCt"></div>
+  </div>
+
   <nav class="tabs" role="tablist">
     <button role="tab" id="t-day" aria-selected="true" data-p="day" aria-controls="p-day">今日</button>
+    <button role="tab" id="t-ex" aria-selected="false" data-p="ex" aria-controls="p-ex">練習</button>
     <button role="tab" id="t-exp" aria-selected="false" data-p="exp" aria-controls="p-exp">工夫</button>
     <button role="tab" id="t-memo" aria-selected="false" data-p="memo" aria-controls="p-memo">メモ</button>
     <button role="tab" id="t-look" aria-selected="false" data-p="look" aria-controls="p-look">ふりかえり</button>
     <button role="tab" id="t-faq" aria-selected="false" data-p="faq" aria-controls="p-faq">Q&amp;A</button>
     <button role="tab" id="t-help" aria-selected="false" data-p="help" aria-controls="p-help">つらいとき</button>
   </nav>
-
-  <!-- 夜のメモたべ(タブの下・どのタブでも表示。初めは閉じておく) -->
-  <div class="card mt-wrap">
-  <details class="fold" id="p-night">
-    <summary><span class="fold-t">夜のメモたべ</span><span class="fold-s">寝る前の考え事や、よかったことを、カエルに預けておけます</span></summary>
-    <div class="mt-inner">
-      <div class="card">
-        <p class="note">寝る前に浮かんだ考え事や、やり忘れたこと。書いてカエルに食べさせると、朝まで預かっておきます。今日あったよかったことも、食べさせられます。書くことがない夜は、何もしなくてかまいません。</p>
-        <div class="mt-stage" id="mtStage">
-          <div class="mt-body" id="mtBody">
-            <img id="mtStill" src="/frog-pajama-still.webp" alt="パジャマを着て、葉の上に座っているアマガエル" decoding="async">
-            <video id="mtIdle" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
-          <video id="mtVid" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-          </div>
-        </div>
-        <div class="chips" role="group" aria-label="メモの種類">
-          <button type="button" class="chip" data-mk="thought" aria-pressed="true">考え事・やり忘れ</button>
-          <button type="button" class="chip" data-mk="good" aria-pressed="false">よかったこと</button>
-        </div>
-        <label class="note" for="mtText" id="mtHint"></label>
-        <textarea id="mtText" name="mt-memo" maxlength="500" autocomplete="off" autocapitalize="off"></textarea>
-        <div class="row"><button class="btn" id="mtFeed">食べさせる</button><span class="saved" aria-live="polite" id="sv-mt"></span></div>
-        <p class="note">メモはこの端末の中だけに保存されます。ほかの記録の書き出しには含まれません。</p>
-      </div>
-      <div class="card">
-        <h2>預けたメモ</h2>
-        <p class="note">朝になったら、見返したいときに見てください。済んだものにはチェックを付けられます。</p>
-        <div class="row" id="mtClearRow" hidden><button class="btn small ghost" id="mtClear">済んだものを消す</button></div>
-        <h3>考え事・やり忘れ</h3>
-        <div id="mtListThought" class="mt-group"></div>
-        <h3>よかったこと</h3>
-        <div id="mtListGood" class="mt-group"></div>
-      </div>
-    </div>
-  </details>
-  </div>
 
   <!-- 今日 -->
   <section class="panel" role="tabpanel" aria-labelledby="t-day" id="p-day">
@@ -412,6 +443,16 @@ details.fold>summary .fold-s{font-size:.85em;color:var(--sub)}
   </section>
 
   <!-- 工夫 -->
+  <!-- 練習(音声で行う4つの練習) -->
+  <section class="panel" role="tabpanel" aria-labelledby="t-ex" id="p-ex" hidden>
+    <div class="card" id="exHome">
+      <h2>音声で行う練習</h2>
+      <p class="note">体と気持ちを落ち着ける練習です。それぞれ1分ほどの説明の音声と、1分半ほどの練習の音声、文字の手順があります。合うものも合わないものもあるかもしれません。体調がすぐれないときは無理をせず、途中でやめてもかまいません。</p>
+      <div class="ex-tiles" id="exTiles"></div>
+    </div>
+    <div id="exView" hidden></div>
+  </section>
+
   <section class="panel" role="tabpanel" aria-labelledby="t-exp" id="p-exp" hidden>
     <div class="card">
       <div class="head"><h2>試す工夫(3つまで)</h2><span class="saved" aria-live="polite" id="sv-exp"></span></div>
@@ -437,6 +478,42 @@ details.fold>summary .fold-s{font-size:.85em;color:var(--sub)}
 
   <!-- メモ -->
   <section class="panel" role="tabpanel" aria-labelledby="t-memo" id="p-memo" hidden>
+    <!-- 夜のメモたべ(「メモ」タブの上。初めは閉じておく) -->
+    <div class="card mt-wrap">
+    <details class="fold" id="p-night">
+      <summary><span class="fold-t">夜のメモたべ</span><span class="fold-s">寝る前の考え事や、よかったことを、カエルに預けておけます</span></summary>
+      <div class="mt-inner">
+        <div class="card">
+          <p class="note">寝る前に浮かんだ考え事や、やり忘れたこと。書いてカエルに食べさせると、朝まで預かっておきます。今日あったよかったことも、食べさせられます。書くことがない夜は、何もしなくてかまいません。</p>
+          <div class="mt-stage" id="mtStage">
+            <div class="mt-body" id="mtBody">
+              <img id="mtStill" src="/frog-pajama-still.webp" alt="パジャマを着て、葉の上に座っているアマガエル" decoding="async">
+              <video id="mtIdle" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+            <video id="mtVid" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            </div>
+          </div>
+          <div class="chips" role="group" aria-label="メモの種類">
+            <button type="button" class="chip" data-mk="thought" aria-pressed="true">考え事・やり忘れ</button>
+            <button type="button" class="chip" data-mk="good" aria-pressed="false">よかったこと</button>
+          </div>
+          <label class="note" for="mtText" id="mtHint"></label>
+          <textarea id="mtText" name="mt-memo" maxlength="500" autocomplete="off" autocapitalize="off"></textarea>
+          <div class="row"><button class="btn" id="mtFeed">食べさせる</button><span class="saved" aria-live="polite" id="sv-mt"></span></div>
+          <p class="note">メモはこの端末の中だけに保存されます。ほかの記録の書き出しには含まれません。</p>
+        </div>
+        <div class="card">
+          <h2>預けたメモ</h2>
+          <p class="note">朝になったら、見返したいときに見てください。済んだものにはチェックを付けられます。</p>
+          <div class="row" id="mtClearRow" hidden><button class="btn small ghost" id="mtClear">済んだものを消す</button></div>
+          <h3>考え事・やり忘れ</h3>
+          <div id="mtListThought" class="mt-group"></div>
+          <h3>よかったこと</h3>
+          <div id="mtListGood" class="mt-group"></div>
+        </div>
+      </div>
+    </details>
+    </div>
+
     <div class="card">
       <div class="head"><h2>思考の癖メモ</h2><span class="saved" aria-live="polite" id="sv-th"></span></div>
       <p class="note">気持ちが動いた場面で、浮かんだ考えをそのまま書きます。癖に当てはめるのは、あとからでかまいません。</p>
@@ -565,8 +642,9 @@ details.fold>summary .fold-s{font-size:.85em;color:var(--sub)}
       <p class="note" style="color:var(--ink)">当てはまったら、次の受診を待たずに主治医に連絡します。夜間や休日は下の窓口へ。命に関わる急ぎのときは119です。</p>
       <div class="item">
         <span class="q">こころの健康相談統一ダイヤル</span><span class="tel">0570-064-556</span>
-        <!-- いのちSOS は2026年11月1日〜11月末に受付休止(https://lifelink.or.jp/4400)。再開したら、次の行の「(2026年11月末まで受付休止中)」と、よりそいホットラインの行を消す -->
-        <span class="q">いのちSOS(NPO法人 自殺対策支援センターライフリンク)(2026年11月末まで受付休止中)</span><span class="tel">0120-061-338</span>
+        <!-- いのちSOS:2026-12 にライフリンクの公式ページ(https://www.lifelink.or.jp/inochisos/)で「受付時間を短縮しております」「9:00〜22:30」を確認。休止の表記を外した。以前のコメントにあった「再開したら、よりそいホットラインの行を消す」は、松本さんの確認待ちのため行を残している -->
+        <span class="q">#いのちSOS(NPO法人 自殺対策支援センターライフリンク。無料)</span><span class="tel">0120-061-338</span>
+        <p class="note">受付時間を短縮中で、受付は 9:00〜22:30 です(ライフリンクの案内による。2026年12月に確認)。</p>
         <span class="q">よりそいホットライン(24時間)</span><span class="tel">0120-279-338</span>
         <p class="note">受付時間は変わることがあるので、つながらないときは各窓口のサイトで確かめてください。</p>
       </div>
@@ -575,9 +653,51 @@ details.fold>summary .fold-s{font-size:.85em;color:var(--sub)}
       <div class="head"><h2>こころの整理</h2><span class="saved" aria-live="polite" id="sv-sort"></span></div>
       <div id="sortBody" class="sort"></div>
     </div>
+    <div class="card" id="contactCard">
+      <div class="head"><h2>自分の相談先</h2><span class="saved" aria-live="polite" id="sv-ct"></span></div>
+      <p class="note">主治医や、相談している窓口を登録しておけます。この端末の中だけに保存され、どこにも送られません。</p>
+      <ul class="plus-list" id="ctList"></ul>
+      <details class="fold" id="ctFold"><summary><span class="fold-t" id="ctFormTitle">相談先を登録する</span></summary>
+        <div class="plus-form" style="margin-top:8px">
+          <input type="hidden" id="ctId">
+          <label for="ctKind">種類</label>
+          <select id="ctKind"><option value="doc">主治医・通院先</option><option value="soudan">相談先・窓口</option><option value="other">そのほか</option></select>
+          <label for="ctName">名前(病院名・窓口名・担当の方など)</label>
+          <input type="text" id="ctName" maxlength="60" autocomplete="off" placeholder="例:〇〇クリニック 〇〇先生">
+          <label for="ctTel">電話番号(なくてもよい)</label>
+          <input type="tel" id="ctTel" maxlength="20" autocomplete="off" inputmode="tel" placeholder="例:03-1234-5678">
+          <label for="ctMemo">メモ(受付時間、伝え方など)</label>
+          <textarea id="ctMemo" maxlength="300" style="min-height:70px" placeholder="例:平日9時〜17時。予約の変更は電話で"></textarea>
+          <div class="row"><button class="btn small" id="ctSave">登録する</button><button class="btn small ghost" id="ctCancel" hidden>直すのをやめる</button></div>
+        </div>
+      </details>
+    </div>
+    <div class="card" id="apptCard">
+      <div class="head"><h2>次の受診・相談の予定</h2><span class="saved" aria-live="polite" id="sv-ap"></span></div>
+      <p class="note">自分の受診や相談の予定を書いておくと、「今日」の上に次の予定が出ます。この端末の中だけに保存されます。</p>
+      <ul class="plus-list" id="apList"></ul>
+      <details class="fold" id="apFold"><summary><span class="fold-t" id="apFormTitle">予定を登録する</span></summary>
+        <div class="plus-form" style="margin-top:8px">
+          <input type="hidden" id="apId">
+          <span class="q" id="apDateLabel" style="font-size:13px">カレンダーから日にちを選んでください</span>
+          <input type="hidden" id="apDate">
+          <div class="cal" id="apCal" aria-labelledby="apDateLabel"></div>
+          <div class="two"><div class="item"><label for="apTime">時刻(なくてもよい)</label><input type="time" id="apTime"></div><div class="item" id="apRepBox"><label for="apRep">繰り返し</label><select id="apRep"><option value="">繰り返さない</option><option value="w1">毎週</option><option value="w2">2週ごと</option><option value="w4">4週ごと</option><option value="m1">毎月(同じ日)</option></select></div></div>
+          <div class="item" id="apUntilBox" hidden><label for="apUntil">いつまで(なくてもよい)</label><input type="date" id="apUntil"></div>
+          <p class="note" id="apRepHint" aria-live="polite"></p>
+          <label class="note" id="apAfterBox" hidden style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="apAfter" style="margin-top:5px">同じ繰り返しの、この日より後の予定にも、時刻・相手・メモを同じように当てる(日にちは変えません)</label>
+          <label for="apWho">相手(病院・窓口など)</label>
+          <input type="text" id="apWho" maxlength="60" autocomplete="off" list="apWhoList" placeholder="例:〇〇クリニック">
+          <datalist id="apWhoList"></datalist>
+          <label for="apMemo">メモ(持っていくもの、聞きたいことなど)</label>
+          <textarea id="apMemo" maxlength="300" style="min-height:70px" placeholder="例:お薬手帳。眠りのことを相談する"></textarea>
+          <div class="row"><button class="btn small" id="apSave">登録する</button><button class="btn small ghost" id="apCancel" hidden>直すのをやめる</button></div>
+        </div>
+      </details>
+    </div>
     <div class="card">
       <div class="head"><h2>主治医に伝えたいこと</h2><span class="saved" aria-live="polite" id="sv-doc"></span></div>
-      <p class="note">思いついたときに書きためて、受診の前にまとめて見返します。</p>
+      <p class="note">思いついたときに書きためて、受診の前にまとめて見返します。伝える相手や次の予定は、すぐ上の「自分の相談先」「次の受診・相談の予定」に登録できます。</p>
       <textarea id="doc" style="min-height:120px" placeholder="例:作業を止める時間を決めてから、夕方の体の調子が少しよい"></textarea>
       <div class="row"><button class="btn small ghost" id="docFill">最近2週間の記録から下書きを足す</button><button class="btn small" id="docCopy">コピー</button></div>
     </div>
@@ -711,7 +831,7 @@ $('word').innerHTML=esc(WORDS[dayNo%WORDS.length])+'<small>今日の一言</smal
 // tabs
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
-  ['day','exp','memo','look','faq','help'].forEach(p=>$('p-'+p).hidden=p!==b.dataset.p);
+  ['day','ex','exp','memo','look','faq','help'].forEach(p=>$('p-'+p).hidden=p!==b.dataset.p);
   if(b.dataset.p==='look')renderLook(); if(b.dataset.p==='memo')renderNotes(); if(b.dataset.p==='exp'||b.dataset.p==='help')renderExp();
   document.querySelectorAll('.tabs button').forEach(x=>x.tabIndex=x===b?0:-1);
   try{localStorage.setItem(KEY+'_tab',b.dataset.p)}catch(e){}
@@ -1789,7 +1909,7 @@ let idleOK=true;
 idle.addEventListener('error',()=>{idleOK=false;body.classList.remove('idle')});
 idle.addEventListener('playing',()=>body.classList.add('idle'));
 function startIdle(){
-  if(!canVideo||!idleOK||!$('p-night').open||document.hidden||body.classList.contains('playing'))return;
+  if(!canVideo||!idleOK||!$('p-night').open||$('p-memo').hidden||document.hidden||body.classList.contains('playing'))return;
   if(!idle.getAttribute('src')){idle.preload='auto';idle.src=IDLE_SRC}
   const p=idle.play(); if(p&&p.catch)p.catch(()=>body.classList.remove('idle'));
 }
@@ -1898,6 +2018,245 @@ window.addEventListener('storage',e=>{if(e.key===MT_KEY){M=load();applyGirth();r
 
 setKind('thought'); applyGirth(); render();
 if(fold.open)startIdle();
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p==='memo')startIdle();else stopIdle()}));
+})();
+</script>
+<script>
+/* 第一段階の追加:音声で行う練習(4種)・自分の相談先・次の受診・相談の予定。
+   データは kokoro_karada_plus_v1 に分けて保存し、既存の kokoro_karada_v1 には触れない。外部には送らない。回数や連続記録は出さない。
+   練習の手順は、読み上げ原稿(2026-12-11)の内容に合わせて漢字表記で書いたもの(原稿そのものは表示に使わない)。松本さんの確認前。 */
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PK='kokoro_karada_plus_v1'; // 公開版(kokoro_note_plus_v1)と分ける
+const KIND={doc:'主治医・通院先',soudan:'相談先・窓口',other:'そのほか'};
+const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+function clean(raw){
+  const out={v:1,contacts:[],appts:[]};
+  if(!raw||typeof raw!=='object')return out;
+  if(Array.isArray(raw.contacts))for(const c of raw.contacts){if(!c||typeof c!=='object')continue;const name=str(c.name,60).trim();if(!name)continue;
+    out.contacts.push({id:str(c.id,40)||nid(),kind:KIND[c.kind]?c.kind:'other',name,tel:str(c.tel,20),memo:str(c.memo,300)})}
+  if(Array.isArray(raw.appts))for(const a of raw.appts){if(!a||typeof a!=='object')continue;const date=/^\d{4}-\d{2}-\d{2}$/.test(a.date)?a.date:'';if(!date)continue;
+    const rec={id:str(a.id,40)||nid(),date,time:/^\d{2}:\d{2}$/.test(a.time)?a.time:'',who:str(a.who,60),memo:str(a.memo,300)};if(['w1','w2','w4','m1'].includes(a.rep)&&typeof a.series==='string'&&a.series){rec.rep=a.rep;rec.series=a.series.slice(0,40)}out.appts.push(rec)}
+  return out;
+}
+function nid(){try{if(crypto&&crypto.randomUUID)return crypto.randomUUID()}catch(e){}return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+let P; try{P=clean(JSON.parse(localStorage.getItem(PK)||'null'))}catch(e){P=clean(null)}
+function save(sv){try{localStorage.setItem(PK,JSON.stringify(P));flash(sv,'保存しました');return true}catch(e){flash(sv,'保存できませんでした。端末の空き容量やブラウザの設定を確かめてください');return false}}
+function flash(id,msg){const el=$(id);if(!el)return;el.textContent=msg;clearTimeout(el._t);el._t=setTimeout(()=>{el.textContent=''},2500)}
+
+/* ── 音声で行う練習 ── */
+
+const SAFE='<div class="warnbox"><p><b>今すぐ危ないと感じるとき</b>は、練習より先に、119 に電話するか近くの人に助けを求めてください。死にたい・消えたい気持ちがあるときは、#いのちSOS <span class="tel">0120-061-338</span>(無料。受付時間を短縮中で、受付は 9:00〜22:30)にも相談できます。受付時間は変わることがあります。<button type="button" class="btn small ghost" data-gohelp style="margin-top:6px">ほかの相談先(「つらいとき」)を見る</button></p></div>';
+const COMMON=['体調がすぐれないとき、強い眠気があるときは無理をしないでください。','車の運転中や、危ない作業をしているときは行わないでください。','途中で気分が悪くなったり、つらい気持ちが強くなったりしたら、目を開けて周りを見回し、やめてかまいません。','この練習は、治療や相談の代わりにはなりません。通院している方で気になることがあれば、主治医に相談してください。'];
+const EX=[
+ {id:'mindfulness',figs:[['/images/exercise/mindfulness-1.webp','楽な姿勢で座り、呼吸の感じに注意を向けます'],['/images/exercise/mindfulness-2.webp','考えごとが浮かんできたら、そっと呼吸に意識を戻します'],['/images/exercise/mindfulness-3.webp','足の裏や手のひらなど、体の感覚に注意を向けます'],['/images/exercise/mindfulness-4.webp','周りの音に耳を澄ませます']],short:'マインドフルネス',title:'マインドフルネス(呼吸に注意を向ける)',len:'約1分24秒',src:'/audio/exercise-mindfulness.mp3',exp:'/audio/exercise-mindfulness-explanation.mp3',expLen:'約53秒',
+  about:'いまの呼吸や体の感じに、良い悪いを決めずに注意を向ける練習です。考えごとから少し離れやすくなる人もいます。',
+  steps:['楽な姿勢で座り、背筋を無理のない範囲で伸ばします。目は閉じても、半分開けてもかまいません。','呼吸に意識を向けます。息を吸うときにおなかや胸がふくらむ感じ、吐くときにゆるんでいく感じを、そのまま感じます。呼吸を変えようとしなくてかまいません。','考えごとが浮かんできたら、気づいたところで、そっと呼吸に意識を戻します。気づくこと自体が、この練習です。','体の感覚にも目を向けます。足の裏が床に触れている感じ、手のひらの温かさ、肩に力が入っていないか。','遠くの音、近くの音に、良い悪いを決めずに耳を澄ませます。','もう一度呼吸に戻り、準備ができたら、ゆっくりと目を開けます。'],
+  cautions:['つらい記憶や気持ちが強く出てくるときは、呼吸に注意を向け続けなくてかまいません。目を開けて周りを見回し、いったんやめましょう。'],
+  refs:['ジョン・カバットジン『マインドフルネスストレス低減法』春木豊 訳、北大路書房、2007年']},
+ {id:'autogenic',figs:[['/images/exercise/autogenic-1.webp','椅子に深く腰掛け、目を軽く閉じます'],['/images/exercise/autogenic-2.webp','腕と足の重さに、ぼんやり注意を向けます'],['/images/exercise/autogenic-3.webp','腕と足の温かさに、ぼんやり注意を向けます'],['/images/exercise/autogenic-4.webp','終わるときは消去動作。大きく伸びをして、深呼吸']],short:'自律訓練法',title:'自律訓練法(重さと温かさ)',len:'約1分26秒',src:'/audio/exercise-autogenic.mp3',exp:'/audio/exercise-autogenic-explanation.mp3',expLen:'約1分8秒',
+  about:'決まったことばを心の中でゆっくり繰り返し、腕や脚の重さ・温かさにぼんやり注意を向ける練習です。体の力が抜けやすくなる人もいます。',
+  steps:['楽な姿勢で座り、軽く目を閉じます。','「気持ちが落ち着いている」と、心の中で繰り返します。','重さ:「右腕が重い」「左腕が重い」「右足が重い」「左足が重い」と、それぞれ2回ずつ、心の中で繰り返します。','重さが感じられなくても大丈夫です。感じることよりも、唱えること自体を大切にします。','温かさ:「右腕が温かい」「左腕が温かい」「右足が温かい」「左足が温かい」と、同じように繰り返します。','最後に消去動作をします:両手をぎゅっと握って開く(2回)→ 大きく伸びをする → 深呼吸をひとつ → 目を開ける。'],
+  cautions:['練習のあとに起き上がって動くときは、必ず消去動作をしてからにしてください。消去動作をしないと、だるさやふらつきが残ることがあります。','心臓や血圧の病気など、持病がある方や治療中の方は、始める前に主治医に相談してください。','重さや温かさを感じなくても、うまくいっていないわけではありません。','練習中に気分が悪くなったら、すぐに消去動作をして、目を開けてください。'],
+  refs:['佐々木雄二『自律訓練法の実際――心身の健康のために』創元社、1976年']},
+ {id:'focusing',figs:[['/images/exercise/focusing-1.webp','椅子に座り、呼吸を整えます'],['/images/exercise/focusing-2.webp','体の内側の「なんとなくの感じ」に、そっと注意を向けます'],['/images/exercise/focusing-3.webp','その感じに、そっと寄り添います'],['/images/exercise/focusing-4.webp','ぴったりくる言葉やイメージが浮かぶか、確かめます']],short:'フォーカシング',title:'フォーカシング(体の感じに耳を傾ける)',len:'約1分19秒',src:'/audio/exercise-focusing.mp3',exp:'/audio/exercise-focusing-explanation.mp3',expLen:'約56秒',
+  about:'気になっていることについて、体で感じられる「なんとなくの感じ」に、やさしく注意を向ける練習です。気持ちの整理につながる人もいます。',
+  steps:['楽な姿勢で座り、軽く目を閉じて、ゆっくり呼吸を整えます。','のど、胸、おなかなど、体の内側に意識を向け、今どんな感じがしているかを感じてみます。','気になっていることを思い浮かべたとき、体がどんな感じになるか(重い、締めつけられる、もやもやするなど)に注意を向けます。言葉にしなくてもかまいません。','その感じを変えようとせず、そこにあることを認めて、そっと寄り添います。','ぴったりくる言葉やイメージが浮かんだら、それで合っているか、体に確かめてみます。何も浮かばなくても大丈夫です。','呼吸に戻り、準備ができたら、ゆっくりと目を開けます。'],
+  cautions:['つらい体験を無理に思い出す必要はありません。','苦しい感じが強くなるときは、無理に近づかず、目を開けて、呼吸と周りの様子に戻ってください。'],
+  refs:['ユージン・T・ジェンドリン『フォーカシング』村山正治・都留春夫・村瀬孝雄 訳、福村出版、1982年']},
+ {id:'pmr',figs:[['/images/exercise/pmr-1.webp','こぶしをぎゅっと握り、5秒ほどしたら、すっと抜きます'],['/images/exercise/pmr-2.webp','肩を耳に近づけるように上げて、すとんと落とします'],['/images/exercise/pmr-3.webp','顔全体をくしゃっとさせて、すっとゆるめます'],['/images/exercise/pmr-4.webp','つま先を反らせてふくらはぎに力を入れ、すっと抜きます']],short:'漸進的筋弛緩法',title:'漸進的筋弛緩法(力を入れて、抜く)',len:'約1分28秒',src:'/audio/exercise-pmr.mp3',exp:'/audio/exercise-pmr-explanation.mp3',expLen:'約55秒',
+  about:'体の一部にいったん力を入れてから、ふっと抜き、ゆるんだ感じを味わう練習です。力が抜けた感じがわかりやすくなる人もいます。',
+  steps:['楽な姿勢で座り、軽く目を閉じます。体の各部分に順番に力を入れて、すっと抜き、ゆるむ感じを味わいます。','両手:こぶしをぎゅっと握り、5秒ほど力を入れてから、すっと抜きます。手のひらに広がるゆるみを感じます。','両腕:ひじを曲げて、力こぶを作るように力を入れ、すっと抜きます。','肩:両肩を耳に近づけるように上げて力を入れ、すとんと落とします。','顔:目をぎゅっと閉じ、口にも力を入れて顔全体をすぼめ、すっとゆるめます。','おなか:おなかに力を入れて5秒ほど保ち、すっと抜きます。','両足:つま先をすねの方へ反らせ、ふくらはぎに力を入れて、すっと抜きます。','全身がゆるんでいる感じをしばらく味わい、準備ができたら、ゆっくりと目を開けます。'],
+  cautions:['痛みやけががあるところは、力を入れずに飛ばしてください。','力は入れすぎず、痛くならない程度にします。','血圧などに持病のある方は、始める前に主治医に相談してください。'],
+  refs:['E・ジェイコブソン『積極的休養法――リラックスの理論と実際』向後英一 訳、創元社、1972年']},
+];
+const clk=l=>{const m=/(?:(\d+)分)?(\d+)秒/.exec(l||'');return m?(m[1]||'0')+':'+String(m[2]).padStart(2,'0'):''};
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function exTile(x){return `<button type="button" class="ex-tile" data-ex="${x.id}">${esc(x.short)}<small>練習 ${esc(x.len)}</small></button>`}
+function exDetail(x){
+  return `<div class="card ex-view">
+  <div class="row"><button type="button" class="btn small ghost" id="exBack">← 練習の一覧へ</button></div>
+  <h2>${esc(x.title)}</h2>
+  <p class="note">${esc(x.about)}</p>
+  <h3 style="margin:2px 0 0;font-size:14px">イラストで見る流れ</h3>
+  <ol class="ex-figs">${x.figs.map(([src,cap],i)=>`<li class="ex-fig"><img src="${esc(src)}" alt="${i+1}. ${esc(cap)}" loading="lazy" decoding="async" width="720" height="${x.id==='pmr'?720:480}"><span class="cap"><b>${i+1}</b>${esc(cap)}</span></li>`).join('')}</ol>
+  <div class="ex">
+  <h3>手順(音声が聞けないときは、こちらを読みながら)</h3>
+  <ol>${x.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+  <h3>注意</h3>
+  <ul>${x.cautions.concat(COMMON).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+  ${SAFE}
+  <p class="refs">参考文献:${x.refs.map(esc).join(' / ')}</p>
+  </div>
+  </div>
+  <div class="ex-player" role="group" aria-label="${esc(x.short)}の音声ガイド">
+    <audio preload="none" src="${esc(x.exp)}"></audio>
+    <div class="ex-mode" role="group" aria-label="聞く音声"><button type="button" data-mode="exp" aria-pressed="true">説明を聞く<small>${esc(x.expLen)}</small></button><button type="button" data-mode="do" aria-pressed="false">練習する<small>${esc(x.len)}</small></button></div>
+    <div class="bar"><span id="exCur">0:00</span><input type="range" id="exSeek" min="0" max="100" step="1" value="0" aria-label="再生する位置"><span id="exDur">${esc(clk(x.expLen))}</span></div>
+    <div class="ctl"><button type="button" class="btn small ghost" id="exRestart">最初から</button><button type="button" class="ex-play" id="exPlay" aria-label="再生">▶</button><span style="width:72px"></span></div>
+    <div class="amsg" id="exMsg" aria-live="polite"></div>
+  </div>`;
+}
+const exTiles=$('exTiles'),exView=$('exView'),exHome=$('exHome');
+let exAudio=null;
+function closeEx(){if(exAudio){try{exAudio.pause()}catch(e){}}exAudio=null;exView.hidden=true;exView.innerHTML='';exHome.hidden=false}
+function openEx(id){
+  const x=EX.find(e=>e.id===id);if(!x)return;
+  closeEx();exHome.hidden=true;exView.hidden=false;exView.innerHTML=exDetail(x);
+  const a=exView.querySelector('audio'),play=$('exPlay'),seek=$('exSeek'),cur=$('exCur'),dur=$('exDur'),msg=$('exMsg');exAudio=a;
+  const sync=()=>{play.textContent=a.paused?'▶':'❚❚';play.setAttribute('aria-label',a.paused?'再生':'一時停止')};
+  play.addEventListener('click',()=>{if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{})}else a.pause()});
+  $('exRestart').addEventListener('click',()=>{try{a.currentTime=0}catch(e){}const p=a.play();if(p&&p.catch)p.catch(()=>{})});
+  a.addEventListener('play',sync);a.addEventListener('pause',sync);a.addEventListener('ended',sync);
+  a.addEventListener('loadedmetadata',()=>{if(isFinite(a.duration))dur.textContent=fmt(Math.round(a.duration))});
+  a.addEventListener('timeupdate',()=>{cur.textContent=fmt(a.currentTime);if(isFinite(a.duration)&&a.duration>0&&!seek._drag)seek.value=String(Math.round(a.currentTime/a.duration*100))});
+  seek.addEventListener('input',()=>{seek._drag=true;if(isFinite(a.duration))cur.textContent=fmt(a.duration*seek.value/100)});
+  seek.addEventListener('change',()=>{seek._drag=false;if(isFinite(a.duration)&&a.duration>0){try{a.currentTime=a.duration*seek.value/100}catch(e){}}else{a.preload='metadata';a.load()}});
+  a.addEventListener('error',()=>{msg.textContent='音声を読み込めませんでした。通信の状態を確かめるか、上の文字の手順をご利用ください。'});
+  a.addEventListener('ended',()=>{if(a.dataset.mode!=='do')msg.textContent='説明はここまでです。準備ができたら「練習する」を押してください。'});
+  a.dataset.mode='exp';
+  exView.querySelectorAll('[data-mode]').forEach(bt=>bt.addEventListener('click',()=>{
+    const m=bt.dataset.mode;if(a.dataset.mode===m)return;
+    try{a.pause()}catch(e){}a.dataset.mode=m;a.src=m==='do'?x.src:x.exp;a.preload='none';
+    exView.querySelectorAll('[data-mode]').forEach(o=>o.setAttribute('aria-pressed',String(o===bt)));
+    seek.value='0';cur.textContent='0:00';dur.textContent=clk(m==='do'?x.len:x.expLen);msg.textContent='';sync();
+  }));
+  $('exBack').addEventListener('click',()=>{closeEx();exHome.scrollIntoView({block:'start'})});
+  exView.addEventListener('click',e=>{if(e.target.closest('[data-gohelp]')){closeEx();const b=$('t-help');if(b){b.click();window.scrollTo({top:0,behavior:'smooth'})}}});
+  exView.scrollIntoView({block:'start'});
+}
+if(exTiles){
+  exTiles.innerHTML=EX.map(exTile).join('');
+  exTiles.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b)openEx(b.dataset.ex)});
+  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p!=='ex')closeEx()}));
+}
+
+/* ── 自分の相談先 ── */
+function telHref(t){const d=String(t||'').replace(/[^\d+]/g,'');return d.length>=3?'tel:'+d:''}
+function renderContacts(){
+  const ul=$('ctList');if(!ul)return;
+  ul.innerHTML=P.contacts.length?P.contacts.map(c=>{const h=telHref(c.tel);return `<li><span class="note">${esc(KIND[c.kind])}</span><b>${esc(c.name)}</b>${c.tel?(h?`<a class="tel" href="${h}">${esc(c.tel)}</a>`:`<span class="tel">${esc(c.tel)}</span>`):''}${c.memo?`<span class="note" style="white-space:pre-line">${esc(c.memo)}</span>`:''}<div class="row"><button type="button" class="btn small ghost" data-ct-edit="${esc(c.id)}">直す</button><button type="button" class="btn small ghost" data-ct-del="${esc(c.id)}">消す</button></div></li>`}).join(''):'<li class="note" style="border-style:dashed">まだ登録していません。</li>';
+  const dl=$('apWhoList');if(dl)dl.innerHTML=P.contacts.map(c=>`<option value="${esc(c.name)}"></option>`).join('');
+  const hc=$('homeCt');if(hc)hc.innerHTML=P.contacts.length?'<ul class="plus-list">'+P.contacts.map(c=>{const h=telHref(c.tel);return `<li><span><b>${esc(c.name)}</b> <span class="note">${esc(KIND[c.kind])}</span></span>${c.tel?(h?`<a class="tel" href="${h}">${esc(c.tel)}</a>`:`<span class="tel">${esc(c.tel)}</span>`):''}</li>`}).join('')+'</ul>':'<p class="note">相談先はまだ登録していません。主治医や相談している窓口を登録しておくと、ここからすぐ電話できます。</p>';
+}
+function ctReset(){['ctId','ctName','ctTel','ctMemo'].forEach(id=>$(id).value='');$('ctKind').value='doc';$('ctSave').textContent='登録する';$('ctCancel').hidden=true;$('ctFormTitle').textContent='相談先を登録する';}
+if($('ctSave')){
+  $('ctSave').addEventListener('click',()=>{
+    const name=$('ctName').value.trim();if(!name){flash('sv-ct','名前を入れてください');$('ctName').focus();return}
+    const rec={id:$('ctId').value||nid(),kind:$('ctKind').value,name:name.slice(0,60),tel:$('ctTel').value.trim().slice(0,20),memo:$('ctMemo').value.trim().slice(0,300)};
+    const i=P.contacts.findIndex(c=>c.id===rec.id);if(i>=0)P.contacts[i]=rec;else P.contacts.push(rec);
+    if(save('sv-ct')){ctReset();$('ctFold').open=false;renderContacts()}
+  });
+  $('ctCancel').addEventListener('click',()=>{ctReset();$('ctFold').open=false});
+  $('ctList').addEventListener('click',e=>{
+    const ed=e.target.closest('[data-ct-edit]'),del=e.target.closest('[data-ct-del]');
+    if(ed){const c=P.contacts.find(x=>x.id===ed.dataset.ctEdit);if(!c)return;$('ctId').value=c.id;$('ctKind').value=c.kind;$('ctName').value=c.name;$('ctTel').value=c.tel;$('ctMemo').value=c.memo;$('ctSave').textContent='直した内容で保存';$('ctCancel').hidden=false;$('ctFormTitle').textContent='相談先を直す';$('ctFold').open=true;$('ctName').focus()}
+    if(del){if(del.dataset.arm!=='1'){del.dataset.arm='1';del.textContent='本当に消す(もう一度押す)';setTimeout(()=>{if(del.isConnected){del.dataset.arm='';del.textContent='消す'}},4000);return}
+      P.contacts=P.contacts.filter(x=>x.id!==del.dataset.ctDel);if(save('sv-ct'))renderContacts()}
+  });
+}
+
+/* ── 次の受診・相談の予定 ── */
+const WD='日月火水木金土';
+const REP={'':'繰り返さない',w1:'毎週',w2:'2週ごと',w4:'4週ごと',m1:'毎月(同じ日)'};
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const MAX_OCC=60;
+/* 繰り返しの日付を並べる(最初の日から、終わりの日まで。終わりの日がなければ半年先まで。最大60回) */
+function repDates(base,rep,until){
+  const b=parseD(base),end=until?parseD(until):new Date(b.getFullYear(),b.getMonth()+6,b.getDate()),out=[];
+  for(let k=0;out.length<MAX_OCC;k++){
+    let d;
+    if(rep==='m1'){const y=b.getFullYear(),m=b.getMonth()+k,last=new Date(y,m+1,0).getDate();d=new Date(y,m,Math.min(b.getDate(),last))}
+    else d=new Date(b.getFullYear(),b.getMonth(),b.getDate()+{w1:7,w2:14,w4:28}[rep]*k);
+    if(d>end)break;out.push(ymd(d));
+  }
+  return out;
+}
+function atOf(a){const [h,mi]=(a.time||'23:59').split(':').map(Number);const d=parseD(a.date);return new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,mi)}
+function lab(a){const d=parseD(a.date);return `${d.getMonth()+1}月${d.getDate()}日(${WD[d.getDay()]})${a.time?' '+a.time:''}`}
+function repName(a){if(!a.rep)return '';const d=parseD(a.date);return a.rep==='m1'?'毎月':`${REP[a.rep]}`}
+function renderAppts(){
+  const now=new Date(),list=P.appts.slice().sort((x,y)=>atOf(x)-atOf(y));
+  const up=list.filter(a=>atOf(a)>=now),past=list.filter(a=>atOf(a)<now).reverse().slice(0,10);
+  const item=a=>{const ps=atOf(a)<now;return `<li${ps?' style="opacity:.7"':''} data-ap="${esc(a.id)}"><span class="when">${esc(lab(a))}${ps?' <span class="note">(過ぎた予定)</span>':''}</span>${a.rep?`<span class="note">繰り返し(${esc(repName(a))})の1回</span>`:''}${a.who?`<b>${esc(a.who)}</b>`:''}${a.memo?`<span class="note" style="white-space:pre-line">${esc(a.memo)}</span>`:''}<div class="row" data-ap-row><button type="button" class="btn small ghost" data-ap-edit="${esc(a.id)}">直す</button><button type="button" class="btn small ghost" data-ap-del="${esc(a.id)}">消す</button></div></li>`};
+  const ul=$('apList');
+  if(ul){
+    const keep=[...ul.querySelectorAll('details[data-fold]')].reduce((o,d)=>(o[d.dataset.fold]=d.open,o),apFoldState);
+    const fold=(key,title,items)=>items.length?`<li class="ap-fold"><details data-fold="${key}"${keep[key]?' open':''}><summary>${title}</summary><ul class="plus-list" style="margin-top:8px">${items.map(item).join('')}</ul></details></li>`:'';
+    ul.innerHTML=list.length?up.slice(0,2).map(item).join('')+fold('more',`このあとの予定をすべて見る(ほかに${up.length-2}件)`,up.slice(2))+fold('past',`過ぎた予定を見る(新しい順に${past.length}件まで)`,past):'<li class="note" style="border-style:dashed">まだ登録していません。</li>';
+  }
+  renderCal();
+  const body=$('nextApptBody');if(!body)return;
+  if(!up.length){body.innerHTML='<p class="note">予定はまだありません。受診や相談の予定を登録すると、ここに出ます。</p>';return}
+  const a=up[0];
+  body.innerHTML=`<div><span class="when">${esc(lab(a))}</span>${a.who?' '+esc(a.who):''}</div>${a.memo?`<p class="note" style="white-space:pre-line">${esc(a.memo)}</p>`:''}${up.length>1?`<p class="note">このあとの予定:ほかに${up.length-1}件</p>`:''}`;
+}
+const apFoldState={more:false,past:false};
+/* ── カレンダー(日付を選ぶ) ── */
+let calY,calM;{const t=new Date();calY=t.getFullYear();calM=t.getMonth()}
+function renderCal(){
+  const box=$('apCal');if(!box)return;
+  const first=new Date(calY,calM,1),days=new Date(calY,calM+1,0).getDate(),sel=$('apDate').value,today=ymd(new Date()),pre=`${calY}-${pad(calM+1)}-`;
+  const marks=new Set(P.appts.filter(a=>a.date.startsWith(pre)&&a.id!==$('apId').value).map(a=>Number(a.date.slice(8))));
+  let h=`<div class="cal-head"><button type="button" class="btn small ghost" data-cal="-1" aria-label="前の月">‹</button><b aria-live="polite">${calY}年${calM+1}月</b><button type="button" class="btn small ghost" data-cal="1" aria-label="次の月">›</button></div><div class="cal-grid">`;
+  h+=[...WD].map((w,i)=>`<span class="cal-wd${i===0?' sun':i===6?' sat':''}">${w}</span>`).join('');
+  for(let i=0;i<first.getDay();i++)h+='<span></span>';
+  for(let d=1;d<=days;d++){const v=pre+pad(d),dow=new Date(calY,calM,d).getDay();
+    h+=`<button type="button" class="cal-d${v===sel?' sel':''}${v===today?' today':''}${dow===0?' sun':dow===6?' sat':''}" data-day="${v}" aria-pressed="${v===sel}" aria-label="${calM+1}月${d}日(${WD[dow]})${marks.has(d)?'、予定あり':''}">${d}${marks.has(d)?'<i></i>':''}</button>`}
+  box.innerHTML=h+'</div>';
+  const s=$('apDateLabel');if(s)s.textContent=sel?`選んだ日:${lab({date:sel,time:''})}`:'カレンダーから日にちを選んでください';
+}
+function calTo(dateStr){const d=dateStr?parseD(dateStr):new Date();calY=d.getFullYear();calM=d.getMonth()}
+if($('apCal'))$('apCal').addEventListener('click',e=>{
+  const nav=e.target.closest('[data-cal]');if(nav){calM+=Number(nav.dataset.cal);if(calM<0){calM=11;calY--}if(calM>11){calM=0;calY++}renderCal();return}
+  const day=e.target.closest('[data-day]');if(day){$('apDate').value=day.dataset.day;renderCal();syncRep()}
+});
+function syncRep(){
+  const editing=!!$('apId').value,r=$('apRep').value;
+  $('apRepBox').hidden=editing;$('apUntilBox').hidden=editing||!r;
+  const cur=editing?P.appts.find(a=>a.id===$('apId').value):null;
+  $('apAfterBox').hidden=!(cur&&cur.series);
+  const hint=$('apRepHint');
+  if(editing||!r||!$('apDate').value){hint.textContent='';return}
+  const n=repDates($('apDate').value,r,$('apUntil').value).length;
+  hint.textContent=`${lab({date:$('apDate').value,time:''})}から${REP[r]}、${$('apUntil').value?lab({date:$('apUntil').value,time:''})+'まで':'半年先まで'}の${n}回分を、1回ずつ登録します${n>=MAX_OCC?'(最大'+MAX_OCC+'回)':''}。あとで1回ずつ直したり消したりできます。`;
+}
+if($('apRep')){$('apRep').addEventListener('change',syncRep);$('apUntil').addEventListener('change',syncRep)}
+function apReset(){['apId','apDate','apTime','apWho','apMemo','apUntil'].forEach(id=>$(id).value='');$('apRep').value='';$('apAfter').checked=false;syncRep();calTo('');renderCal();$('apSave').textContent='登録する';$('apCancel').hidden=true;$('apFormTitle').textContent='予定を登録する';}
+if($('apSave')){
+  $('apSave').addEventListener('click',()=>{
+    const date=$('apDate').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){flash('sv-ap','カレンダーから日にちを選んでください');return}
+    const time=/^\d{2}:\d{2}$/.test($('apTime').value)?$('apTime').value:'',who=$('apWho').value.trim().slice(0,60),memo=$('apMemo').value.trim().slice(0,300);
+    const id=$('apId').value;
+    if(id){
+      const cur=P.appts.find(a=>a.id===id);if(!cur)return;
+      const oldAt=cur.date;Object.assign(cur,{date,time,who,memo});
+      if(cur.series&&$('apAfter').checked)for(const a of P.appts)if(a.series===cur.series&&a.id!==cur.id&&a.date>=oldAt)Object.assign(a,{time,who,memo});
+    }else{
+      const rep=REP[$('apRep').value]&&$('apRep').value?$('apRep').value:'',until=rep&&/^\d{4}-\d{2}-\d{2}$/.test($('apUntil').value)?$('apUntil').value:'';
+      if(until&&until<date){flash('sv-ap','終わりの日は、最初の日より後にしてください');$('apUntil').focus();return}
+      if(rep){const series=nid();for(const d of repDates(date,rep,until))P.appts.push({id:nid(),date:d,time,who,memo,rep,series})}
+      else P.appts.push({id:nid(),date,time,who,memo});
+    }
+    if(save('sv-ap')){apReset();$('apFold').open=false;renderAppts()}
+  });
+  $('apCancel').addEventListener('click',()=>{apReset();$('apFold').open=false});
+  $('apList').addEventListener('click',e=>{
+    const ed=e.target.closest('[data-ap-edit]'),del=e.target.closest('[data-ap-del]'),one=e.target.closest('[data-ap-one]'),after=e.target.closest('[data-ap-after]'),keep=e.target.closest('[data-ap-keep]');
+    if(ed){const a=P.appts.find(x=>x.id===ed.dataset.apEdit);if(!a)return;$('apId').value=a.id;$('apDate').value=a.date;$('apTime').value=a.time;$('apWho').value=a.who;$('apMemo').value=a.memo;$('apAfter').checked=false;syncRep();calTo(a.date);renderCal();$('apSave').textContent='この日の予定を保存';$('apCancel').hidden=false;$('apFormTitle').textContent=`${lab(a)}の予定を直す`;$('apFold').open=true;$('apCal').scrollIntoView({block:'center'});return}
+    if(del){const a=P.appts.find(x=>x.id===del.dataset.apDel);if(!a)return;const row=del.closest('[data-ap-row]');
+      row.innerHTML=`<span class="note" style="width:100%">この予定を消しますか。</span><button type="button" class="btn small ghost" data-ap-one="${esc(a.id)}">この日だけ消す</button>${a.series?`<button type="button" class="btn small ghost" data-ap-after="${esc(a.id)}">この日以降の繰り返しを消す</button>`:''}<button type="button" class="btn small ghost" data-ap-keep>やめる</button>`;return}
+    if(one){P.appts=P.appts.filter(x=>x.id!==one.dataset.apOne);if(save('sv-ap'))renderAppts();return}
+    if(after){const a=P.appts.find(x=>x.id===after.dataset.apAfter);if(!a)return;P.appts=P.appts.filter(x=>!(x.series===a.series&&x.date>=a.date));if(save('sv-ap'))renderAppts();return}
+    if(keep)renderAppts();
+  });
+}
+if($('apptGo'))$('apptGo').addEventListener('click',()=>{const b=$('t-help');if(b)b.click();const c=$('apptCard');if(c)c.scrollIntoView({block:'start',behavior:'smooth'})});
+if($('ctGo'))$('ctGo').addEventListener('click',()=>{const b=$('t-help');if(b)b.click();const c=$('contactCard');if(c)c.scrollIntoView({block:'start',behavior:'smooth'})});
+renderContacts();renderAppts();
 })();
 </script>
 <script>
