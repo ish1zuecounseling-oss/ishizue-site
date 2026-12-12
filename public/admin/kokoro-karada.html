@@ -277,6 +277,9 @@ input[type=tel]{width:100%;font:inherit;color:var(--ink);background:var(--bg);bo
 #nextAppt h2{font-size:15px}
 .ex-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ex-tile{font:inherit;font-family:var(--display);font-weight:700;font-size:16px;line-height:1.4;color:var(--ai);background:var(--ai-soft);border:1px solid var(--line);border-radius:14px;min-height:96px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.ex-tile{word-break:keep-all;overflow-wrap:anywhere;padding-left:6px;padding-right:6px}
+.ex-tile .ex-name{font-size:clamp(14px,4.2vw,16px)}
+.ex-tile .ex-use{font-family:var(--body);font-weight:500;font-size:clamp(11.5px,3.4vw,12.5px);line-height:1.45;color:var(--ink,inherit)}
 .ex-tile small{font-family:var(--body);font-weight:500;font-size:12px;color:var(--sub)}
 .ex-view{gap:12px}
 #exView,#exHome{scroll-margin-top:72px}
@@ -351,7 +354,6 @@ input[type=tel]{width:100%;font:inherit;color:var(--ink);background:var(--bg);bo
 
   <nav class="tabs" role="tablist">
     <button role="tab" id="t-day" aria-selected="true" data-p="day" aria-controls="p-day">今日</button>
-    <button role="tab" id="t-ex" aria-selected="false" data-p="ex" aria-controls="p-ex">練習</button>
     <button role="tab" id="t-exp" aria-selected="false" data-p="exp" aria-controls="p-exp">工夫</button>
     <button role="tab" id="t-memo" aria-selected="false" data-p="memo" aria-controls="p-memo">メモ</button>
     <button role="tab" id="t-look" aria-selected="false" data-p="look" aria-controls="p-look">ふりかえり</button>
@@ -443,17 +445,16 @@ input[type=tel]{width:100%;font:inherit;color:var(--ink);background:var(--bg);bo
   </section>
 
   <!-- 工夫 -->
-  <!-- 練習(音声で行う4つの練習) -->
-  <section class="panel" role="tabpanel" aria-labelledby="t-ex" id="p-ex" hidden>
+
+  <section class="panel" role="tabpanel" aria-labelledby="t-exp" id="p-exp" hidden>
+    <!-- 音声で行う練習(工夫タブの上) -->
     <div class="card" id="exHome">
       <h2>音声で行う練習</h2>
-      <p class="note">体と気持ちを落ち着ける練習です。それぞれ1分ほどの説明の音声と、2分ほどの練習の音声、文字の手順があります。合うものも合わないものもあるかもしれません。体調がすぐれないときは無理をせず、途中でやめてもかまいません。</p>
+      <p class="note">体と気持ちを落ち着ける練習です。それぞれの下の一言は、使う場面の目安です。それぞれ1分ほどの説明の音声と、2分ほどの練習の音声、文字の手順があります。合うものも合わないものもあるかもしれません。体調がすぐれないときは無理をせず、途中でやめてもかまいません。</p>
       <div class="ex-tiles" id="exTiles"></div>
     </div>
     <div id="exView" hidden></div>
-  </section>
-
-  <section class="panel" role="tabpanel" aria-labelledby="t-exp" id="p-exp" hidden>
+    <div id="expMain">
     <div class="card">
       <div class="head"><h2>試す工夫(3つまで)</h2><span class="saved" aria-live="polite" id="sv-exp"></span></div>
       <p class="note">試す工夫を選び、1週間ほど続けて「使えたか・役に立ったか」を見ます。3つまで同時に試せますが、少ないほど、どれが役に立ったかが分かりやすくなります。合わなければ変えればいいので、失敗はありません。</p>
@@ -473,6 +474,7 @@ input[type=tel]{width:100%;font:inherit;color:var(--ink);background:var(--bg);bo
         <li>下の「記録からの提案」に出たものを「追加する」で入れる</li>
       </ol>
       <ul class="plain list" id="keepList"></ul>
+    </div>
     </div>
   </section>
 
@@ -831,7 +833,7 @@ $('word').innerHTML=esc(WORDS[dayNo%WORDS.length])+'<small>今日の一言</smal
 // tabs
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
-  ['day','ex','exp','memo','look','faq','help'].forEach(p=>$('p-'+p).hidden=p!==b.dataset.p);
+  ['day','exp','memo','look','faq','help'].forEach(p=>$('p-'+p).hidden=p!==b.dataset.p);
   if(b.dataset.p==='look')renderLook(); if(b.dataset.p==='memo')renderNotes(); if(b.dataset.p==='exp'||b.dataset.p==='help')renderExp();
   document.querySelectorAll('.tabs button').forEach(x=>x.tabIndex=x===b?0:-1);
   try{localStorage.setItem(KEY+'_tab',b.dataset.p)}catch(e){}
@@ -2050,22 +2052,22 @@ function flash(id,msg){const el=$(id);if(!el)return;el.textContent=msg;clearTime
 const SAFE='<div class="warnbox"><p><b>今すぐ危ないと感じるとき</b>は、練習より先に、119 に電話するか近くの人に助けを求めてください。死にたい・消えたい気持ちがあるときは、#いのちSOS <span class="tel">0120-061-338</span>(無料。受付時間を短縮中で、受付は 9:00〜22:30)にも相談できます。受付時間は変わることがあります。<button type="button" class="btn small ghost" data-gohelp style="margin-top:6px">ほかの相談先(「つらいとき」)を見る</button></p></div>';
 const COMMON=['体調がすぐれないとき、強い眠気があるときは無理をしないでください。','車の運転中や、危ない作業をしているときは行わないでください。','途中で気分が悪くなったり、つらい気持ちが強くなったりしたら、目を開けて周りを見回し、やめてかまいません。','この練習は、治療や相談の代わりにはなりません。通院している方で気になることがあれば、主治医に相談してください。'];
 const EX=[
- {id:'mindfulness',figs:[['/images/exercise/mindfulness-1.webp','楽な姿勢で座り、呼吸の感じに注意を向けます'],['/images/exercise/mindfulness-2.webp','考えごとが浮かんできたら、そっと呼吸に意識を戻します'],['/images/exercise/mindfulness-3.webp','足の裏や手のひらなど、体の感覚に注意を向けます'],['/images/exercise/mindfulness-4.webp','周りの音に耳を澄ませます']],short:'マインドフルネス',title:'マインドフルネス(呼吸に注意を向ける)',len:'約1分53秒',src:'/audio/exercise-mindfulness-practice-full.mp3',exp:'/audio/exercise-mindfulness-explanation.mp3',expLen:'約53秒',
+ {id:'mindfulness',tshort:'マインド|フルネス',tip:'考えごとが|止まらないとき',use:['考えごとや心配が頭の中でぐるぐる回って、止まらないとき','仕事の合間や帰り道に、気持ちを切り替えたいとき','落ち着かず、目の前のことに集中しにくいとき'],eff:['考えごとに引き込まれていることに気づき、少し距離を取りやすくなります。','呼吸や体の感覚に注意を戻すことで、気持ちが落ち着く人もいます。','続けて練習すると、ストレスや不安、気分の落ち込みの感じ方がやわらぐことが、研究で報告されています(数週間にわたるプログラムでの結果が中心です)。'],figs:[['/images/exercise/mindfulness-1.webp','楽な姿勢で座り、呼吸の感じに注意を向けます'],['/images/exercise/mindfulness-2.webp','考えごとが浮かんできたら、そっと呼吸に意識を戻します'],['/images/exercise/mindfulness-3.webp','足の裏や手のひらなど、体の感覚に注意を向けます'],['/images/exercise/mindfulness-4.webp','周りの音に耳を澄ませます']],short:'マインドフルネス',title:'マインドフルネス(呼吸に注意を向ける)',len:'約1分53秒',src:'/audio/exercise-mindfulness-practice-full.mp3',exp:'/audio/exercise-mindfulness-explanation.mp3',expLen:'約53秒',
   about:'いまの呼吸や体の感じに、良い悪いを決めずに注意を向ける練習です。考えごとから少し離れやすくなる人もいます。',
   steps:['楽な姿勢で座り、背筋を無理のない範囲で伸ばします。手のひらを上に向けて膝の上に置き、目は閉じても、半分開けてもかまいません。','呼吸に意識を向けます。息を吸うときに鼻や喉を通る空気の感じ、おなかや胸がふくらむ感じ、吐くときにゆるんでいく感じを、そのまま感じます。速くても浅くても、呼吸を変えようとしなくてかまいません。','考えごとが浮かんできたら、気づいたところで、そっと呼吸に意識を戻します。考えを追い払う必要はありません。気づくこと自体が、この練習です。','体の感覚にも目を向けます。足の裏が床に触れている感じ、椅子に触れているおしりや背中の感じ、手のひらの温かさ、肩に力が入っていないか。','遠くの音、近くの音に、好き嫌いを決めずに耳を澄ませます。','もう一度呼吸に戻り(吸って、吐いてを2回)、準備ができたら、ゆっくりと目を開けます。'],
   cautions:['つらい記憶や気持ちが強く出てくるときは、呼吸に注意を向け続けなくてかまいません。目を開けて周りを見回し、いったんやめましょう。'],
   refs:['ジョン・カバットジン『マインドフルネスストレス低減法』春木豊 訳、北大路書房、2007年']},
- {id:'autogenic',figs:[['/images/exercise/autogenic-1.webp','椅子に深く腰掛け、目を軽く閉じます'],['/images/exercise/autogenic-2.webp','腕と足の重さに、ぼんやり注意を向けます'],['/images/exercise/autogenic-3.webp','腕と足の温かさに、ぼんやり注意を向けます'],['/images/exercise/autogenic-4.webp','終わるときは消去動作。大きく伸びをして、深呼吸']],short:'自律訓練法',title:'自律訓練法(重さと温かさ)',len:'約1分59秒',src:'/audio/exercise-autogenic-practice-full.mp3',exp:'/audio/exercise-autogenic-explanation.mp3',expLen:'約1分8秒',
+ {id:'autogenic',tip:'体の緊張が|抜けないとき',use:['体がこわばって、力が抜けないとき','緊張する場面の前後に、体を落ち着けたいとき','寝る前など、体をゆっくりゆるめたいとき'],eff:['腕や脚の力が抜け、体がゆったりした状態になりやすくなります。','呼吸や脈がゆっくりになるなど、体が休む方向に切り替わる人もいます。','毎日続けて身につけると、緊張や不安をやわらげる助けになることが報告されています。身につくまでには、数週間から数か月かかるのが一般的です。'],figs:[['/images/exercise/autogenic-1.webp','椅子に深く腰掛け、目を軽く閉じます'],['/images/exercise/autogenic-2.webp','腕と足の重さに、ぼんやり注意を向けます'],['/images/exercise/autogenic-3.webp','腕と足の温かさに、ぼんやり注意を向けます'],['/images/exercise/autogenic-4.webp','終わるときは消去動作。大きく伸びをして、深呼吸']],short:'自律訓練法',title:'自律訓練法(重さと温かさ)',len:'約1分59秒',src:'/audio/exercise-autogenic-practice-full.mp3',exp:'/audio/exercise-autogenic-explanation.mp3',expLen:'約1分8秒',
   about:'決まったことばを心の中でゆっくり繰り返し、腕や脚の重さ・温かさにぼんやり注意を向ける練習です。体の力が抜けやすくなる人もいます。',
   steps:['楽な姿勢で、背もたれに深く腰掛けます。両手は膝の上に軽く開いて置き、両足は肩幅くらいに開いて、軽く目を閉じます。','背景公式:「気持ちが落ち着いている」と、心の中で3回繰り返します。','重さの公式:「右腕が重い」「左腕が重い」「右足が重い」「左足が重い」を、それぞれ3回ずつ、心の中で繰り返します。','重さが感じられなくても大丈夫です。感じることよりも、唱えること自体を大切にします。','温かさの公式:「右腕が温かい」「左腕が温かい」「右足が温かい」「左足が温かい」を、同じように3回ずつ繰り返します。','最後に消去動作をします:両手をぎゅっと握って開く(2回)→ 両腕を上に伸ばして、大きく伸びをする → 深呼吸をひとつ → 目を開ける。'],
   cautions:['練習のあとに起き上がって動くときは、必ず消去動作をしてからにしてください。消去動作をしないと、だるさやふらつきが残ることがあります。','心臓や血圧の病気など、持病がある方や治療中の方は、始める前に主治医に相談してください。','重さや温かさを感じなくても、うまくいっていないわけではありません。','練習中に気分が悪くなったら、すぐに消去動作をして、目を開けてください。'],
   refs:['佐々木雄二『自律訓練法の実際――心身の健康のために』創元社、1976年']},
- {id:'focusing',figs:[['/images/exercise/focusing-1.webp','椅子に座り、呼吸を整えます'],['/images/exercise/focusing-2.webp','体の内側の「なんとなくの感じ」に、そっと注意を向けます'],['/images/exercise/focusing-3.webp','その感じに、そっと寄り添います'],['/images/exercise/focusing-4.webp','ぴったりくる言葉やイメージが浮かぶか、確かめます']],short:'フォーカシング',title:'フォーカシング(体の感じに耳を傾ける)',len:'約1分26秒',src:'/audio/exercise-focusing-practice-full.mp3',exp:'/audio/exercise-focusing-explanation.mp3',expLen:'約56秒',
+ {id:'focusing',tip:'気持ちが|言葉に|ならないとき',use:['もやもやしているのに、何が気になっているのか言葉にならないとき','頭では分かっているのに、気持ちが追いつかないとき','決めかねていることがあって、自分の感じを確かめたいとき'],eff:['はっきりしなかった気持ちに、言葉やイメージが見つかることがあります。','言葉が見つかると、体が少しゆるんだり、気持ちが整理されたりする人もいます。','心理療法の研究から生まれた方法です。この練習だけを続けた場合の効果を調べた研究は、まだ多くありません。'],figs:[['/images/exercise/focusing-1.webp','椅子に座り、呼吸を整えます'],['/images/exercise/focusing-2.webp','体の内側の「なんとなくの感じ」に、そっと注意を向けます'],['/images/exercise/focusing-3.webp','その感じに、そっと寄り添います'],['/images/exercise/focusing-4.webp','ぴったりくる言葉やイメージが浮かぶか、確かめます']],short:'フォーカシング',title:'フォーカシング(体の感じに耳を傾ける)',len:'約1分26秒',src:'/audio/exercise-focusing-practice-full.mp3',exp:'/audio/exercise-focusing-explanation.mp3',expLen:'約56秒',
   about:'気になっていることについて、体で感じられる「なんとなくの感じ」に、やさしく注意を向ける練習です。気持ちの整理につながる人もいます。',
   steps:['楽な姿勢で座り、軽く目を閉じて、ゆっくり呼吸を整えます。','のど、胸、おなかなど、体の内側に意識を向け、今どんな感じがしているかを感じてみます。','気になっていることを思い浮かべたとき、体がどんな感じになるか(重い、締めつけられる、もやもやするなど)に注意を向けます。言葉にしなくてもかまいません。','その感じを変えようとせず、そこにあることを認めて、そっと寄り添います。','ぴったりくる言葉やイメージが浮かんだら、それで合っているか、体に確かめてみます。合っていれば、体が少しゆるむかもしれません。何も浮かばなくても大丈夫です。','呼吸に戻り、準備ができたら、ゆっくりと目を開けます。'],
   cautions:['つらい体験を無理に思い出す必要はありません。','苦しい感じが強くなるときは、無理に近づかず、目を開けて、呼吸と周りの様子に戻ってください。'],
   refs:['ユージン・T・ジェンドリン『フォーカシング』村山正治・都留春夫・村瀬孝雄 訳、福村出版、1982年']},
- {id:'pmr',figs:[['/images/exercise/pmr-1.webp','こぶしをぎゅっと握り、5秒ほどしたら、すっと抜きます'],['/images/exercise/pmr-2.webp','肩を耳に近づけるように上げて、すとんと落とします'],['/images/exercise/pmr-3.webp','顔全体をくしゃっとさせて、すっとゆるめます'],['/images/exercise/pmr-4.webp','つま先を反らせてふくらはぎに力を入れ、すっと抜きます']],short:'漸進的筋弛緩法',title:'漸進的筋弛緩法(力を入れて、抜く)',len:'約1分57秒',src:'/audio/exercise-pmr-practice-full.mp3',exp:'/audio/exercise-pmr-explanation.mp3',expLen:'約55秒',
+ {id:'pmr',tip:'肩や首に|力が|入っているとき',use:['肩や首、あごなどに、力が入りっぱなしになっているとき','緊張している自覚はないのに、体が固いと感じるとき','寝る前や休憩中に、短い時間で体をゆるめたいとき'],eff:['力が入っている感じと、抜けた感じの違いがわかりやすくなります。','違いがわかると、ふだんの力の入りすぎに気づきやすくなります。','続けて練習すると、不安やストレスの感じ方がやわらいだり、眠りやすくなったりすることが報告されています。'],figs:[['/images/exercise/pmr-1.webp','こぶしをぎゅっと握り、5秒ほどしたら、すっと抜きます'],['/images/exercise/pmr-2.webp','肩を耳に近づけるように上げて、すとんと落とします'],['/images/exercise/pmr-3.webp','顔全体をくしゃっとさせて、すっとゆるめます'],['/images/exercise/pmr-4.webp','つま先を反らせてふくらはぎに力を入れ、すっと抜きます']],short:'漸進的筋弛緩法',title:'漸進的筋弛緩法(力を入れて、抜く)',len:'約1分57秒',src:'/audio/exercise-pmr-practice-full.mp3',exp:'/audio/exercise-pmr-explanation.mp3',expLen:'約55秒',
   about:'体の一部にいったん力を入れてから、ふっと抜き、ゆるんだ感じを味わう練習です。力が抜けた感じがわかりやすくなる人もいます。',
   steps:['楽な姿勢で座り、軽く目を閉じます。体の各部分に順番に力を入れて、すっと抜き、ゆるむ感じを味わいます。力は、痛みが出ない範囲の、無理のない強さにします。','両手:こぶしをぎゅっと握り、5秒ほど力を入れてから、すっと抜きます。手のひらに広がるゆるみを感じます。','両腕:ひじを曲げて、力こぶを作るように力を入れ、5秒ほど保ってから、すっと抜きます。','肩:両肩を耳に近づけるように上げて力を入れ、5秒ほど保ってから、すとんと落とします。','顔:目をぎゅっと閉じ、口にも力を入れて顔全体をくしゃっとさせ、5秒ほど保ってから、すっとゆるめます。','おなか:おなかに力を入れて5秒ほど保ち、すっと抜きます。呼吸が楽になる感じを味わいます。','両足:つま先をすねの方へ反らせ、ふくらはぎに力を入れて、5秒ほど保ってから、すっと抜きます。','全身がゆるんでいる感じをしばらく味わい、準備ができたら、ゆっくりと目を開けます。'],
   cautions:['痛みやけががあるところは、力を入れずに飛ばしてください。','力は入れすぎず、痛くならない程度にします。','血圧などに持病のある方は、始める前に主治医に相談してください。'],
@@ -2073,12 +2075,20 @@ const EX=[
 ];
 const clk=l=>{const m=/(?:(\d+)分)?(\d+)秒/.exec(l||'');return m?(m[1]||'0')+':'+String(m[2]).padStart(2,'0'):''};
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-function exTile(x){return `<button type="button" class="ex-tile" data-ex="${x.id}">${esc(x.short)}<small>練習 ${esc(x.len)}</small></button>`}
+const wb=s=>String(s).split('|').map(esc).join('<wbr>');
+function exTile(x){return `<button type="button" class="ex-tile" data-ex="${x.id}"><span class="ex-name">${wb(x.tshort||x.short)}</span><span class="ex-use">${wb(x.tip||'')}</span><small>練習 ${esc(x.len)}</small></button>`}
 function exDetail(x){
   return `<div class="card ex-view">
   <div class="row"><button type="button" class="btn small ghost" id="exBack">← 練習の一覧へ</button></div>
   <h2>${esc(x.title)}</h2>
   <p class="note">${esc(x.about)}</p>
+  <div class="ex ex-info">
+  <h3>こんなときに</h3>
+  <ul>${(x.use||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+  <h3>期待できること</h3>
+  <ul>${(x.eff||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+  <p class="note">感じ方には個人差があります。1回で変化を感じなくても、うまくいっていないわけではありません。</p>
+  </div>
   <h3 style="margin:2px 0 0;font-size:14px">イラストで見る流れ</h3>
   <ol class="ex-figs">${x.figs.map(([src,cap],i)=>`<li class="ex-fig"><img src="${esc(src)}" alt="${i+1}. ${esc(cap)}" loading="lazy" decoding="async" width="720" height="${x.id==='pmr'?720:480}"><span class="cap"><b>${i+1}</b>${esc(cap)}</span></li>`).join('')}</ol>
   <div class="ex">
@@ -2100,10 +2110,10 @@ function exDetail(x){
 }
 const exTiles=$('exTiles'),exView=$('exView'),exHome=$('exHome');
 let exAudio=null;
-function closeEx(){if(exAudio){try{exAudio.pause()}catch(e){}}exAudio=null;exView.hidden=true;exView.innerHTML='';exHome.hidden=false}
+function closeEx(){if(exAudio){try{exAudio.pause()}catch(e){}}exAudio=null;exView.hidden=true;exView.innerHTML='';exHome.hidden=false;const em=$('expMain');if(em)em.hidden=false}
 function openEx(id){
   const x=EX.find(e=>e.id===id);if(!x)return;
-  closeEx();exHome.hidden=true;exView.hidden=false;exView.innerHTML=exDetail(x);
+  closeEx();exHome.hidden=true;{const em=$('expMain');if(em)em.hidden=true}exView.hidden=false;exView.innerHTML=exDetail(x);
   const a=exView.querySelector('audio'),play=$('exPlay'),seek=$('exSeek'),cur=$('exCur'),dur=$('exDur'),msg=$('exMsg');exAudio=a;
   const sync=()=>{play.textContent=a.paused?'▶':'❚❚';play.setAttribute('aria-label',a.paused?'再生':'一時停止')};
   play.addEventListener('click',()=>{if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{})}else a.pause()});
@@ -2129,7 +2139,7 @@ function openEx(id){
 if(exTiles){
   exTiles.innerHTML=EX.map(exTile).join('');
   exTiles.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b)openEx(b.dataset.ex)});
-  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p!=='ex')closeEx()}));
+  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.p!=='exp')closeEx()}));
 }
 
 /* ── 自分の相談先 ── */
