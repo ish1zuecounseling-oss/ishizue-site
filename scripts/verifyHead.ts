@@ -98,7 +98,7 @@ function pagePath(file: string): string {
 }
 
 // LINE登録者向けに配る、React を使わない単独のページ(検索には出さないので noindex 必須)。運営者用HTMLと同じ扱いで検査する
-const STANDALONE_NOINDEX_FILES = new Set(["kokoro-note.html", "kokoro-note-guide.html"]);
+const STANDALONE_NOINDEX_FILES = new Set(["kokoro-note.html", "kokoro-note-line.html", "kokoro-note-guide.html"]);
 
 function isAdminFile(file: string): boolean {
   const rel = relative(DIST_DIR, file).split(sep);
