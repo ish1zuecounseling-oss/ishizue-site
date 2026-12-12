@@ -1,0 +1,230 @@
+<!doctype html><html lang="ja"><head>
+<!-- 面談記録アプリ 画面見本(石橋 2026-12-12)。伊藤さんの見本(録画)と仕様メモをもとに作り直したもの。
+     ダミーデータのみ。マイクは使わず、録音もしない。外部への送信もしない。編集内容はこの端末のブラウザ内(localStorage)だけに残る。 -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="dark">
+<title>面談記録（画面見本）</title>
+<style>
+:root{--bg:#1d1611;--card:#2a2019;--card2:#33281f;--line:#4a3b2f;--ink:#f1e9e0;--sub:#bfae9c;--g:#7EB8A4;--gd:#5f9a86;--brown:#2C1F14;--warn:#e7c37a;--warnbg:#3a2f1c;--red:#e39b8b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;font-size:15px;line-height:1.7;-webkit-text-size-adjust:100%}
+main{max-width:640px;margin:0 auto;padding:12px 16px calc(84px + env(safe-area-inset-bottom,0px))}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:22px;margin:12px 0 2px;font-weight:600}
+h2{font-size:17px;margin:18px 0 8px}
+.sub{color:var(--sub);font-size:13px}
+.banner{background:var(--warnbg);border:1px solid #6b5631;color:var(--warn);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--g);color:#14201b;border:0;border-radius:999px;padding:12px 18px;font-weight:700;width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.small{width:auto;padding:7px 14px;font-size:13px}
+.btn.danger{background:transparent;color:var(--red);border:1px solid #7a4a40}
+.btn:disabled{opacity:.45;cursor:default}
+.big{display:flex;gap:14px;align-items:center;background:var(--g);color:#14201b;border:0;border-radius:18px;padding:18px;width:100%;text-align:left}
+.big .ic{width:52px;height:52px;border-radius:50%;background:var(--brown);display:grid;place-items:center;flex:none}
+.big b{font-size:18px;display:block}.big small{font-size:12.5px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:left;font-weight:600}
+.rec{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.rec .d{color:var(--sub);font-size:12.5px}.rec b{display:block;margin:2px 0}.rec .p{color:var(--sub);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chip{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 9px;border:1px solid var(--line);color:var(--sub);vertical-align:middle}
+.chip.ok{border-color:var(--gd);color:var(--g)}.chip.draft{border-color:#6b5631;color:var(--warn)}.chip.flag{border-color:#7a4a40;color:var(--red)}
+.tabs{display:flex;background:var(--card);border-radius:12px;padding:4px;gap:4px;margin:12px 0}
+.tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:8px 4px;color:var(--sub);font-weight:600}
+.tabs button[aria-selected=true]{background:var(--card2);color:var(--ink)}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:#211913;border:1px solid var(--line);border-radius:10px;padding:10px}
+textarea{min-height:76px;resize:vertical}
+textarea[readonly]{background:transparent;border-style:dashed}
+label.it{display:block;font-weight:700;margin:12px 0 4px}
+.u{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.u .h{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--sub)}
+.spk{border:0;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700;background:var(--g);color:#14201b}
+.spk.B{background:#c9b49b;color:#2C1F14}
+.ev{background:#211913;border-left:3px solid var(--g);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:13.5px}
+.ev .h{font-size:12px;color:var(--sub)}
+.flag{color:var(--red);font-size:13px;margin:4px 0}
+.timer{font-size:56px;font-weight:700;text-align:center;letter-spacing:2px;font-variant-numeric:tabular-nums}
+.wave{display:flex;gap:3px;justify-content:center;align-items:center;height:56px;margin:8px 0}
+.wave i{display:block;width:4px;border-radius:2px;background:var(--g);height:6px;transition:height .15s}
+.steps li{margin:4px 0}.steps .done{color:var(--g)}.steps .now{color:var(--warn)}
+.tl{border-left:2px solid var(--gd);margin-left:6px;padding-left:14px}
+.tl .card{position:relative}.tl .card:before{content:"";position:absolute;left:-21px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--g)}
+.tl dt{color:var(--g);font-size:12.5px;font-weight:700;margin-top:6px}.tl dd{margin:0;font-size:14px}
+.tpl{display:flex;gap:6px;align-items:center;margin:6px 0}.tpl .n{width:22px;color:var(--sub);text-align:center}
+.tpl input{flex:1}.tpl button{background:transparent;border:1px solid var(--line);border-radius:8px;width:36px;height:38px}
+.confirm{background:var(--warnbg);border:1px solid #6b5631;border-radius:12px;padding:12px;margin:10px 0}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#17110d;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav.bottom div{display:flex;max-width:640px;width:100%}
+nav.bottom button{flex:1;border:0;background:transparent;color:var(--sub);padding:9px 0 8px;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.bottom button[aria-current=page]{color:var(--g)}
+nav.bottom svg,.big svg{width:22px;height:22px}
+.back{background:none;border:0;color:var(--g);padding:6px 0;font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.foot{color:var(--sub);font-size:12px;margin-top:24px}
+</style></head><body>
+<main id="app"></main>
+<nav class="bottom" aria-label="画面の切り替え"><div>
+ <button data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</button>
+ <button data-go="rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>録音</button>
+ <button data-go="prog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg>経過まとめ</button>
+ <button data-go="tpl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="8" height="6" rx="1.5"/><path d="M15 15h6M15 19h6"/></svg>テンプレート</button>
+</div></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const SEED={"template": ["主訴", "経過", "所見", "支援方針", "次回予定"], "records": [{"id": "r1", "date": "2026-10-16T10:00", "mins": 32, "who": "Cさん（架空）", "title": "初回面談", "status": "確定", "confirmedAt": "2026-10-16T11:10", "template": ["主訴", "経過", "所見", "支援方針", "次回予定"], "names": {"A": "支援者", "B": "利用者"}, "utts": [{"id": "u001", "spk": "A", "t": 3, "text": "今日から通所の面談を始めます。通い始めて3週間ですね。どうですか。"}, {"id": "u002", "spk": "B", "t": 11, "text": "作業自体は楽しいです。でも、朝起きられなくて、遅刻が続いています。"}, {"id": "u003", "spk": "A", "t": 19, "text": "遅刻が続いている。どのくらいですか。"}, {"id": "u004", "spk": "B", "t": 24, "text": "週に2回くらいです。バスに乗り遅れてしまって。"}, {"id": "u005", "spk": "A", "t": 30, "text": "夜は何時ごろ寝ていますか。"}, {"id": "u006", "spk": "B", "t": 34, "text": "寝るのは、1時を過ぎることが多いです。スマホを見てしまって。"}, {"id": "u007", "spk": "A", "t": 42, "text": "まずは、朝と夜の様子を、少しずつ一緒に見ていきましょう。"}, {"id": "u008", "spk": "B", "t": 49, "text": "はい。"}, {"id": "u009", "spk": "A", "t": 51, "text": "次回は、4週間後の同じ時間でどうでしょう。"}, {"id": "u010", "spk": "B", "t": 56, "text": "大丈夫です。"}], "items": [{"name": "主訴", "text": "朝起きられず、遅刻が週2回ほど続いている。", "ev": ["u002", "u004"], "edited": false}, {"name": "経過", "text": "通所を始めて3週間。作業自体は楽しいと感じている。", "ev": ["u001", "u002"], "edited": false}, {"name": "所見", "text": "就寝が午前1時を過ぎることが多く、寝る前にスマホを見ている。", "ev": ["u006"], "edited": false}, {"name": "支援方針", "text": "朝と夜の様子を一緒に確認していく。", "ev": ["u007"], "edited": false}, {"name": "次回予定", "text": "4週間後、同じ時間。", "ev": ["u009", "u010"], "edited": false}], "deleted": false}, {"id": "r2", "date": "2026-11-13T10:00", "mins": 28, "who": "Cさん（架空）", "title": "2回目面談", "status": "確定", "confirmedAt": "2026-11-13T11:05", "template": ["主訴", "経過", "所見", "支援方針", "次回予定"], "names": {"A": "支援者", "B": "利用者"}, "utts": [{"id": "u001", "spk": "A", "t": 3, "text": "前回から4週間ですね。朝の様子はどうですか。"}, {"id": "u002", "spk": "B", "t": 9, "text": "遅刻は、この1か月で2回でした。前より減りました。"}, {"id": "u003", "spk": "A", "t": 15, "text": "減ってきたんですね。何か変えたことはありますか。"}, {"id": "u004", "spk": "B", "t": 21, "text": "前の晩に、持ち物を準備しておくようにしました。"}, {"id": "u005", "spk": "A", "t": 27, "text": "作業のほうはどうですか。"}, {"id": "u006", "spk": "B", "t": 31, "text": "午後になると、眠くなって、手が止まることがあります。"}, {"id": "u007", "spk": "A", "t": 38, "text": "次回は、午後の様子と、通所日数のことも話しましょう。"}, {"id": "u008", "spk": "B", "t": 44, "text": "はい。週4日にするかどうか、考えてみます。"}, {"id": "u009", "spk": "A", "t": 50, "text": "では、4週間後の同じ時間に。"}, {"id": "u010", "spk": "B", "t": 54, "text": "わかりました。"}], "items": [{"name": "主訴", "text": "遅刻は減ったが、午後に眠気で手が止まることがある。", "ev": ["u002", "u006"], "edited": false}, {"name": "経過", "text": "前の晩に持ち物を準備する工夫で、遅刻は月2回に減った。", "ev": ["u002", "u004"], "edited": false}, {"name": "所見", "text": "午後の眠気が作業に影響している様子。", "ev": ["u006"], "edited": false}, {"name": "支援方針", "text": "午後の様子と通所日数について、次回話し合う。", "ev": ["u007", "u008"], "edited": false}, {"name": "次回予定", "text": "4週間後、同じ時間。", "ev": ["u009"], "edited": false}], "deleted": false}, {"id": "r3", "date": "2026-12-11T10:00", "mins": 10, "who": "Cさん（架空）", "title": "3回目面談", "status": "下書き", "confirmedAt": null, "template": ["主訴", "経過", "所見", "支援方針", "次回予定"], "names": {"A": "支援者", "B": "利用者"}, "utts": [{"id": "u001", "spk": "A", "t": 3, "text": "今日はお時間ありがとうございます。前回の面談から、ちょうど4週間ですね。最近の様子から聞かせてください。"}, {"id": "u002", "spk": "B", "t": 15, "text": "はい。えっと、だいたい落ち着いてます。ただ、朝がまだちょっと、つらいです。"}, {"id": "u003", "spk": "A", "t": 24, "text": "朝がつらい。どんな感じでつらいですか。"}, {"id": "u004", "spk": "B", "t": 29, "text": "目覚ましは6時半にかけてるんですけど、起き上がれるのが7時過ぎで。"}, {"id": "u005", "spk": "A", "t": 37, "text": "うん。"}, {"id": "u006", "spk": "B", "t": 39, "text": "それで、バスに間に合わない日が、先月は3回ありました。"}, {"id": "u007", "spk": "A", "t": 46, "text": "3回。その前の月と比べるとどうですか。"}, {"id": "u008", "spk": "B", "t": 51, "text": "前は、週に2回くらいだったので、減ってはいると思います。"}, {"id": "u009", "spk": "A", "t": 58, "text": "減ってきているんですね。何か工夫したことはありますか。"}, {"id": "u010", "spk": "B", "t": 64, "text": "夜、スマホを見る時間を、決めるようにしました。11時になったら、充電器のところに置く、みたいな。"}, {"id": "u011", "spk": "A", "t": 76, "text": "11時に置く。それは続いていますか。"}, {"id": "u012", "spk": "B", "t": 81, "text": "うーん、平日は、だいたい。土日は、ちょっと崩れます。"}, {"id": "u013", "spk": "A", "t": 87, "text": "平日はだいたい続いている。土日は崩れやすい。"}, {"id": "u014", "spk": "B", "t": 93, "text": "はい。"}, {"id": "u015", "spk": "A", "t": 94, "text": "眠りについてはどうですか。夜中に目が覚めることは。"}, {"id": "u016", "spk": "B", "t": 101, "text": "それは、前より減りました。一回起きるかどうか、くらいです。"}, {"id": "u017", "spk": "A", "t": 108, "text": "それは良い変化ですね。"}, {"id": "u018", "spk": "B", "t": 111, "text": "はい。でも、朝の、頭がぼーっとする感じは、まだあります。"}, {"id": "u019", "spk": "A", "t": 118, "text": "ぼーっとする感じは、どのくらい続きますか。"}, {"id": "u020", "spk": "B", "t": 124, "text": "通所して、作業を始めて、30分くらいすると、だんだん。"}, {"id": "u021", "spk": "A", "t": 130, "text": "30分くらいで抜けてくる。"}, {"id": "u022", "spk": "B", "t": 134, "text": "そうですね。"}, {"id": "u023", "spk": "A", "t": 136, "text": "作業のほうはどうですか。今は、封入の作業と、データ入力でしたね。"}, {"id": "u024", "spk": "B", "t": 144, "text": "はい。封入は、慣れてきました。データ入力は、まだ、間違いがあって。"}, {"id": "u025", "spk": "A", "t": 152, "text": "どんな間違いが多いですか。"}, {"id": "u026", "spk": "B", "t": 156, "text": "数字の、桁を、1つ多く打っちゃうとか。1,000を10,000にしちゃう、みたいな。"}, {"id": "u027", "spk": "A", "t": 166, "text": "桁の打ち間違い。"}, {"id": "u028", "spk": "B", "t": 169, "text": "それで、確認のときに、職員さんに見つけてもらってます。"}, {"id": "u029", "spk": "A", "t": 175, "text": "見つけてもらったとき、どんな気持ちになりますか。"}, {"id": "u030", "spk": "B", "t": 181, "text": "申し訳ないな、っていうのと、また迷惑かけたな、って。"}, {"id": "u031", "spk": "A", "t": 188, "text": "申し訳なさが出てくる。"}, {"id": "u032", "spk": "B", "t": 191, "text": "はい。でも、怒られるわけじゃないので、それは、助かってます。"}, {"id": "u033", "spk": "A", "t": 199, "text": "うん。確認の仕組みがあることで、安心できている部分もあるんですね。"}, {"id": "u034", "spk": "B", "t": 207, "text": "そうです。"}, {"id": "u035", "spk": "A", "t": 209, "text": "間違いが出やすいのは、一日のうち、いつごろですか。"}, {"id": "u036", "spk": "B", "t": 215, "text": "えっと、午後の、2時から3時くらい。お昼のあと、眠くなるので。"}, {"id": "u037", "spk": "A", "t": 223, "text": "午後2時から3時。ほかの時間帯と比べると、違いがありますか。"}, {"id": "u038", "spk": "B", "t": 230, "text": "午前中は、あんまり間違えないです。たぶん。"}, {"id": "u039", "spk": "A", "t": 236, "text": "午前は少ない、午後の眠い時間に増える。"}, {"id": "u040", "spk": "B", "t": 241, "text": "はい。"}, {"id": "u041", "spk": "A", "t": 242, "text": "午後のその時間に、何か今やっていることはありますか。"}, {"id": "u042", "spk": "B", "t": 249, "text": "特には。あ、でも、一回、立って伸びをしたら、少しましでした。"}, {"id": "u043", "spk": "A", "t": 256, "text": "立って伸びをしたら、少しましだった。それは、ほかの日も試せそうですか。"}, {"id": "u044", "spk": "B", "t": 265, "text": "はい、それならできそうです。"}, {"id": "u045", "spk": "A", "t": 269, "text": "もう一つ、前回、通所を週3日から週4日に増やすかどうか、考えたいと話していましたね。"}, {"id": "u046", "spk": "B", "t": 279, "text": "はい。"}, {"id": "u047", "spk": "A", "t": 280, "text": "今は、どう考えていますか。"}, {"id": "u048", "spk": "B", "t": 284, "text": "増やしたい気持ちはあります。でも、朝のことがあるので、まだ、ちょっと不安で。"}, {"id": "u049", "spk": "A", "t": 293, "text": "増やしたい気持ちと、朝の不安と、両方ある。"}, {"id": "u050", "spk": "B", "t": 299, "text": "そうですね。いきなり増やして、また遅刻が増えたら、嫌だなって。"}, {"id": "u051", "spk": "A", "t": 306, "text": "うん。それは大事な気持ちだと思います。"}, {"id": "u052", "spk": "A", "t": 311, "text": "たとえば、すぐに決めずに、まず1か月、朝の様子を一緒に見てから考える、というやり方もあります。"}, {"id": "u053", "spk": "B", "t": 322, "text": "それだと、気持ちが楽です。"}, {"id": "u054", "spk": "A", "t": 326, "text": "では、朝起きた時間と、バスに間に合ったかどうかを、簡単にメモしてもらうのはどうでしょう。"}, {"id": "u055", "spk": "B", "t": 337, "text": "メモ、ですか。"}, {"id": "u056", "spk": "A", "t": 339, "text": "はい。時間と、丸かバツくらいの、簡単なものです。負担になるようなら、無理しなくて大丈夫です。"}, {"id": "u057", "spk": "B", "t": 350, "text": "それくらいなら、たぶん、できます。手帳に書きます。"}, {"id": "u058", "spk": "A", "t": 356, "text": "ありがとうございます。それを見ながら、次回、週4日のことを一緒に考えましょう。"}, {"id": "u059", "spk": "B", "t": 366, "text": "はい。"}, {"id": "u060", "spk": "A", "t": 367, "text": "ほかに、気になっていることや、話しておきたいことはありますか。"}, {"id": "u061", "spk": "B", "t": 375, "text": "あ、そうだ。来月、家族の用事で、一日、お休みをもらいたい日があって。"}, {"id": "u062", "spk": "A", "t": 383, "text": "わかりました。日にちは決まっていますか。"}, {"id": "u063", "spk": "B", "t": 388, "text": "たぶん、第2週の金曜日です。決まったら、連絡帳に書きます。"}, {"id": "u064", "spk": "A", "t": 396, "text": "では、決まったら連絡帳で教えてください。"}, {"id": "u065", "spk": "B", "t": 401, "text": "はい。"}, {"id": "u066", "spk": "A", "t": 402, "text": "今日のお話をまとめると、夜中に目が覚めることは減ってきた。朝はまだつらく、バスに間に合わない日が先月3回あった。午後の時間帯に入力の間違いが出やすい。週4日にするかどうかは、1か月、朝の記録を見てから考える。こんなところでしょうか。"}, {"id": "u067", "spk": "B", "t": 428, "text": "はい、そうです。"}, {"id": "u068", "spk": "A", "t": 431, "text": "次回は、4週間後の木曜日、午後2時からでどうでしょう。"}, {"id": "u069", "spk": "B", "t": 438, "text": "大丈夫です。"}, {"id": "u070", "spk": "A", "t": 440, "text": "では、今日はここまでにしましょう。ありがとうございました。"}, {"id": "u071", "spk": "B", "t": 447, "text": "ありがとうございました。"}], "items": [{"name": "主訴", "text": "朝がつらく、起き上がれるのは7時過ぎ。先月はバスに間に合わない日が3回あった。", "ev": ["u002", "u004", "u006"], "edited": false}, {"name": "経過", "text": "夜11時にスマホを置く工夫を続けている（平日はおおむね続き、土日は崩れやすい）。夜中に目が覚めることは減った。", "ev": ["u010", "u012", "u016"], "edited": false}, {"name": "所見", "text": "午後2時〜3時ごろ、データ入力で桁の打ち間違いが出やすい。指摘されると申し訳なさを感じるが、確認の仕組みに安心している。", "ev": ["u026", "u030", "u032", "u033", "u036"], "edited": false}, {"name": "支援方針", "text": "週4日への変更はすぐに決めず、1か月、起床時刻とバスに間に合ったかを手帳に記録し、次回一緒に検討する。", "ev": ["u052", "u054", "u057", "u058"], "edited": false}, {"name": "次回予定", "text": "4週間後の木曜日、午後2時から。", "ev": ["u068", "u069"], "edited": false}], "deleted": false}], "newSample": {"utts": [{"id": "u001", "spk": "A", "t": 3, "text": "今日はありがとうございます。最近の様子を聞かせてください。"}, {"id": "u002", "spk": "B", "t": 10, "text": "はい、だいたい落ち着いて過ごせています。"}, {"id": "u003", "spk": "A", "t": 16, "text": "気になっていることはありますか。"}, {"id": "u004", "spk": "B", "t": 20, "text": "朝の起きる時間が、まだ少し不安定です。"}, {"id": "u005", "spk": "A", "t": 25, "text": "では、その点を一緒に考えていきましょう。"}, {"id": "u006", "spk": "B", "t": 31, "text": "お願いします。"}], "items": {"主訴": ["朝の起床時刻が、まだ少し不安定。", ["u004"]], "経過": ["だいたい落ち着いて過ごせている。", ["u002"]], "所見": ["疲れがたまっている様子。", []], "支援方針": ["起床時刻の工夫を一緒に考える。", ["u005"]], "次回予定": ["（会話中に該当なし）", []]}}};
+const KEY='irec_mock_v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S=null;
+function load(){try{const t=localStorage.getItem(KEY);if(t){S=JSON.parse(t);return}}catch(e){}S=clone(SEED)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
+const WD='日月火水木金土';
+function fdate(iso){const d=new Date(iso);return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日(${WD[d.getDay()]}) ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+const EMPTY='（会話中に該当なし）';
+function flagsOf(it){const f=[];if(!it.ev.length&&it.text.trim()&&it.text.trim()!==EMPTY)f.push('根拠なし');if(it.edited)f.push('書き直し後・根拠未確認');return f}
+const recById=id=>S.records.find(r=>r.id===id);
+const BANNER='<p class="banner">画面の見本です。文字起こし・要約はサンプルで、Whisper などは接続していません。マイクは使わず、録音もしません。記録は架空の内容で、外部には送信されません。書き直した内容は、この端末のブラウザの中にだけ残ります。</p>';
+
+let route={v:'home'},recTimer=null;
+function go(v,extra){route=Object.assign({v},extra||{});stopRec();render();window.scrollTo(0,0)}
+function render(){
+ document.querySelectorAll('nav.bottom button').forEach(b=>b.setAttribute('aria-current',(b.dataset.go===route.v||(route.v==='detail'&&b.dataset.go==='home'))?'page':'false'));
+ const v={home:vHome,rec:vRec,detail:vDetail,prog:vProg,tpl:vTpl}[route.v]||vHome;
+ $('#app').innerHTML=BANNER+v();bind();
+}
+
+/* ホーム */
+function vHome(){
+ const live=S.records.filter(r=>!r.deleted).sort((a,b)=>b.date.localeCompare(a.date));
+ const trash=S.records.filter(r=>r.deleted);
+ return `<h1>面談記録</h1><p class="sub">録音から、話者分離付きの文字起こし、テンプレート要約、根拠の検証までの流れの見本です。</p>
+ <button class="big" data-go="rec"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#7EB8A4" stroke-width="1.8"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>録音を始める</b><small>面談を録音して、記録を作ります（見本）</small></span></button>
+ <div class="grid2"><button class="tile" data-act="import">音声ファイルを取り込む<br><span class="sub">ボイスメモなど</span></button><button class="tile" data-go="prog">経過まとめ</button></div>
+ <h2>記録一覧</h2>
+ ${live.map(r=>`<button class="rec" data-open="${r.id}"><span class="d">${fdate(r.date)}・${r.mins}分</span> <span class="chip ${r.status==='確定'?'ok':'draft'}">${r.status==='確定'?'確定済み':'下書き'}</span><b>${esc(r.who)}　${esc(r.title)}</b><span class="p">${esc((r.items[0]||{}).text||'')}</span></button>`).join('')||'<p class="sub">記録はありません。</p>'}
+ ${trash.length?`<h2>ゴミ箱</h2><p class="sub">削除した記録です。元に戻すか、完全に削除できます。完全に削除すると取り消せません。</p>${trash.map(r=>`<div class="card"><b>${esc(r.who)}　${esc(r.title)}</b><div class="sub">${fdate(r.date)}</div><div class="row" style="margin-top:8px"><button class="btn small ghost" data-restore="${r.id}">元に戻す</button><button class="btn small danger" data-purge="${r.id}">完全に削除</button></div>${route.purge===r.id?`<div class="confirm">この記録を完全に削除します。<b>取り消せません。</b><div class="row" style="margin-top:8px"><button class="btn small danger" data-purgeok="${r.id}">完全に削除する</button><button class="btn small ghost" data-purgeno>やめる</button></div></div>`:''}</div>`).join('')}`:''}
+ <div class="card"><b>見本データを最初の状態に戻す</b><p class="sub" style="margin:4px 0 8px">書き直した内容や追加した記録を消して、最初の3件に戻します。</p><button class="btn small ghost" data-act="reset">最初の状態に戻す</button></div>
+ <p class="foot">画面見本 2026-12-12 版。実在の面談音声・個人情報は入れないでください。</p>`;
+}
+
+/* 録音（見本：マイクは使わない） */
+function vRec(){
+ const st=route.st||'idle';
+ if(st==='proc'){
+  const n=route.step||0,L=['音声を受け取る','文字起こし（Whisper）','話者分離','テンプレート要約','根拠の照合'];
+  return `<button class="back" data-go="home">← 一覧に戻る</button><h1>処理中</h1><p class="sub">実際のアプリでは、文字起こしと要約に数分かかる見込みです。終わったらお知らせします。この見本では数秒で終わります。</p><div class="card"><ol class="steps">${L.map((x,i)=>`<li class="${i<n?'done':i===n?'now':''}">${i<n?'✓ ':i===n?'… ':''}${x}</li>`).join('')}</ol></div>`;
+ }
+ const sec=route.sec||0;
+ return `<button class="back" data-go="home">← 一覧に戻る</button><h1>録音</h1>
+ <p class="sub">本来はここで録音した音声を、自分たちの環境で文字起こしします。この見本ではマイクを使わず、時間だけを進めます。</p>
+ <label class="it" for="who">面談の相手（見本では架空の名前で）</label><input type="text" id="who" value="${esc(route.who||'Cさん（架空）')}">
+ <div class="card" style="text-align:center"><div class="sub">${st==='run'?'録音中（見本）':st==='stop'?'録音を停止しました':'録音前'}</div>
+ <div class="timer" id="tm">${mmss(sec)}</div><div class="wave" id="wv">${'<i></i>'.repeat(28)}</div>
+ ${st==='idle'?`<button class="btn" data-act="start">録音を始める（見本）</button>`:''}
+ ${st==='run'?`<p class="banner" style="text-align:left">実際のアプリでは、録音中に画面を消したり、ほかのアプリに切り替えたりしないでください。iPhone のブラウザでは録音が止まることがあります。長い面談は、ボイスメモで録って取り込む方法が確実です。</p><button class="btn" data-act="stop">停止する</button>`:''}
+ ${st==='stop'?`<div style="display:grid;gap:8px"><button class="btn" data-act="process">保存して処理する</button><button class="btn ghost" data-act="discard">破棄してやり直す</button></div>`:''}
+ </div>`;
+}
+function stopRec(){if(recTimer){clearInterval(recTimer);recTimer=null}}
+
+/* 記録詳細 */
+function vDetail(){
+ const r=recById(route.id);if(!r)return'<p>記録が見つかりません。</p>';
+ const tab=route.tab||'sum',done=r.status==='確定';
+ const allFlags=r.items.reduce((n,it)=>n+flagsOf(it).length,0);
+ let body='';
+ if(tab==='sum'){
+  body=`<p class="sub">テンプレートの項目に沿った要約（下書き）です。内容は自由に書き直せます。そのまま公式記録にせず、確認して確定してください。</p>
+  ${r.items.map((it,i)=>`<label class="it" for="it${i}">${esc(it.name)} ${flagsOf(it).map(f=>`<span class="chip flag">${f}</span>`).join(' ')}</label><textarea id="it${i}" data-item="${i}" ${done?'readonly':''}>${esc(it.text)}</textarea>`).join('')}
+  <div style="margin-top:14px">${done?`<p class="sub">確定済み（${fdate(r.confirmedAt)}）。直すときは、確定を取り消してください。</p><button class="btn ghost" data-act="unconfirm">確定を取り消して直す</button>`:
+   route.ask?`<div class="confirm">${allFlags?`<p>印の残っている項目が<b>${allFlags}件</b>あります（検証タブで確認できます）。</p><label class="row"><input type="checkbox" id="ackf"> 印の残る項目も、会話と照らして確認した</label>`:'<p>この内容で確定します。</p>'}<div class="row" style="margin-top:8px"><button class="btn small" data-act="confirmok">確定する</button><button class="btn small ghost" data-act="confirmno">やめる</button></div></div>`:
+   `<button class="btn" data-act="confirm">この内容で確定する</button>`}</div>`;
+ }else if(tab==='conv'){
+  body=`<p class="sub">話者分離された会話です（サンプル）。時刻は録音開始からの経過です。話者名は下で変えられます。話者を取り違えている発言は、札を押すと入れ替わります。</p>
+  <div class="card"><div class="row"><label style="flex:1">話者1 <input type="text" data-name="A" value="${esc(r.names.A)}"></label><label style="flex:1">話者2 <input type="text" data-name="B" value="${esc(r.names.B)}"></label></div></div>
+  ${r.utts.map(u=>`<div class="u" id="${u.id}"><div class="h"><button class="spk ${u.spk}" data-swap="${u.id}" ${done?'disabled':''} aria-label="話者を入れ替える">${esc(r.names[u.spk])}</button><span>${mmss(u.t)}</span><span>${u.id}</span></div><div>${esc(u.text)}</div></div>`).join('')}`;
+ }else{
+  body=`<p class="sub">要約の各項目が、会話のどの発言に基づくかを示します。根拠が支えになっているかは、読んで確かめてください。要約を書き直した項目は、根拠と合っているか改めて確認してください。</p>
+  ${r.items.map((it,i)=>{const ev=it.ev.map(id=>r.utts.find(u=>u.id===id)).filter(Boolean),open=(route.open||[]).includes(i),show=open?ev:ev.slice(0,3),fl=flagsOf(it);
+   return `<div class="card"><b>${esc(it.name)}</b> ${fl.map(f=>`<span class="chip flag">${f}</span>`).join(' ')}<div style="margin:4px 0 8px">${esc(it.text)}</div>
+   ${fl.includes('根拠なし')?'<p class="flag">この項目には、根拠となる発言が見つかりません。会話にない内容が書かれている可能性があります。</p>':''}
+   ${ev.length?`<div class="sub">根拠となった発言（${ev.length}件）</div>${show.map(u=>`<div class="ev"><div class="h">${esc(r.names[u.spk])}　${mmss(u.t)}　${u.id}</div>「${esc(u.text)}」</div>`).join('')}${ev.length>3?`<button class="btn small ghost" data-more="${i}">${open?'たたむ':`ほか${ev.length-3}件を見る`}</button>`:''}`:''}
+   ${it.edited&&!done?`<div style="margin-top:8px"><button class="btn small" data-checked="${i}">根拠と照らして確認した</button></div>`:''}</div>`}).join('')}`;
+ }
+ return `<button class="back" data-go="home">← 一覧に戻る</button><h1>${esc(r.who)}　${esc(r.title)}</h1>
+ <div class="sub">${fdate(r.date)}・${r.mins}分　<span class="chip ${done?'ok':'draft'}">${done?'確定済み':'下書き'}</span></div>
+ <div class="tabs" role="tablist">${[['sum','要約'],['conv','会話'],['ver','検証'+(allFlags?`（${allFlags}）`:'')]].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-tab="${k}">${l}</button>`).join('')}</div>
+ ${body}
+ <div class="card" style="margin-top:20px">${route.del?`<div class="confirm">この記録をゴミ箱に移します。ゴミ箱から元に戻せます。<div class="row" style="margin-top:8px"><button class="btn small danger" data-act="delok">ゴミ箱に移す</button><button class="btn small ghost" data-act="delno">やめる</button></div></div>`:`<button class="btn small danger" data-act="del">この記録を削除する</button>`}</div>`;
+}
+
+/* 経過まとめ（確定済みの記録だけ） */
+function vProg(){
+ const live=S.records.filter(r=>!r.deleted).sort((a,b)=>a.date.localeCompare(b.date));
+ const who=[...new Set(live.map(r=>r.who))];
+ return `<button class="back" data-go="home">← 一覧に戻る</button><h1>経過まとめ</h1><p class="sub">複数回の面談を時系列で並べます（架空の見本）。確定済みの記録だけを載せ、下書きは載せません。</p>
+ ${who.map(w=>`<h2>${esc(w)}</h2><div class="tl">${live.filter(r=>r.who===w).map(r=>r.status==='確定'?`<div class="card"><div class="sub">${fdate(r.date)}</div><b>${esc(r.title)}</b><dl>${r.items.filter(it=>['主訴','経過','次回予定'].includes(it.name)).map(it=>`<dt>${esc(it.name)}</dt><dd>${esc(it.text)}</dd>`).join('')}</dl></div>`:`<div class="card"><div class="sub">${fdate(r.date)}</div><b>${esc(r.title)}</b><p class="sub">下書き（未確定）のため、まとめには載せていません。</p><button class="btn small ghost" data-open="${r.id}">確認して確定する</button></div>`).join('')}</div>`).join('')}`;
+}
+
+/* テンプレート編集 */
+function vTpl(){
+ const t=route.edit||(route.edit=clone(S.template));
+ return `<button class="back" data-go="home">← 一覧に戻る</button><h1>テンプレート編集</h1>
+ <p class="sub">要約の項目を、追加・削除・並べ替えできます。変更は<b>これから作る記録</b>に使われます。これまでの記録は、作ったときの項目と内容のまま残ります。</p>
+ ${t.map((n,i)=>`<div class="tpl"><span class="n">${i+1}</span><input type="text" data-tn="${i}" value="${esc(n)}" aria-label="項目${i+1}"><button data-up="${i}" ${i?'':'disabled'} aria-label="上へ">↑</button><button data-dn="${i}" ${i<t.length-1?'':'disabled'} aria-label="下へ">↓</button><button data-rm="${i}" aria-label="削除" style="color:var(--red)">✕</button></div>`).join('')}
+ <div class="row" style="margin-top:10px"><input type="text" id="newt" placeholder="例：本人の希望" style="flex:1"><button class="btn small" data-act="addt">＋ 項目を追加</button></div>
+ <div style="margin-top:14px"><button class="btn" data-act="savet">テンプレートを保存する</button></div>`;
+}
+
+function bind(){
+ const A=(sel,fn)=>document.querySelectorAll(sel).forEach(el=>el.addEventListener('click',e=>fn(el,e)));
+ A('[data-go]',el=>go(el.dataset.go));
+ A('[data-open]',el=>go('detail',{id:el.dataset.open}));
+ A('[data-tab]',el=>{route.tab=el.dataset.tab;route.ask=false;render()});
+ A('[data-restore]',el=>{recById(el.dataset.restore).deleted=false;save();toast('元に戻しました');render()});
+ A('[data-purge]',el=>{route.purge=el.dataset.purge;render()});
+ A('[data-purgeno]',()=>{route.purge=null;render()});
+ A('[data-purgeok]',el=>{S.records=S.records.filter(r=>r.id!==el.dataset.purgeok);route.purge=null;save();toast('完全に削除しました');render()});
+ A('[data-swap]',el=>{const r=recById(route.id),u=r.utts.find(x=>x.id===el.dataset.swap);u.spk=u.spk==='A'?'B':'A';save();toast('話者を入れ替えました');render()});
+ A('[data-more]',el=>{const i=+el.dataset.more,o=route.open||(route.open=[]);route.open=o.includes(i)?o.filter(x=>x!==i):o.concat(i);render()});
+ A('[data-checked]',el=>{recById(route.id).items[+el.dataset.checked].edited=false;save();toast('確認済みにしました');render()});
+ document.querySelectorAll('[data-item]').forEach(ta=>ta.addEventListener('change',()=>{const it=recById(route.id).items[+ta.dataset.item];if(it.text!==ta.value){it.text=ta.value;it.edited=true;save();toast('保存しました（根拠の確認が必要です）');render()}}));
+ document.querySelectorAll('[data-name]').forEach(inp=>inp.addEventListener('change',()=>{recById(route.id).names[inp.dataset.name]=inp.value.trim()||inp.dataset.name;save();toast('話者名を変えました');render()}));
+ document.querySelectorAll('[data-tn]').forEach(inp=>inp.addEventListener('input',()=>{route.edit[+inp.dataset.tn]=inp.value}));
+ A('[data-up]',el=>{const i=+el.dataset.up,t=route.edit;[t[i-1],t[i]]=[t[i],t[i-1]];render()});
+ A('[data-dn]',el=>{const i=+el.dataset.dn,t=route.edit;[t[i+1],t[i]]=[t[i],t[i+1]];render()});
+ A('[data-rm]',el=>{route.edit.splice(+el.dataset.rm,1);render()});
+ A('[data-act]',el=>act(el.dataset.act));
+ if(route.v==='rec'&&route.st==='run')runTimer();
+}
+function runTimer(){stopRec();const bars=[...document.querySelectorAll('#wv i')];recTimer=setInterval(()=>{route.sec=(route.sec||0)+1;const tm=$('#tm');if(tm)tm.textContent=mmss(route.sec);bars.forEach(b=>b.style.height=(6+Math.random()*44)+'px')},1000)}
+function act(a){
+ const r=route.id&&recById(route.id);
+ if(a==='import'){toast('見本のため、ファイルは取り込みません');return}
+ if(a==='reset'){S=clone(SEED);save();toast('最初の状態に戻しました');render();return}
+ if(a==='start'){route.who=$('#who').value;route.st='run';route.sec=0;render();return}
+ if(a==='stop'){route.who=$('#who').value;stopRec();route.st='stop';render();return}
+ if(a==='discard'){route.st='idle';route.sec=0;render();return}
+ if(a==='process'){const who=($('#who').value||'').trim()||'相手（架空）',mins=Math.max(0,Math.round((route.sec||0)/60));route.st='proc';route.step=0;render();
+  const tick=setInterval(()=>{route.step++;if(route.step>=5){clearInterval(tick);const id='n'+Date.now(),ns=SEED.newSample;
+   S.records.push({id,date:new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16),mins,who,title:'新しい面談（見本）',status:'下書き',confirmedAt:null,template:clone(S.template),names:{A:'支援者',B:'利用者'},utts:clone(ns.utts),
+    items:S.template.map(n=>{const s=ns.items[n];return s?{name:n,text:s[0],ev:clone(s[1]),edited:false}:{name:n,text:EMPTY,ev:[],edited:false}}),deleted:false});
+   save();go('detail',{id,tab:'sum'});toast('記録を作りました（下書き）')}else render()},700);return}
+ if(a==='confirm'){route.ask=true;render();return}
+ if(a==='confirmno'){route.ask=false;render();return}
+ if(a==='confirmok'){const n=r.items.reduce((k,it)=>k+flagsOf(it).length,0),ck=$('#ackf');if(n&&!(ck&&ck.checked)){toast('確認のチェックを入れてください');return}
+  r.status='確定';r.confirmedAt=new Date().toISOString();r.items.forEach(it=>it.edited=false);route.ask=false;save();toast('確定しました');render();return}
+ if(a==='unconfirm'){r.status='下書き';r.confirmedAt=null;save();toast('下書きに戻しました');render();return}
+ if(a==='del'){route.del=true;render();return}
+ if(a==='delno'){route.del=false;render();return}
+ if(a==='delok'){r.deleted=true;save();go('home');toast('ゴミ箱に移しました');return}
+ if(a==='addt'){const v=$('#newt').value.trim();if(!v)return;route.edit.push(v);render();return}
+ if(a==='savet'){const t=route.edit.map(s=>s.trim()).filter(Boolean);if(!t.length){toast('項目を1つ以上残してください');return}S.template=t;route.edit=clone(t);save();toast('保存しました。これから作る記録に使われます');render();return}
+}
+load();render();
+</script></body></html>
