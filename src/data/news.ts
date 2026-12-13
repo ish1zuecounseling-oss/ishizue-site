@@ -32,6 +32,17 @@ export const NEWS_CATEGORY_LABEL: Record<NewsCategory, string> = {
 
 export const NEWS: NewsItem[] = [
   {
+    id: "2026-12-13-lived-experience",
+    date: "2026-12-13",
+    category: "update",
+    title: "新しい記事「『経験したから分かる』『経験がないから分からない』」を公開しました",
+    body: [
+      "「当事者経験がある支援者は自分と重ねすぎる」「苦労を知らない支援者には分からない」。正反対に見える二つの声を手がかりに、研究で分かっていることと限界を分けて、支援する力の見方を整理しました。",
+      "当事者経験のある方も、ない方も、人を支える仕事をしている方に向けた記事です。",
+    ],
+    link: { href: "/articles/helper-lived-experience", label: "記事を読む" },
+  },
+  {
     id: "2026-11-30-line",
     date: "2026-11-30",
     category: "line",
