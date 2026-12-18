@@ -231,7 +231,7 @@ export function SvaiBlock({ store, onChange }: { store: SvaiStore; onChange: (d:
             <div style={{ fontSize: 13, fontWeight: 700, color: '#8a6a3a' }}>SVAI モード1(面談記録の振り返り)：準備中</div>
             <p style={note}>AI サービスの学習利用・保存・削除・アクセスに関する確認が済むまで、利用できません。</p>
           </div>
-          <PromptCopy k="mode2" title="SVAI モード2(ロープレ訓練)" desc="架空の場面だけで練習します。本試験の会話や問題文、実際の相談者の情報は入れません。合否や点数は出しません。" />
+          <PromptCopy k="mode2" title="SVAI モード2(ロープレ訓練)" desc="架空の場面だけで練習します。本試験の会話や問題文、実際の相談者の情報は入れません。合否や点数は出しません。個人運用版。専門家による独立した確認は未実施。評価や採点ではありません。" />
           <PromptCopy k="mode3" title="SVAI モード3(自己観察)" desc="自分自身の体験(体・気持ち・引っぱられたこと)だけを扱います。相談記録は入れません。" />
 
           {/* SVAI ログ */}
