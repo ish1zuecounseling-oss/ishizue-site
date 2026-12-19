@@ -38,4 +38,7 @@ export const RENEWED_ARTICLES: RenewedArticle[] = [
   { path: "/articles/helper-team-fatigue", renewedAt: "2026-12-07" },
   { path: "/articles/helper-workplace-stress", renewedAt: "2026-12-07" },
   { path: "/articles/helper-empathy-overload", renewedAt: "2026-12-07" },
+  { path: "/articles/burnout-not-recovering", renewedAt: "2026-12-19" },
+  { path: "/articles/moral-injury", renewedAt: "2026-12-19" },
+  { path: "/articles/conversation-fatigue", renewedAt: "2026-12-19" },
 ]
