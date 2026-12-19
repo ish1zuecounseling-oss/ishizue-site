@@ -23,7 +23,7 @@ const FAQ_ITEMS = [
 export default function ConversationFatigue() {
   return (
     <ArticleLayout
-      title="会話が疲れる——「楽しいはずなのに消耗する」の心理構造【公認心理師】"
+      title="会話が疲れる——「楽しいはずなのに消耗する」場面と、疲れやすい条件【公認心理師】"
       description="楽しかったはずなのに、帰り道でぐったりする。雑談や飲み会、家族との会話、LINEや電話のあとに疲れが出るのは、おかしなことではありません。場面ごとの疲れ方と、自分が疲れやすい条件を整理するための問い、無理のない関わり方を公認心理師がまとめました。"
       url="https://www.ishizue-counseling.jp/articles/conversation-fatigue"
       date="2026-05-24"
