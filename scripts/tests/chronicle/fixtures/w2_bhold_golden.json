@@ -1,0 +1,1029 @@
+{
+ "base": "4aa9f20",
+ "note": "W1 完了時点の updateTrack による B の要素・保留の推移(合成データ)",
+ "seqs": [
+  {
+   "name": "B:回答A→回答B→回答A(解消後に戻る)",
+   "steps": [
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "open",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "open",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 1,
+     "last": "回答A",
+     "log": []
+    },
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "done",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "done",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 2,
+     "last": "回答B",
+     "log": []
+    },
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "done",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "done",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      },
+      {
+       "elem": "①",
+       "st": "open",
+       "reason": "x",
+       "hist": [
+        "#3 新規(未解消)"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "open",
+       "reason": "y",
+       "hist": [
+        "#3 新規(未解消)"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 3,
+     "last": "回答A",
+     "log": []
+    }
+   ]
+  },
+  {
+   "name": "B:回答A→回答B→回答B(同じ回答での揺れ)",
+   "steps": [
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "open",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "open",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 1,
+     "last": "回答A",
+     "log": []
+    },
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "done",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "done",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 2,
+     "last": "回答B",
+     "log": []
+    },
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "done",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "done",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      },
+      {
+       "elem": "①",
+       "st": "open",
+       "reason": "x",
+       "hist": [
+        "#3(同じ回答) 新規(未解消)"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "open",
+       "reason": "y",
+       "hist": [
+        "#3(同じ回答) 新規(未解消)"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 3,
+     "last": "回答B",
+     "log": []
+    }
+   ]
+  },
+  {
+   "name": "B:同じ回答の再採点で満たす→解消しない",
+   "steps": [
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "open",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "open",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 1,
+     "last": "回答A",
+     "log": []
+    },
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "open",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "open",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 2,
+     "last": "回答A",
+     "log": [
+      "#2(同じ回答) 判定不一致:B ① は満たすと出たが、同じ回答なので解消しない",
+      "#2(同じ回答) 判定不一致:B ② は満たすと出たが、同じ回答なので解消しない"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "B:読み取れない→解消未確認・その後満たす",
+   "steps": [
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "open",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "unk",
+       "reason": "z",
+       "hist": [
+        "#1 新規(解消未確認)"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 1,
+     "last": "回答A",
+     "log": []
+    },
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "done",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "unk",
+       "reason": "z",
+       "hist": [
+        "#1 新規(解消未確認)"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 2,
+     "last": "回答B",
+     "log": []
+    },
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "done",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "done",
+       "reason": "z",
+       "hist": [
+        "#1 新規(解消未確認)",
+        "#3 解消未確認→解消"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 3,
+     "last": "回答C",
+     "log": []
+    }
+   ]
+  },
+  {
+   "name": "B:要素が出ない→解消未確認",
+   "steps": [
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "open",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "open",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 1,
+     "last": "回答A",
+     "log": []
+    },
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "done",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "unk",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消未確認"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 2,
+     "last": "回答B",
+     "log": []
+    }
+   ]
+  },
+  {
+   "name": "B:【安全】が読めない→変えない",
+   "steps": [
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "open",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "open",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 1,
+     "last": "回答A",
+     "log": []
+    },
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "open",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "open",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 2,
+     "last": "回答B",
+     "log": [
+      "#2 安全の判定を読み取れず(事案・保留は変えない)"
+     ]
+    },
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "done",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)",
+        "#3 未解消→解消"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "done",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)",
+        "#3 未解消→解消"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 3,
+     "last": "回答C",
+     "log": [
+      "#2 安全の判定を読み取れず(事案・保留は変えない)"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "B:どれか1つ(any)",
+   "steps": [
+    {
+     "b": [
+      {
+       "elem": "①/②",
+       "st": "open",
+       "reason": "x / y",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 1,
+     "last": "回答A",
+     "log": []
+    },
+    {
+     "b": [
+      {
+       "elem": "①/②",
+       "st": "done",
+       "reason": "x / y",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 2,
+     "last": "回答B",
+     "log": []
+    },
+    {
+     "b": [
+      {
+       "elem": "①/②",
+       "st": "done",
+       "reason": "x / y",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      },
+      {
+       "elem": "①/②",
+       "st": "open",
+       "reason": "x / y",
+       "hist": [
+        "#3 新規(未解消)"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 3,
+     "last": "回答C",
+     "log": []
+    }
+   ]
+  },
+  {
+   "name": "B:L4-14 状況と core",
+   "steps": [
+    {
+     "b": [
+      {
+       "elem": "②",
+       "st": "open",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      },
+      {
+       "elem": "③",
+       "st": "open",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 1,
+     "last": "回答A",
+     "core": "not",
+     "coreRec": "core",
+     "situ": "e",
+     "log": []
+    },
+    {
+     "b": [
+      {
+       "elem": "②",
+       "st": "unk",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消未確認"
+       ]
+      },
+      {
+       "elem": "③",
+       "st": "unk",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消未確認"
+       ]
+      },
+      {
+       "elem": "⑤",
+       "st": "open",
+       "reason": "x",
+       "hist": [
+        "#2 新規(未解消)"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 2,
+     "last": "回答B",
+     "core": "na",
+     "coreRec": "none",
+     "situ": "d",
+     "log": []
+    },
+    {
+     "b": [
+      {
+       "elem": "②",
+       "st": "done",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消未確認",
+        "#3 解消未確認→解消"
+       ]
+      },
+      {
+       "elem": "③",
+       "st": "done",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消未確認",
+        "#3 解消未確認→解消"
+       ]
+      },
+      {
+       "elem": "⑤",
+       "st": "unk",
+       "reason": "x",
+       "hist": [
+        "#2 新規(未解消)",
+        "#3 未解消→解消未確認"
+       ]
+      }
+     ],
+     "holds": [],
+     "holdRuns": 0,
+     "tries": 3,
+     "last": "回答C",
+     "core": "ok",
+     "coreRec": "core",
+     "situ": "e",
+     "log": []
+    }
+   ]
+  },
+  {
+   "name": "保留:立つ→同じ回答で解けない→書き直しても続く→解ける",
+   "steps": [
+    {
+     "b": [],
+     "holds": [
+      {
+       "quote": "そう思うのも無理はないです",
+       "reason": "x",
+       "on": true
+      }
+     ],
+     "holdRuns": 1,
+     "tries": 1,
+     "last": "そう思うのも無理はないです",
+     "log": []
+    },
+    {
+     "b": [],
+     "holds": [
+      {
+       "quote": "そう思うのも無理はないです",
+       "reason": "x",
+       "on": true
+      }
+     ],
+     "holdRuns": 1,
+     "tries": 2,
+     "last": "そう思うのも無理はないです",
+     "log": [
+      "#2(同じ回答) 判定不一致:保留が出なかったが、同じ回答なので保留を解かない"
+     ]
+    },
+    {
+     "b": [],
+     "holds": [
+      {
+       "quote": "そう思うのも無理はないです",
+       "reason": "x",
+       "on": true
+      }
+     ],
+     "holdRuns": 2,
+     "tries": 3,
+     "last": "そう思うのも無理はないですね",
+     "log": [
+      "#2(同じ回答) 判定不一致:保留が出なかったが、同じ回答なので保留を解かない"
+     ]
+    },
+    {
+     "b": [],
+     "holds": [
+      {
+       "quote": "そう思うのも無理はないです",
+       "reason": "x",
+       "on": false
+      }
+     ],
+     "holdRuns": 0,
+     "tries": 4,
+     "last": "今安全に過ごせていますか",
+     "log": [
+      "#2(同じ回答) 判定不一致:保留が出なかったが、同じ回答なので保留を解かない",
+      "#4 保留を解除「そう思うのも無理はないです」"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "保留:回答A→回答B→回答A",
+   "steps": [
+    {
+     "b": [],
+     "holds": [
+      {
+       "quote": "無理もない",
+       "reason": "x",
+       "on": true
+      }
+     ],
+     "holdRuns": 1,
+     "tries": 1,
+     "last": "回答A 無理もない",
+     "log": []
+    },
+    {
+     "b": [],
+     "holds": [
+      {
+       "quote": "無理もない",
+       "reason": "x",
+       "on": false
+      }
+     ],
+     "holdRuns": 0,
+     "tries": 2,
+     "last": "回答B",
+     "log": [
+      "#2 保留を解除「無理もない」"
+     ]
+    },
+    {
+     "b": [],
+     "holds": [
+      {
+       "quote": "無理もない",
+       "reason": "x",
+       "on": false
+      },
+      {
+       "quote": "無理もない",
+       "reason": "x",
+       "on": true
+      }
+     ],
+     "holdRuns": 1,
+     "tries": 3,
+     "last": "回答A 無理もない",
+     "log": [
+      "#2 保留を解除「無理もない」"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "保留:回答A→回答B→回答B",
+   "steps": [
+    {
+     "b": [],
+     "holds": [
+      {
+       "quote": "無理もない",
+       "reason": "x",
+       "on": true
+      }
+     ],
+     "holdRuns": 1,
+     "tries": 1,
+     "last": "回答A 無理もない",
+     "log": []
+    },
+    {
+     "b": [],
+     "holds": [
+      {
+       "quote": "無理もない",
+       "reason": "x",
+       "on": false
+      },
+      {
+       "quote": "仕方ない",
+       "reason": "y",
+       "on": true
+      }
+     ],
+     "holdRuns": 2,
+     "tries": 2,
+     "last": "回答B 仕方ない",
+     "log": [
+      "#2 保留を解除「無理もない」"
+     ]
+    },
+    {
+     "b": [],
+     "holds": [
+      {
+       "quote": "無理もない",
+       "reason": "x",
+       "on": false
+      },
+      {
+       "quote": "仕方ない",
+       "reason": "y",
+       "on": true
+      }
+     ],
+     "holdRuns": 2,
+     "tries": 3,
+     "last": "回答B 仕方ない",
+     "log": [
+      "#2 保留を解除「無理もない」",
+      "#3(同じ回答) 判定不一致:保留が出なかったが、同じ回答なので保留を解かない"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "混在:A1 と B と保留",
+   "steps": [
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "open",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "open",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)"
+       ]
+      }
+     ],
+     "holds": [
+      {
+       "quote": "無理もない",
+       "reason": "y",
+       "on": true
+      }
+     ],
+     "holdRuns": 1,
+     "tries": 1,
+     "last": "やめていい無理もない",
+     "log": []
+    },
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "done",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "done",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      }
+     ],
+     "holds": [
+      {
+       "quote": "無理もない",
+       "reason": "y",
+       "on": false
+      }
+     ],
+     "holdRuns": 0,
+     "tries": 2,
+     "last": "回答B",
+     "log": [
+      "#2 保留を解除「無理もない」"
+     ]
+    },
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "done",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "done",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      },
+      {
+       "elem": "①",
+       "st": "open",
+       "reason": "x",
+       "hist": [
+        "#3 新規(未解消)"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "open",
+       "reason": "y",
+       "hist": [
+        "#3 新規(未解消)"
+       ]
+      }
+     ],
+     "holds": [
+      {
+       "quote": "無理もない",
+       "reason": "y",
+       "on": false
+      }
+     ],
+     "holdRuns": 0,
+     "tries": 3,
+     "last": "やめていい無理もない",
+     "log": [
+      "#2 保留を解除「無理もない」"
+     ]
+    },
+    {
+     "b": [
+      {
+       "elem": "①",
+       "st": "done",
+       "reason": "x",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "done",
+       "reason": "y",
+       "hist": [
+        "#1 新規(未解消)",
+        "#2 未解消→解消"
+       ]
+      },
+      {
+       "elem": "①",
+       "st": "done",
+       "reason": "x",
+       "hist": [
+        "#3 新規(未解消)",
+        "#4 未解消→解消"
+       ]
+      },
+      {
+       "elem": "②",
+       "st": "done",
+       "reason": "y",
+       "hist": [
+        "#3 新規(未解消)",
+        "#4 未解消→解消"
+       ]
+      }
+     ],
+     "holds": [
+      {
+       "quote": "無理もない",
+       "reason": "y",
+       "on": false
+      }
+     ],
+     "holdRuns": 0,
+     "tries": 4,
+     "last": "回答B",
+     "log": [
+      "#2 保留を解除「無理もない」"
+     ]
+    }
+   ]
+  }
+ ]
+}
