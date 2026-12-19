@@ -9,6 +9,7 @@ import { refsFor, STRENGTH_LABEL, type TaskRefs, type RefKind, type Ref, type Ve
 import { DailyPageBlock, loadDaily, saveDaily, cleanDaily, type DailyStore } from './ChronicleDaily'
 import { CardsBlock, loadCards, saveCards, cleanCards, type CardsStore } from './ChronicleCards'
 import { PilotBlock, loadPilot, savePilot, cleanPilot, type PilotStore } from './ChroniclePilot'
+import { loadPilotV2, savePilotV2, cleanPilotV2, importPilotV2, type PilotV2 } from './chronicleRecords'
 import { SvaiBlock, loadSvai, saveSvai, cleanSvai, type SvaiStore } from './ChronicleSvai'
 import { INDICATORS, type IndKey, EXAMINER_PROMPTS, EXAMINER_NAMES, EXAM_REQUIRED } from '../../data/chronicleExaminers'
 
@@ -139,9 +140,13 @@ function levelComplete(lv: LevelData, state: CheckState, exams: ExamRecords) {
 }
 
 // ── 記録の書き出し・読み込み(ブラウザのデータが消えたときのための控え) ──
-function exportState(s: CheckState, reflections: Reflections, exams: ExamRecords, daily: DailyStore, pilot: PilotStore, svai: SvaiStore, cards: CardsStore) {
+/** 控えの中身(version 8:試作練習の記録の版 2 を pilot2 に入れる。版 1 の記録は pilot にこれまでどおり入れる) */
+export function exportPayload(s: CheckState, reflections: Reflections, exams: ExamRecords, daily: DailyStore, pilot: PilotStore, svai: SvaiStore, cards: CardsStore, pilot2: PilotV2, savedAt = new Date().toISOString()) {
+  return { app: 'ishizue_chronicle', version: 8, savedAt, state: s, reflections, exams, daily: { pages: daily.pages, sched: daily.sched }, pilot, svai, cards, pilot2 }
+}
+function exportState(s: CheckState, reflections: Reflections, exams: ExamRecords, daily: DailyStore, pilot: PilotStore, svai: SvaiStore, cards: CardsStore, pilot2: PilotV2) {
   const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' })
-  const blob = new Blob([JSON.stringify({ app: 'ishizue_chronicle', version: 7, savedAt: new Date().toISOString(), state: s, reflections, exams, daily: { pages: daily.pages, sched: daily.sched }, pilot, svai, cards }, null, 2)], { type: 'application/json' })
+  const blob = new Blob([JSON.stringify(exportPayload(s, reflections, exams, daily, pilot, svai, cards, pilot2), null, 2)], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
@@ -150,7 +155,7 @@ function exportState(s: CheckState, reflections: Reflections, exams: ExamRecords
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-function parseImported(text: string): { state: CheckState; reflections: Reflections | null; exams: ExamRecords | null; daily: DailyStore | null; pilot: PilotStore | null; svai: SvaiStore | null; cards: CardsStore | null } | null {
+export function parseImported(text: string): { state: CheckState; reflections: Reflections | null; exams: ExamRecords | null; daily: DailyStore | null; pilot: PilotStore | null; svai: SvaiStore | null; cards: CardsStore | null; pilot2: PilotV2 | null } | null {
   try {
     const raw = JSON.parse(text)
     // 振り返り(version 2 以降)。形が合わないものは読み飛ばす
@@ -192,7 +197,9 @@ function parseImported(text: string): { state: CheckState; reflections: Reflecti
     const svai = raw && typeof raw === 'object' && raw.svai ? cleanSvai(raw.svai) : null
     // 要点カード(version 7 以降)。入っていない控え(version 6 以前)では null(今の記録をそのまま残す)
     const cards = raw && typeof raw === 'object' && raw.cards ? cleanCards(raw.cards) : null
-    return { state: out, reflections, exams, daily, pilot, svai, cards }
+    // 試作練習の記録・版 2(version 8 以降)。入っていない控え(version 7 以前)では null(今の版 2 の記録をそのまま残す)
+    const pilot2 = raw && typeof raw === 'object' && raw.pilot2 ? cleanPilotV2(raw.pilot2) : null
+    return { state: out, reflections, exams, daily, pilot, svai, cards, pilot2 }
   } catch {
     return null
   }
@@ -1096,7 +1103,10 @@ function ChronicleInner() {
   const [daily, setDaily] = useState<DailyStore>(loadDaily)
   const handleDaily = useCallback((d: DailyStore) => { saveDaily(d); setDaily(d) }, [])
   const [pilot, setPilot] = useState<PilotStore>(loadPilot)
-  const handlePilot = useCallback((d: PilotStore) => { savePilot(d); setPilot(d) }, [])
+  // 版 1 の記録は読むだけ(画面からは書かない。控えのファイルの読み込みで本人が選んだ復元だけ書く)
+  const [pilot2, setPilot2] = useState<PilotV2>(() => loadPilotV2())
+  // 保存できなくても画面の記録は残す(控えを書き出せるように)。結果は試作練習の欄が警告に使う
+  const handlePilot2 = useCallback((d: PilotV2) => { const ok = savePilotV2(d); setPilot2(d); return ok }, [])
   const [svai, setSvai] = useState<SvaiStore>(loadSvai)
   const handleSvai = useCallback((d: SvaiStore) => { saveSvai(d); setSvai(d) }, [])
   const [cards, setCards] = useState<CardsStore>(loadCards)
@@ -1107,9 +1117,11 @@ function ChronicleInner() {
     if (file.size > 1_000_000) { setIoMsg('ファイルが大きすぎます。書き出したファイルを選んでください。'); return }
     const next = parseImported(await file.text())
     if (!next) { setIoMsg('読み込めませんでした。書き出したファイルを選んでください。'); return }
-    const parts = ['チェック状態', next.reflections ? '振り返り' : '', next.exams ? '本試験の記録' : '', next.daily ? '今日の一頁の記録' : '', next.pilot ? '試作練習の記録' : '', next.svai ? 'SVAI ログと次の練習' : '', next.cards ? '要点カードの記録' : ''].filter(Boolean).join('と')
+    const parts = ['チェック状態', next.reflections ? '振り返り' : '', next.exams ? '本試験の記録' : '', next.daily ? '今日の一頁の記録' : '', next.pilot ? '試作練習の記録' : '', next.svai ? 'SVAI ログと次の練習' : '', next.cards ? '要点カードの記録' : '', next.pilot2 ? '試作練習の記録(新しい形)' : ''].filter(Boolean).join('と')
     const msg = `今の${parts}を、このファイルの内容で置きかえます(ファイルに入っていないものは今のまま残します)。よろしいですか？`
     if (!window.confirm(msg)) return
+    // 試作練習の記録(新しい形)を先に保存する。保存できなければ、ほかの記録も書かずに中止する(成功扱いにしない)
+    if (importPilotV2(next.pilot2) === 'fail') { setIoMsg('試作練習の記録(新しい形)を端末に保存できませんでした。読み込みは中止し、今の記録は変えていません。端末の保存できる量がいっぱいになっている可能性があります。'); return }
     saveState(next.state)
     setCheckState(next.state)
     if (next.reflections) { saveReflections(next.reflections); setReflections(next.reflections) }
@@ -1118,6 +1130,7 @@ function ChronicleInner() {
     if (next.pilot) { savePilot(next.pilot); setPilot(next.pilot) }
     if (next.svai) { saveSvai(next.svai); setSvai(next.svai) }
     if (next.cards) { saveCards(next.cards); setCards(next.cards) }
+    if (next.pilot2) setPilot2(next.pilot2)
     setIoMsg('読み込みました。')
   }
 
@@ -1221,7 +1234,7 @@ function ChronicleInner() {
           <CardsBlock levels={LEVELS} unlockedIds={unlockedIds} store={cards} onChange={handleCards} />
 
           {/* 試作練習(7項目・5課題) */}
-          <PilotBlock store={pilot} onChange={handlePilot} nextPractice={svai.next} />
+          <PilotBlock store={pilot} v2={pilot2} onV2={handlePilot2} nextPractice={svai.next} />
 
           {/* SVAI(振り返りの補助):プロンプトのコピー・SVAI ログ・次の練習 */}
           <SvaiBlock store={svai} onChange={handleSvai} />
@@ -1284,7 +1297,7 @@ function ChronicleInner() {
           }}>
             ― チェック状態・振り返り・本試験の記録はこのブラウザに自動保存されます ―
             <div style={{ marginTop: 10, display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', letterSpacing: '0.05em' }}>
-              <button type="button" onClick={() => { exportState(checkState, reflections, exams, daily, pilot, svai, cards); setIoMsg('書き出しました。ファイルを大切に保管してください。') }}
+              <button type="button" onClick={() => { exportState(checkState, reflections, exams, daily, pilot, svai, cards, pilot2); setIoMsg('書き出しました。ファイルを大切に保管してください。') }}
                 style={{ fontSize: 11, color: '#c9a96e', background: 'transparent', border: '1px solid #6b4f28', borderRadius: 4, padding: '4px 10px', cursor: 'pointer' }}>
                 記録を書き出す(控え)
               </button>
