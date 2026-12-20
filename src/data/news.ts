@@ -32,6 +32,21 @@ export const NEWS_CATEGORY_LABEL: Record<NewsCategory, string> = {
 
 export const NEWS: NewsItem[] = [
   {
+    id: "2026-12-20-psychology-myths-series",
+    date: "2026-12-20",
+    category: "update",
+    title: "新しいシリーズ「心理学の“よく聞く話”を確かめる」の記事を5本公開しました",
+    body: [
+      "よく知られた心理学の説明について、もとの研究で何が確かめられ、何が確かめられていないのかを整理するシリーズです。",
+      "1本目「怒りは吐き出せば減るのか」",
+      "2本目「意志力は使うと減るのか」",
+      "3本目「スタンフォード監獄実験は何を示したのか」",
+      "4本目「悲しみに『順番』はあるのか」",
+      "5本目「マズローの『ピラミッド』は本人の図ではない」",
+    ],
+    link: { href: "/articles/anger-venting-catharsis", label: "1本目から読む" },
+  },
+  {
     id: "2026-12-13-lived-experience",
     date: "2026-12-13",
     category: "update",
