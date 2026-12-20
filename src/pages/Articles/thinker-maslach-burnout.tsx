@@ -79,10 +79,15 @@ export default function ThinkerMaslachBurnout() {
       </p>
       <p>
         彼女には、研究者としての原点とも言える出来事があります。
-        大学院を出たばかりのころ、有名な「スタンフォード監獄実験」を見学した彼女は、
-        看守役の学生たちが囚人役の学生を追いつめる様子に強く抗議しました。
-        実験は、その翌日に打ち切られています。
-        個人の性格ではなく、<strong>置かれた状況が人を変えてしまう</strong>という視点は、その後の燃え尽き研究にも通じています。
+        大学院を出たばかりのころ、有名な「スタンフォード監獄実験」の場を訪れた彼女は、
+        囚人役の学生たちの扱われ方を見て、実験を行っていたジンバルドーに強く抗議しました。
+        実験は、その翌日に打ち切られています(終了には、ほかの事情も重なっていたとされています)。
+        なお、この実験については、看守役への指示や記録の選択性など、研究方法上の問題が指摘されています。
+        実験を行った側はこれに反論しており、この実験の方法や、そこから導かれる結論については、現在も議論が続いています。
+      </p>
+      <p>
+        人のつらさや振る舞いを、その人の性格だけで説明するのではなく、<strong>置かれた環境や周囲との関係からも見る</strong>。
+        この視点は、燃え尽き症候群を職場環境との関係から考えるうえでも大切です。
       </p>
 
       <h2>燃え尽きの3つの側面</h2>
@@ -249,7 +254,7 @@ export default function ThinkerMaslachBurnout() {
       <ArticleFooterLinks type="symptom" exclude={["/articles/thinker-maslach-burnout"]} />
 
       <div className="text-[11px] text-stone-400 mt-6 pt-4 border-t border-stone-100">
-        本記事は、Maslach, C., & Jackson, S. E. (1981). The measurement of experienced burnout. Journal of Occupational Behavior, 2, 99–113. および Maslach, C., & Leiter, M. P. の一連の研究(The Burnout Challenge, 2022 ほか)の内容を筆者が要約したもので、原文の引用は含みません。MBIの質問項目は著作権で保護されているため掲載していません。本記事は医学的な診断や治療に代わるものではありません。
+        本記事は、Maslach, C., & Jackson, S. E. (1981). The measurement of experienced burnout. Journal of Occupational Behavior, 2, 99–113. および Maslach, C., & Leiter, M. P. の一連の研究(The Burnout Challenge, 2022 ほか)の内容を筆者が要約したもので、原文の引用は含みません。MBIの質問項目は著作権で保護されているため掲載していません。スタンフォード監獄実験の評価については、Le Texier, T. (2019). Debunking the Stanford Prison Experiment. American Psychologist. DOI: 10.1037/amp0000401. および Zimbardo, P. G., & Haney, C. (2020). Continuing to acknowledge the power of dehumanizing environments: Comment on Haslam et al. (2019) and Le Texier (2019). American Psychologist, 75(3), 400–402. DOI: 10.1037/amp0000593. を参照しました。本記事は医学的な診断や治療に代わるものではありません。
       </div>
     </ArticleLayout>
   )
