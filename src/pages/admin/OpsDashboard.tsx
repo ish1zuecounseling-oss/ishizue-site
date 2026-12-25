@@ -9,6 +9,7 @@ import { MATCHING_CHECK_ITEMS } from "../../data/matchingCheckItems"
 import { Helmet } from "react-helmet-async"
 import { motion, useReducedMotion } from "motion/react"
 import { articles } from "../../data/articles"
+import { SEARCH_SYNONYMS } from "../../data/searchSynonyms"
 // 統合で消した記事の転送先(検索の数字に古いURLが残っている間、転送先の記事名で表示するため)
 // @ts-ignore -- JSON の読み込み(Vite が対応。redirects だけを取り込む)
 import { redirects as VERCEL_REDIRECTS } from "../../../vercel.json"
@@ -2179,6 +2180,124 @@ function FeedbackPanel({ adminKey, onOpenCount }: { adminKey: string; onOpenCoun
   )
 }
 
+/* ------------------------------ 記事リクエスト ------------------------------ */
+type RequestItem = { id: string; at: string; theme: string; detail: string; query: string; device: string; status: string }
+const REQ_STATUS: [string, string][] = [
+  ["unread", "未確認"], ["checked", "確認済み"], ["candidate", "記事企画候補"],
+  ["existing", "既存記事で対応可能"], ["skip", "見送り"], ["published", "記事公開済み"],
+]
+const REQ_STATUS_LABEL = Object.fromEntries(REQ_STATUS) as Record<string, string>
+
+/** 比べるための形にそろえる(全角半角・大文字小文字・空白と記号の違いをなくす) */
+const normReq = (t: string) => t.normalize("NFKC").toLowerCase().replace(/[\s　、。,.!?！？・「」『』()（）]/g, "")
+
+/** テーマか検索語が同じ、または一方がもう一方を含むもの(2文字以上)を「似たリクエスト」として数える。判断の材料で、優先順位は決めない */
+function similarCount(it: RequestItem, all: RequestItem[]): number {
+  const mine = [normReq(it.theme), normReq(it.query)].filter((x) => x.length >= 2)
+  return all.filter((o) => o.id !== it.id && [normReq(o.theme), normReq(o.query)].filter((x) => x.length >= 2)
+    .some((x) => mine.some((m) => m === x || m.includes(x) || x.includes(m)))).length
+}
+
+/** テーマ・検索語を、記事のタイトル・説明文と突き合わせる(言い換え辞書でも広げる)。既存記事で答えられるかの下見用 */
+function siteMatches(it: RequestItem) {
+  const base = [it.theme.trim(), it.query.trim()].filter((x) => x.length >= 2)
+  const terms = new Set(base)
+  for (const q of base) for (const g of SEARCH_SYNONYMS) if (g.some((t) => q.includes(t) || t.includes(q))) g.forEach((t) => terms.add(t))
+  const ts = [...terms]
+  return articles.filter((a) => a.path.startsWith("/articles/") && ts.some((t) => a.title.includes(t) || a.description.includes(t)))
+}
+
+function RequestPanel({ adminKey, onOpenCount }: { adminKey: string; onOpenCount?: (n: number) => void }) {
+  const [items, setItems] = useState<RequestItem[] | null>(null)
+  const [err, setErr] = useState("")
+  const [filter, setFilter] = useState("open")
+  const [saveErr, setSaveErr] = useState("")
+
+  useEffect(() => {
+    let alive = true
+    fetch("/api/ops-dashboard?view=requests", { headers: { "x-admin-key": adminKey } })
+      .then((r) => r.json())
+      .then((b) => { if (!alive) return; if (!b.ok) throw new Error(b.message ?? "取得に失敗しました"); setItems(b.items as RequestItem[]) })
+      .catch((e) => { if (alive) setErr(e instanceof Error ? e.message : "取得に失敗しました") })
+    return () => { alive = false }
+  }, [adminKey])
+
+  useEffect(() => { if (items) onOpenCount?.(items.filter((x) => x.status === "unread").length) }, [items, onOpenCount])
+
+  const setStatus = async (it: RequestItem, st: string) => {
+    const prev = it.status
+    setSaveErr("")
+    setItems((xs) => xs?.map((x) => (x.id === it.id ? { ...x, status: st } : x)) ?? null)
+    try {
+      const r = await fetch("/api/ops-dashboard", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-admin-key": adminKey },
+        body: JSON.stringify({ requestId: it.id, requestStatus: st }),
+      })
+      const b = (await r.json().catch(() => ({}))) as { ok?: boolean }
+      if (!r.ok || !b.ok) throw new Error()
+    } catch {
+      setItems((xs) => xs?.map((x) => (x.id === it.id ? { ...x, status: prev } : x)) ?? null)
+      setSaveErr("対応状況を保存できませんでした。もう一度選び直してください")
+    }
+  }
+
+  if (err) return <p className="text-sm text-red-600">記事リクエスト:{err}</p>
+  if (!items) return <p className="ish-loading text-sm text-stone-500">記事リクエストを読み込み中…</p>
+  const unread = items.filter((x) => x.status === "unread").length
+  const list = items.filter((x) => filter === "all" ? true : filter === "open" ? !["skip", "published"].includes(x.status) : x.status === filter)
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-medium text-stone-600">記事リクエスト <span className="font-normal">未確認 {unread}件 ／ 全{items.length}件</span></p>
+        <select value={filter} onChange={(e) => setFilter(e.target.value)} className="text-[11px] px-2 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-600" aria-label="対応状況で絞り込む">
+          <option value="open">見送り・公開済みを除く</option>
+          <option value="all">すべて</option>
+          {REQ_STATUS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+        </select>
+      </div>
+      <p className="text-[10px] text-stone-500 leading-relaxed">
+        記事一覧の検索が0件だったときに、読者が送ったリクエストです(匿名・返信不可)。新しいものから500件まで残ります。
+        「似たリクエスト」と「サイト内で一致」は判断の材料です。件数で記事にする順番は決めません。note35テーマとの重複は、ここでは確かめていません。
+      </p>
+      {saveErr && <p className="text-[11px] text-red-600">{saveErr}</p>}
+      {list.length === 0 && <p className="text-[12px] text-stone-500 bg-white rounded-xl border border-stone-200 p-4">{items.length === 0 ? "まだ届いていません" : "この状況のリクエストはありません"}</p>}
+      {list.map((it) => {
+        const sim = similarCount(it, items)
+        const hits = siteMatches(it)
+        return (
+          <div key={it.id} className="bg-white rounded-xl border border-stone-200 p-3" style={["skip", "published"].includes(it.status) ? { opacity: 0.55 } : undefined}>
+            <div className="flex items-start justify-between gap-3 mb-1.5">
+              <div className="text-[10px] text-stone-500 leading-relaxed">
+                {new Date(it.at).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })} ・ {FB_DEVICE[it.device] ?? it.device}
+              </div>
+              <select value={it.status} onChange={(e) => setStatus(it, e.target.value)} aria-label="対応状況"
+                className="text-[11px] px-2 py-2 rounded-lg border flex-shrink-0"
+                style={it.status === "unread" ? { borderColor: SAGE, color: "#fff", background: SAGE } : { borderColor: "#d6d3d1", color: "#57534e", background: "#fff" }}>
+                {REQ_STATUS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+              </select>
+            </div>
+            <p className="text-[14px] font-medium leading-relaxed whitespace-pre-wrap break-words" style={{ color: INK }}>{it.theme}</p>
+            {it.detail && <p className="text-[13px] leading-relaxed whitespace-pre-wrap break-words mt-1 text-stone-700">{it.detail}</p>}
+            <div className="text-[11px] text-stone-500 mt-2 space-y-0.5">
+              {it.query && <p>検索した言葉:「{it.query}」</p>}
+              <p>似たリクエスト:{sim}件 ／ サイト内で一致:{hits.length}本</p>
+              {hits.length > 0 && (
+                <p className="leading-relaxed">
+                  {hits.slice(0, 3).map((a, i) => (
+                    <Fragment key={a.path}>{i > 0 && " ／ "}<a href={a.path} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{a.title.split("｜")[0]}</a></Fragment>
+                  ))}
+                  {hits.length > 3 && ` ほか${hits.length - 3}本`}
+                </p>
+              )}
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 export default function OpsDashboard() {
   const [key, setKey] = useState(readKey)
   const [days, setDays] = useState(28)
@@ -2256,13 +2375,20 @@ export default function OpsDashboard() {
 
   // 未対応のご意見の数(タブに数字を出す)。ダッシュボードを開いたときと、5分ごとに確かめる
   const [fbOpen, setFbOpen] = useState(0)
+  const [reqOpen, setReqOpen] = useState(0) // 未確認の記事リクエスト
   useEffect(() => {
     if (!key) return
     let alive = true
-    const load = () => fetch("/api/ops-dashboard?view=feedback", { headers: { "x-admin-key": key } })
-      .then((r) => r.json())
-      .then((b) => { if (alive && b.ok) setFbOpen((b.items as { done: boolean }[]).filter((x) => !x.done).length) })
-      .catch(() => { /* 数字が出ないだけで、ほかには影響させない */ })
+    const load = () => {
+      fetch("/api/ops-dashboard?view=feedback", { headers: { "x-admin-key": key } })
+        .then((r) => r.json())
+        .then((b) => { if (alive && b.ok) setFbOpen((b.items as { done: boolean }[]).filter((x) => !x.done).length) })
+        .catch(() => { /* 数字が出ないだけで、ほかには影響させない */ })
+      fetch("/api/ops-dashboard?view=requests", { headers: { "x-admin-key": key } })
+        .then((r) => r.json())
+        .then((b) => { if (alive && b.ok) setReqOpen((b.items as { status: string }[]).filter((x) => x.status === "unread").length) })
+        .catch(() => { /* 同上 */ })
+    }
     load()
     const t = window.setInterval(load, 5 * 60 * 1000)
     return () => { alive = false; window.clearInterval(t) }
@@ -2398,13 +2524,13 @@ export default function OpsDashboard() {
 
         {/* タブ */}
         <div className="flex flex-wrap gap-1.5 mb-4 text-xs">
-          {([["launch", "開業判断"], ["plan", "年間計画"], ["users", "ユーザー"], ["todo", "改善候補"], ["articles", "記事ごと"], ["search", "検索された言葉"], ["ai", "AIアシスタント"], ["feedback", "ご意見"]] as [Tab, string][]).map(([v, l]) => (
+          {([["launch", "開業判断"], ["plan", "年間計画"], ["users", "ユーザー"], ["todo", "改善候補"], ["articles", "記事ごと"], ["search", "検索された言葉"], ["ai", "AIアシスタント"], ["feedback", "ご意見・リクエスト"]] as [Tab, string][]).map(([v, l]) => (
             <button key={v} onClick={() => setTab(v)} className="relative px-3.5 py-2.5 rounded-full border transition-colors" style={tab === v ? { borderColor: SAGE, color: "white" } : chip(false)}>
               {tab === v && <motion.span layoutId="ops-tab-pill" aria-hidden="true" className="absolute inset-[-1px] rounded-full" style={{ background: SAGE }} transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 42 }} />}
               <span className="relative">{l}</span>
-              {v === "feedback" && fbOpen > 0 && (
-                <span aria-label={`未対応 ${fbOpen}件`} className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold leading-[18px] text-center text-white" style={{ background: "#c2410c" }}>
-                  {fbOpen > 99 ? "99+" : fbOpen}
+              {v === "feedback" && fbOpen + reqOpen > 0 && (
+                <span aria-label={`未対応のご意見 ${fbOpen}件・未確認の記事リクエスト ${reqOpen}件`} className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold leading-[18px] text-center text-white" style={{ background: "#c2410c" }}>
+                  {fbOpen + reqOpen > 99 ? "99+" : fbOpen + reqOpen}
                 </span>
               )}
             </button>
@@ -2596,7 +2722,15 @@ export default function OpsDashboard() {
 
         {/* ===================== ご意見 ===================== */}
         {tab === "ai" && data && <AIAssistantPanel data={data} />}
-        {tab === "feedback" && <FeedbackPanel adminKey={key} onOpenCount={setFbOpen} />}
+        {tab === "feedback" && (
+          <div className="space-y-8">
+            <RequestPanel adminKey={key} onOpenCount={setReqOpen} />
+            <div>
+              <p className="text-xs font-medium text-stone-600 mb-2">サイトの不具合・ご意見</p>
+              <FeedbackPanel adminKey={key} onOpenCount={setFbOpen} />
+            </div>
+          </div>
+        )}
 
         {/* ===================== ユーザー ===================== */}
         {tab === "users" && <UsersPanel adminKey={key} chip={chip} />}

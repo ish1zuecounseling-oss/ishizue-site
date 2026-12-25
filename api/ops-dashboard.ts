@@ -269,6 +269,10 @@ const LINE_DAILY_KEY = "ishizue:line-daily"
 const FEEDBACK_KEY = "ishizue:feedback"
 const MONTHLY_KEY = "ishizue:monthly"
 const FEEDBACK_DONE_KEY = "ishizue:feedback-done"
+/** 記事リクエスト(api/feedback.ts の kind: "request" が保存)と、その対応状況(id → 状況) */
+const REQUEST_KEY = "ishizue:article-requests"
+const REQUEST_STATUS_KEY = "ishizue:article-request-status"
+const REQUEST_STATUSES = ["unread", "checked", "candidate", "existing", "skip", "published"]
 
 async function kv(cmd: (string | number)[]): Promise<unknown> {
   const c = kvConfig()
@@ -513,10 +517,19 @@ export default async function handler(req: Req, res: Res) {
   /* ---- 手入力項目の保存 ---- */
   if (req.method === "POST") {
     try {
-      const body = (typeof req.body === "string" ? JSON.parse(req.body) : req.body) as { manual?: unknown; plan?: unknown; feedbackDone?: unknown; done?: unknown } | undefined
+      const body = (typeof req.body === "string" ? JSON.parse(req.body) : req.body) as { manual?: unknown; plan?: unknown; feedbackDone?: unknown; done?: unknown; requestId?: unknown; requestStatus?: unknown } | undefined
       // ご意見の「対応済み」の切り替え
       if (typeof body?.feedbackDone === "string" && /^[0-9a-f]{8}$/.test(body.feedbackDone)) {
         await kv([body.done === false ? "SREM" : "SADD", FEEDBACK_DONE_KEY, body.feedbackDone])
+        res.status(200).json({ ok: true })
+        return
+      }
+      // 記事リクエストの対応状況の切り替え(未確認に戻すときは記録を消す)
+      if (typeof body?.requestId === "string" && /^[0-9a-f]{8}$/.test(body.requestId)) {
+        const st = String(body.requestStatus)
+        if (!REQUEST_STATUSES.includes(st)) { res.status(400).json({ ok: false, message: "対応状況が正しくありません" }); return }
+        const r = await kv(st === "unread" ? ["HDEL", REQUEST_STATUS_KEY, body.requestId] : ["HSET", REQUEST_STATUS_KEY, body.requestId, st])
+        if (r === null) { res.status(500).json({ ok: false, message: "保存できませんでした" }); return }
         res.status(200).json({ ok: true })
         return
       }
@@ -531,6 +544,23 @@ export default async function handler(req: Req, res: Res) {
   const q1 = (k: string) => { const v = req.query[k]; return Array.isArray(v) ? v[0] : v }
   const daysRaw = Number(q1("days"))
   const days = ALLOWED_DAYS.includes(daysRaw) ? daysRaw : 28
+
+  /* ---- 記事リクエスト(検索0件のときに読者が送る。api/feedback.ts が保存) ---- */
+  if (q1("view") === "requests") {
+    try {
+      const [raw, st] = await Promise.all([kv(["LRANGE", REQUEST_KEY, 0, 499]), kv(["HGETALL", REQUEST_STATUS_KEY])])
+      const status = new Map<string, string>()
+      const flat = (st as string[] | null) ?? []
+      for (let i = 0; i + 1 < flat.length; i += 2) status.set(flat[i], flat[i + 1])
+      const items = ((raw as string[] | null) ?? []).flatMap((x) => {
+        try { const v = JSON.parse(x) as { id: string }; return [{ ...v, status: status.get(v.id) ?? "unread" }] } catch { return [] }
+      })
+      res.status(200).json({ ok: true, items })
+    } catch (e) {
+      res.status(200).json({ ok: false, message: e instanceof Error ? e.message : "unknown" })
+    }
+    return
+  }
 
   /* ---- 読者から届いた不具合・ご意見(api/feedback.ts が保存) ---- */
   if (q1("view") === "feedback") {

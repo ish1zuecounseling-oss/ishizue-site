@@ -30,6 +30,8 @@ import { Helmet } from "react-helmet-async";
 import StatePicker from "../components/articles/StatePicker";
 import { STATE_PICK_PATHS, pickKind } from "../data/statePicks";
 import { articles } from "../data/articles";
+import { SEARCH_SYNONYMS } from "../data/searchSynonyms";
+import ArticleRequest from "../components/ArticleRequest";
 import { ACCEPTING_NEW_CLIENTS, LINE_SUBTEXT } from "../data/siteStatus";
 
 const SAGE = "#8FAF9F";
@@ -556,6 +558,24 @@ function PagedArticleList({ items, showNew = true, storeKey }: { items: typeof a
       )}
     </>
   );
+}
+
+/**
+ * 検索0件のときに出す「近い言葉で見つかった記事」。
+ * 言い換え辞書(src/data/searchSynonyms.ts、運営者用の本文検索と共通)で、入力した語と同じグループの言葉に広げ、
+ * タイトルに一致した記事を最大3本だけ返す(説明文は、ついでに触れているだけの記事まで拾うため使わない)。辞書にない語では何も出さない(関連の薄い記事を無理に出さない)。
+ */
+function relatedBySynonyms(q: string): { terms: string[]; items: typeof articles } {
+  if (q.length < 2) return { terms: [], items: [] };
+  const extra = new Set<string>();
+  for (const group of SEARCH_SYNONYMS) {
+    if (group.some((t) => q.includes(t) || t.includes(q))) group.forEach((t) => { if (t !== q) extra.add(t); });
+  }
+  const terms = [...extra];
+  if (terms.length === 0) return { terms: [], items: [] };
+  const hits = articles.filter((a) => a.path.startsWith("/articles/") && terms.some((t) => a.title.includes(t)));
+  const used = terms.filter((t) => hits.slice(0, 3).some((a) => a.title.includes(t)));
+  return { terms: used, items: hits.slice(0, 3) };
 }
 
 function ArticleCard({ article, showNew, plain }: { article: typeof articles[0]; showNew?: boolean; plain?: boolean }) {
@@ -1409,18 +1429,32 @@ export default function Articles() {
                   {results.length > 0
                     ? <PagedArticleList key={`q:${q}`} items={results} storeKey={`q:${q}`} />
                     : (
-                      <div className="text-center py-16 space-y-3">
-                        <Search className="w-8 h-8 text-stone-200 mx-auto" />
-                        <p className="text-stone-400 text-sm">「{searchQuery}」に一致する記事が見つかりませんでした。</p>
-                        <p className="text-stone-300 text-xs">別のキーワードをお試しください</p>
-                        <button
-                          onClick={() => clearSearch()}
-                          className="text-xs underline underline-offset-2 transition-colors mt-2"
-                          style={{ color: SAGE }}
-                          type="button"
-                        >
-                          検索をクリア
-                        </button>
+                      <div className="py-10 space-y-6">
+                        <div className="text-center space-y-2">
+                          <Search className="w-8 h-8 text-stone-200 mx-auto" />
+                          <p className="text-stone-400 text-sm">「{searchQuery}」に一致する記事はありませんでした。</p>
+                        </div>
+                        {(() => {
+                          const rel = relatedBySynonyms(searchQuery.trim());
+                          if (rel.items.length === 0) return null;
+                          return (
+                            <div className="space-y-2">
+                              <p className="text-xs text-stone-500">近い言葉(「{rel.terms.slice(0, 3).join("」「")}」)で見つかった記事</p>
+                              {rel.items.map((a) => <div key={a.path}><ArticleCard article={a} /></div>)}
+                            </div>
+                          );
+                        })()}
+                        <ArticleRequest query={searchQuery.trim()} />
+                        <div className="text-center">
+                          <button
+                            onClick={() => clearSearch()}
+                            className="text-xs underline underline-offset-2 transition-colors"
+                            style={{ color: SAGE }}
+                            type="button"
+                          >
+                            検索をクリア
+                          </button>
+                        </div>
                       </div>
                     )
                   }
