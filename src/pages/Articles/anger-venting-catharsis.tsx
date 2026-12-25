@@ -1,9 +1,10 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import { Link } from "react-router-dom"
 
 /*
  * 心理学の“よく聞く話”を確かめる(シリーズ1本目)
- * 関連記事への案内(A112 感情の粒度・A110 抑えると整理の違い・A144 利用者にイライラ・helper-rumination)は未承認のため、
- * リンクは実装していない。位置は下の「案内候補」のコメントで示す。
+ * 関連記事への案内:A112 感情の粒度・A110 抑えると整理の違い・A144 利用者にイライラ・A044 仕事のことが頭から離れない(2026-12-20 承認)。
+ * FAQ の最後の質問(A144)は FAQ 構造化データにも使う文字列のため、リンクにしていない。
  */
 
 const FAQ_ITEMS = [
@@ -29,6 +30,7 @@ const FAQ_ITEMS = [
   },
 ]
 
+const LINK = "underline underline-offset-2 text-stone-600 hover:text-stone-900"
 const TH = "text-left py-2 px-2 font-medium text-stone-700 align-top"
 const TD = "py-2 px-2 align-top"
 const ROW = { borderBottom: "1px solid #f0efed" }
@@ -189,12 +191,10 @@ export default function AngerVentingCatharsis() {
         感情を引き起こす刺激に対してその感情を言葉で表すと、脳の扁桃体の反応が弱まったという報告です（Lieberman et al., 2007）。
         ただし、この研究は、怒りを感じたときに「いま腹が立っている」と名づけることを、怒りへの対処法として直接確かめたものではありません。
         怒りへの効果が確かめられた方法、とまでは言えない点に注意が必要です。
-        感情を細かく言い分けることについては、別の記事で詳しく扱っています。
-        {/* 案内候補: /articles/emotional-granularity(A112 感情の粒度)。未承認のためリンク未実装 */}
+        感情を細かく言い分けることについては、<Link to="/articles/emotional-granularity" className={LINK}>別の記事</Link>で詳しく扱っています。
       </p>
       <p>
-        感情を押し込める「抑制」と、受け止め方を変える「再評価」の違いも、別の記事で扱っています。
-        {/* 案内候補: /articles/emotion-suppression-vs-processing(A110 抑えると整理の違い)。未承認のためリンク未実装 */}
+        感情を押し込める「抑制」と、受け止め方を変える「再評価」の違いも、<Link to="/articles/emotion-suppression-vs-processing" className={LINK}>別の記事</Link>で扱っています。
       </p>
       <p>
         ここで押さえておきたいのは、「発散しない」ことは「我慢する」ことと同じではない、という点です。
@@ -240,8 +240,7 @@ export default function AngerVentingCatharsis() {
 
       <h3>書く・話すときに気をつけたいこと</h3>
       <p>
-        仕事のあとに感じたことを書き出したり、信頼できる人に話したりすることは、怒りを言葉にする機会になります。
-        {/* 案内候補: /articles/helper-irritated-at-client(A144 利用者にイライラしてしまう)。未承認のためリンク未実装 */}
+        仕事のあとに感じたことを<Link to="/articles/helper-irritated-at-client" className={LINK}>書き出したり、信頼できる人に話したり</Link>することは、怒りを言葉にする機会になります。
       </p>
       <p>
         相手への怒りを何度もなぞり直すような書き方や話し方は、反すうにつながることも考えられます。
@@ -251,8 +250,7 @@ export default function AngerVentingCatharsis() {
         書いたあと、話したあとに、少し落ち着いたのか、かえって怒りが強まったのか。自分の反応を見てみることが、一つの手がかりになります。
       </p>
       <p>
-        考えが止まらなくなる状態については、別の記事で扱っています。
-        {/* 案内候補: /articles/helper-rumination(仕事のことが頭から離れない)。未承認のためリンク未実装 */}
+        考えが止まらなくなる状態については、<Link to="/articles/helper-rumination" className={LINK}>別の記事</Link>で扱っています。
       </p>
 
       <h2>持ち帰る問い</h2>
@@ -273,7 +271,6 @@ export default function AngerVentingCatharsis() {
           <div key={i} className="card">
             <p className="font-medium text-stone-900 mb-2 text-sm">Q. {item.q}</p>
             <p className="text-stone-600 text-sm leading-[1.85]">A. {item.a}</p>
-            {/* 最後の質問の案内候補: /articles/helper-irritated-at-client(A144)。未承認のためリンク未実装 */}
           </div>
         ))}
       </div>
