@@ -229,8 +229,8 @@ export default function AiConsultationPsychology() {
             <tr style={{ borderBottom: "1px solid #f0efed" }}>
               <td className="py-2 px-2 align-top font-medium">#いのちSOS</td>
               <td className="py-2 px-2 align-top"><span className="whitespace-nowrap">0120-061-338</span></td>
-              {/* 2026年11月1日〜11月末は受付休止(https://lifelink.or.jp/4400)。再開したら「24時間365日」に戻す */}
-              <td className="py-2 px-2 align-top">通常は24時間365日。<strong>2026年11月末まで受付を休止しています</strong>（運営団体の告知による）</td>
+              {/* #いのちSOS の受付時間は記事内で断定しない(2026-12-26 松本代表の判断)。最新情報は運営団体の公式ページへ案内する */}
+              <td className="py-2 px-2 align-top">最新の受付時間は、<a href="https://www.lifelink.or.jp/inochisos/" target="_blank" rel="noopener noreferrer">ライフリンクの公式ページ</a>でご確認ください</td>
               <td className="py-2 px-2 align-top whitespace-nowrap">無料</td>
             </tr>
             <tr style={{ borderBottom: "1px solid #f0efed" }}>
