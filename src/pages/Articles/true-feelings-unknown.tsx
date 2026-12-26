@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 
 /*
@@ -253,7 +254,7 @@ export default function TrueFeelingsUnknown() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           感情を言葉にしようとして、強い苦しさや、過去の出来事の記憶がよみがえるときは、そこでやめてください。
           「消えてしまいたい」「死にたい」という気持ちが出ているときは、話を聞いてくれる窓口につながってください。
-          よりそいホットライン（0120-279-338・24時間）、こころの健康相談統一ダイヤル（0570-064-556）などがあります。
+          <HotlineInline id="yorisoi" />、<HotlineInline id="kokoro" />などがあります。
           急を要する場合は、医療機関や救急に連絡してください。
         </p>
       </div>

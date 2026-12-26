@@ -1,4 +1,6 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import HotlineList from "../../components/HotlineList"
+import { hotlineText } from "../../data/hotlines"
 import { Link } from "react-router-dom"
 import { LineCtaFatigue } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -19,7 +21,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "眠れない夜に、消えてしまいたいと思うことがあります。",
-    a: "その気持ちを一人で抱えないでください。こころの健康相談統一ダイヤル(0570-064-556)や、よりそいホットライン(0120-279-338)など、電話で話を聴いてもらえる窓口があります。厚生労働省の「まもろうよ こころ」のページでは、電話やSNSの相談先を探せます。眠れない状態が続く場合は、医療機関にも相談してください。",
+    a: `その気持ちを一人で抱えないでください。${hotlineText("kokoro")}や、${hotlineText("yorisoi")}など、電話で話を聴いてもらえる窓口があります。厚生労働省の「まもろうよ こころ」のページでは、電話やSNSの相談先を探せます。眠れない状態が続く場合は、医療機関にも相談してください。`,
   },
 ]
 
@@ -186,11 +188,9 @@ export default function ThinkerCioranInsomnia() {
 
       <div className="my-6 p-4 rounded-xl" style={{ background: "rgba(143,175,159,0.06)", border: "1px solid rgba(143,175,159,0.35)" }}>
         <p className="text-sm font-medium text-stone-700 mb-1.5">つらい気持ちが強いときの相談先</p>
-        <ul className="text-sm text-stone-600 leading-[1.9] space-y-1">
-          <li>・こころの健康相談統一ダイヤル:0570-064-556</li>
-          <li>・よりそいホットライン:0120-279-338</li>
+        <HotlineList ids={["kokoro", "yorisoi"]} className="text-sm text-stone-600 leading-[1.9] space-y-1">
           <li>・厚生労働省「まもろうよ こころ」(電話・SNSの相談先を探せます)</li>
-        </ul>
+        </HotlineList>
         <p className="text-xs text-stone-500 mt-2">一人で抱えず、話を聴いてもらえる場所を使ってください。</p>
       </div>
 

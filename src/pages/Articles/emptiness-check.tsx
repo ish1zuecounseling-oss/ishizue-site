@@ -1,5 +1,6 @@
 import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
+import { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { useCheckCompleteOnView } from "../../lib/useCheckCompleteOnView"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -166,8 +167,8 @@ export default function EmptinessCheck() {
       <div className="p-3 rounded-xl text-xs text-stone-600 leading-[1.9] mb-4" style={{ background: "#fbf7ef", border: "1px solid #ece3d3" }}>
         消えてしまいたい気持ちがある、食事や睡眠がほとんどとれない日が続く——そうしたときは、チェックの結果に関係なく、早めに医療機関に相談してください。
         つらい気持ちを今すぐ誰かに話したいときは、
-        <strong>よりそいホットライン(0120-279-338・24時間)</strong>や
-        <strong>こころの健康相談統一ダイヤル(0570-064-556)</strong>も利用できます。
+        <strong><HotlineInline id="yorisoi" /></strong>や
+        <strong><HotlineInline id="kokoro" /></strong>も利用できます。
       </div>
 
       <h2>空虚感セルフチェック(16項目)</h2>

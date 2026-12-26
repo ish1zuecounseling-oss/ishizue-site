@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import EmergencyText from "../../components/EmergencyText"
 import { Link } from "react-router-dom"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 
@@ -214,7 +215,7 @@ export default function AiConsultationPsychology() {
       </ul>
       <p>一般的なチャット型AIは、会話に入力されていないあなたの生活上の変化を継続的に把握したり、危ないときに現場へ駆けつけたりすることはできません。米国心理学会（APA）も2025年11月の勧告で、生成AIのチャットボットやウェルネスアプリを、資格のある専門家による支援の代わりとして使うべきではないと述べています。</p>
       <p><strong>いま、死にたい気持ちがあるときは</strong></p>
-      <p>AIではなく、人につながる窓口に連絡してください。厚生労働省の「<a href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/" target="_blank" rel="noopener noreferrer">まもろうよ こころ</a>」に載っている主な電話窓口です（2026年11月21日に確認）。0120で始まる番号は通話料が無料、0570で始まるナビダイヤルは通話料がかかります。0570の通話料には、携帯電話のかけ放題プラン等の無料通信は適用されません。また、050から始まるIP電話では利用できない窓口もあります。電話番号や受付時間は変わることがあります。利用できる電話番号やSNS・チャット相談の窓口については、かける前に厚生労働省の公式ページでご確認ください。</p>
+      <p>AIではなく、人につながる窓口に連絡してください。掲載している窓口情報は、厚生労働省および各窓口の公式ページをもとに確認しています。受付時間などは変更される場合があるため、最新情報は各窓口の公式ページをご確認ください。0120で始まる番号は通話料が無料、0570で始まるナビダイヤルは通話料がかかります。0570の通話料には、携帯電話のかけ放題プラン等の無料通信は適用されません。また、050から始まるIP電話では利用できない窓口もあります。ほかの電話番号やSNS・チャット相談の窓口は、厚生労働省の「<a href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/" target="_blank" rel="noopener noreferrer">まもろうよ こころ</a>」で探せます。</p>
       <div className="card overflow-x-auto my-6">
         <table className="w-full text-sm text-stone-600" style={{ borderCollapse: "collapse" }}>
           <thead>
@@ -260,7 +261,7 @@ export default function AiConsultationPsychology() {
           </tbody>
         </table>
       </div>
-      <p>命の危険が差し迫っているときは、119番に電話してください。通院中の方は、主治医の医療機関にも連絡してください。</p>
+      <p><EmergencyText />通院中の方は、主治医の医療機関にも連絡してください。</p>
       <p>支援職は、人の相談には乗れても、自分が相談することには抵抗を感じやすい仕事です。AIに話しているのは、人に話せない事情があるからかもしれません。その事情については「<Link to="/articles/why-support-workers-cannot-ask-for-help">支援職がなぜ相談できないのか</Link>」を、「そこまでではない」と感じているときは「<Link to="/articles/not-enough-for-counseling">カウンセリングを受けるほどではないと思っている方へ</Link>」を読んでみてください。</p>
       <h2>いしずえの「AI構造整理アシスタント」について</h2>
       <p>このサイトには、「<Link to="/ai-assistant">AI構造整理アシスタント</Link>」というページがあります。この記事で紹介してきた生成AIとの自由な対話とは異なり、選択式の項目を使って、自分の状態を振り返るためのツールです。</p>

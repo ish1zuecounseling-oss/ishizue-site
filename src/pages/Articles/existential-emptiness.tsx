@@ -1,4 +1,6 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import EmergencyText from "../../components/EmergencyText"
+import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, LINE_STEP_ACTIVE } from "../../data/siteStatus"
@@ -81,7 +83,7 @@ export default function ExistentialEmptiness() {
       </p>
 
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 「消えてしまいたい」「自分を傷つけたい」気持ちがあるときは、この記事を読むより先に、相談につながってください。よりそいホットライン(0120-279-338・24時間無料)が利用できます。今すぐ命の危険があるときは、119番に連絡してください。
+        ※ 「消えてしまいたい」「自分を傷つけたい」気持ちがあるときは、この記事を読むより先に、相談につながってください。<HotlineInline id="yorisoi" />が利用できます。<EmergencyText />
       </p>
 
       <h2>空虚感とは——心が空っぽな感じが続く状態</h2>
@@ -240,14 +242,12 @@ export default function ExistentialEmptiness() {
 
       <div className="text-xs text-stone-700 mt-4 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
         <p className="font-medium text-stone-800 mb-1">「消えてしまいたい」「自分を傷つけたい」気持ちがあるとき</p>
+        <p className="leading-relaxed mb-1.5"><EmergencyText listBelow /></p>
         <p className="leading-relaxed mb-1.5">一人で抱えず、今日のうちに相談してください。</p>
-        <ul className="space-y-0.5 leading-relaxed">
-          <li>・今すぐ命の危険があるとき：<strong>119番</strong></li>
-          <li>・<strong>よりそいホットライン</strong>：0120-279-338（24時間・無料）</li>
-          <li>・<strong>いのちの電話</strong>：0570-783-556（午前10時〜午後10時）</li>
+        <HotlineList ids={["yorisoi", "inochiNavi"]}>
           <li>・心療内科・精神科、お住まいの地域の精神保健福祉センター</li>
-        </ul>
-        <p className="text-[11px] text-stone-500 mt-1.5">電話番号と受付時間は、2026年12月時点の厚生労働省の相談窓口ページで確認したものです。</p>
+        </HotlineList>
+        <p className="text-[11px] text-stone-500 mt-1.5">受付時間などは変わることがあります。最新情報は、各窓口の公式ページでご確認ください。</p>
       </div>
 
       <h2>よくある質問</h2>

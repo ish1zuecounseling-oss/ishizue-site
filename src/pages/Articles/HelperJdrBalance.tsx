@@ -47,64 +47,64 @@ function JdrBalance() {
     const maxDkeys = Object.entries(demands).filter(([,v])=>v===maxDval).map(([k])=>k)
     const topD = maxDkeys.length === 1 ? maxDkeys[0] : "mixed"
 
-    // バランスに応じてタイプを決定
+    // バランスに応じてタイプを決定。結果の色と印は、危険度の判定に見えないよう段階で変えない(label は画面に出ない)
     if (balance >= 5) return {
       label: "安定型",
       icon: "🌿",
       color: "#7EB8A4",
       type: "安定した支援者",
-      desc: "要求と資源のバランスが取れています。今の状態を維持するために、日々のセルフケアを意識的に続けましょう。",
-      prescription: "予防的セルフケアとして、週に1回「今週の自分の状態」を5分振り返る時間を作ってみましょう。",
+      desc: "入力した値では、要求と資源のバランスが取れています。日々のセルフケアが、今の状態を保つ助けになることがあります。",
+      prescription: "予防的セルフケアとして、週に1回「今週の自分の状態」を5分ほど振り返る時間を作ってみる方法もあります。",
     }
     if (balance >= 0) return {
       label: "均衡型",
       icon: "⚖️",
       color: "#a0c0a0",
       type: "ギリギリ均衡の支援者",
-      desc: "今はバランスが保たれていますが、少しの変化で崩れやすい状態です。資源を意識的に増やしておくことが大切です。",
-      prescription: "今週できる小さなセルフケアを一つだけ決めて、確実に実行しましょう。",
+      desc: "今はバランスが保たれていますが、少しの変化で崩れやすいことがあります。余裕のあるうちに資源を増やしておくと、助けになることがあります。",
+      prescription: "今週できる小さなセルフケアを、一つだけ決めて試してみる方法もあります。",
     }
     if (balance >= -8) {
       if (topD === "emotional") return {
         label: "要注意",
-        icon: "⚠️",
-        color: "#fb923c",
+        icon: "",
+        color: "#7EB8A4",
         type: "感情労働消耗型",
         desc: "感情労働の負荷が資源を上回っています。相手の感情を引き受けすぎている可能性があります。",
-        prescription: "仕事終わりに「今日感じた感情」を3つだけ紙に書き出す習慣を作りましょう。感情を外に出すことで、引きずりにくくなります。",
+        prescription: "仕事終わりに「今日感じた感情」を3つだけ紙に書き出してみる方法もあります。感情を外に出すことで、引きずりにくくなることがあります。",
       }
       if (topD === "caseload") return {
         label: "要注意",
-        icon: "⚠️",
-        color: "#fb923c",
+        icon: "",
+        color: "#7EB8A4",
         type: "業務過多消耗型",
-        desc: "業務量の重さが資源を上回っています。こなすだけで精一杯の状態が続いています。",
-        prescription: "今日のタスクを「やる・やらない・誰かに頼む」の3つに仕分けしてみましょう。全部自分でやろうとしないことが回復の第一歩です。",
+        desc: "業務量の重さが資源を上回っています。こなすだけで精一杯の状態が続いているのかもしれません。",
+        prescription: "今日のタスクを「やる・やらない・誰かに頼む」の3つに仕分けしてみる方法もあります。全部を自分でやろうとしないことが、助けになることがあります。",
       }
       if (topD === "role") return {
         label: "要注意",
-        icon: "⚠️",
-        color: "#fb923c",
+        icon: "",
+        color: "#7EB8A4",
         type: "役割葛藤消耗型",
-        desc: "役割の葛藤や無力感が資源を上回っています。「自分の支援でいいのか」という迷いが続いている状態です。",
-        prescription: "「自分にできること・できないこと」を紙に書き出してみましょう。できないことを手放す視点が、葛藤を和らげます。",
+        desc: "役割の葛藤や無力感が資源を上回っています。「自分の支援でいいのか」という迷いが続いているのかもしれません。",
+        prescription: "「自分にできること・できないこと」を紙に書き出してみる方法もあります。できないことを分けて見ることで、葛藤が和らぐことがあります。",
       }
       return {
         label: "要注意",
-        icon: "⚠️",
-        color: "#fb923c",
+        icon: "",
+        color: "#7EB8A4",
         type: "複合消耗型",
         desc: "複数の要求が重なり、資源を上回っています。一つ一つは小さくても、積み重なると大きな消耗になります。",
-        prescription: "今一番「しんどい」と感じる要求を一つだけ選んで、そこに絞って対策を考えてみましょう。",
+        prescription: "今一番「しんどい」と感じる要求を一つだけ選んで、そこに絞って対策を考えてみる方法もあります。",
       }
     }
     return {
       label: "危険",
-      icon: "🔴",
-      color: "#e07070",
-      type: "限界超過型",
-      desc: "要求が資源を大きく上回っており、バーンアウトのリスクが高い状態です。今すぐ環境調整が必要です。",
-      prescription: "一人で抱え込まず、今の状態を信頼できる人に話してみてください。話すことで「整理できること」と「助けを求められること」が見えてきます。",
+      icon: "",
+      color: "#7EB8A4",
+      type: "強い消耗型",
+      desc: "入力した値では、要求が資源を大きく上回っています。この状態が続くと、消耗が大きくなることがあります。ひとりで調整するのが難しいときは、職場や外部の支援を使う方法もあります。",
+      prescription: "今の状態を、信頼できる人に話してみる方法もあります。話すことで「整理できること」と「助けを求められること」が見えてくることがあります。",
     }
   }
   const currentType = getType()
@@ -116,11 +116,11 @@ function JdrBalance() {
     const maxVal = Math.max(...Object.values(demands))
     // 全て同点なら総合的な助言
     const maxKeys = Object.entries(demands).filter(([,v])=>v===maxVal).map(([k])=>k)
-    if (maxKeys.length === 3) return "複数の要求が均等に高い状態です。まず「今週一番しんどいもの」を一つだけ選んで、そこから取り組んでみましょう。"
+    if (maxKeys.length === 3) return "複数の要求が均等に高い状態です。まず「今週一番しんどいもの」を一つだけ選んで、そこから見直してみる方法もあります。"
     const topKey = maxKeys[0]
-    if (topKey==="caseload")  return "業務量が最も高い負荷になっています。タスクの優先順位を見直し、「6割の完成度」で提出することを検討してください。"
-    if (topKey==="emotional") return "感情労働の負荷が最も高い状態です。セッション後に5分間の「感情の切り替えルーティン」を設けましょう。"
-    return "役割の葛藤が最も強い状態です。「自分にできること・できないこと」を紙に書き出して整理してみましょう。"
+    if (topKey==="caseload")  return "業務量が最も高い負荷になっています。タスクの優先順位を見直し、「6割の完成度」で一度見てもらう方法もあります。"
+    if (topKey==="emotional") return "感情労働の負荷が最も高い状態です。セッション後に5分間の「感情の切り替えルーティン」を設けてみる方法もあります。"
+    return "役割の葛藤が最も強い状態です。「自分にできること・できないこと」を紙に書き出して整理してみる方法もあります。"
   }
   const getResourceAdvice = (): string | null => {
     // 資源が全て最大（10）なら助言不要
@@ -128,11 +128,11 @@ function JdrBalance() {
     const minVal = Math.min(...Object.values(resources))
     const minKeys = Object.entries(resources).filter(([,v])=>v===minVal).map(([k])=>k)
     // 全て同点なら総合的な助言
-    if (minKeys.length === 3) return "全体的に資源が少ない状態です。まず「今日できる一番小さなセルフケア」を一つだけ決めて実行してみましょう。"
+    if (minKeys.length === 3) return "全体的に資源が少ない状態です。まず「今日できる一番小さなセルフケア」を一つだけ決めて試してみる方法もあります。"
     const bottomKey = minKeys[0]
-    if (bottomKey==="autonomy")  return "裁量権が最も少ない状態です。小さな業務でも「自分が決められる部分」を意識的に作りましょう。"
-    if (bottomKey==="peer")      return "ピアサポートが最も不足しています。月1回でも同職種の仲間と話す場を確保することが重要です。"
-    return "セルフケアが最も不足しています。まず5分でも良いので、スマホを置いて目を閉じる時間を確保してください。"
+    if (bottomKey==="autonomy")  return "裁量権が最も少ない状態です。小さな業務でも「自分が決められる部分」を探してみる方法もあります。"
+    if (bottomKey==="peer")      return "ピアサポートが最も不足しています。たとえば月1回でも、同職種の仲間と話す場があると、助けになることがあります。"
+    return "セルフケアが最も不足しています。まず5分でも良いので、スマホを置いて目を閉じる時間を取ってみる方法もあります。"
   }
 
   return (
@@ -167,7 +167,7 @@ function JdrBalance() {
         ))}
       </div>
 
-      {/* タイプ診断結果 — 確定後のみ表示 */}
+      {/* タイプ別の結果 — 確定後のみ表示 */}
       {showResult && (
         <div style={{
           padding: "16px", marginBottom: "16px",
@@ -177,7 +177,7 @@ function JdrBalance() {
           borderRadius: "12px",
         }}>
           <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px" }}>
-            <span style={{ fontSize: "18px" }}>{currentType.icon}</span>
+            {currentType.icon && <span style={{ fontSize: "18px" }}>{currentType.icon}</span>}
             <div>
               <p style={{ fontSize: "11px", color: currentType.color, fontWeight: 600, marginBottom: "2px" }}>
                 あなたの消耗タイプ
@@ -196,7 +196,7 @@ function JdrBalance() {
             borderRadius: "8px",
           }}>
             <p style={{ fontSize: "11px", color: currentType.color, fontWeight: 600, marginBottom: "4px" }}>
-              💊 処方箋
+              💡 考えるヒント
             </p>
             <p style={{ fontSize: "13px", color: "#e2e8f0", lineHeight: 1.75 }}>
               {currentType.prescription}
@@ -320,7 +320,7 @@ function JdrBalance() {
             onClick={() => setShowResult(true)}
             style={{ flex: 1, padding: "12px", background: "#7EB8A4", color: "#fff",
               border: "none", borderRadius: "10px", fontSize: "14px", fontWeight: 700, cursor: "pointer" }}>
-            消耗タイプを診断する
+            消耗タイプをチェックする
           </button>
         </div>
       ) : (
@@ -352,8 +352,8 @@ export default function HelperJdrBalance() {
       tags={["burnout", "recovery", "boundary", "check"]}
     >
       <p>
-        バーンアウトは「仕事の要求」が「個人・職場の資源」を上回ったときに起きます。
-        スライダーで現在の状態を調整して、バランスをシーソーで確認してみてください。
+        バーンアウトは「仕事の要求」が「個人・職場の資源」を上回った状態が続くと、起きやすいと考えられています。
+        スライダーで今の状態に近づけると、バランスをシーソーで見ることができます。
       </p>
       <JdrBalance />
       <h2>JD-Rモデルとは</h2>
@@ -361,7 +361,7 @@ export default function HelperJdrBalance() {
         <ul className="space-y-2 text-sm text-stone-600">
           <li><strong className="text-stone-800">仕事の要求</strong>：業務量・感情労働・役割の葛藤など、エネルギーを消耗させるもの</li>
           <li><strong className="text-stone-800">仕事の資源</strong>：裁量権・サポート・セルフケアなど、エネルギーを回復させるもの</li>
-          <li>要求が資源を上回り続けると、バーンアウトへと進行します</li>
+          <li>要求が資源を上回る状態が続くと、バーンアウトにつながることがあるとされています</li>
         </ul>
       </div>
       <p className="check-disclaimer">このツールは診断ではなく、自分の状態に気づくための目安です。</p>

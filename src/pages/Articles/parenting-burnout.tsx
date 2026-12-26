@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -86,7 +87,7 @@ export default function ParentingBurnout() {
       </p>
 
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 「消えてしまいたい」「いなくなりたい」感覚が続いている方、子どもへの強い加害衝動がある方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。よりそいホットライン(0120-279-338・24時間無料)や、お住まいの地域の子育て支援センター・児童相談所も利用できます。
+        ※ 「消えてしまいたい」「いなくなりたい」感覚が続いている方、子どもへの強い加害衝動がある方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />や、お住まいの地域の子育て支援センター・児童相談所も利用できます。
       </p>
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
@@ -365,7 +366,12 @@ export default function ParentingBurnout() {
       </div>
 
       <p className="text-xs text-stone-500 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 特に「消えてしまいたい」「いなくなりたい」感覚や、子どもへの強い加害衝動がある場合は、心療内科・精神科への受診を最優先してください。よりそいホットライン(0120-279-338・24時間無料)、児童相談所(189・無料)、お住まいの地域の子育て支援センターも利用できます。
+        ※ 特に「消えてしまいたい」「いなくなりたい」感覚や、子どもへの強い加害衝動がある場合は、心療内科・精神科への受診を最優先してください。<HotlineInline id="yorisoi" />、お住まいの地域の子育て支援センターも利用できます。
+      </p>
+
+      {/* 文面は 2026-12-26 松本代表（公認心理師）による確認。別の専門職による確認は未実施 */}
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        子どもに手が出そうでつらいときは、あなた自身も助けを求めてかまいません。<HotlineInline id="jidouSoudan" />では、子育ての悩みを相談できます。虐待かもと思ったときの相談先は、<HotlineInline id="jidou189" />です。子どもがけがをしているときは119番（救急）、暴力を止められず危険が差し迫っているときは110番（警察）に連絡してください。
       </p>
 
       <h2>よくある質問</h2>
@@ -431,15 +437,12 @@ export default function ParentingBurnout() {
       </div>
 
       <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
-        <p className="font-medium text-stone-800 mb-1">緊急時の相談窓口</p>
-        <ul className="space-y-0.5 leading-relaxed">
-          <li>・<strong>よりそいホットライン</strong>:0120-279-338(24時間・無料・年中無休)</li>
-          <li>・<strong>児童相談所虐待対応ダイヤル</strong>:189(無料)</li>
-          <li>・<strong>いのちの電話</strong>:0570-783-556(10時〜22時)</li>
+        <p className="font-medium text-stone-800 mb-1">つらいときの相談窓口</p>
+        <HotlineList ids={["yorisoi", "jidouSoudan", "jidou189", "inochiNavi"]}>
           <li>・お住まいの地域の<strong>子育て支援センター</strong></li>
           <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
           <li>・心療内科・精神科</li>
-        </ul>
+        </HotlineList>
       </div>
 
       <ArticleFooterLinks type="burnout" exclude={["/articles/parenting-burnout"]} />

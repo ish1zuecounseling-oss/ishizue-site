@@ -98,10 +98,10 @@ export default function AnxiousAttachment() {
       <RefusalSafetyNote />
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 「断っても関係が壊れない」体験を積む</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">① 「断っても関係が続いた」という体験を、少しずつ</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          不安型パターンの更新には「NOを言っても関係が続いた」という体験の積み重ねが必要です。
-          小さな断りから始め、「断っても嫌われなかった」という体験をゆっくり積むことが重要です。
+          不安型パターンの更新には「NOを言っても関係が続いた」という体験が、助けになることがあります。
+          安心できる相手との小さな断りから、ゆっくり積んでいく方法もあります。思ったような反応が返ってこないこともありますが、それはあなたの失敗とは限りません。
         </p>
       </div>
 

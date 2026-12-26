@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { LineCtaQuit } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -155,8 +156,8 @@ export default function QuitJobTiming() {
             <li>・「消えたい」「死にたい」という気持ちが出てきた</li>
           </ul>
           <p className="text-stone-600 leading-[1.9] mt-2">
-            これらが続くときは、退職の判断より受診を優先してください。気持ちを聞いてもらえる窓口もあります
-            (よりそいホットライン 0120-279-338/24時間・無料、いのちの電話 0570-783-556/10時〜22時)。
+            これらが続くときは、退職の判断より受診を優先してください。気持ちを聞いてもらえる窓口には、
+            <HotlineInline id="yorisoi" />、<HotlineInline id="inochiNavi" />などがあります。
           </p>
         </div>
       </div>

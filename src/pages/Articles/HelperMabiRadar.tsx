@@ -4,26 +4,32 @@ import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../dat
 
 type AxisId = "compassion" | "overload" | "moral" | "body"
 
+/* 点数には、研究で確かめられた区切りがない。合計点や領域の点数で、状態・危険度を判定する表示は置かない(2026-12-26 松本代表の判断)。
+   以前この道具に付けていた尺度名は、由来を確認できなかったため使わない */
 const AXES = [
   {
     id:"compassion" as AxisId, label:"共感疲労 (A)", short:"共感疲労", color:"#c084fc",
     hint: "0＝影響なし　5＝仕事後も引きずることがある　10＝常に相手の感情が頭から離れない　15＝感覚が麻痺し始めている",
-    advice:"他者のトラウマを疑似体験しすぎています。「私は今、相手の感情を観察している」と実況中継する視点を持つことが助けになります。",
+    about:"相手のつらさに触れ続ける中で生じる、感情の疲れを振り返る領域です。",
+    tip:"「私は今、相手の感情を観察している」と、心の中で言葉にしてみる方法もあります。",
   },
   {
     id:"overload" as AxisId, label:"過剰適応 (B)", short:"過剰適応", color:"#fb923c",
     hint: "0＝影響なし　5＝断れないことがある　10＝常に責任を一人で抱えている　15＝限界を超えても止められない",
-    advice:"「支援者」以外のアイデンティティに意識的に時間を配分しましょう。断ることは相手の力を信じることでもあります。",
+    about:"相手や職場に合わせすぎたり、一人で抱えたりしていないかを振り返る領域です。",
+    tip:"「支援者」以外の自分でいられる時間を、少し取ってみる方法もあります。断ることは、相手の力を信じることでもあります。",
   },
   {
     id:"moral" as AxisId, label:"組織葛藤 (C)", short:"組織葛藤", color:"#fbbf24",
     hint: "0＝影響なし　5＝ときどき組織への不満がある　10＝環境への怒りや無力感が強い　15＝諦めや冷笑が生じている",
-    advice:"「変えられること」と「変えられないこと」を紙に書き出し、変えられないことへの執着を少しずつ手放していきましょう。",
+    about:"職場の方針や環境と、自分が大切にしたいことのずれを振り返る領域です。",
+    tip:"「変えられること」と「変えられないこと」を、紙に書き出してみる方法もあります。",
   },
   {
     id:"body" as AxisId, label:"身体的消耗 (D)", short:"身体消耗", color:"#60a5fa",
     hint: "0＝影響なし　5＝慢性的な疲労感がある　10＝朝起きるのが辛い・睡眠に問題がある　15＝身体症状が出ている",
-    advice:"自律神経系が疲弊しています。まず睡眠と食事を優先し、知的活動は後回しにして体を休めることが最優先です。",
+    about:"睡眠や疲労感など、体に出ている疲れを振り返る領域です。",
+    tip:"考えごとは後に回して、睡眠と食事を先に整えてみる方法もあります。",
   },
 ]
 
@@ -78,15 +84,8 @@ function RadarChart({ scores }: { scores: Record<AxisId,number> }) {
 function MabiRadar() {
   const [scores, setScores] = useBackState<Record<AxisId,number>>("scores", { compassion:0, overload:0, moral:0, body:0 })
   const total   = Object.values(scores).reduce((a,b)=>a+b,0)
-  const topAxis = AXES.reduce((a,b)=>scores[a.id]>=scores[b.id]?a:b)
-
-  const getJudgment = () => {
-    if (total>=40) return { label:"要注意", color:"#e07070", icon:"🔴" }
-    if (total>=24) return { label:"注意",   color:"#fb923c", icon:"⚠️" }
-    if (total>=12) return { label:"やや注意",color:"#fbbf24", icon:"🟡" }
-    return               { label:"安定",   color:"#7EB8A4", icon:"🌿" }
-  }
-  const judgment = getJudgment()
+  const maxScore = Math.max(...Object.values(scores))
+  const topAxes  = AXES.filter(a=>scores[a.id]===maxScore)
 
   return (
     <div style={{
@@ -98,35 +97,20 @@ function MabiRadar() {
       {/* タイトル */}
       <div style={{ marginBottom: "20px" }}>
         <p style={{ fontSize: "16px", fontWeight: 700, color: "#f1f5f9", marginBottom: "4px" }}>
-          MABI-HP バーンアウト・アセスメント
+          支援職の消耗を4つの領域で振り返るセルフチェック
         </p>
-        <p style={{ fontSize: "12px", color: "#64748b" }}>Multidimensional Assessment of Burnout Inventory</p>
+        <p style={{ fontSize: "12px", color: "#94a3b8" }}>それぞれの領域に、0〜15点を付けます</p>
       </div>
 
-      {/* スコアカード */}
-      <div style={{ display: "flex", gap: "10px", marginBottom: "16px" }}>
-        <div style={{ flex:1, padding:"12px", background:"rgba(255,255,255,0.05)",
-          border:"1px solid rgba(255,255,255,0.08)", borderRadius:"12px", textAlign:"center" as const }}>
-          <p style={{ fontSize:"12px", color:"#64748b", marginBottom:"4px" }}>合計スコア</p>
-          <p style={{ fontSize:"28px", fontWeight:700, color:"#94a3b8", lineHeight:1 }}>{total}<span style={{fontSize:"14px"}}>/60</span></p>
-        </div>
-        <div style={{ flex:1, padding:"12px", background: judgment.color+"18",
-          border:`1px solid ${judgment.color}40`, borderRadius:"12px", textAlign:"center" as const }}>
-          <p style={{ fontSize:"12px", color:"#64748b", marginBottom:"4px" }}>判定</p>
-          <p style={{ fontSize:"22px", fontWeight:700, color:judgment.color, lineHeight:1 }}>
-            {judgment.icon} {judgment.label}
-          </p>
-        </div>
+      {/* 合計点(参考)。判定はしない */}
+      <div style={{ padding:"12px", background:"rgba(255,255,255,0.05)", marginBottom:"16px",
+        border:"1px solid rgba(255,255,255,0.08)", borderRadius:"12px", textAlign:"center" as const }}>
+        <p style={{ fontSize:"12px", color:"#94a3b8", marginBottom:"4px" }}>入力した点数の合計（参考）</p>
+        <p style={{ fontSize:"28px", fontWeight:700, color:"#cbd5e1", lineHeight:1 }}>{total}<span style={{fontSize:"14px"}}>/60</span></p>
+        <p style={{ fontSize:"12px", color:"#94a3b8", marginTop:"8px", lineHeight:1.7 }}>
+          点数で、状態や危険度を判定するものではありません。研究で確かめられた区切りもありません。
+        </p>
       </div>
-
-      {/* 警告 */}
-      {total>=40 && (
-        <div style={{ padding:"10px 14px", background:"rgba(224,112,112,0.12)",
-          border:"1px solid rgba(224,112,112,0.3)", borderRadius:"10px", marginBottom:"14px",
-          fontSize:"13px", color:"#e07070" }}>
-          ⚠️ 危険域の領域があります。バーンアウトの限界点を超えている可能性が高いため、即時的なケアが必要です。
-        </div>
-      )}
 
       {/* レーダーチャート */}
       <div style={{ background:"rgba(0,0,0,0.25)", borderRadius:"14px", padding:"8px",
@@ -134,14 +118,21 @@ function MabiRadar() {
         <RadarChart scores={scores} />
       </div>
 
-      {/* 最高軸アドバイス */}
+      {/* いちばん高い点数を付けた領域(同じ点数なら全部出す) */}
       {total > 0 && (
         <div style={{ padding:"14px 16px", background:"rgba(255,255,255,0.06)",
-          borderLeft:`4px solid ${topAxis.color}`, borderRadius:"12px", marginBottom:"20px" }}>
-          <p style={{ fontSize:"13px", color:topAxis.color, fontWeight:700, marginBottom:"6px" }}>
-            最も強いサイン：{topAxis.label}（{scores[topAxis.id]}点）
+          borderLeft:`4px solid ${topAxes[0].color}`, borderRadius:"12px", marginBottom:"20px" }}>
+          <p style={{ fontSize:"12px", color:"#94a3b8", marginBottom:"6px" }}>
+            いちばん高い点数を付けた領域
           </p>
-          <p style={{ fontSize:"14px", color:"#cbd5e1", lineHeight:1.8 }}>{topAxis.advice}</p>
+          {topAxes.map((axis) => (
+            <div key={axis.id} style={{ marginBottom:"8px" }}>
+              <p style={{ fontSize:"13px", color:axis.color, fontWeight:700, marginBottom:"4px" }}>
+                {axis.label}（{scores[axis.id]}点）
+              </p>
+              <p style={{ fontSize:"14px", color:"#cbd5e1", lineHeight:1.8 }}>{axis.tip}</p>
+            </div>
+          ))}
         </div>
       )}
 
@@ -151,12 +142,12 @@ function MabiRadar() {
           <div key={axis.id}>
             <div style={{ display:"flex", justifyContent:"space-between", marginBottom:"4px" }}>
               <p style={{ fontSize:"13px", color:axis.color, fontWeight:600 }}>{axis.label}</p>
-              <p style={{ fontSize:"15px", color:axis.color, fontWeight:700 }}>{scores[axis.id]}<span style={{fontSize:"10px", color:"#475569"}}>/15</span></p>
+              <p style={{ fontSize:"15px", color:axis.color, fontWeight:700 }}>{scores[axis.id]}<span style={{fontSize:"12px", color:"#94a3b8"}}>/15</span></p>
             </div>
             <input type="range" min="0" max="15" step="1" value={scores[axis.id]}
               onChange={(e)=>setScores(p=>({...p,[axis.id]:Number(e.target.value)}))}
               style={{ width:"100%", accentColor:axis.color }} />
-            <p style={{ fontSize:"10px", color:"#334155", marginTop:"3px", lineHeight:1.5 }}>{axis.hint}</p>
+            <p style={{ fontSize:"12px", color:"#cbd5e1", marginTop:"4px", lineHeight:1.6 }}>{axis.hint}</p>
           </div>
         ))}
       </div>
@@ -181,15 +172,15 @@ function MabiRadar() {
 export default function HelperMabiRadar() {
   return (
     <ArticleLayout
-      title="MABI-HPレーダーアセスメント｜支援職の4軸バーンアウト診断"
-      description="共感疲労・過剰適応・組織葛藤・身体的消耗の4軸でバーンアウトの状態をレーダーチャートで可視化するアセスメントツールです。"
+      title="支援職の消耗を4つの領域で振り返るセルフチェック"
+      description="共感疲労・過剰適応・組織葛藤・身体的消耗の4つの領域に点数を付け、図で振り返るセルフチェックです。診断や危険度の判定をするものではありません。"
       url="https://www.ishizue-counseling.jp/articles/helper-mabi-radar"
       date="2026-04-12"
       tags={["burnout", "check", "compassion", "recovery"]}
     >
       <p>
-        バーンアウトは一種類ではありません。4つの次元から消耗が進行します。
-        スライダーで各領域のスコアを入力して、消耗の「震源地」をレーダーチャートで確認してください。
+        この記事では、支援職の消耗を4つの領域に分けて振り返ります。
+        スライダーで今の感覚に近い点数を付けると、どの領域の負担を大きく感じているかを、図で見ることができます。
       </p>
       <MabiRadar />
       <h2>4つの領域について</h2>
@@ -197,11 +188,11 @@ export default function HelperMabiRadar() {
         {AXES.map((axis) => (
           <div key={axis.id}>
             <p className="text-sm font-medium mb-1" style={{ color: axis.color }}>{axis.label}</p>
-            <p className="text-sm text-stone-600 leading-relaxed">{axis.advice}</p>
+            <p className="text-sm text-stone-600 leading-relaxed">{axis.about}{axis.tip}</p>
           </div>
         ))}
       </div>
-      <p className="check-disclaimer">このツールは診断ではなく、自分の状態に気づくための目安です。スコアが高い場合は専門家への相談をおすすめします。</p>
+      <p className="check-disclaimer">このツールは診断ではなく、自分の状態を振り返るための目安です。点数にかかわらず、眠れない、食事がとれない、気分の落ち込みが続くなど、日常生活に影響が出ているときは、医療機関に相談することもできます。</p>
     </ArticleLayout>
   )
 }

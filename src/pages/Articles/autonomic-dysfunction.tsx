@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import HotlineList from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { LineCtaFatigue } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -251,13 +252,11 @@ export default function AutonomicDysfunction() {
       </div>
 
       <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
-        <p className="font-medium text-stone-800 mb-1">緊急時の相談窓口</p>
-        <ul className="space-y-0.5 leading-relaxed">
-          <li>・<strong>よりそいホットライン</strong>:0120-279-338(24時間・無料・年中無休)</li>
-          <li>・<strong>いのちの電話</strong>:0570-783-556(10時〜22時)</li>
+        <p className="font-medium text-stone-800 mb-1">つらいときの相談窓口</p>
+        <HotlineList ids={["yorisoi", "inochiNavi"]}>
           <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
           <li>・心療内科・精神科</li>
-        </ul>
+        </HotlineList>
       </div>
 
       <ArticleFooterLinks type="symptom" exclude={["/articles/autonomic-dysfunction"]} />

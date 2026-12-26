@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -191,7 +192,7 @@ export default function SuddenBadMemoriesIntrusiveThoughts() {
         背景に、うつ状態や不安の病気、強いストレスの影響が隠れていることがあります。
         その場合は、考え方の工夫だけでなく、治療が必要です。心療内科や精神科に相談してください。
         「消えてしまいたい」「死にたい」という気持ちが出ているときは、話を聞いてくれる窓口につながってください。
-        よりそいホットライン（0120-279-338・24時間）、こころの健康相談統一ダイヤル（0570-064-556）などがあります。
+        <HotlineInline id="yorisoi" />、<HotlineInline id="kokoro" />などがあります。
         急を要する場合は、医療機関や救急に連絡してください。
       </p>
 

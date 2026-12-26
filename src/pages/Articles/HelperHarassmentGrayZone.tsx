@@ -1,5 +1,7 @@
 import type { ReactNode } from "react"
 import ArticleLayout from "../../components/ArticleLayout"
+import EmergencyText from "../../components/EmergencyText"
+import HotlineList from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen } from "../../data/siteStatus"
 
@@ -233,14 +235,14 @@ export default function HelperHarassmentGrayZone() {
       </div>
 
       <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
-        <p className="font-medium text-stone-800 mb-1">緊急時の相談窓口</p>
-        <p className="leading-relaxed mb-1">「消えてしまいたい」と感じるときや、命の危険が差し迫っているときは、ひとりで抱えずに今すぐ相談してください。差し迫った危険があるときは119番に連絡してください。</p>
-        <ul className="space-y-0.5 leading-relaxed">
-          <li>・<strong>よりそいホットライン</strong>：0120-279-338(24時間・無料)</li>
-          <li>・<strong>いのちの電話</strong>：0570-783-556(10時〜22時・通話料がかかります)</li>
+        <p className="font-medium text-stone-800 mb-1">命の危険が差し迫っているとき</p>
+        <p className="leading-relaxed mb-3"><EmergencyText /></p>
+        <p className="font-medium text-stone-800 mb-1">つらいときの相談窓口</p>
+        <p className="leading-relaxed mb-1">「消えてしまいたい」と感じるときは、ひとりで抱えずに今すぐ相談してください。</p>
+        <HotlineList ids={["yorisoi", "inochiNavi"]}>
           <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
           <li>・心療内科・精神科</li>
-        </ul>
+        </HotlineList>
       </div>
 
       <p className="text-xs text-stone-400 leading-relaxed mt-6">

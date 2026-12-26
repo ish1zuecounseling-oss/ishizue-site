@@ -1,5 +1,6 @@
 import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
+import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen, PAUSED_COPY } from "../../data/siteStatus"
 import { useCheckCompleteOnView } from "../../lib/useCheckCompleteOnView"
@@ -24,6 +25,10 @@ const checkItems = [
   "感情の起伏が極端になっている(無感情 or 急に泣く)",
   "「もう限界だ」と感じているのに、休めずにいる",
 ]
+
+/** この項目に印が付いたら、点数にかかわらず、その場で窓口を出す(結果を見ずに離れる人にも届くように)。
+    印を外すと消える。同じ窓口が2回出ないよう、その間は結果の中の窓口を出さない */
+const CRISIS_ITEM = checkItems.findIndex((t) => t.includes("消えてしまいたい"))
 
 type ResultLevel = "low" | "mid" | "high" | null
 
@@ -130,6 +135,7 @@ export default function HelperDepressionCheck() {
   }
 
   const score  = checked.filter(Boolean).length
+  const showCrisis = checked[CRISIS_ITEM]
   const level  = getLevel(score)
   const result = level ? resultConfig[level] : null
   // ▼ GA4: 結果が2秒表示されたら完了を1回送る/結果が出たあとのLINEクリックを数える
@@ -175,7 +181,7 @@ export default function HelperDepressionCheck() {
       </p>
 
       <p className="text-xs text-stone-500 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200">
-        ※ 「消えてしまいたい」「いなくなりたい」という感覚が続いている方は、チェックの結果に関わらず、心療内科・精神科への受診をご検討ください。よりそいホットライン(0120-279-338・24時間無料)も利用できます。
+        ※ 「消えてしまいたい」「いなくなりたい」という感覚が続いている方は、チェックの結果に関わらず、心療内科・精神科への受診をご検討ください。<HotlineInline id="yorisoi" />も利用できます。
       </p>
 
       <h2>支援職うつチェック(15項目・無料)</h2>
@@ -195,7 +201,7 @@ export default function HelperDepressionCheck() {
       </div>
 
       <div className="checklist">
-        {checkItems.map((text, i) => (
+        {checkItems.map((text, i) => [
           <div
             key={i}
             className={`check-item${checked[i] ? " checked" : ""}`}
@@ -209,8 +215,19 @@ export default function HelperDepressionCheck() {
               <div className="checkmark" />
             </div>
             <p className="item-text">{text}</p>
-          </div>
-        ))}
+          </div>,
+          i === CRISIS_ITEM && showCrisis && (
+            <div key="crisis" role="status" className="text-xs text-stone-700 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+              {/* 119番の条件は 2026-12-26 松本代表（公認心理師）による確認。別の専門職による確認は未実施 */}
+              <p className="font-medium text-stone-800 mb-1">つらいときの相談窓口</p>
+              <p className="leading-relaxed mb-1">点数にかかわらず、相談できます。今にも自分を傷つけてしまいそうなときは、119番（救急）に連絡してください。</p>
+              <HotlineList ids={["yorisoi", "inochiNavi"]}>
+                <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
+                <li>・心療内科・精神科</li>
+              </HotlineList>
+            </div>
+          ),
+        ])}
       </div>
 
       {!result && (
@@ -228,16 +245,14 @@ export default function HelperDepressionCheck() {
             <p className="result-message">{result.message}</p>
           </div>
 
-          {/* 専門窓口情報 - 高スコア時に目立たせる */}
-          {level === "high" && (
+          {/* 専門窓口情報 - 高スコア時に目立たせる(上の項目の窓口が出ているときは、同じ内容なので出さない) */}
+          {level === "high" && !showCrisis && (
             <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
               <p className="font-medium text-stone-800 mb-1">専門の窓口に相談できます</p>
-              <ul className="space-y-0.5 leading-relaxed">
-                <li>・<strong>よりそいホットライン</strong>: 0120-279-338(24時間・無料)</li>
-                <li>・<strong>いのちの電話</strong>: 0570-783-556(10時〜22時)</li>
+              <HotlineList ids={["yorisoi", "inochiNavi"]}>
                 <li>・お住まいの地域の<strong>精神保健福祉センター</strong>でも相談できます</li>
                 <li>・心療内科・精神科の受診も選択肢です</li>
-              </ul>
+              </HotlineList>
             </div>
           )}
 

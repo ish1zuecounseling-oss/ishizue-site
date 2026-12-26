@@ -7,6 +7,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { X } from "lucide-react"
+import { HotlineInline } from "./HotlineList"
 
 const INK = "#2C1F14"
 const SAGE = "#7C9A8A"
@@ -114,7 +115,7 @@ export default function ArticleRequest({ query }: { query: string }) {
                 </p>
                 <p className="text-[11px] text-stone-600 leading-relaxed mb-4 p-2.5 rounded-lg" style={{ background: "#fbf7ef", border: "1px solid #ece3d3" }}>
                   ここではご相談は受け付けていません。つらい気持ちを今すぐ誰かに話したいときは、
-                  よりそいホットライン(0120-279-338・24時間)やこころの健康相談統一ダイヤル(0570-064-556)をご利用ください。
+                  <HotlineInline id="yorisoi" />や<HotlineInline id="kokoro" />をご利用ください。
                 </p>
 
                 <label className="block text-xs text-stone-600 mb-1.5" htmlFor="req-theme">

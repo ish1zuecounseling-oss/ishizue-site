@@ -1,5 +1,6 @@
 import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
+import { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { useCheckCompleteOnView } from "../../lib/useCheckCompleteOnView"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -244,8 +245,8 @@ export default function HelperWellbeingCheck() {
         食事や睡眠がほとんどとれない日が続く、強い動悸や涙が止まらない、消えてしまいたい気持ちがある——
         こうした状態のときは、このチェックより先に、早めに医療機関に相談してください。
         つらい気持ちを今すぐ誰かに話したいときは、
-        <strong>よりそいホットライン(0120-279-338・24時間)</strong>や
-        <strong>こころの健康相談統一ダイヤル(0570-064-556)</strong>(受付時間は都道府県・政令市により異なります)も利用できます。
+        <strong><HotlineInline id="yorisoi" /></strong>や
+        <strong><HotlineInline id="kokoro" /></strong>も利用できます。
       </div>
 
       <h2>支援職の心の充実度セルフチェック(20項目)</h2>

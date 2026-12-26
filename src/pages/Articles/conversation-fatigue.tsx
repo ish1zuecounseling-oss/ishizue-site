@@ -1,4 +1,6 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import EmergencyText from "../../components/EmergencyText"
+import HotlineList from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen, ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus"
@@ -179,12 +181,10 @@ export default function ConversationFatigue() {
 
       <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
         <p className="font-medium text-stone-800 mb-1">つらさが強いときの相談窓口</p>
-        <p className="mb-1">自分や他の人の命に差し迫った危険があり、救急車が必要なときは119番、事件や事故など警察の対応が必要なときは110番に連絡してください。以下の電話相談は、気持ちを聞いてもらう窓口です。</p>
-        <ul className="space-y-0.5 leading-relaxed">
-          <li>・<strong>よりそいホットライン</strong>:0120-279-338(無料・24時間。IP電話からは050-3655-0279)</li>
-          <li>・<strong>いのちの電話</strong>:0120-783-556(無料・毎日16時〜21時、毎月10日は8時〜翌8時)／0570-783-556(ナビダイヤル・有料・10時〜22時)</li>
+        <p className="mb-1"><EmergencyText listBelow /></p>
+        <HotlineList ids={["yorisoi", "inochiFree", "inochiNavi"]}>
           <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
-        </ul>
+        </HotlineList>
       </div>
 
       <h2>まとめ</h2>

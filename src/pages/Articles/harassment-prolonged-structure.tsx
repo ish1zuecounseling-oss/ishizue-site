@@ -1,4 +1,6 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import HotlineList, { HotlineInline } from "../../components/HotlineList"
+import { hotlineText } from "../../data/hotlines"
 import { Link } from "react-router-dom"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -31,7 +33,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "周りに信頼できる人がいません。どうすれば?",
-    a: "まず、専門家(トラウマケアに詳しい精神科医・公認心理師)への相談を最優先してください。同じ被害体験を持つ人のピアサポートグループも有効です。緊急時はよりそいホットライン(0120-279-338)・性暴力相談電話 #8891(性暴力被害の場合)が利用できます。「信頼できる人がいない」状態自体が被害の影響であり、専門家との対話で少しずつ「信頼できる関係」を再構築することが回復の核心になります。",
+    a: `まず、専門家(トラウマケアに詳しい精神科医・公認心理師)への相談を最優先してください。同じ被害体験を持つ人のピアサポートグループも有効です。緊急時は${hotlineText("yorisoi")}、性暴力被害の場合は${hotlineText("onestop8891")}も利用できます。「信頼できる人がいない」状態自体が被害の影響であり、専門家との対話で少しずつ「信頼できる関係」を再構築することが回復の核心になります。`,
   },
 ]
 
@@ -49,7 +51,7 @@ export default function HarassmentProlongedStructure() {
       <div className="my-4 p-4 rounded-xl" style={{ background: "#FFF8E7", border: "1.5px solid #F0E0B0" }}>
         <p className="text-sm font-medium mb-2" style={{ color: "#92400e" }}>はじめにお読みください</p>
         <p className="text-xs text-stone-700 leading-relaxed">
-          本記事はハラスメント被害・トラウマ・二次加害について扱います。読むことで体験が想起される可能性があります。今、症状が強い方は、ご自身のペースで読むか、信頼できる人と一緒に読むことをおすすめします。「消えてしまいたい」「いなくなりたい」感覚がある方は、本記事を読む前によりそいホットライン(0120-279-338・24時間無料)、心療内科・精神科への相談を優先してください。
+          本記事はハラスメント被害・トラウマ・二次加害について扱います。読むことで体験が想起される可能性があります。今、症状が強い方は、ご自身のペースで読むか、信頼できる人と一緒に読むことをおすすめします。「消えてしまいたい」「いなくなりたい」感覚がある方は、本記事を読む前に<HotlineInline id="yorisoi" />、心療内科・精神科への相談を優先してください。
         </p>
       </div>
 
@@ -360,17 +362,21 @@ export default function HarassmentProlongedStructure() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           ・<strong>弁護士</strong>(各都道府県の弁護士会に法律相談窓口あり)<br />
           ・<strong>労働局・労働基準監督署</strong>(職場ハラスメントの場合)<br />
-          ・<strong>法務省人権擁護局</strong>(みんなの人権110番・0570-003-110)<br />
+          ・<HotlineInline id="jinken110" /><br />
           ・<strong>各種ハラスメント相談窓口</strong>(企業内・大学内・業界団体など)
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">緊急時・性暴力被害</p>
+        {/* 文面は 2026-12-26 松本代表（公認心理師）による確認。別の専門職による確認は未実施 */}
+        <p className="text-sm text-stone-600 leading-[1.9] mb-2">
+          いま被害を受けている、相手が近くにいるなど、身の危険があるときは110番（警察）、けがをしているときは119番（救急）に連絡してください。
+        </p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          ・<strong>性犯罪・性暴力被害者のためのワンストップ支援センター</strong>:<strong>#8891</strong>(はやくワンストップ)<br />
-          ・<strong>よりそいホットライン</strong>:0120-279-338(24時間・無料)<br />
-          ・<strong>いのちの電話</strong>:0570-783-556(10時〜22時)
+          ・<HotlineInline id="onestop8891" /><br />
+          ・<HotlineInline id="yorisoi" /><br />
+          ・<HotlineInline id="inochiNavi" />
         </p>
       </div>
 
@@ -386,7 +392,7 @@ export default function HarassmentProlongedStructure() {
       </div>
 
       <p className="text-xs text-stone-500 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 特に「消えてしまいたい」「自分を傷つけたい」感覚が強い場合は、心療内科・精神科への受診を最優先してください。よりそいホットライン(0120-279-338・24時間無料)も利用できます。
+        ※ 特に「消えてしまいたい」「自分を傷つけたい」感覚が強い場合は、心療内科・精神科への受診を最優先してください。<HotlineInline id="yorisoi" />も利用できます。
       </p>
 
       <h2>よくある質問</h2>
@@ -452,15 +458,11 @@ export default function HarassmentProlongedStructure() {
       </div>
 
       <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
-        <p className="font-medium text-stone-800 mb-1">緊急時の相談窓口</p>
-        <ul className="space-y-0.5 leading-relaxed">
-          <li>・<strong>性犯罪・性暴力被害者ワンストップ支援センター</strong>:<strong>#8891</strong></li>
-          <li>・<strong>よりそいホットライン</strong>:0120-279-338(24時間・無料・年中無休)</li>
-          <li>・<strong>いのちの電話</strong>:0570-783-556(10時〜22時)</li>
-          <li>・<strong>みんなの人権110番</strong>(法務省):0570-003-110</li>
+        <p className="font-medium text-stone-800 mb-1">つらいときの相談窓口</p>
+        <HotlineList ids={["onestop8891", "yorisoi", "inochiNavi", "jinken110"]}>
           <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
           <li>・心療内科・精神科(トラウマケアに詳しい医療機関)</li>
-        </ul>
+        </HotlineList>
       </div>
 
       <ArticleFooterLinks type="self-function" exclude={["/articles/harassment-prolonged-structure"]} />

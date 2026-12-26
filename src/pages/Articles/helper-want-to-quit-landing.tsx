@@ -20,7 +20,7 @@ export default function HelperWantToQuitLanding() {
         </p>
         <p className="text-sm text-stone-400 leading-relaxed">
           人のために働く仕事ほど、「自分が抜けたら困る」という思いが強くなります。<br />
-          その中で「辞めたい」と感じているなら、それは甘えではなく<strong className="text-stone-300">状態のサイン</strong>かもしれません。
+          その中で「辞めたい」と感じているなら、それは甘えではなく<strong className="text-stone-300" style={{ color: "#f5f5f4" }}>状態のサイン</strong>かもしれません。
         </p>
         <p className="text-sm font-medium text-stone-200 mt-3">
           辞めるべきかどうかを、今すぐ決める必要はありません。

@@ -14,7 +14,7 @@ export default function HelperSelfCareAbility() {
 
       <div className="mb-6 p-4 rounded-xl" style={{ background: "#2C1F14" }}>
         <p className="text-sm font-light text-stone-200 leading-relaxed" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-          セルフケア能力とは、<strong className="text-stone-100">自分の状態を把握し、望ましい状態に向けて調整する力</strong>です。<br />
+          セルフケア能力とは、<strong className="text-stone-100" style={{ color: "#f5f5f4" }}>自分の状態を把握し、望ましい状態に向けて調整する力</strong>です。<br />
           支援職にとって「無理をしない」は重要ですが、実際には最も難しいスキルでもあります。
         </p>
       </div>

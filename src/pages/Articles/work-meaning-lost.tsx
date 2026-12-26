@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -280,7 +281,7 @@ export default function WorkMeaningLost() {
         <p>・「消えてしまいたい」「いなくなりたい」感覚がある</p>
       </div>
       <p className="text-xs text-stone-400 mt-3">
-        ※最後の項目に該当する場合は、医療機関への相談を優先してください。よりそいホットライン(0120-279-338・24時間無料)等も利用できます。
+        ※最後の項目に該当する場合は、医療機関への相談を優先してください。<HotlineInline id="yorisoi" />等も利用できます。
       </p>
 
       <h2>よくある質問</h2>

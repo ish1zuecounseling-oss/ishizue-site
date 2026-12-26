@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import EmergencyText from "../../components/EmergencyText"
 import { Link } from "react-router-dom"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 
@@ -69,16 +70,16 @@ export default function WantToBeNoticed() {
       </ul>
       <h2>寂しさやつらさが強く続くときは</h2>
       <p>孤独感やつらさが強く続くとき、眠れない・食べられない状態が続くときは、一人で抱えずに相談してください。</p>
+      <p><EmergencyText listBelow /></p>
       <ul className="list-disc">
-        <li>命の危険が迫っているとき：119番</li>
         <li>よりそいホットライン：0120-279-338（24時間、無料。050で始まるIP電話からは050-3655-0279、通話料がかかります）</li>
         {/* #いのちSOS の受付時間は記事内で断定しない(2026-12-26 松本代表の判断)。最新情報は運営団体の公式ページへ案内する */}
         <li>#いのちSOS：0120-061-338（無料。受付時間は、<a href="https://www.lifelink.or.jp/inochisos/" target="_blank" rel="noopener noreferrer">ライフリンクの公式ページ</a>で最新情報をご確認ください）</li>
-        <li>いのちの電話（フリーダイヤル）：0120-783-556（無料。毎日16時〜21時、毎月10日は8時〜翌日8時。IP電話からは利用できません）</li>
-        <li>いのちの電話（ナビダイヤル）：0570-783-556（通話料がかかります。毎日10時〜22時。IP電話からは利用できません）</li>
-        <li>こころの健康相談統一ダイヤル：0570-064-556（通話料がかかります。受付時間は地域によって異なります。050などのIP電話からはつながらない場合があります）</li>
+        <li>いのちの電話（フリーダイヤル）：0120-783-556（無料。毎日16時〜21時、毎月10日は8時〜翌日8時。IP電話からはこの番号につながらないため、03-6634-7830へ。通話料がかかります）</li>
+        <li>いのちの電話（ナビダイヤル）：0570-783-556（通話料がかかります。携帯電話の定額プランなどの無料通話は使えません。毎日10時〜22時）</li>
+        <li>こころの健康相談統一ダイヤル：0570-064-556（通話料がかかります。受付時間は地域によって異なります。050で始まるIP電話からはつながりません）</li>
       </ul>
-      <p className="text-sm text-stone-500">※ほかの相談先は、厚生労働省「<a href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/" target="_blank" rel="noopener noreferrer">まもろうよ こころ</a>」で探せます。</p>
+      <p className="text-sm text-stone-500">※お使いの電話の種類によっては、つながらない番号があります。つながらないときの番号や、ほかの相談先は、厚生労働省「<a href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/" target="_blank" rel="noopener noreferrer">まもろうよ こころ</a>」で探せます。</p>
 
       <ArticleFooterLinks type="attachment" exclude={[SLUG]} />
 

@@ -49,6 +49,7 @@ import StartRow          from "../components/home/StartRow";
 import Fold              from "../components/home/Fold";
 import { voices }        from "../components/home/homeData";
 import { ACCEPTING_NEW_CLIENTS, LINE_SUBTEXT } from "../data/siteStatus";
+import { hotlineText } from "../data/hotlines";
 
 const SAGE = "#8FAF9F";
 const LINE_URL = "https://lin.ee/6H8Pzo6";
@@ -597,7 +598,7 @@ function Home() {
                 },
                 {
                   title: "8. 緊急時・受付対象外について",
-                  body: "本サービスは医療機関ではありません。希死念慮が強い・急性の精神症状がある・今すぐ自傷他害の危険がある場合は、本サービスよりも先に医療機関または緊急相談窓口(よりそいホットライン:0120-279-338)にご連絡ください。",
+                  body: `本サービスは医療機関ではありません。希死念慮が強い・急性の精神症状がある・今すぐ自傷他害の危険がある場合は、本サービスよりも先に、医療機関、または${hotlineText("yorisoi")}などの緊急相談窓口にご連絡ください。`,
                 },
               ].map(({ title, body }) => (
                 <section key={title} className="space-y-1">

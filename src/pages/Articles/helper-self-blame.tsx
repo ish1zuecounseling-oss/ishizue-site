@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import HotlineList from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { LineCtaSmall } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -112,11 +113,9 @@ export default function HelperSelfBlame() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">「消えたい」「いなくなりたい」という気持ちが続くときは</p>
         <p className="text-sm text-stone-600 leading-[1.9]">一人で抱え込まず、話を聞いてもらえる窓口があります。</p>
-        <ul className="text-sm text-stone-600 space-y-1 mt-2">
-          <li>・よりそいホットライン:0120-279-338(24時間・無料)</li>
-          <li>・いのちの電話:0570-783-556(10時〜22時)</li>
+        <HotlineList ids={["yorisoi", "inochiNavi"]} className="text-sm text-stone-600 space-y-1 mt-2">
           <li>・精神科・心療内科への相談も選択肢です</li>
-        </ul>
+        </HotlineList>
       </div>
 
       <LineCtaSmall />

@@ -153,7 +153,7 @@ export default function HelperCompassionFatigueSocialSupport() {
             → 共感疲労チェック｜支援職のための20項目診断
           </Link>
           <Link to="/articles/helper-mabi-radar" className="text-sm text-[#7EB8A4] hover:underline">
-            → MABI-HPレーダーアセスメント｜共感疲労・過剰適応を4軸で可視化
+            → 支援職の消耗を4つの領域で振り返るセルフチェック
           </Link>
           <Link to="/articles/helper-status-check" className="text-sm text-[#7EB8A4] hover:underline">
             → 支援職のための現在地チェック

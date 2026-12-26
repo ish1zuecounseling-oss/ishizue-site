@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { LineCtaQuit } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -198,7 +199,7 @@ export default function ThinkerChomeiHojoki() {
         <p className="text-sm font-medium text-stone-700 mb-2">仕事ではなく、生きることから降りたくなったら</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           「消えてしまいたい」「生きているのがつらい」と感じるときは、一人で抱えずに、すぐに誰かに話してください。
-          よりそいホットライン(0120-279-338・24時間無料)や、いのちの電話でも相談できます。
+          <HotlineInline id="yorisoi" />や、<HotlineInline id="inochiNavi" />でも相談できます。
         </p>
       </div>
 

@@ -1,14 +1,14 @@
 import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
+import HotlineList from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { LineCtaImpostor } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
-import { trackCheckComplete, trackLineClickFromCheck, trackRelatedClickFromCheck } from "../../lib/analytics"
-import { ACCEPTING_NEW_CLIENTS, LINE_SUBTEXT } from "../../data/siteStatus"
+import { trackCheckComplete, trackRelatedClickFromCheck } from "../../lib/analytics"
+import { ACCEPTING_NEW_CLIENTS, LINE_STEP_ACTIVE, whenOpen } from "../../data/siteStatus"
  
 const CHECK_NAME = "self-function-check"
 const TOTAL = 20
-const LINE_URL = "https://lin.ee/TZxEE00?type=impostor"
  
 type AxisKey = "feel" | "want" | "choose" | "notice"
  
@@ -17,7 +17,7 @@ type Axis = {
   label: string
   short: string
   items: string[]
-  /** この機能がいちばん弱っているときに渡すメッセージ */
+  /** 当てはまった数がいちばん多かった機能に添える説明(行動の指示は書かない) */
   advice: string
   link: { href: string; text: string }
 }
@@ -35,7 +35,7 @@ const AXES: Axis[] = [
       "楽しいはずの場面でも、どこか他人事のように感じる",
       "泣きたいはずの場面で、気持ちが平らなままになる",
     ],
-    advice: "体や感情の手応えが薄くなっています。考えて答えを出すより、「温かい」「重い」など体の感覚をひとつ拾うところから戻していくのが近道です。",
+    advice: "体の感覚や感情の手応えを、感じ取りにくくなっているのかもしれません。忙しさや緊張が続くときにも起こることがあります。",
     link: { href: "/articles/emotion-unknown", text: "感情がわからない——感じる機能が縮むしくみ" },
   },
   {
@@ -49,7 +49,7 @@ const AXES: Axis[] = [
       "「欲しいもの」が、ほとんど思い浮かばない",
       "「やりたいこと」より「やるべきこと」しか浮かばない",
     ],
-    advice: "「やりたい」という感覚が奥に引っ込んでいます。大きな目標ではなく、「今日の飲み物はどれがいいか」くらいの小さな好みを拾い直すことから始まります。",
+    advice: "「やりたい」「欲しい」という感覚が、浮かびにくくなっているのかもしれません。「やるべきこと」が多い時期にも起こることがあります。",
     link: { href: "/articles/what-do-i-want", text: "何がしたいかわからない——望む機能を取り戻す" },
   },
   {
@@ -63,7 +63,7 @@ const AXES: Axis[] = [
       "決めたあとで「本当にこれでよかったのか」と長く引きずる",
       "大事な決断を、つい先延ばしにしてしまう",
     ],
-    advice: "選ぶ基準が自分の外側(相手の反応や空気)に移っている状態です。正解を選ぶ練習ではなく、「間違ってもいい小さな選択」を自分で決める回数を増やすことが助けになります。",
+    advice: "選ぶときの基準が、相手の反応やその場の空気に寄りやすくなっているのかもしれません。",
     link: { href: "/articles/other-axis-what", text: "他人軸とは——選ぶ基準が外にある状態" },
   },
   {
@@ -77,7 +77,7 @@ const AXES: Axis[] = [
       "「まだ大丈夫」と思っているうちに、体調を崩すことがある",
       "一日を振り返っても、自分が何を感じていたか思い出せない",
     ],
-    advice: "自分の状態をモニターする働きが弱まり、気づいたときには限界、になりやすい状態です。一日の終わりに「今日いちばん疲れた瞬間」をひとつ思い出すだけでも、モニターは少しずつ戻ります。",
+    advice: "自分の疲れや感情に、あとになって気づくことが増えているのかもしれません。",
     link: { href: "/articles/tired-but-cannot-rest", text: "疲れているのに休めない——気づけないまま走り続ける構造" },
   },
 ]
@@ -91,43 +91,53 @@ function getLevel(score: number): Level {
   return "high"
 }
  
+/* 当てはまった数による区切り(6/7・13/14)は、説明文を分けるための便宜上のもの。
+   研究で確かめられた基準ではないため、回復のしやすさや支援の必要性を数で判定する書き方はしない(2026-12-26 松本代表の判断) */
 const resultConfig = {
   low: {
-    label: "自己機能は比較的保たれている状態です",
-    bg: "#f0fdf4",
-    border: "#bbf7d0",
-    message: "いくつか「あれ?」と感じる場面がある程度で、自分を感じ、望み、選ぶ働きはおおむね保たれています。ただ、支援職は役割を続けるうちに少しずつ自己機能がすり減っていくことがあります。今の状態を知っておくことが予防になります。",
+    label: "自己機能は比較的保たれている可能性があります",
+    message: "いくつか「あれ?」と感じる場面はあっても、自分を感じ、望み、選ぶ働きは、おおむね保たれているのかもしれません。支援職では、役割を続けるうちに、こうした働きが少しずつ見えにくくなることもあります。",
   },
   mid: {
-    label: "自己機能が縮み始めている可能性があります",
-    bg: "#fffbeb",
-    border: "#fde68a",
-    message: "「自分が何を感じているか」「何を望んでいるか」が見えにくくなり、選択や行動が役割や他人の基準で決まりやすい状態かもしれません。性格の問題ではなく、消耗によって機能が縮んでいる状態です。一人で取り戻すのが難しくなり始める段階なので、外から整理する場を持つことが助けになります。",
+    label: "自己機能が見えにくくなっている場面があるかもしれません",
+    message: "「自分が何を感じているか」「何を望んでいるか」が見えにくくなり、選択や行動が、役割や他人の基準で決まりやすくなっているのかもしれません。性格だけの問題とは限らず、消耗や今の環境が関わっていることもあります。",
   },
   high: {
-    label: "自己機能がかなり縮んでいる可能性があります",
-    bg: "#fef2f2",
-    border: "#fecaca",
-    message: "「自分」という感覚そのものが薄くなり、ただ日々をこなしている状態に近いかもしれません。ここまで来ると、意志の力で戻すのは難しい段階です。あなたが弱いのではなく、それだけ長く自分を後回しにしてきた結果です。専門家(カウンセリング・医療機関)への相談を検討してください。",
+    label: "自己機能が見えにくくなっている場面が多いのかもしれません",
+    message: "「自分」という感覚が薄く、ただ日々をこなしているように感じることがあるかもしれません。当てはまる項目が多いことは、あなたが弱いことや、もう戻らないことを示すものではありません。長く自分を後回しにしてきたことが関わっている場合もあります。",
   },
+}
+
+/** 当てはまった数にかかわらず、結果を見た全員に同じ文面で出す */
+const CARE_NOTE = "当てはまる数にかかわらず、眠れない、食事がとれない、気分の落ち込みが続くなど、日常生活に影響が出ているときは、医療機関に相談することもできます。"
+
+function CareNote() {
+  return (
+    <div className="p-4 rounded-xl mb-3 bg-white border border-stone-200">
+      <p className="text-sm text-stone-700 leading-[1.9] mb-2">{CARE_NOTE}</p>
+      <p className="text-xs text-stone-600 leading-[1.9]">
+        結果のあとに選べることは、この下の<a href="#after-result" className="underline underline-offset-2">「結果を見たあとに」</a>にまとめています。
+      </p>
+    </div>
+  )
 }
  
 const FAQ_ITEMS = [
   {
     q: "自己機能とは何ですか?",
-    a: "自己機能とは、自分という存在を成り立たせる心理的な働きの総称です。このチェックでは、体や感情を感じ取る「感じる機能」、欲求や好みを感じる「望む機能」、自分の意志で決める「選ぶ機能」、自分の状態を客観的に把握する「気づく機能」の4つに分けて確認します。固定された性格ではなく、ストレスや消耗で縮んだり、回復したりするものです。",
+    a: "自己機能とは、自分という存在を成り立たせる心理的な働きの総称です。このチェックでは、体や感情を感じ取る「感じる機能」、欲求や好みを感じる「望む機能」、自分の意志で決める「選ぶ機能」、自分の状態を客観的に把握する「気づく機能」の4つに分けて確認します。固定された性格ではなく、ストレスや消耗で見えにくくなったり、戻ってきたりすることがあります。",
   },
   {
     q: "何項目当てはまったら注意が必要ですか?",
-    a: "目安として、7〜13項目で自己機能が縮み始めている可能性、14項目以上でかなり縮んでいる可能性があります。ただし合計数よりも、4つの機能のうち「どこが特に弱っているか」の方が回復の手がかりになります。結果画面の内訳をあわせて見てください。",
+    a: "「何項目以上なら注意が必要」という、研究で確かめられた基準はありません。結果の説明は当てはまった数で3つに分けていますが、読みやすくするための区切りです。数よりも、4つの機能のうちどれに当てはまる項目が多いかが、自分を振り返る手がかりになることがあります。当てはまる数にかかわらず、眠れない、食事がとれない、気分の落ち込みが続くなど、日常生活に影響が出ているときは、医療機関に相談することもできます。",
   },
   {
     q: "自己機能が低いのは、性格や甘えの問題ですか?",
-    a: "いいえ。自己機能の縮小は、感情労働の蓄積や、役割を優先して自分を後回しにし続けた結果として起きる「消耗の状態」です。特に支援職は、相手の感情や必要を優先することが仕事の中心にあるため、自分を感じる・望む・選ぶ働きが使われないまま縮んでいきやすい構造があります。",
+    a: "性格や甘えだけの問題とは限りません。感情労働の積み重ねや、役割を優先して自分を後回しにし続けてきたことが、関わっている場合があります。支援職は、相手の感情や必要を優先することが仕事の中心にあるため、自分を感じる・望む・選ぶ働きが後回しになりやすいと考えられます。",
   },
   {
     q: "自己機能と、条件付き自己価値はどう関係していますか?",
-    a: "深く関係しています。「役に立っているときだけ価値がある」という条件付き自己価値が強いと、自分の感覚や欲求より「役割を果たすこと」が優先され続け、自己機能が縮んでいきます。逆に自己機能が縮むと、自分の内側に価値の手がかりがなくなり、外側の条件にますます頼るようになります。両方をセットで見ると、自分のパターンがつかみやすくなります。",
+    a: "関係していることがあります。「役に立っているときだけ価値がある」という条件付き自己価値が強いと、自分の感覚や欲求より「役割を果たすこと」が優先され、自己機能が見えにくくなることがあります。逆に、自己機能が見えにくくなると、自分の内側に手がかりを見つけにくくなり、外側の条件に頼りやすくなることもあります。両方をあわせて見ると、自分のパターンがつかみやすくなる場合があります。",
   },
   {
     q: "うつ病との違いは何ですか?",
@@ -135,7 +145,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "自己機能は回復しますか?",
-    a: "回復します。ただし「考えて取り戻す」より、体の感覚や小さな好みといった「感じる」ところから少しずつ戻していくのが現実的です。縮み方が大きい場合は、評価されず、役に立たなくても受け入れられる関係の中で取り戻していく方が、一人で取り組むより進みやすくなります。",
+    a: "休息や環境の変化、人との関わりの中で、少しずつ戻ってくることがあります。戻り方や時間には個人差があり、このチェックの数で「戻りやすい」「戻りにくい」を判断することはできません。体の感覚や小さな好みなど、「感じる」ところから試してみる方法もあります。",
   },
   {
     q: "このチェックは診断として使えますか?",
@@ -166,8 +176,8 @@ export default function SelfFunctionCheck() {
     score: checked.slice(a * 5, a * 5 + 5).filter(Boolean).length,
   }))
   const maxAxisScore = Math.max(...axisScores.map((s) => s.score))
-  // いちばん弱っている機能(同点は全部出す・最大2つ)
-  const weakest = maxAxisScore > 0
+  // 当てはまった数がいちばん多かった機能(同点は最大2つまで)
+  const topAxes = maxAxisScore > 0
     ? axisScores.filter((s) => s.score === maxAxisScore).slice(0, 2)
     : []
  
@@ -193,7 +203,7 @@ export default function SelfFunctionCheck() {
     >
       <p className="text-stone-600 text-sm leading-relaxed mb-2 pl-4 border-l-2 border-stone-200">
         「自分が何を感じているかわからない」「何がしたいかわからない」「決められない」——
-        それは性格ではなく、<strong>自己機能</strong>が縮んでいるサインかもしれません。
+        性格だけの問題ではなく、<strong>自己機能</strong>が見えにくくなっているサインかもしれません。
       </p>
  
       {/* ▼ 監修者ボックス */}
@@ -214,7 +224,7 @@ export default function SelfFunctionCheck() {
       <p>
         自己機能とは、自分という存在を成り立たせる心理的な働きのことです。
         このチェックでは、<strong>感じる・望む・選ぶ・気づく</strong>の4つの働きを20項目で確認し、
-        今どの機能が特に弱っているかを見える形にします。
+        どの働きに当てはまる項目が多いかを見える形にします。
         まずは下の項目で、今の自分を確かめてみてください。
       </p>
  
@@ -222,9 +232,9 @@ export default function SelfFunctionCheck() {
         <p className="font-medium text-stone-500 mb-2">この記事でわかること</p>
         <ul className="space-y-1 text-stone-600 list-none pl-0">
           <li>・20項目の無料セルフチェック(下にスクロール、約3分)</li>
-          <li>・<strong>4つの機能</strong>(感じる・望む・選ぶ・気づく)のうち、どこが弱っているか</li>
-          <li>・スコア別の状態解説(0〜6 / 7〜13 / 14以上)と次のステップ</li>
-          <li>・支援職の自己機能が<strong>縮みやすい構造</strong>と、条件付き自己価値との関係</li>
+          <li>・<strong>4つの機能</strong>(感じる・望む・選ぶ・気づく)のうち、どれに当てはまる項目が多いか</li>
+          <li>・結果の読み方と、結果を見たあとに選べること</li>
+          <li>・支援職の自己機能が<strong>縮みやすいと考えられる理由</strong>と、条件付き自己価値との関係</li>
           <li>・よくある質問(性格の問題?うつとの違い?回復する?)</li>
         </ul>
       </nav>
@@ -243,7 +253,7 @@ export default function SelfFunctionCheck() {
       </div>
       <div className="bar-bg">
         <div
-          className={`bar-fill ${score <= 6 ? "bar-low" : score <= 13 ? "bar-mid" : "bar-high"}`}
+          className="bar-fill bar-low"
           style={{ width: `${barPct}%` }}
         />
       </div>
@@ -276,8 +286,8 @@ export default function SelfFunctionCheck() {
       {!shown && (
         <>
           <div className="my-4 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-600 leading-[1.8]">
-            <p className="font-medium text-stone-700 mb-1">採点の目安</p>
-            <p>・0〜6項目:比較的保たれている ／ ・7〜13項目:縮み始めている可能性 ／ ・14項目以上:かなり縮んでいる可能性</p>
+            <p className="font-medium text-stone-700 mb-1">結果の読み方</p>
+            <p>結果の説明は、当てはまった数によって3つに分けています(0〜6項目 ／ 7〜13項目 ／ 14項目以上)。読みやすくするための区切りで、研究で確かめられた基準ではありません。回復のしやすさや、支援が必要かどうかを判定するものでもありません。</p>
           </div>
           <button
             onClick={handleShowResult}
@@ -290,24 +300,29 @@ export default function SelfFunctionCheck() {
       )}
  
       {shown && !result && (
-        <div className="my-4 p-4 rounded-xl text-sm text-stone-600 leading-[1.9]" style={{ background: "#f0fdf4", border: "1.5px solid #bbf7d0" }}>
-          当てはまる項目はありませんでした。今は自分を感じ、望み、選ぶ働きが保たれている状態です。
-          <button onClick={handleReset} className="block mt-2 text-xs text-stone-500 underline underline-offset-2">最初からやり直す</button>
+        <div>
+          <div className="my-4 p-4 rounded-xl text-sm text-stone-600 leading-[1.9]" style={{ background: "#f7faf8", border: "1.5px solid #d5e3db" }}>
+            当てはまる項目はありませんでした。今は、自分を感じ、望み、選ぶ働きが保たれているのかもしれません。
+          </div>
+          <CareNote />
+          <button onClick={handleReset} className="text-xs text-stone-500 underline underline-offset-2 mb-6">最初からやり直す</button>
         </div>
       )}
  
       {shown && result && level && (
         <div>
           {/* 結果ボックス */}
-          <div style={{ background: result.bg, border: `1.5px solid ${result.border}`, borderRadius: "12px", padding: "1.25rem", margin: "1.25rem 0" }}>
+          <div style={{ background: "#f7faf8", border: "1.5px solid #d5e3db", borderRadius: "12px", padding: "1.25rem", margin: "1.25rem 0" }}>
             <p style={{ fontSize: "12px", color: "#78716c", marginBottom: "4px" }}>{score}項目 / {TOTAL}項目</p>
             <p style={{ fontSize: "16px", fontWeight: 600, color: "#1c1917", marginBottom: "8px", fontFamily: "'Noto Serif JP', serif" }}>{result.label}</p>
             <p style={{ fontSize: "13px", color: "#57534e", lineHeight: 1.8 }}>{result.message}</p>
           </div>
+
+          <CareNote />
  
           {/* 4機能の内訳 */}
           <div className="card mb-4">
-            <p className="text-xs font-medium text-stone-600 mb-3">4つの機能の内訳(当てはまった数が多いほど弱っています)</p>
+            <p className="text-xs font-medium text-stone-600 mb-3">4つの機能の内訳(当てはまった数)</p>
             {axisScores.map(({ axis, score: s }) => (
               <div key={axis.key} className="flex items-center gap-3 mb-2">
                 <span className="text-xs text-stone-500 w-20 flex-shrink-0">{axis.short}機能</span>
@@ -319,10 +334,10 @@ export default function SelfFunctionCheck() {
             ))}
           </div>
  
-          {/* いちばん弱っている機能 */}
-          {weakest.map(({ axis }) => (
+          {/* 当てはまった数がいちばん多かった機能 */}
+          {topAxes.map(({ axis }) => (
             <div key={axis.key} className="p-4 rounded-xl mb-3" style={{ background: "rgba(143,175,159,0.06)", border: "1px solid rgba(143,175,159,0.35)" }}>
-              <p className="text-[11px] font-medium mb-1" style={{ color: "#6b8f7f" }}>特に弱っている機能</p>
+              <p className="text-[11px] font-medium mb-1" style={{ color: "#6b8f7f" }}>当てはまった数がいちばん多かった機能</p>
               <p className="text-sm font-medium text-stone-800 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>{axis.label}</p>
               <p className="text-sm text-stone-600 leading-[1.9] mb-2">{axis.advice}</p>
               <Link
@@ -338,34 +353,16 @@ export default function SelfFunctionCheck() {
           {/* 根っこ(条件付き自己価値)への連鎖 */}
           <div className="p-4 rounded-xl mb-3 bg-stone-50 border border-stone-200">
             <p className="text-sm text-stone-700 leading-[1.9] mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-              自己機能が縮んでいる人の多くは、<strong>「役に立っているときだけ価値がある」という条件付き自己価値</strong>も抱えています。
-              自分の感覚より役割を優先し続けてきたことが、機能を縮ませる根っこになっていることが多いからです。
+              自己機能が見えにくくなっている背景に、<strong>「役に立っているときだけ価値がある」という条件付き自己価値</strong>が関わっていることもあります。
+              気になる方は、別のチェックで振り返ることもできます。
             </p>
             <Link
               to="/articles/self-value-check"
               onClick={() => trackRelatedClickFromCheck(CHECK_NAME, level, "/articles/self-value-check")}
               className="inline-block text-sm font-medium underline underline-offset-2 text-stone-700 hover:text-stone-900"
             >
-              → 条件付き自己価値チェック(24問)——あわせて確認する
+              → 条件付き自己価値チェック(24問)を見る
             </Link>
-          </div>
- 
-          {/* LINE誘導 */}
-          <div style={{ borderLeft: "3px solid #8FAF9F", paddingLeft: "1rem", margin: "1.25rem 0", display: "flex", flexDirection: "column", gap: "8px" }}>
-            <p style={{ fontSize: "13px", color: "#2C1F14", lineHeight: 1.8, fontFamily: "'Noto Serif JP', serif", margin: 0 }}>
-              自己機能は、構造が見えると少しずつ戻っていきます。回復のステップをLINEで整理して届けています。
-            </p>
-            <a href={LINE_URL} target="_blank" rel="noopener noreferrer"
-              onClick={() => trackLineClickFromCheck(CHECK_NAME, level)}
-              style={{ display: "inline-flex", alignItems: "center", gap: "6px", background: "#06C755", color: "#fff", borderRadius: "5px", padding: "9px 16px", fontSize: "13px", fontWeight: 700, textDecoration: "none", alignSelf: "flex-start" }}>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="white" aria-hidden="true">
-                <path d="M12 2C6.48 2 2 5.92 2 10.74c0 3.22 1.97 6.04 4.93 7.72L6 21l3.38-1.77c.84.23 1.73.35 2.62.35 5.52 0 10-3.92 10-8.84C22 5.92 17.52 2 12 2z"/>
-              </svg>
-              回復のステップを受け取る(無料・読むだけOK)
-            </a>
-            <p style={{ fontSize: "11px", color: "rgba(44,31,20,0.6)", fontFamily: "sans-serif", margin: 0 }}>
-              {LINE_SUBTEXT}
-            </p>
           </div>
  
           {/* マッチング誘導ブロック(受付休止中は出さない) */}
@@ -376,7 +373,7 @@ export default function SelfFunctionCheck() {
                 いしずえカウンセリングが、あなたに合うかどうか
               </p>
               <p className="text-xs text-stone-600 leading-relaxed mb-2.5">
-                縮んだ自己機能は、評価されず、役に立たなくても受け入れられる関係の中で戻りやすくなります。
+                自己機能は、評価されず、役に立たなくても受け入れられる関係の中で、少しずつ戻ってくることがあります。
                 10項目で相性を確認できます(合わないと出たら別の選択肢も案内しています)。
               </p>
               <Link to="/articles/counseling-matching-check"
@@ -400,33 +397,34 @@ export default function SelfFunctionCheck() {
       <div className="card space-y-3 text-sm">
         <div>
           <p className="font-medium text-stone-700 mb-1">① 感じる機能</p>
-          <p className="text-stone-600 leading-[1.9]">体の感覚や感情を感じ取る働き。縮むと「今どんな気持ちか」がわからなくなります。</p>
+          <p className="text-stone-600 leading-[1.9]">体の感覚や感情を感じ取る働き。縮むと、「今どんな気持ちか」がわかりにくくなることがあります。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700 mb-1">② 望む機能</p>
-          <p className="text-stone-600 leading-[1.9]">欲求や好みを感じる働き。縮むと「何がしたいか」「何が欲しいか」が浮かばなくなります。</p>
+          <p className="text-stone-600 leading-[1.9]">欲求や好みを感じる働き。縮むと、「何がしたいか」「何が欲しいか」が浮かびにくくなることがあります。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700 mb-1">③ 選ぶ機能</p>
-          <p className="text-stone-600 leading-[1.9]">自分の意志で決める働き。縮むと決められない・人に合わせる・決断を先延ばしにする状態になります。</p>
+          <p className="text-stone-600 leading-[1.9]">自分の意志で決める働き。縮むと、決めにくい・人に合わせる・決断を先延ばしにする、といったことが増える場合があります。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700 mb-1">④ 気づく機能</p>
-          <p className="text-stone-600 leading-[1.9]">自分の状態を客観的に把握する働き。縮むと、限界を超えてから初めて疲れに気づくようになります。</p>
+          <p className="text-stone-600 leading-[1.9]">自分の状態を客観的に把握する働き。縮むと、限界を超えてから初めて疲れに気づく、といったことが起こりやすくなります。</p>
         </div>
       </div>
       <p>
-        自己機能は固定された性格ではありません。ストレスや消耗で縮み、条件が整えば回復します。
+        自己機能は固定された性格ではありません。ストレスや消耗で縮むことがあり、休息や環境の変化で戻ってくることもあります。
+        ここでいう「縮む」は、働きがなくなることではなく、見えにくく、使いにくくなることを指しています。
         4つの働きのくわしい解説は、
         <Link to="/articles/self-function-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己機能とは(総合解説)</Link>
         にまとめています。
       </p>
  
-      <h2>なぜ支援職は自己機能が縮みやすいのか</h2>
+      <h2>支援職の自己機能が縮みやすいと考えられる理由</h2>
       <p>
         支援職の仕事は、相手の感情を感じ取り、相手の必要に応え、相手のために選ぶことの連続です。
         そのあいだ、<strong>自分を感じる・望む・選ぶ働きは使われないまま</strong>になりやすく、
-        使われない機能は少しずつ縮んでいきます。
+        少しずつ見えにくくなっていくことがあります。
       </p>
       <div className="card space-y-1.5 text-sm text-stone-600">
         <p>・本当の感情を抑えて、相手に合わせた感情を出し続ける(感情労働)</p>
@@ -434,21 +432,21 @@ export default function SelfFunctionCheck() {
         <p>・自分の欲求を後回しにすることが、当たり前の職場文化になっている</p>
       </div>
       <p>
-        そしてその根っこには、多くの場合「<strong>役に立っていないと、自分には価値がない</strong>」という
-        条件付き自己価値があります。役割を果たしている自分にしか価値を感じられないと、
-        自分の感覚や欲求はますます後回しになり、自己機能が縮んでいきます。
+        その背景に、「<strong>役に立っていないと、自分には価値がない</strong>」という
+        条件付き自己価値が関わっていることもあります。役割を果たしている自分にしか価値を感じられないと、
+        自分の感覚や欲求は、さらに後回しになりやすくなります。
         この構造は
         <Link to="/articles/self-value-unknown" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">「自分の価値がわからない(条件付き自己価値)」</Link>
         でくわしく解説しています。
       </p>
  
-      <h2>自己機能を取り戻す方向</h2>
+      <h2>自己機能を取り戻すために試せること</h2>
       <p>
-        縮んだ自己機能は、「考えて取り戻す」より<strong>「感じる」ところから少しずつ戻す</strong>ほうが現実的です。
+        考えて答えを出そうとするより、<strong>「感じる」ところから少しずつ試す</strong>ほうが、取り組みやすいことがあります。合いそうなものがあれば、ひとつだけでもかまいません。
       </p>
       <div className="card space-y-1.5 text-sm text-stone-600">
-        <p>・体の感覚をひとつ拾う(温かい・重い・お腹がすいた)</p>
-        <p>・役割と関係のない、小さな好みを選んでみる</p>
+        <p>・「温かい」「重い」「お腹がすいた」など、体の感覚をひとつ拾う</p>
+        <p>・「今日の飲み物はどれがいいか」くらいの、間違えても困らない小さな選択を自分でする</p>
         <p>・一日の終わりに「今日いちばん疲れた瞬間」を思い出す</p>
         <p>・評価されず、役に立たなくても受け入れられる関係を持つ</p>
       </div>
@@ -457,7 +455,28 @@ export default function SelfFunctionCheck() {
         ／ <Link to="/articles/self-function-decline" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己機能が低下するとどうなるか</Link>
       </p>
  
-      <LineCtaImpostor />
+      <h2 id="after-result">結果を見たあとに</h2>
+      <p>
+        結果は、今日の答えから見えた傾向です。疲れや時期によっても変わります。結果をどう使うか、使わないかは、あなたが決めてかまいません。
+        次のようなことも選べますが、どれも、必ずしなければならないことではありません。
+      </p>
+      <div className="card space-y-1.5 text-sm text-stone-600">
+        <p>・何もせず、しばらく様子を見る、休む</p>
+        <p>・気づいたことを、短くメモに残しておく</p>
+        <p>・信頼できる人に、今の様子を話してみる</p>
+        <p>・医療機関、職場の相談窓口、お住まいの地域の精神保健福祉センターなど、外部の支援を使う</p>
+      </div>
+      <p>
+        つらい気持ちを今すぐ誰かに話したいときの電話窓口は、このページの下のほうにまとめています。
+      </p>
+
+      <LineCtaImpostor
+        lead={(LINE_STEP_ACTIVE
+          ? "燃え尽き・共感疲労・境界線・自責など、支援職の消耗を整理する短い解説を、LINEで順に届けています。チェックの結果に合わせた内容ではなく、個別の相談やカウンセリングでもありません。"
+          : "受付の再開などのお知らせを、LINEで届けています。個別の相談やカウンセリングではありません。")
+          + whenOpen("", "現在、新規相談の受付は休止しています。")}
+        button={LINE_STEP_ACTIVE ? "7日間の短い解説をLINEで受け取る（無料）" : "お知らせをLINEで受け取る（無料）"}
+      />
  
       <h2>よくある質問</h2>
       <div className="space-y-4">
@@ -474,16 +493,14 @@ export default function SelfFunctionCheck() {
       </p>
  
       <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
-        <p className="font-medium text-stone-800 mb-1">緊急時の相談窓口</p>
-        <ul className="space-y-0.5 leading-relaxed">
-          <li>・<strong>よりそいホットライン</strong>:0120-279-338(24時間・無料・年中無休)</li>
-          <li>・<strong>いのちの電話</strong>:0570-783-556(10時〜22時)</li>
+        <p className="font-medium text-stone-800 mb-1">つらいときの相談窓口</p>
+        <HotlineList ids={["yorisoi", "inochiNavi"]}>
           <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
           <li>・心療内科・精神科</li>
-        </ul>
+        </HotlineList>
       </div>
  
-      <ArticleFooterLinks type="self-function" exclude={["/articles/self-function-check"]} />
+      <ArticleFooterLinks type="self-function" exclude={["/articles/self-function-check"]} hidePausedLine />
  
       <div className="text-[11px] text-stone-400 mt-6 pt-4 border-t border-stone-100">
         この記事は、こころの相談室 いしずえ(公認心理師・松本 龍児)が執筆しています。

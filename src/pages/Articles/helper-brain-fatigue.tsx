@@ -35,7 +35,7 @@ export default function HelperBrainFatigue() {
 
       <div className="mb-6 p-4 rounded-xl" style={{ background: "#2C1F14" }}>
         <p className="text-sm font-light text-stone-200 leading-relaxed" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-          脳疲労とは、<strong className="text-stone-100">過剰な情報処理や持続的なストレスによって脳の機能が一時的に低下し、情報処理能力がキャパオーバーになった状態</strong>です。<br />
+          脳疲労とは、<strong className="text-stone-100" style={{ color: "#f5f5f4" }}>過剰な情報処理や持続的なストレスによって脳の機能が一時的に低下し、情報処理能力がキャパオーバーになった状態</strong>です。<br />
           「疲れているのに眠れない」「休んでも回復しない」——それは脳疲労のサインかもしれません。
         </p>
       </div>

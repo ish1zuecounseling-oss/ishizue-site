@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async"
+import { HotlineInline } from "../components/HotlineList"
 
 export default function ServiceTerms() {
   return (
@@ -25,8 +26,8 @@ export default function ServiceTerms() {
               <li>自傷・他害の危険性が今すぐある状態</li>
             </ul>
             <div className="mt-3 pt-3 border-t border-stone-200 space-y-1 text-xs text-stone-500">
-              <p>🆘 よりそいホットライン：0120-279-338（24時間）</p>
-              <p>🆘 いのちの電話：0120-783-556（16時〜21時）</p>
+              <p>🆘 <HotlineInline id="yorisoi" /></p>
+              <p>🆘 <HotlineInline id="inochiFree" /></p>
               <p>🆘 救急：119 ／ 警察：110</p>
             </div>
             <p className="mt-3 text-xs text-stone-400">

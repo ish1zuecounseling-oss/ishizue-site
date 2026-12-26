@@ -1,4 +1,6 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import EmergencyText from "../../components/EmergencyText"
+import HotlineList from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen } from "../../data/siteStatus"
@@ -88,7 +90,7 @@ export default function HelperBurnoutVsDepression() {
       <h3>■ 2. どのくらい続いているか、どのくらいつらいか</h3>
       <p>何週間も続いている、だんだん重くなっている、休んでも戻らない（<Link to="/articles/burnout-not-recovering" className={LINK}>休んでも治らないとき</Link>）。よく聞く「2週間」を待つ必要はありません。つらさが強いときは、期間にかかわらず相談してください。</p>
       <h3>■ 3. 安全に関わるサインがあるか</h3>
-      <p>消えたい、死にたい、自分を傷つけたいと考えることがあるときは、バーンアウトかうつかに関係なく、できるだけ早く医療機関や下の電話相談につながってください。今にも自分を傷つけてしまいそうなとき、すでに傷つけてしまったときは、119番（または110番）に連絡し、近くの人にそばにいてもらってください。</p>
+      <p>消えたい、死にたい、自分を傷つけたいと考えることがあるときは、バーンアウトかうつかに関係なく、できるだけ早く医療機関や下の電話相談につながってください。今にも自分を傷つけてしまいそうなとき、すでに傷つけてしまったときは、119番（救急）に連絡し、近くの人にそばにいてもらってください。</p>
       <p className="text-sm text-stone-600 leading-relaxed">状態を振り返る材料として、<Link to="/articles/helper-depression-check" className={LINK}>うつチェック</Link>や<Link to="/articles/helper-burnout-check" className={LINK}>燃え尽きチェック</Link>もあります。どちらも診断ではありません。</p>
 
       <h2>職場で起きていることにも目を向ける</h2>
@@ -146,14 +148,11 @@ export default function HelperBurnoutVsDepression() {
 
       <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
         <p className="font-medium text-stone-800 mb-1">つらいときの電話相談・相談先</p>
-        <p className="mb-1">命の危険が差し迫っているときは、119番（または110番）に連絡してください。以下の電話相談は、気持ちを聞いてもらう窓口です。</p>
-        <ul className="space-y-0.5 leading-relaxed">
-          <li>・<strong>よりそいホットライン</strong>：0120-279-338（24時間・無料。IP電話からは050-3655-0279）</li>
-          <li>・<strong>#いのちSOS</strong>：0120-061-338（無料。当面9:00〜23:00、受付は22:30まで）</li>
-          <li>・<strong>いのちの電話</strong>：0570-783-556（10時〜22時・通話料がかかります）</li>
+        <p className="mb-1"><EmergencyText listBelow /></p>
+        <HotlineList ids={["yorisoi", "inochiSos", "inochiNavi"]}>
           <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
           <li>・心療内科・精神科</li>
-        </ul>
+        </HotlineList>
       </div>
 
       <ArticleFooterLinks type="burnout" exclude={["/articles/helper-burnout-vs-depression"]} />

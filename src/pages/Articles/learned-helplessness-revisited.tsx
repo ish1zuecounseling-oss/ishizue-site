@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
@@ -178,7 +179,7 @@ export default function LearnedHelplessnessRevisited() {
           気分の落ち込み、眠れない、食欲の変化などが続いているとき、日常生活や仕事に支障が出ているときは、{""}
           期間にかかわらず、医療機関に相談してください。{""}
           「消えてしまいたい」という気持ちがあるときは、ひとりで抱えず、今日のうちに誰かに伝えてください。{""}
-          よりそいホットライン（0120-279-338・24時間）も利用できます。{""}
+          <HotlineInline id="yorisoi" />も利用できます。{""}
           この記事は、診断や治療に代わるものではありません。
         </p>
       </div>

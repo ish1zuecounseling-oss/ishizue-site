@@ -1,7 +1,7 @@
 import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
-import { FREE_FIRST } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub } from "../../data/siteStatus"
 
 const questions = [
   { id: 1, text: "朝起きた時点で、すでに疲れている感じがある" },
@@ -34,11 +34,11 @@ const results = {
     color: "#8FAF9F",
     bg: "#f0f7f4",
     border: "#c5ddd5",
-    description: "情報過多や睡眠不足による脳の疲労が蓄積している状態です。適切な休息と情報量のコントロールで回復しやすい段階です。",
+    description: "情報過多や睡眠不足による疲れがたまっているのかもしれません。休息をとることや、触れる情報の量を減らすことが、助けになることがあります。",
     detail: [
-      "処理しきれない情報が脳に負荷をかけている",
+      "処理しきれない情報が負担になっている可能性がある",
       "「休んだつもり」でも脳が休めていない可能性がある",
-      "生活習慣の調整で回復できる段階",
+      "睡眠や休み方を見直すことが、助けになる場合がある",
     ],
     cta: {
       strength: "weak",
@@ -52,11 +52,11 @@ const results = {
     color: "#d97706",
     bg: "#fffbeb",
     border: "#fde68a",
-    description: "感情労働・共感疲労による消耗が蓄積している状態です。支援職に特有の疲れ方で、「ただ休む」だけでは回復しにくい段階です。",
+    description: "感情労働や共感疲労による消耗が、たまっているのかもしれません。支援職に起こりやすい疲れ方で、「ただ休む」だけでは楽になりにくいことがあります。",
     detail: [
-      "感情を管理し続けることによる消耗が蓄積している",
-      "共感疲労が始まっている可能性がある",
-      "消耗の構造を理解して対処することが必要",
+      "感情を管理し続けることで、消耗がたまっている可能性がある",
+      "共感疲労が関わっている可能性がある",
+      "何に消耗しているのかを知ることが、助けになる場合がある",
     ],
     cta: {
       strength: "mid",
@@ -66,19 +66,20 @@ const results = {
     warning: null,
   },
   burnout: {
-    label: "バーンアウト危険域",
+    label: "消耗が強まっている状態",
     color: "#9f3a3a",
     bg: "#fef2f2",
     border: "#fecaca",
-    description: "バーンアウト（燃え尽き症候群）に近い、または既に入っている可能性があります。この状態で頑張り続けると、回復に時間がかかる可能性があります。",
+    description: "バーンアウト（燃え尽き症候群）に近い状態の可能性があります。ただし、このチェックだけで判断できるものではありません。",
     detail: [
-      "情緒的消耗感が限界に近づいている",
+      "情緒的な消耗が大きくなっている可能性がある",
       "感情の麻痺・脱人格化が始まっている可能性",
-      "一人での回復に限界がある段階",
+      "ひとりで抱えずに、周囲や外部の支援を使う方法もある",
     ],
     cta: {
       strength: "strong",
-      primary: { label: `今の状態を整理してみる${FREE_FIRST}`, path: "/#contact" },
+      /* 受付休止中は、共通の設定(siteStatus)で LINE の案内に切り替わる */
+      primary: { label: ctaText(`今の状態を整理してみる${FREE_FIRST}`), path: CONTACT_HREF },
       secondary: { label: "辞めるべきか迷っている方はこちら", path: "/articles/helper-want-to-quit-landing" },
     },
     warning: "この状態で頑張り続けると、回復に時間がかかる可能性があります。",
@@ -117,17 +118,17 @@ export default function HelperFatigueDiagnosis() {
           休んでも疲れが取れない、以前より人と関わるのがしんどいと感じている方へ。
         </p>
         <p className="text-xs text-stone-400 leading-relaxed">
-          それは単なる疲れではなく、「脳疲労」や「感情疲労」が積み重なっている状態かもしれません。<br />
-          まずは今の状態を整理してみてください。
+          それは単なる疲れだけではなく、「脳疲労」や「感情疲労」が積み重なっている状態かもしれません。<br />
+          まずは今の状態を、一緒に振り返ってみませんか。
         </p>
       </div>
       <p>
         「寝ても疲れが抜けない」「休日でも回復しない」「仕事のことを考えるだけで重くなる」——<br />
-        その疲れ、<strong>種類によって対処法が変わります</strong>。
+        その疲れは、<strong>種類によって、合う休み方や対処が違うことがあります</strong>。
       </p>
       <p>
-        支援職の疲れには大きく3つのタイプがあります。
-        10問に答えるだけで、今の状態に合った対処法がわかります。
+        この記事では、支援職の疲れを大きく3つのタイプに分けて考えます。
+        10問に答えると、今の疲れを振り返り、対処を考える手がかりが見えてきます。
       </p>
 
       {/* 3タイプの説明 */}
@@ -135,7 +136,7 @@ export default function HelperFatigueDiagnosis() {
         {[
           { type: "脳疲労", color: "#8FAF9F", desc: "情報過多・休息不足" },
           { type: "感情疲労", color: "#d97706", desc: "共感疲労・感情労働" },
-          { type: "バーンアウト", color: "#9f3a3a", desc: "燃え尽き・限界域" },
+          { type: "強い消耗", color: "#9f3a3a", desc: "休んでも戻りにくい" },
         ].map(t => (
           <div key={t.type} className="p-3 rounded-xl text-center" style={{ background: "#f5f0eb", border: "1px solid #e8ddd4" }}>
             <p className="text-[10px] font-medium" style={{ color: t.color }}>{t.type}</p>
@@ -144,8 +145,8 @@ export default function HelperFatigueDiagnosis() {
         ))}
       </div>
 
-      {/* 診断 */}
-      <h2>診断（10問）</h2>
+      {/* チェック */}
+      <h2>疲れのチェック（10問）</h2>
       <p className="text-sm text-stone-600 mb-4">当てはまるものをすべて選んでください。</p>
 
       {/* スコアバー */}
@@ -189,7 +190,7 @@ export default function HelperFatigueDiagnosis() {
             style={{ background: result.bg, border: `1px solid ${result.border}` }}
           >
             <p className="text-[10px] tracking-[0.2em] uppercase font-medium mb-1" style={{ color: result.color }}>
-              診断結果
+              結果
             </p>
             <p className="text-lg font-bold mb-2" style={{ color: result.color }}>
               {result.label}
@@ -206,7 +207,7 @@ export default function HelperFatigueDiagnosis() {
             </ul>
             {result.warning && (
               <div className="mt-3 p-3 rounded-lg" style={{ background: "#fff1f1", border: "1px solid #fecaca" }}>
-                <p className="text-xs font-medium" style={{ color: "#9f3a3a" }}>⚠️ {result.warning}</p>
+                <p className="text-xs font-medium" style={{ color: "#9f3a3a" }}>{result.warning}</p>
               </div>
             )}
           </div>
@@ -220,9 +221,9 @@ export default function HelperFatigueDiagnosis() {
               className="text-sm font-medium mb-3"
               style={{ color: type === "burnout" ? "#f5f0eb" : "#2C1F14", fontFamily: "'Noto Serif JP', serif" }}
             >
-              {type === "brain" && "まず取り組むべきこと"}
+              {type === "brain" && "これから試せること"}
               {type === "emotional" && "今の状態を深く確認する"}
-              {type === "burnout" && "一人で抱え込まないでください"}
+              {type === "burnout" && "ひとりで抱え込まなくて大丈夫です"}
             </p>
 
             {/* プライマリCTA */}
@@ -237,6 +238,7 @@ export default function HelperFatigueDiagnosis() {
             ) : (
               <a
                 href={result.cta.primary.path}
+                {...CONTACT_LINK_PROPS}
                 className="block text-center py-3 rounded-xl text-sm font-medium text-white mb-2"
                 style={{ background: "#7EB8A4", textDecoration: "none" }}
               >
@@ -260,7 +262,7 @@ export default function HelperFatigueDiagnosis() {
 
             {type === "burnout" && (
               <p className="text-[10px] text-stone-500 text-center mt-2">
-                ※まだ決めなくてOKです。今の状態を言語化するだけでもOKです。
+                {ctaSub("※まだ決めなくてOKです。今の状態を言語化するだけでもOKです。")}
               </p>
             )}
           </div>
@@ -273,9 +275,9 @@ export default function HelperFatigueDiagnosis() {
       <div className="card">
         <p className="text-sm font-medium mb-2" style={{ color: "#8FAF9F" }}>タイプA：脳疲労</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          情報過多・睡眠不足・マルチタスクによる脳の機能低下です。
+          情報過多・睡眠不足・マルチタスクが重なり、頭が働きにくくなっている状態を指しています。
           「頭が回らない」「集中できない」「休んでも疲れが取れない気がする」が特徴。
-          生活習慣の改善と、意識的なデジタルデトックスで回復しやすい段階です。
+          生活習慣を見直すことや、画面を見る時間を意識して減らすことが、助けになることがあります。
         </p>
         <p className="text-xs text-stone-500 mt-2">
           → <Link to="/articles/helper-brain-fatigue" className="underline underline-offset-2">脳疲労の回復方法を読む</Link>
@@ -285,9 +287,9 @@ export default function HelperFatigueDiagnosis() {
       <div className="card">
         <p className="text-sm font-medium mb-2" style={{ color: "#d97706" }}>タイプB：感情疲労（支援職特有）</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          感情労働・共感疲労による消耗です。
+          感情労働や共感疲労が重なって起こりやすい消耗です。
           「人の話を聞くのがしんどくなった」「やりがいが薄れた」「仕事モードが抜けない」が特徴。
-          「ただ休む」だけでは回復しにくく、消耗の構造を理解した対処が必要です。
+          「ただ休む」だけでは楽になりにくいことがあり、何に消耗しているのかを知ることが助けになる場合があります。
         </p>
         <p className="text-xs text-stone-500 mt-2">
           → <Link to="/articles/helper-empathy-check" className="underline underline-offset-2">共感疲労チェックで今の状態を確認する</Link>
@@ -295,11 +297,11 @@ export default function HelperFatigueDiagnosis() {
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium mb-2" style={{ color: "#9f3a3a" }}>タイプC：バーンアウト危険域</p>
+        <p className="text-sm font-medium mb-2" style={{ color: "#9f3a3a" }}>タイプC：消耗が強まっている状態</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          燃え尽き症候群に近い、または既に入っている可能性のある状態です。
+          燃え尽き症候群に近い可能性のある状態を指しています。このチェックだけで判断できるものではありません。
           「何も感じない」「限界かもしれない」「回復しない」が特徴。
-          一人での回復には限界があります。外部のサポートを活用することが必要な段階です。
+          ひとりで立て直すのが難しいときは、外部のサポートを使う方法もあります。
         </p>
         <p className="text-xs text-stone-500 mt-2">
           → <Link to="/articles/helper-want-to-quit-landing" className="underline underline-offset-2">辞めるべきか迷っている方へ</Link>
@@ -307,7 +309,7 @@ export default function HelperFatigueDiagnosis() {
       </div>
 
       <p className="check-disclaimer text-xs text-stone-400 mt-4">
-        この診断は医学的な診断ではありません。今の状態に気づくための目安として活用してください。
+        このチェックは医学的な診断ではありません。今の状態に気づくための目安として活用してください。
       </p>
 
     </ArticleLayout>

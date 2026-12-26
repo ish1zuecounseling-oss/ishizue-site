@@ -23,6 +23,8 @@ type TypeKey = "check" | "concept" | "symptom" | "jobtype" | "self-function" | "
 type Props = {
   type?: TypeKey
   exclude?: string[]
+  /** 本文にLINEの案内がある記事で true にすると、受付休止中に出る「LINEで状態別の解説」のリンクを出さない(案内の重複を避ける) */
+  hidePausedLine?: boolean
 }
 
 type LinkItem = { href: string; text: string }
@@ -405,7 +407,8 @@ function ServiceFallback({ standalone = false }: { standalone?: boolean }) {
 /*  Component                                                                  */
 /* -------------------------------------------------------------------------- */
 
-export default function ArticleFooterLinks({ type = "check", exclude = [] }: Props) {
+export default function ArticleFooterLinks({ type = "check", exclude = [], hidePausedLine = false }: Props) {
+  const showFallback = ACCEPTING_NEW_CLIENTS || !hidePausedLine
   const isFirstReadExcluded = exclude.includes(FIRST_READ.href)
   const sectionsToShow = SHOW_RULES[type] ?? SHOW_RULES["check"]
   const branchNav = BRANCH_NAV[type]
@@ -413,7 +416,7 @@ export default function ArticleFooterLinks({ type = "check", exclude = [] }: Pro
 
   /* 回遊再設計 フェーズ1:パイロット記事では推薦リンクの部分を出さず、受付状態の案内だけを残す */
   if (isPilot) {
-    if (!branchNav) return null
+    if (!branchNav || !showFallback) return null
     return (
       <div className="mt-6 space-y-3">
         <div className="p-4 rounded-xl border border-stone-200 bg-white">
@@ -456,9 +459,11 @@ export default function ArticleFooterLinks({ type = "check", exclude = [] }: Pro
             </div>
           ))}
           {/* フォールバック：取りこぼし防止 */}
-          <div className="pt-3 border-t border-stone-100">
-            <ServiceFallback />
-          </div>
+          {showFallback && (
+            <div className="pt-3 border-t border-stone-100">
+              <ServiceFallback />
+            </div>
+          )}
         </div>
       )}
 

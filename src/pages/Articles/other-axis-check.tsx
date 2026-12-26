@@ -2,10 +2,10 @@ import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { useCheckCompleteOnView } from "../../lib/useCheckCompleteOnView"
-import { LineCtaImpostor } from "../../components/LineCta"
+import CheckLineInfo from "../../components/CheckLineInfo"
+import CheckAfterResult, { CheckCareNote } from "../../components/CheckAfterResult"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
-import { trackLineClickFromCheck } from "../../lib/analytics"
-import { ACCEPTING_NEW_CLIENTS, LINE_SUBTEXT } from "../../data/siteStatus"
+import { ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus"
 
 const CHECK_NAME = "other-axis-check"
 
@@ -36,33 +36,20 @@ function getLevel(score: number): Level {
   return "high"
 }
 
+/* 当てはまった数による区切り(4/5・9/10)は、説明文を分けるための便宜上のもの。
+   研究で確かめられた基準ではないため、状態や支援の必要性を数で判定する書き方はしない(A199と同じ方針) */
 const resultConfig = {
   low: {
-    label: "他人軸の傾向は比較的少ない状態です",
-    color: "#4ade80",
-    bg: "#f0fdf4",
-    border: "#bbf7d0",
-    message: "今は自分軸がある程度保てている状態です。ただし支援職では、仕事を続けるうちに他人軸が強まっていくことがあります。今の状態を知っておくことが予防になります。",
-    lineDesc: "他人軸のパターンは、気づかないうちに強まっていきます。状態別の整理をLINEで送っています。",
-    lineLabel: "自分の状態の構造を整理する(無料)",
+    label: "他人軸の傾向は、比較的少ないのかもしれません",
+    message: "自分がどうしたいかを、ある程度大切にできているのかもしれません。支援職では、役割を続けるうちに、相手を優先する場面が増えていくこともあります。",
   },
   mid: {
-    label: "他人軸の傾向が出始めている可能性があります",
-    color: "#f59e0b",
-    bg: "#fffbeb",
-    border: "#fde68a",
-    message: "「相手を優先する」パターンが習慣化しはじめている状態です。この段階で構造を理解しておくと、消耗が深まる前に変化の方向が見えてきます。",
-    lineDesc: "この状態が続くと、「自分がどうしたいか」がわからなくなっていきます。段階ごとの整理をLINEで送っています。",
-    lineLabel: "自分の状態の構造を整理する(無料)",
+    label: "相手を優先する場面が、多くなっているのかもしれません",
+    message: "自分がどうしたいかより、相手がどう思うかを先に考える場面が増えているのかもしれません。性格だけの問題とは限らず、職場での立場や、今の人間関係が関わっていることもあります。",
   },
   high: {
-    label: "他人軸が強くなっている可能性があります",
-    color: "#ef4444",
-    bg: "#fef2f2",
-    border: "#fecaca",
-    message: "自己評価の基準が「相手の反応」に強く依存している状態かもしれません。一人で変えようとすると難しいことがあります。構造から整理することが変化の入口になります。",
-    lineDesc: "他人軸が強い状態は、構造が見えると変化し始めます。段階ごとの整理をLINEで送っています。",
-    lineLabel: "自分の状態の構造を整理する(無料)",
+    label: "相手の反応を基準にする場面が、多いのかもしれません",
+    message: "自分の気持ちより、相手の反応のほうが大きく感じられることがあるかもしれません。当てはまる項目が多いことは、あなたが弱いことや、変われないことを示すものではありません。周りに合わせることで、これまで自分を守ってきた面があるのかもしれません。",
   },
 }
 
@@ -71,11 +58,15 @@ const LINE_URL = "https://lin.ee/TZxEE00?type=impostor"
 const FAQ_ITEMS = [
   {
     q: "他人軸とは何ですか?",
-    a: "他人軸とは、自分の行動・感情・価値判断の基準が「相手がどう思うか」に偏っている状態です。自分の感覚や欲求より他者の反応を優先し続けることで、自己機能が消耗していきます。",
+    a: "他人軸とは、自分の行動・感情・価値判断の基準が「相手がどう思うか」に偏っている状態です。自分の感覚や欲求より他者の反応を優先する状態が続くと、自分の感覚や望みが見えにくくなることがあります。病名や診断名ではありません。",
   },
   {
-    q: "他人軸はなぜ抜け出せないのですか?",
-    a: "他人軸は意志の問題ではなく、幼少期から形成されたワーキングモデル(内的作業モデル)という構造から来ています。「役に立つことで価値を保てる」「失望させると関係が終わる」というパターンが自動的に作動するため、意識的に変えようとしても難しいです。",
+    q: "他人軸は、なぜ変わりにくいのですか？",
+    a: "意志の弱さだけが理由とは限りません。これまでの人間関係の中で身についた「役に立つことで価値を保てる」「失望させると関係が終わる」といった見方(ワーキングモデル)が、関わっていることがあります。今の職場での立場や、相手との関係が影響している場合もあります。すぐに変えようとしなくても、どんな場面で起きやすいかに気づくことが手がかりになることがあります。",
+  },
+  {
+    q: "何項目当てはまったら注意が必要ですか?",
+    a: "「何項目以上なら注意が必要」という、研究で確かめられた基準はありません。結果の説明は当てはまった数で3つに分けていますが、読みやすくするための区切りです。当てはまる数にかかわらず、眠れない、食事がとれない、気分の落ち込みが続くなど、日常生活に影響が出ているときは、医療機関に相談することもできます。",
   },
   {
     q: "このチェックは診断として使えますか?",
@@ -102,13 +93,6 @@ export default function OtherAxisCheck() {
   // ▼ GA4イベント送信:結果が画面に表示されて2秒たったときに1回だけ送信(タップのたびに送らない)
   const resultRef = useCheckCompleteOnView(CHECK_NAME, score, level, 15)
 
-  // ▼ LINEクリック時のハンドラ
-  const handleLineClick = () => {
-    if (level) {
-      trackLineClickFromCheck(CHECK_NAME, level)
-    }
-  }
-
   return (
     <ArticleLayout
       title="他人軸チェック｜15項目で「人の目が気になる・断れない」状態を確認"
@@ -119,7 +103,7 @@ export default function OtherAxisCheck() {
       faq={FAQ_ITEMS}
     >
       <p className="text-stone-600 text-sm leading-relaxed mb-2 pl-4 border-l-2 border-stone-200">
-        「また相手に合わせてしまった」「自分がどうしたいかわからない」——それは他人軸という構造から起きています。15項目で今の状態を確認してください。
+        「また相手に合わせてしまった」「自分がどうしたいかわからない」——そうした感覚には、他人軸と呼ばれる傾向が関わっていることがあります。15項目で、今の自分を振り返ることができます。
       </p>
 
       <p>
@@ -138,7 +122,7 @@ export default function OtherAxisCheck() {
       </div>
       <div className="bar-bg">
         <div
-          className={`bar-fill ${score <= 4 ? "bar-low" : score <= 9 ? "bar-mid" : "bar-high"}`}
+          className="bar-fill bar-low"
           style={{ width: `${barPct}%` }}
         />
       </div>
@@ -162,42 +146,29 @@ export default function OtherAxisCheck() {
         ))}
       </div>
 
+      <div className="my-4 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-600 leading-[1.8]">
+        <p className="font-medium text-stone-700 mb-1">結果の読み方</p>
+        <p>結果の説明は、当てはまった数によって3つに分けています(1〜4項目 ／ 5〜9項目 ／ 10項目以上)。読みやすくするための区切りで、研究で確かめられた基準ではありません。支援が必要かどうかを判定するものでもありません。</p>
+      </div>
+
       {result && (
         <div ref={resultRef}>
           {/* 結果ボックス */}
-          <div style={{ background: result.bg, border: `1.5px solid ${result.border}`, borderRadius: "12px", padding: "1.25rem", margin: "1.25rem 0" }}>
+          <div style={{ background: "#f7faf8", border: "1.5px solid #d5e3db", borderRadius: "12px", padding: "1.25rem", margin: "1.25rem 0" }}>
             <p style={{ fontSize: "12px", color: "#78716c", marginBottom: "4px" }}>{score}項目 / 15項目</p>
             <p style={{ fontSize: "16px", fontWeight: 600, color: "#1c1917", marginBottom: "8px", fontFamily: "'Noto Serif JP', serif" }}>{result.label}</p>
             <p style={{ fontSize: "13px", color: "#57534e", lineHeight: 1.8 }}>{result.message}</p>
           </div>
 
-          {/* LINE誘導 - onClickハンドラで計測 */}
-          <div style={{ borderLeft: "3px solid #8FAF9F", paddingLeft: "1rem", margin: "1.25rem 0", display: "flex", flexDirection: "column", gap: "8px" }}>
-            <p style={{ fontSize: "13px", color: "#2C1F14", lineHeight: 1.8, fontFamily: "'Noto Serif JP', serif", margin: 0 }}>
-              {result.lineDesc}
-            </p>
-            <a href={LINE_URL} target="_blank" rel="noopener noreferrer"
-              onClick={handleLineClick}
-              style={{ display: "inline-flex", alignItems: "center", gap: "6px", background: "#06C755", color: "#fff", borderRadius: "5px", padding: "9px 16px", fontSize: "13px", fontWeight: 700, textDecoration: "none", alignSelf: "flex-start" }}>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="white" aria-hidden="true">
-                <path d="M12 2C6.48 2 2 5.92 2 10.74c0 3.22 1.97 6.04 4.93 7.72L6 21l3.38-1.77c.84.23 1.73.35 2.62.35 5.52 0 10-3.92 10-8.84C22 5.92 17.52 2 12 2z"/>
-              </svg>
-              {result.lineLabel}
-            </a>
-            <p style={{ fontSize: "11px", color: "rgba(44,31,20,0.6)", fontFamily: "sans-serif", margin: 0 }}>
-              {LINE_SUBTEXT}
-            </p>
-          </div>
-
-          {/* 境界線への連鎖:確信度UP */}
+          {/* 関連するテーマの案内 */}
           <div className="p-4 rounded-xl mb-3" style={{ background: "rgba(143,175,159,0.06)", border: "1px solid rgba(143,175,159,0.35)" }}>
             <p className="text-sm text-stone-700 leading-[1.9] mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-              他人軸が強い人の多くは、<strong>「境界線の薄さ」も関係しています。</strong><br />
-              この状態が続くと、仕事の中での消耗がさらに深まります。
+              他人軸の背景に、<strong>自分と相手の「境界線」のあいまいさ</strong>が関わっていることもあります。<br />
+              気になる方は、あわせて読むこともできます。
             </p>
             <Link to="/articles/boundary-what"
               className="inline-block text-sm font-medium underline underline-offset-2 text-stone-700 hover:text-stone-900">
-              → 境界線とは?「断れない・抱え込む」構造を確認する
+              → 境界線とは?「断れない・抱え込む」の背景を読む
             </Link>
           </div>
 
@@ -240,10 +211,12 @@ export default function OtherAxisCheck() {
         </div>
       )}
 
+      <CheckCareNote />
+
       <h2>他人軸はなぜ起きるのか</h2>
       <p>
-        他人軸は「性格」や「意志の弱さ」ではなく、
-        <strong><Link to="/articles/working-model" className="underline underline-offset-2 text-stone-600">ワーキングモデル(内的作業モデル)という構造</Link></strong>から来ています。
+        他人軸は、「性格」や「意志の弱さ」だけで起きるものとは限りません。
+        <strong><Link to="/articles/working-model" className="underline underline-offset-2 text-stone-600">ワーキングモデル(内的作業モデル)</Link></strong>や、今の職場・人間関係が関わっていることがあります。たとえば、次のような見方です。
       </p>
       <div className="card space-y-1.5 text-sm text-stone-600">
         <p>・「役に立てる自分だけが受け入れてもらえる」という前提</p>
@@ -251,14 +224,17 @@ export default function OtherAxisCheck() {
         <p>・「素の自分では不十分」という感覚</p>
       </div>
       <p>
-        これらの前提が無意識に作動するため、
-        「もっと自分を大切に」と思っても変わりにくいです。
+        こうした見方は、自分では気づかないうちに働いていることがあります。
+        「もっと自分を大切に」と思っても、すぐには変わりにくいことがあるのは、そのためかもしれません。
       </p>
       <p>
         詳しくは→ <Link to="/articles/other-axis-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">他人軸とは?抜け出せない理由と原因</Link>
       </p>
 
-      <LineCtaImpostor />
+      <h2 id="after-result">結果を見たあとに</h2>
+      <CheckAfterResult />
+
+      <CheckLineInfo checkName={CHECK_NAME} level={level} url={LINE_URL} />
 
       <h2>よくある質問</h2>
       <div className="space-y-4">
@@ -274,7 +250,7 @@ export default function OtherAxisCheck() {
         このチェックは診断ではなく、自分の状態に気づくための目安として活用してください。
       </p>
 
-      <ArticleFooterLinks type="self-function" exclude={["/articles/other-axis-check"]} />
+      <ArticleFooterLinks type="self-function" exclude={["/articles/other-axis-check"]} hidePausedLine />
 
       <div className="text-[11px] text-stone-400 mt-6 pt-4 border-t border-stone-100">
         この記事は、こころの相談室 いしずえ(公認心理師・松本 龍児)が執筆しています。

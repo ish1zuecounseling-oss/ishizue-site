@@ -658,8 +658,8 @@ input[type=tel]{width:100%;font:inherit;color:var(--ink);background:var(--bg);bo
         <span class="q">こころの健康相談統一ダイヤル</span><span class="tel">0570-064-556</span>
         <p class="note">かけた場所の都道府県・政令指定都市の公的な相談窓口(精神保健福祉センターなど)につながります。受付の曜日・時間は地域によって異なります。</p>
         <span class="q">#いのちSOS(死にたい・消えたい気持ちの電話相談。無料)</span><span class="tel">0120-061-338</span>
-        <p class="note">受付時間を短縮中で、受付は 9:00〜22:30 です(ライフリンクの案内による。2026年12月に確認)。</p>
-        <!-- #いのちSOS:2026-12 にライフリンクの公式ページ(https://www.lifelink.or.jp/inochisos/)で「受付時間を短縮しております」「9:00〜22:30」を確認して掲載。チャット・SNS は休止中のため載せない -->
+        <p class="note">受付時間は、<a href="https://www.lifelink.or.jp/inochisos/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">ライフリンクの公式ページ</a>で最新情報をご確認ください。</p>
+        <!-- #いのちSOS:2026-12 にライフリンクの公式ページ(https://www.lifelink.or.jp/inochisos/)で再開を確認して掲載。受付時間は公式情報どうしで食い違うため書かず、公式ページへ案内する(2026-12-26)。チャット・SNS は休止中のため載せない -->
         <p class="note">受付時間は変わることがあります。つながらないときは、各窓口のサイトで確かめてください。ほかの窓口は、厚生労働省「まもろうよ こころ」の一覧で探せます。</p>
       </div>
     </div>
@@ -2006,7 +2006,7 @@ function flash(id,msg){const el=$(id);if(!el)return;el.textContent=msg;clearTime
 
 /* ── 音声で行う練習 ── */
 
-const SAFE='<div class="warnbox"><p><b>今すぐ危ないと感じるとき</b>は、練習より先に、119 に電話するか近くの人に助けを求めてください。死にたい・消えたい気持ちがあるときは、#いのちSOS <span class="tel">0120-061-338</span>(無料。受付時間を短縮中で、受付は 9:00〜22:30)にも相談できます。受付時間は変わることがあります。<button type="button" class="btn small ghost" data-gohelp style="margin-top:6px">ほかの相談先(「つらいとき」)を見る</button></p></div>';
+const SAFE='<div class="warnbox"><p><b>今すぐ危ないと感じるとき</b>は、練習より先に、119 に電話するか近くの人に助けを求めてください。死にたい・消えたい気持ちがあるときは、#いのちSOS <span class="tel">0120-061-338</span>(無料。受付時間は、<a href="https://www.lifelink.or.jp/inochisos/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">ライフリンクの公式ページ</a>で最新情報をご確認ください)にも相談できます。<button type="button" class="btn small ghost" data-gohelp style="margin-top:6px">ほかの相談先(「つらいとき」)を見る</button></p></div>';
 const COMMON=['体調がすぐれないとき、強い眠気があるときは無理をしないでください。','車の運転中や、危ない作業をしているときは行わないでください。','途中で気分が悪くなったり、つらい気持ちが強くなったりしたら、目を開けて周りを見回し、やめてかまいません。','この練習は、治療や相談の代わりにはなりません。通院している方で気になることがあれば、主治医に相談してください。'];
 const EX=[
  {id:'mindfulness',tshort:'マインド|フルネス',tip:'考えごとが|止まらないとき',use:['考えごとや心配が頭の中でぐるぐる回って、止まらないとき','仕事の合間や帰り道に、気持ちを切り替えたいとき','落ち着かず、目の前のことに集中しにくいとき'],eff:['考えごとに引き込まれていることに気づき、少し距離を取りやすくなると感じる人もいます。','呼吸や体の感覚に注意を戻すことで、気持ちが落ち着く人もいます。','続けて練習すると、ストレスや不安、気分の落ち込みの感じ方がやわらぐことが、研究で報告されています(数週間にわたるプログラムでの結果が中心です)。'],figs:[['/images/exercise/mindfulness-1.webp','楽な姿勢で座り、呼吸の感じに注意を向けます'],['/images/exercise/mindfulness-2.webp','考えごとが浮かんできたら、そっと呼吸に意識を戻します'],['/images/exercise/mindfulness-3.webp','足の裏や手のひらなど、体の感覚に注意を向けます'],['/images/exercise/mindfulness-4.webp','周りの音に耳を澄ませます']],short:'マインドフルネス',title:'マインドフルネス(呼吸に注意を向ける)',len:'約1分53秒',src:'/audio/exercise-mindfulness-practice-full.mp3',exp:'/audio/exercise-mindfulness-explanation.mp3',expLen:'約53秒',

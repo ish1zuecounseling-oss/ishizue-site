@@ -118,18 +118,21 @@ export function LineCtaQuit() {
 /*  LineCtaImpostor — インポスター・自己機能系                                   */
 /* -------------------------------------------------------------------------- */
 
-export function LineCtaImpostor() {
+/** lead / button を渡すと、その記事だけ文面を差し替えられる(渡さなければ、これまでどおりの文面) */
+export function LineCtaImpostor({ lead, button }: { lead?: string; button?: string } = {}) {
   return (
     <div style={{ borderLeft: "3px solid #8FAF9F", paddingLeft: "1rem", margin: "1.5rem 0", display: "flex", flexDirection: "column", gap: "10px" }}>
       <p style={{ fontSize: "13px", color: "#2C1F14", lineHeight: 1.8, fontFamily: "'Noto Serif JP', serif", margin: 0 }}>
-        「いつかバレる」「自分がない」感覚は、<br />
-        構造が見えると少しずつ変わります。<br />
-        自己機能の回復ステップをLINEで整理して届けています。
+        {lead ?? <>
+          「いつかバレる」「自分がない」感覚は、<br />
+          構造が見えると少しずつ変わります。<br />
+          自己機能の回復ステップをLINEで整理して届けています。
+        </>}
       </p>
       <a href={lineUrl("impostor")} target="_blank" rel="noopener noreferrer" onClick={() => trackClick("LineCtaImpostor")}
         className="lc-btn" style={{ display: "inline-flex", alignItems: "center", gap: "6px", background: "#06C755", color: "#fff", borderRadius: "5px", padding: "9px 16px", fontSize: "13px", fontWeight: 700, textDecoration: "none", fontFamily: "sans-serif", alignSelf: "flex-start" }}>
         {LINE_ICON}
-        自分の状態の構造を整理する（無料）
+        {button ?? "自分の状態の構造を整理する（無料）"}
       </a>
       <p className="lc-note" style={{ fontSize: "11px", color: "rgba(44,31,20,0.6)", fontFamily: "sans-serif", margin: 0 }}>
         {LINE_SUBTEXT}
