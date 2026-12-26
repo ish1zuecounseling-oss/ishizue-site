@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import RefusalSafetyNote from "../../components/RefusalSafetyNote"
 export default function HelperBoundary() {
   return (
     <ArticleLayout
@@ -115,6 +116,7 @@ export default function HelperBoundary() {
         退勤時の深呼吸・着替え・記録を閉じる・「今日の支援はここまで」と声に出すなど、仕事の終わりを心身に
         知らせる小さな儀式が、感情的・心理的な切り替えを助けます。
       </p>
+      <RefusalSafetyNote />
       <h3>③ 「断ること」を練習する</h3>
       <p>
         断ることはスキルであり、練習によって育つものです。「今日はここまでです」「その部分については対応が

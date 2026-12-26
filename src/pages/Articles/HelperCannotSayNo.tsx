@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import RefusalSafetyNote from "../../components/RefusalSafetyNote"
 import { LineCtaSmall } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
@@ -66,8 +67,8 @@ export default function HelperCannotSayNo() {
       <p>
         「自分以外に誰がやるのか」「自分がやらなければ利用者が困る」という感覚が、
         限界を超えても引き受け続ける動機になっています。
-        これは責任感の強さでもありますが、同時に自分の代替不可能性を
-        過大評価している側面もあります。
+        責任感の強さに加えて、人手不足や引き継ぎのしにくさといった職場の条件が、
+        「自分しかいない」という感覚を強めていることもあります。
       </p>
       <h3>■ 「少しくらい」が積み重なる</h3>
       <p>
@@ -90,9 +91,10 @@ export default function HelperCannotSayNo() {
         断ることを心理的に危険なものとして感じさせます。
       </p>
       <p>
-        アタッチメント理論の観点から見ると、幼少期に「期待に応えることで愛される」
-        「断ると関係を失う」という体験を重ねてきた場合、
-        大人になっても「No」が脅威として感じられやすくなります。
+        アタッチメント理論の観点からは、幼少期に「期待に応えることで愛される」
+        「断ると関係を失う」という体験を重ねてきたことが、
+        大人になってからの「No」の言いにくさに影響することがあると考えられています。
+        ただし、幼少期の体験だけで決まるものではなく、今の職場環境や人間関係も関わります。
       </p>
       <h3>■ 過剰適応のパターン</h3>
       <p>
@@ -130,6 +132,7 @@ export default function HelperCannotSayNo() {
       </p>
 
       <h2>「No」と言えるようになるための視点</h2>
+      <RefusalSafetyNote />
       <h3>① 「No」は関係を壊すのではなく、守る</h3>
       <p>
         適切な断りは、関係を壊すのではなく、長期的に関係を持続可能にします。

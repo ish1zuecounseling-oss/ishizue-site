@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import RefusalSafetyNote from "../../components/RefusalSafetyNote"
 import { Link } from "react-router-dom"
 import { LineCtaImpostor } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -93,6 +94,8 @@ export default function AnxiousAttachment() {
       <LineCtaImpostor />
 
       <h2>不安型パターンと向き合うために</h2>
+
+      <RefusalSafetyNote />
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">① 「断っても関係が壊れない」体験を積む</p>
