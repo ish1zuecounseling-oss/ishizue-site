@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 export default function SecondaryTraumaCoping() {
   return (
     <ArticleLayout
@@ -151,10 +152,12 @@ export default function SecondaryTraumaCoping() {
         その傷つきを一人で抱えず、回復のための適切なサポートを求めることが、
         長く支援を続けるための力になるかもしれません。
       </p>
-      <p>
-        こころの相談室 いしずえ では、二次受傷・共感疲労・バーンアウトでお悩みの支援職・
-        対人援助職の方のご相談を承っています。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、二次受傷・共感疲労・バーンアウトでお悩みの支援職・
+          対人援助職の方のご相談を承っています。
+        </p>
+      </CounselingServiceNotice>
     </ArticleLayout>
   )
 }

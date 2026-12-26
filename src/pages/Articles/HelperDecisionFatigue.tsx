@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 export default function HelperDecisionFatigue() {
   return (
     <ArticleLayout
@@ -116,10 +117,12 @@ export default function HelperDecisionFatigue() {
         参考文献：Hagger, M. S., Chatzisarantis, N. L. D., et al. (2016). A multilab preregistered replication of the ego-depletion effect. <em>Perspectives on Psychological Science</em>, 11(4), 546–573. <a href="https://doi.org/10.1177/1745691616652873" target="_blank" rel="noopener noreferrer">https://doi.org/10.1177/1745691616652873</a>／
         Vohs, K. D., Schmeichel, B. J., et al. (2021). A multisite preregistered paradigmatic test of the ego-depletion effect. <em>Psychological Science</em>, 32(10), 1566–1581. <a href="https://doi.org/10.1177/0956797621989733" target="_blank" rel="noopener noreferrer">https://doi.org/10.1177/0956797621989733</a>
       </p>
-      <p>
-        こころの相談室 いしずえ では、支援職・相談職・心理職の「なんとなく重たい・決められない」という消耗からの
-        回復をサポートしています。気になった方は、お気軽にご相談ください。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、支援職・相談職・心理職の「なんとなく重たい・決められない」という消耗からの
+          回復をサポートしています。気になった方は、お気軽にご相談ください。
+        </p>
+      </CounselingServiceNotice>
     </ArticleLayout>
   )
 }

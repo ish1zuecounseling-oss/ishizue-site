@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 export default function HelperPulledByClient() {
   return (
     <ArticleLayout
@@ -138,10 +139,12 @@ export default function HelperPulledByClient() {
         「引っ張られる」という感覚は、共感力が豊かであることの表れでもあります。その共感力を大切にしながら、
         自分の軸を保つための境界線を育てていくことが、長く誠実に支援を続けるための力になるかもしれません。
       </p>
-      <p>
-        こころの相談室 いしずえ では、「利用者に引っ張られて苦しい」「感情的な巻き込まれが続いている」という
-        支援職・対人援助職の方のご相談を承っています。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、「利用者に引っ張られて苦しい」「感情的な巻き込まれが続いている」という
+          支援職・対人援助職の方のご相談を承っています。
+        </p>
+      </CounselingServiceNotice>
     </ArticleLayout>
   )
 }

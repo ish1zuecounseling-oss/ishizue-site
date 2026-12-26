@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 export default function NurseryTeacherLimit() {
   return (
     <ArticleLayout
@@ -128,10 +129,12 @@ export default function NurseryTeacherLimit() {
         その感覚を「根性で乗り越えるべきもの」として処理するより、
         まず「今の自分にはどんなサポートが必要か」を問うことが、回復への第一歩になるかもしれません。
       </p>
-      <p>
-        こころの相談室 いしずえ では、保育士・教育職・対人援助職の方の「限界かもしれない」という
-        お気持ちのご相談も承っています。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、保育士・教育職・対人援助職の方の「限界かもしれない」という
+          お気持ちのご相談も承っています。
+        </p>
+      </CounselingServiceNotice>
     </ArticleLayout>
   )
 }

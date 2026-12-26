@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 export default function TeacherOnlineCounseling() {
   return (
     <ArticleLayout
@@ -129,10 +130,12 @@ export default function TeacherOnlineCounseling() {
         緩和できます。まず一度試してみるという小さな一歩が、孤立した消耗から回復するための入り口に
         なるかもしれません。
       </p>
-      <p>
-        こころの相談室 いしずえ では、教師・支援職・対人援助職の方のオンラインカウンセリングを承っています。
-        夜間・週末の予約も可能です。「話してみようかな」と思ったタイミングで、お気軽にご連絡ください。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、教師・支援職・対人援助職の方のオンラインカウンセリングを承っています。
+          夜間・週末の予約も可能です。「話してみようかな」と思ったタイミングで、お気軽にご連絡ください。
+        </p>
+      </CounselingServiceNotice>
     </ArticleLayout>
   )
 }

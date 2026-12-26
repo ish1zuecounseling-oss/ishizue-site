@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 import { Link } from "react-router-dom"
 export default function HelperLeaveOfAbsenceHesitation() {
   return (
@@ -184,10 +185,12 @@ export default function HelperLeaveOfAbsenceHesitation() {
         その迷いを一人で抱えず、医師・スーパーバイザー・信頼できる人に「迷っている」と話すことが、
         適切な判断への第一歩になるかもしれません。
       </p>
-      <p>
-        こころの相談室 いしずえ では、「休職するか迷っている」という支援職・対人援助職の方のご相談を
-        承っています。迷っている段階でも、お気軽にご連絡ください。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、「休職するか迷っている」という支援職・対人援助職の方のご相談を
+          承っています。迷っている段階でも、お気軽にご連絡ください。
+        </p>
+      </CounselingServiceNotice>
     </ArticleLayout>
   )
 }

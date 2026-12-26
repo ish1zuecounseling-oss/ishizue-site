@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 export default function NurseryTeacherRelationshipStress() {
   return (
     <ArticleLayout
@@ -116,11 +117,13 @@ export default function NurseryTeacherRelationshipStress() {
         職場の中で解決しようとすることだけが選択肢ではありません。安全な場所で話すことが、
         消耗から少しずつ回復するための第一歩になるかもしれません。
       </p>
-      <p>
-        こころの相談室 いしずえ では、保育士・支援職・対人援助職の方の職場の人間関係・消耗・
-        「誰にも話せない」というお気持ちのご相談を承っています。
-        守秘義務のある安全な場所として、お気軽にご連絡ください。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、保育士・支援職・対人援助職の方の職場の人間関係・消耗・
+          「誰にも話せない」というお気持ちのご相談を承っています。
+          守秘義務のある安全な場所として、お気軽にご連絡ください。
+        </p>
+      </CounselingServiceNotice>
     </ArticleLayout>
   )
 }

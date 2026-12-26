@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 export default function NurseBurnoutCounseling() {
   return (
     <ArticleLayout
@@ -120,10 +121,12 @@ export default function NurseBurnoutCounseling() {
         向き合い続けてきた結果です。その消耗を一人で抱えず、カウンセリングという選択肢を持つことが、
         長く患者のそばに立ち続けるための力になるかもしれません。
       </p>
-      <p>
-        こころの相談室 いしずえ では、看護師・支援職・対人援助職のバーンアウト・共感疲労・感情労働の消耗について
-        のご相談を承っています。「燃え尽きたかもしれない」という段階でも、お気軽にご連絡ください。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、看護師・支援職・対人援助職のバーンアウト・共感疲労・感情労働の消耗について
+          のご相談を承っています。「燃え尽きたかもしれない」という段階でも、お気軽にご連絡ください。
+        </p>
+      </CounselingServiceNotice>
     </ArticleLayout>
   )
 }

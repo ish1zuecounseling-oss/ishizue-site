@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 export default function HelperSelfCare() {
   return (
     <ArticleLayout
@@ -144,10 +145,12 @@ export default function HelperSelfCare() {
         「うまくできていない」と感じたなら、まずその感覚に「それは大変だったね」と言ってあげることが、
         最初のセルフケアになるかもしれません。
       </p>
-      <p>
-        こころの相談室 いしずえ では、支援職・対人援助職のセルフケアや消耗からの回復についてのご相談を
-        承っています。一人で抱え込まず、話せる場所として活用していただけます。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、支援職・対人援助職のセルフケアや消耗からの回復についてのご相談を
+          承っています。一人で抱え込まず、話せる場所として活用していただけます。
+        </p>
+      </CounselingServiceNotice>
     </ArticleLayout>
   )
 }

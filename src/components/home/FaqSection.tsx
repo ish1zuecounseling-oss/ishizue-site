@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { CtaButton, stagger, fadeUp } from "./homeShared";
 import { faqItems } from "./homeData";
+import { ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus";
 
 export default function FaqSection() {
   return (
@@ -24,7 +25,10 @@ export default function FaqSection() {
           ))}
         </motion.div>
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="pt-4">
-          <CtaButton label="不安が解消されたら、話してみてください" sub="フォームを送った後もキャンセル可 ／ 1回のみでもOK" />
+          <CtaButton
+            label={ACCEPTING_NEW_CLIENTS ? "不安が解消されたら、話してみてください" : "受付再開のお知らせを受け取る"}
+            sub={ACCEPTING_NEW_CLIENTS ? "フォームを送った後もキャンセル可 ／ 1回のみでもOK" : "新規受付は休止中"}
+          />
         </motion.div>
       </div>
     </section>

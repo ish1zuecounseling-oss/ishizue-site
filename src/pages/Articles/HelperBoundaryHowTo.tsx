@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 import RefusalSafetyNote from "../../components/RefusalSafetyNote"
 export default function HelperBoundary() {
   return (
@@ -166,11 +167,13 @@ export default function HelperBoundary() {
         「冷たくならずに、それでも自分を守る」という両立を、焦らず丁寧に積み重ねることが、
         長く支援を続けるための土台になるかもしれません。
       </p>
-      <p>
-        こころの相談室 いしずえ では、バウンダリーの引き方・感情労働の消耗・自己犠牲的なパターンについての
-        ご相談を承っています。支援職として長く働き続けるための在り方を、一緒に考える場所として
-        活用していただけます。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、バウンダリーの引き方・感情労働の消耗・自己犠牲的なパターンについての
+          ご相談を承っています。支援職として長く働き続けるための在り方を、一緒に考える場所として
+          活用していただけます。
+        </p>
+      </CounselingServiceNotice>
     </ArticleLayout>
   )
 }

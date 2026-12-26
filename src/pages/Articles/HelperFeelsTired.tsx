@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 export default function HelperFeelsTired() {
   return (
     <ArticleLayout
@@ -126,10 +127,12 @@ export default function HelperFeelsTired() {
         生まれるものです。そのしんどさを一人で抱えず、まず「今の自分はしんどい」という事実を受け取ることが、
         回復への第一歩になるかもしれません。
       </p>
-      <p>
-        こころの相談室 いしずえ では、「支援する側がしんどい」「助ける人が助けを必要としている」という方のご相談を
-        承っています。支援者が安心して「受ける側」になれる場所として、お気軽にご連絡ください。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、「支援する側がしんどい」「助ける人が助けを必要としている」という方のご相談を
+          承っています。支援者が安心して「受ける側」になれる場所として、お気軽にご連絡ください。
+        </p>
+      </CounselingServiceNotice>
     </ArticleLayout>
   )
 }

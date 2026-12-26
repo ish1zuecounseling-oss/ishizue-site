@@ -300,24 +300,24 @@ function WorkingOsWidget() {
       ) : result ? (
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           {/* タイプ */}
-          <div style={{ padding: "20px", background: result.color + "18",
-            border: `1px solid ${result.color}40`,
-            borderLeft: `4px solid ${result.color}`,
+          <div style={{ padding: "20px", background: RESULTS[result.type].color + "18",
+            border: `1px solid ${RESULTS[result.type].color}40`,
+            borderLeft: `4px solid ${RESULTS[result.type].color}`,
             borderRadius: "14px" }}>
-            <p style={{ fontSize: "11px", color: result.color, fontWeight: 600, marginBottom: "4px" }}>
+            <p style={{ fontSize: "11px", color: RESULTS[result.type].color, fontWeight: 600, marginBottom: "4px" }}>
               あなたの働き方のOS
             </p>
             <p style={{ fontSize: "20px", fontWeight: 700, color: "#f1f5f9", marginBottom: "6px" }}>
               {RESULTS[result.type].label}
             </p>
-            <p style={{ fontSize: "13px", color: result.color, marginBottom: "12px" }}>
+            <p style={{ fontSize: "13px", color: RESULTS[result.type].color, marginBottom: "12px" }}>
               {RESULTS[result.type].sub}
             </p>
             <p style={{ fontSize: "13px", color: "#cbd5e1", lineHeight: 1.85, marginBottom: "12px" }}>
               {RESULTS[result.type].message}
             </p>
             <div style={{ padding: "12px", background: "rgba(0,0,0,0.2)", borderRadius: "8px" }}>
-              <p style={{ fontSize: "11px", color: result.color, fontWeight: 600, marginBottom: "4px" }}>
+              <p style={{ fontSize: "11px", color: RESULTS[result.type].color, fontWeight: 600, marginBottom: "4px" }}>
                 💊 処方箋
               </p>
               <p style={{ fontSize: "13px", color: "#e2e8f0", lineHeight: 1.75 }}>

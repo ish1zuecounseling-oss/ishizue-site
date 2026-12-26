@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 export default function HelperAptitudeDoubt() {
   return (
     <ArticleLayout
@@ -132,11 +133,13 @@ export default function HelperAptitudeDoubt() {
         消耗した状態で急いで出す必要はありません。まず「今の自分の状態を整えること」が、
         その問いに誠実に向き合うための前提になるかもしれません。
       </p>
-      <p>
-        こころの相談室 いしずえ では、「人を支える仕事に向いていないかもしれない」という迷いを抱える
-        支援職・対人援助職の方のご相談も承っています。答えを出す場所ではなく、一緒に考える場所として
-        活用していただけます。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、「人を支える仕事に向いていないかもしれない」という迷いを抱える
+          支援職・対人援助職の方のご相談も承っています。答えを出す場所ではなく、一緒に考える場所として
+          活用していただけます。
+        </p>
+      </CounselingServiceNotice>
     </ArticleLayout>
   )
 }

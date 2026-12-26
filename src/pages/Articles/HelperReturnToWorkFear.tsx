@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 import { Link } from "react-router-dom"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
@@ -165,10 +166,12 @@ export default function HelperReturnToWorkFear() {
         処理するより、「どんな準備と条件があれば戻れるか」を問う情報として受け取ることが、
         次の一歩につながるかもしれません。
       </p>
-      <p>
-        こころの相談室 いしずえ では、復職が怖い・休職からの回復途中にある支援職・対人援助職の方の
-        ご相談を承っています。「戻りたいけど怖い」という状態でも、一緒に考える場所として活用していただけます。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、復職が怖い・休職からの回復途中にある支援職・対人援助職の方の
+          ご相談を承っています。「戻りたいけど怖い」という状態でも、一緒に考える場所として活用していただけます。
+        </p>
+      </CounselingServiceNotice>
 
       {/* マッチング誘導ブロック */}
       <div className="p-4 rounded-xl mb-3 mt-6" style={{ background: "rgba(245, 158, 11, 0.04)", border: "1px solid rgba(245, 158, 11, 0.2)" }}>

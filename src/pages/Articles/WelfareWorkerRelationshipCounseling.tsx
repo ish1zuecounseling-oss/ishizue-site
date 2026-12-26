@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 export default function WelfareWorkerRelationshipCounseling() {
   return (
     <ArticleLayout
@@ -122,10 +123,12 @@ export default function WelfareWorkerRelationshipCounseling() {
         生まれやすい、自然な消耗のサインです。その感覚を一人で抱えず、安全に話せる場所を持つことが、
         長く支援を続けるための力になるかもしれません。
       </p>
-      <p>
-        こころの相談室 いしずえ では、福祉職・支援職の職場の人間関係・消耗・「誰にも話せない」という
-        お気持ちのご相談を承っています。守秘義務のある安全な場所として、お気軽にご連絡ください。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、福祉職・支援職の職場の人間関係・消耗・「誰にも話せない」という
+          お気持ちのご相談を承っています。守秘義務のある安全な場所として、お気軽にご連絡ください。
+        </p>
+      </CounselingServiceNotice>
     </ArticleLayout>
   )
 }

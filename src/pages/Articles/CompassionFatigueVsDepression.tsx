@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 import { Link } from "react-router-dom"
 
 const FAQ_ITEMS = [
@@ -163,10 +164,12 @@ export default function CompassionFatigueVsDepression() {
         ))}
       </div>
 
-      <p>
-        こころの相談室 いしずえ では、「共感疲労かうつかわからない」「自分の状態を整理したい」という支援職・
-        対人援助職の方のご相談を承っています。お気軽にご連絡ください。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、「共感疲労かうつかわからない」「自分の状態を整理したい」という支援職・
+          対人援助職の方のご相談を承っています。お気軽にご連絡ください。
+        </p>
+      </CounselingServiceNotice>
     </ArticleLayout>
   )
 }

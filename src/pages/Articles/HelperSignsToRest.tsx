@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 export default function HelperSignsToRest() {
   return (
     <ArticleLayout
@@ -101,10 +102,12 @@ export default function HelperSignsToRest() {
         <li>行動のサイン：休む行動そのものができない・有給が取れない・利用者への関心の低下</li>
         <li>見えにくさの構造：正常化バイアス・プレッシャー・消耗による評価能力の低下が、サインを見えにくくする</li>
       </ul>
-      <p>
-        こころの相談室 いしずえ では、「休むべきか迷っている」「自分の状態を整理したい」という支援職・対人援助職の
-        方のご相談を承っています。まずお話しだけでもお気軽にご連絡ください。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、「休むべきか迷っている」「自分の状態を整理したい」という支援職・対人援助職の
+          方のご相談を承っています。まずお話しだけでもお気軽にご連絡ください。
+        </p>
+      </CounselingServiceNotice>
     </ArticleLayout>
   )
 }

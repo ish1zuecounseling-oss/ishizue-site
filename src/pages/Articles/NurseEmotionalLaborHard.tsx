@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 export default function NurseEmotionalLaborHard() {
   return (
     <ArticleLayout
@@ -131,10 +132,12 @@ export default function NurseEmotionalLaborHard() {
         その感覚を「プロとして乗り越えるべきもの」として処理するより、「今の自分の状態を知ること」が、
         回復への出発点になるかもしれません。
       </p>
-      <p>
-        こころの相談室 いしずえ では、看護師・支援職・対人援助職の感情労働のしんどさ・共感疲労・バーンアウトについての
-        ご相談を承っています。
-      </p>
+      <CounselingServiceNotice>
+        <p>
+          こころの相談室 いしずえ では、看護師・支援職・対人援助職の感情労働のしんどさ・共感疲労・バーンアウトについての
+          ご相談を承っています。
+        </p>
+      </CounselingServiceNotice>
     </ArticleLayout>
   )
 }

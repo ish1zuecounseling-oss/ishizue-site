@@ -15,6 +15,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Minus, ShieldCheck, Heart, Users, MessageCircle, Sparkles, ClipboardList } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { ACCEPTING_NEW_CLIENTS } from "../data/siteStatus";
+import CounselingServiceNotice from "../components/CounselingServiceNotice";
 
 const SAGE = "#8FAF9F";
 const LINE_URL = "https://lin.ee/6H8Pzo6";
@@ -366,7 +367,9 @@ export default function Profile() {
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} variants={stagger} className="space-y-10 md:space-y-12">
               <motion.div variants={fadeUp}>
                 <SectionLabel en="Themes" ja="主な相談テーマ" />
-                <p className="text-stone-500 text-sm mt-3 leading-relaxed">以下に限らず、支援職に携わる方からのご相談はすべてお受けしています。</p>
+                <CounselingServiceNotice>
+                  <p className="text-stone-500 text-sm mt-3 leading-relaxed">以下に限らず、支援職に携わる方からのご相談はすべてお受けしています。</p>
+                </CounselingServiceNotice>
               </motion.div>
               <motion.div variants={fadeUp} className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {consultThemes.map(({ icon, label }) => (
