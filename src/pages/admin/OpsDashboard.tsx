@@ -110,6 +110,7 @@ type ApiResult = {
   siteSearch: { ok: boolean; message?: string; terms?: { term: string; count: number }[] }
   line?: { ok: boolean; message?: string; latest?: LineInsight | null; monthEnds?: (LineInsight & { month: string; source?: string })[]; issues?: { month: string; reason: string }[]; dailyCount?: number }
   manual?: { ok: boolean; message?: string; data?: Manual }
+  postCounts?: { ok: boolean; data?: Record<string, number> }
   waitingLine?: { count: number; byMonthEnd: Record<string, number> } | null
   checkLevels?: { ok: boolean; message?: string; rows?: { path: string; level: string; completes: number; lines: number }[] }
   matchingItems?: { ok: boolean; message?: string; rows?: { item: number; users: number }[] }
@@ -604,6 +605,62 @@ function ManualEditor({ manual, adminKey, onSaved }: {
           )}
         </div>
       )}
+    </div>
+  )
+}
+
+/* ------------------------------ 月の投稿数 ------------------------------ */
+
+const POST_CHANNELS: ["note" | "ig", string][] = [["note", "note"], ["ig", "Instagram"]]
+
+function PostCounts({ data, adminKey }: { data: ApiResult; adminKey: string }) {
+  const [counts, setCounts] = useState<Record<string, number>>(data.postCounts?.data ?? {})
+  const [ym, setYm] = useState(monthKey(0))
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState("")
+  useEffect(() => { setCounts(data.postCounts?.data ?? {}) }, [data.postCounts])
+  if (!data.postCounts?.ok) return null
+  const months = [5, 4, 3, 2, 1, 0].map(monthKey)
+
+  const add = async (channel: "note" | "ig", delta: 1 | -1) => {
+    setBusy(true); setErr("")
+    try {
+      const r = await fetch("/api/ops-dashboard", {
+        method: "POST", headers: { "Content-Type": "application/json", "x-admin-key": adminKey },
+        body: JSON.stringify({ postCount: { month: ym, channel, delta } }),
+      })
+      const b = await r.json().catch(() => ({})) as { ok?: boolean; message?: string; key?: string; count?: number }
+      if (!r.ok || !b.ok || !b.key) throw new Error(b.message ?? `エラー(${r.status})`)
+      setCounts((c) => ({ ...c, [b.key!]: b.count ?? 0 }))
+    } catch (e) {
+      setErr("保存できませんでした:" + (e instanceof Error ? e.message : "通信エラー"))
+    } finally { setBusy(false) }
+  }
+
+  const round = "w-11 h-11 rounded-full border text-lg leading-none disabled:opacity-40"
+  return (
+    <div className="bg-white rounded-xl border border-stone-200 p-3" style={{ color: INK }}>
+      <p className="text-xs font-medium mb-2">月の投稿数</p>
+      <div className="grid grid-cols-6 gap-1 mb-3" role="group" aria-label="記録する月">
+        {months.map((m) => (
+          <button key={m} type="button" aria-pressed={m === ym} onClick={() => setYm(m)} className="rounded-lg border py-2 text-center" style={m === ym ? { borderColor: "#4d6a5b", background: "#eef3f0" } : { borderColor: "#e7e5e4" }}>
+            <span className="block text-[11px] text-stone-600">{monthLabel(m)}</span>
+            {POST_CHANNELS.map(([c, l]) => <span key={c} className="block text-[11px] tabular-nums" aria-label={`${l} ${counts[`${m}:${c}`] ?? 0}件`}>{c === "note" ? "note" : "IG"} {counts[`${m}:${c}`] ?? 0}</span>)}
+          </button>
+        ))}
+      </div>
+      {POST_CHANNELS.map(([c, l]) => {
+        const n = counts[`${ym}:${c}`] ?? 0
+        return (
+          <div key={c} className="flex items-center gap-3 py-1">
+            <span className="text-sm flex-1">{monthLabel(ym)}の{l}</span>
+            <button type="button" aria-label={`${l}を1つ減らす`} disabled={busy || n === 0} onClick={() => void add(c, -1)} className={round} style={{ borderColor: "#d6d3d1" }}>−</button>
+            <span className="text-lg w-8 text-center tabular-nums" aria-live="polite">{n}</span>
+            <button type="button" aria-label={`${l}を1つ増やす`} disabled={busy} onClick={() => void add(c, 1)} className={round} style={{ background: "#4d6a5b", borderColor: "#4d6a5b", color: "#fff" }}>＋</button>
+          </div>
+        )
+      })}
+      {err && <p role="alert" className="text-xs text-red-700 mt-1">{err}</p>}
     </div>
   )
 }
@@ -2633,6 +2690,8 @@ export default function OpsDashboard() {
                 note={waitingOk ? undefined : "保存先未接続"}
               />
             </div>
+
+            <PostCounts data={data} adminKey={key} />
 
             <ManualEditor
               manual={data.manual}

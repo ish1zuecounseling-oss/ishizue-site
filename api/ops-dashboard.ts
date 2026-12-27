@@ -19,6 +19,7 @@
  *                              … 手入力項目の保存先(Vercel の Storage で Upstash Redis をつなぐと自動で入る)
  *
  *   POST /api/ops-dashboard  本文 { manual: {...} }  … 手入力項目を保存する
+ *   POST /api/ops-dashboard  本文 { postCount: { month, channel, delta } } … 月の投稿数(note・Instagram)を1つ増減する
  */
 
 import { timingSafeEqual } from "node:crypto"
@@ -274,6 +275,9 @@ const REQUEST_KEY = "ishizue:article-requests"
 const REQUEST_STATUS_KEY = "ishizue:article-request-status"
 const REQUEST_STATUSES = ["unread", "checked", "candidate", "existing", "skip", "published"]
 
+/** 月の投稿数。"202612:note" / "202612:ig" → 件数 */
+const POST_COUNT_KEY = "ishizue:post-counts"
+
 async function kv(cmd: (string | number)[]): Promise<unknown> {
   const c = kvConfig()
   if (!c) return null
@@ -493,6 +497,32 @@ async function saveManual(input: unknown) {
   return value
 }
 
+/* -------------------------------- 月の投稿数 -------------------------------- */
+
+async function getPostCounts(): Promise<{ ok: boolean; data?: Record<string, number> }> {
+  try {
+    const raw = await kv(["HGETALL", POST_COUNT_KEY])
+    if (!Array.isArray(raw)) return { ok: false }
+    const data: Record<string, number> = {}
+    for (let i = 0; i + 1 < raw.length; i += 2) data[String(raw[i])] = Math.max(0, Number(raw[i + 1]) || 0)
+    return { ok: true, data }
+  } catch {
+    return { ok: false }
+  }
+}
+
+async function addPostCount(input: unknown): Promise<{ key: string; count: number }> {
+  const v = (input ?? {}) as { month?: unknown; channel?: unknown; delta?: unknown }
+  if (typeof v.month !== "string" || !/^20\d{2}(0[1-9]|1[0-2])$/.test(v.month) || (v.channel !== "note" && v.channel !== "ig") || (v.delta !== 1 && v.delta !== -1)) {
+    throw new Error("投稿数の指定が正しくありません")
+  }
+  const key = `${v.month}:${v.channel}`
+  let count = await kv(["HINCRBY", POST_COUNT_KEY, key, v.delta])
+  if (typeof count !== "number") throw new Error("保存できませんでした")
+  if (count < 0) { await kv(["HSET", POST_COUNT_KEY, key, 0]); count = 0 }
+  return { key, count: count as number }
+}
+
 /* ---------------------------------- handler --------------------------------- */
 
 export default async function handler(req: Req, res: Res) {
@@ -517,7 +547,12 @@ export default async function handler(req: Req, res: Res) {
   /* ---- 手入力項目の保存 ---- */
   if (req.method === "POST") {
     try {
-      const body = (typeof req.body === "string" ? JSON.parse(req.body) : req.body) as { manual?: unknown; plan?: unknown; feedbackDone?: unknown; done?: unknown; requestId?: unknown; requestStatus?: unknown } | undefined
+      const body = (typeof req.body === "string" ? JSON.parse(req.body) : req.body) as { manual?: unknown; plan?: unknown; feedbackDone?: unknown; done?: unknown; requestId?: unknown; requestStatus?: unknown; postCount?: unknown } | undefined
+      // 月の投稿数
+      if (body?.postCount !== undefined) {
+        res.status(200).json({ ok: true, ...(await addPostCount(body.postCount)) })
+        return
+      }
       // ご意見の「対応済み」の切り替え
       if (typeof body?.feedbackDone === "string" && /^[0-9a-f]{8}$/.test(body.feedbackDone)) {
         await kv([body.done === false ? "SREM" : "SADD", FEEDBACK_DONE_KEY, body.feedbackDone])
@@ -1017,7 +1052,7 @@ export default async function handler(req: Req, res: Res) {
       aiAssistant = { ok: false, message: e instanceof Error ? e.message : "unknown" }
     }
 
-    const [line, manual, waitingLine] = await Promise.all([getLine(), getManual(), getWaitingFromLine()])
+    const [line, manual, waitingLine, postCounts] = await Promise.all([getLine(), getManual(), getWaitingFromLine(), getPostCounts()])
 
     /* 月ごとの実績を残す(再開までの計画と比べるため。GA4・LINEから取れる6か月より前の分も残るように) */
     let monthlyRecord: Record<string, { users: number; lineClicks: number; reach: number | null; followers: number | null }> = {}
@@ -1050,6 +1085,7 @@ export default async function handler(req: Req, res: Res) {
       days,
       line,
       manual,
+      postCounts,
       waitingLine,
       fetchedAt: new Date().toISOString(),
       months: [...months.values()].sort((x, y) => x.month.localeCompare(y.month)),
