@@ -1,4 +1,6 @@
 import { Helmet } from "react-helmet-async"
+import { Link } from "react-router-dom"
+import { MAIL_LIMIT, MAIL_REPLY, REFUND_TIMING, UNAVOIDABLE } from "../data/cancelPolicy"
 import { HotlineInline } from "../components/HotlineList"
 
 export default function ServiceTerms() {
@@ -78,18 +80,23 @@ export default function ServiceTerms() {
             <ul className="list-disc pl-5 space-y-1">
               <li>オンライン面談にはGoogle Meetを使用します</li>
               <li>プライバシーが確保できる環境でのご参加をお願いします</li>
-              <li>通信トラブルで面談を続けられなかった場合は、日程を振り替えて対応します。原則として返金はいたしません</li>
+              <li>通信トラブルで面談を続けられなかった場合は、日程を振り替えて対応します。原因が分からない場合も同じです。原則として返金はいたしません。ただし、当方の回線や機器が原因と確認でき、振替の日程も合わない場合は、全額を返金します（開始後に途中まで行えた場合は、次の項目のとおりです）</li>
+              <li>当方の都合で開始前に中止する場合は、日程の振替か、全額の返金をお選びいただけます。開始後に中断する場合（当方の回線や機器の故障による中断を含みます）は、原則として、行えなかった時間に当たる料金を返金します。開始直後など、面談が実質的に成立していない場合は、全額を返金します</li>
               <li>面談の時間は延長しません。開始が遅れた場合も、終了時刻は予定どおりとします</li>
-              <li>開始時刻から20分たっても接続やご連絡がない場合は終了し、ご利用者さま都合のキャンセルとして扱います</li>
+              <li>開始時刻から20分たっても接続やご連絡がない場合は終了し、ご連絡がなかった場合のキャンセルとして扱います（面談料金の100%）</li>
+              <li>キャンセル料と日程変更の条件は、<Link to="/service#cancel" className="underline underline-offset-2">サービス・料金のページ</Link>のとおりです。{UNAVOIDABLE}</li>
             </ul>
           </section>
 
           <section>
             <h2 className="text-base font-medium text-stone-800 mb-3">5. メールカウンセリングについて</h2>
             <ul className="list-disc pl-5 space-y-1">
-              <li>返信の期限は、土曜・日曜・祝日を除いて数えます</li>
+              <li>{MAIL_REPLY}</li>
+              <li>{MAIL_LIMIT}</li>
               <li>メールカウンセリングでは、すぐにお返事をすることができません。命に関わるような緊急のときは、救急（119）や相談窓口をご利用ください</li>
-              <li>当方の体調不良などで返信が遅れる場合は、その旨をお知らせし、遅れた日数分だけプランの期間を延長します</li>
+              <li>当方の体調不良などで返信が遅れる場合は、その旨をお知らせし、遅れた日数分だけプランの期間を延長します（当方の通信障害による遅れも同じです）</li>
+              <li>プランの開始後に、ご利用者さまのご都合でキャンセル・途中終了される場合、返金はありません</li>
+              <li>当方の都合でサービスを続けられなくなった場合は、全額を返金します</li>
             </ul>
           </section>
 
@@ -123,7 +130,10 @@ export default function ServiceTerms() {
             <h2 className="text-base font-medium text-stone-800 mb-3">9. 終了・中断</h2>
             <ul className="list-disc pl-5 space-y-1">
               <li>ご利用者さまは、いつでもカウンセリングを終えることができます</li>
-              <li>医療機関での治療を優先したほうがよいと判断した場合などは、当方から終了や中断をご提案し、適切な相談先をご案内します</li>
+              <li>医療機関での治療を優先したほうがよいと判断した場合などは、当方から終了や中断をご提案し、適切な相談先をご案内します。メールカウンセリングの場合は、全額を返金します</li>
+              <li>注意しても改善されない利用規約の違反や、脅迫などの重大な違反がある場合は、当方からサービスを終了することがあります。この場合は、まだ提供していない分の料金を返金することを基本とします</li>
+              <li>症状による混乱や、「死にたい」という気持ちを話されることを、利用規約の違反として扱うことはありません。安全の確保を優先します</li>
+              <li>{REFUND_TIMING}</li>
             </ul>
           </section>
 

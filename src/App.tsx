@@ -21,7 +21,9 @@ import ChronicleAnswerKey from "./pages/admin/ChronicleAnswerKey";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TokushoPage from "./pages/TokushoPage";
 import ServiceTerms from "./pages/ServiceTerms";
+import ServicePage from "./pages/ServicePage";
 import ScrollToTop from "./components/ScrollToTop";
+import { ACCEPTING_NEW_CLIENTS } from "./data/siteStatus";
 import AIAssistant from "./pages/AIAssistant";
 
 /* -------------------------------------------------------------------------- */
@@ -119,6 +121,7 @@ function NotFound() {
             </div>
           </div>
 
+          {ACCEPTING_NEW_CLIENTS && (
           <div className="text-center space-y-3 pt-2 border-t border-stone-100">
             <p
               className="text-stone-600 text-sm leading-[2]"
@@ -135,6 +138,7 @@ function NotFound() {
             </Link>
             <p className="text-stone-400 text-xs">1回のみでもOK ／ 勧誘なし</p>
           </div>
+          )}
         </motion.div>
       </section>
     </div>
@@ -163,6 +167,7 @@ function PublicPages() {
         <Route path="/profile"     element={<Profile />} />
         <Route path="/news"        element={<News />} />
         <Route path="/news/:id"    element={<News />} />
+        <Route path="/service"     element={<ServicePage />} />
         <Route path="/privacy"     element={<PrivacyPolicy />} />
         <Route path="/tokusho"     element={<TokushoPage />} />
         <Route path="/terms"       element={<ServiceTerms />} />

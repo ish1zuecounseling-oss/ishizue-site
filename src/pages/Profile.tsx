@@ -86,7 +86,7 @@ function PrimaryCTA({ variant = "dark", from }: { variant?: CtaVariant; from?: s
             try { gtag("event", "profile_cta_click", { from, status: "accepting" }); } catch (_) { /* noop */ }
           }}
         >
-          今の状態を整理してみる（初回無料）
+          今の状態を整理してみる（初回メール相談無料）
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </Link>
         <p className={`text-xs ${variant === "light" ? "text-stone-500" : "text-stone-400"}`}>

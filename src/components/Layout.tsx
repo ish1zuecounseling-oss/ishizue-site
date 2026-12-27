@@ -23,8 +23,17 @@ const SAGE_DARK = "#7a9d8e";
 const NAV_LINKS = [
   { to: "/",         label: "ホーム" },
   { to: "/articles", label: "心理記事" },
+  { to: "/service",  label: "サービス・料金" },
   { to: "/profile",  label: "カウンセラー" },
   { to: "/news",     label: "お知らせ" },
+] as const;
+
+/** フッターの下段。料金や規約の正式な内容は、それぞれのページにだけ置く(小窓には写さない) */
+const LEGAL_LINKS = [
+  { to: "/service", label: "サービス・料金" },
+  { to: "/terms",   label: "利用規約" },
+  { to: "/privacy", label: "プライバシーポリシー" },
+  { to: "/tokusho", label: "特定商取引法に基づく表記" },
 ] as const;
 
 /* -------------------------------------------------------------------------- */
@@ -169,7 +178,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 className="text-sm sm:text-base tracking-wide text-stone-900 font-medium whitespace-nowrap"
                 style={{ fontFamily: "'Noto Serif JP', Georgia, serif" }}
               >
-                こころの相談室 いしずえ
+                {/* 幅の狭いスマホ(360px未満)では、右のボタンに隠れないよう2行にする */}
+                こころの相談室 <br className="min-[360px]:hidden" />いしずえ
               </p>
               <p className="text-[10px] text-stone-400 tracking-widest whitespace-nowrap hidden sm:block">
                 COUNSELING OFFICE ISHIZUE
@@ -183,7 +193,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <Link
                 key={to}
                 to={to}
-                className={`relative px-2 lg:px-3.5 py-2 rounded-lg whitespace-nowrap transition-colors duration-150 ${
+                className={`relative px-2 lg:px-2.5 py-2 rounded-lg whitespace-nowrap transition-colors duration-150 ${
                   isActive(to)
                     ? "text-stone-900 font-medium"
                     : "text-stone-500 hover:text-stone-800 hover:bg-stone-50"
@@ -309,7 +319,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 >
                   <Link
                     to={to}
-                    className={`flex items-center justify-between py-5 border-b border-stone-800 text-xl font-light tracking-wide transition-colors ${
+                    className={`flex items-center justify-between py-5 [@media(max-height:660px)]:py-3.5 border-b border-stone-800 text-xl font-light tracking-wide transition-colors ${
                       isActive(to) ? "text-white" : "text-stone-400 hover:text-white"
                     }`}
                     style={{ fontFamily: "'Noto Serif JP', Georgia, serif" }}
@@ -336,18 +346,18 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: NAV_LINKS.length * 0.07 + 0.12, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-10"
+                className="mt-10 [@media(max-height:660px)]:mt-5"
               >
                 {ACCEPTING_NEW_CLIENTS ? (
                   <>
                     <button
                       type="button"
                       onClick={handleContactClick}
-                      className="w-full flex items-center justify-center gap-2 text-stone-900 py-4 rounded-2xl font-medium text-base tracking-wide transition-opacity hover:opacity-90"
+                      className="w-full flex items-center justify-center gap-2 text-stone-900 px-4 py-4 rounded-2xl font-medium text-base tracking-wide transition-opacity hover:opacity-90"
                       style={{ backgroundColor: SAGE }}
                     >
-                      <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                      まず、話してみる（初回メール相談無料）
+                      <MessageCircle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                      <span><span className="inline-block">まず、話してみる</span><span className="inline-block">（初回メール相談無料）</span></span>
                     </button>
                     <p className="text-center text-stone-600 text-xs mt-2">勧誘なし ／ 1回のみでもOK</p>
                   </>
@@ -358,11 +368,11 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => { trackPausedLineClick("layout_menu_paused"); setOpen(false); }}
-                      className="w-full flex items-center justify-center gap-2 text-stone-900 py-4 rounded-2xl font-medium text-base tracking-wide transition-opacity hover:opacity-90"
+                      className="w-full flex items-center justify-center gap-2 text-stone-900 px-4 py-4 rounded-2xl font-medium text-base tracking-wide transition-opacity hover:opacity-90"
                       style={{ backgroundColor: SAGE }}
                     >
-                      <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                      再開のお知らせをLINEで受け取る
+                      <MessageCircle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                      <span><span className="inline-block">再開のお知らせを</span><span className="inline-block">LINEで受け取る</span></span>
                     </a>
                     <p className="text-center text-stone-600 text-xs mt-2">新規のご相談は現在休止中です</p>
                   </>
@@ -370,8 +380,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </motion.div>
             </nav>
 
-            <div className="px-8 py-6 text-xs text-stone-700">
-              © こころの相談室 いしずえ
+            <div className="px-8 py-5 [@media(max-height:660px)]:py-2 text-xs">
+              <Link to="/privacy" className="inline-block py-2 text-stone-400 underline underline-offset-2 hover:text-white">プライバシーポリシー</Link>
+              <p className="mt-1 text-stone-700 [@media(max-height:660px)]:hidden">© こころの相談室 いしずえ</p>
             </div>
           </motion.div>
         )}
@@ -430,7 +441,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div>
               <p className="text-[10px] tracking-[0.25em] text-stone-400 uppercase mb-4">Navigation</p>
               <ul className="space-y-0.5">
-                {NAV_LINKS.map(({ to, label }) => (
+                {/* サービス・料金は、すぐ下の「料金・規約」の並びに出すので、ここでは省く */}
+                {NAV_LINKS.filter(({ to }) => to !== "/service").map(({ to, label }) => (
                   <li key={to}>
                     <Link
                       to={to}
@@ -448,7 +460,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <p className="text-[10px] tracking-[0.25em] text-stone-400 uppercase mb-4">Contact</p>
               <p className="text-xs text-stone-500 leading-relaxed mb-4">
                 {ACCEPTING_NEW_CLIENTS ? (
-                  <>初回のご相談は無料です。<br />お気軽にお問い合わせください。</>
+                  <>初回のメール相談は無料です。<br />お気軽にお問い合わせください。</>
                 ) : (
                   <>現在、新規のご相談の受付を休止しています。<br />再開のお知らせはLINEでお送りします。</>
                 )}
@@ -466,6 +478,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               </p>
             </div>
           </div>
+
+          {/* 料金・規約 */}
+          <nav aria-label="料金・規約" className="pt-6 pb-5 border-t border-stone-200">
+            <ul className="flex flex-wrap gap-x-6 gap-y-1">
+              {LEGAL_LINKS.map(({ to, label }) => (
+                <li key={to}>
+                  <Link to={to} className="inline-block py-1.5 text-xs text-stone-500 hover:text-stone-900 transition-colors underline-offset-2 hover:underline">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           {/* コピーライト */}
           <div className="pt-6 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-400">

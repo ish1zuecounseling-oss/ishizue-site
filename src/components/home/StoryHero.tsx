@@ -211,12 +211,13 @@ function StickyNav({ accepting, show }: { accepting: boolean; show: boolean }) {
     <AnimatePresence>
       {show && (
         <motion.div
-          initial={{ y: -64, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -64, opacity: 0 }}
+          // 後ろの見出しが透けて文字が重なって見えないよう、背景は不透明にし、透明度を変えずに上から出し入れする(2026-12)
+          initial={{ y: "-100%" }} animate={{ y: 0 }} exit={{ y: "-100%" }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-100 shadow-sm"
+          className="fixed top-0 inset-x-0 z-50 bg-white border-b border-stone-100 shadow-sm"
         >
-          <div className="max-w-5xl mx-auto px-5 py-3 flex items-center justify-between gap-4">
-            <Link to="/" aria-label="トップページへ">
+          <div className="max-w-5xl mx-auto px-5 py-3 flex items-center justify-between gap-4 max-[359px]:gap-2">
+            <Link to="/" aria-label="トップページへ" className="flex-shrink-0">
               <p className="text-stone-700 text-sm font-medium hidden sm:block" style={{ fontFamily: SERIF }}>こころの相談室 いしずえ</p>
               <img src="/logo.png" alt="こころの相談室 いしずえ" className="sm:hidden" style={{ height: "26px", width: "auto" }} />
             </Link>
@@ -226,7 +227,7 @@ function StickyNav({ accepting, show }: { accepting: boolean; show: boolean }) {
                 { href: "#guide", label: "料金", labelMd: "料金・流れ" },
                 { href: "#contact", label: accepting ? "相談する" : "受付状況", labelMd: accepting ? "相談する" : "受付状況" },
               ].map(({ href, label, labelMd }) => (
-                <a key={href} href={href} className="px-2.5 py-1.5 rounded-lg hover:bg-stone-100 hover:text-stone-800 transition-colors whitespace-nowrap">
+                <a key={href} href={href} className="px-2.5 max-[359px]:px-1.5 py-1.5 rounded-lg hover:bg-stone-100 hover:text-stone-800 transition-colors whitespace-nowrap">
                   <span className="md:hidden">{label}</span>
                   <span className="hidden md:inline">{labelMd}</span>
                 </a>
@@ -239,7 +240,7 @@ function StickyNav({ accepting, show }: { accepting: boolean; show: boolean }) {
                 <span className="hidden md:inline">無料のメール相談</span>
               </a>
             ) : (
-              <a href={PAUSED_LINE_URL} target="_blank" rel="noopener noreferrer" onClick={() => track("sticky_line_click")} className="inline-flex items-center gap-1.5 px-4 py-2.5 text-white text-xs font-bold rounded-full" style={{ background: "#06C755" }}>
+              <a href={PAUSED_LINE_URL} target="_blank" rel="noopener noreferrer" onClick={() => track("sticky_line_click")} className="inline-flex items-center gap-1.5 px-4 max-[359px]:px-3 whitespace-nowrap py-2.5 text-white text-xs font-bold rounded-full" style={{ background: "#06C755" }}>
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span className="md:hidden">再開通知</span>
                 <span className="hidden md:inline">LINEで再開通知を受け取る</span>

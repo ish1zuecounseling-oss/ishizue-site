@@ -909,7 +909,7 @@ const PREF: Record<string, string> = {
 }
 const DEVICE_LABEL: Record<string, string> = { mobile: "スマホ", desktop: "パソコン", tablet: "タブレット", "smart tv": "テレビ" }
 const PAGE_LABEL: Record<string, string> = {
-  "/": "トップページ", "/articles": "記事一覧", "/profile": "プロフィール", "/for-helpers": "支援職の方へ(LP)",
+  "/": "トップページ", "/articles": "記事一覧", "/profile": "プロフィール", "/for-helpers": "支援職の方へ(LP)", "/service": "サービス・料金",
   "/ai-assistant": "AIで整理", "/privacy": "プライバシーポリシー", "/terms": "利用規約", "/tokusho": "特定商取引法の表記",
 }
 const titleMap = new Map(articles.map((a) => [a.path, a.title.replace(/【公認心理師[^】]*】/, "").replace(/[｜|].*$/, "").trim()]))

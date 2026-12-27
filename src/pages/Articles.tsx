@@ -1484,7 +1484,7 @@ export default function Articles() {
             {ACCEPTING_NEW_CLIENTS ? (
               <motion.div variants={fadeUp} className="space-y-3">
                 <Link to="/#contact" className="group inline-flex items-center gap-2 px-7 py-3.5 bg-[#2C1F14] text-stone-50 text-sm font-medium tracking-[0.08em] rounded-full hover:bg-[#3D2B1F] transition-all shadow-md">
-                  初回無料で相談する <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  初回メール相談（無料）へ <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </Link>
                 <p className="text-stone-400 text-xs">1回のみでもOK ／ 勧誘なし ／ 送った後もキャンセル可</p>
                 {/* LINE副CTA */}

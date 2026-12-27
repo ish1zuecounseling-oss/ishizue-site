@@ -49,14 +49,13 @@ import StartRow          from "../components/home/StartRow";
 import Fold              from "../components/home/Fold";
 import { voices }        from "../components/home/homeData";
 import { ACCEPTING_NEW_CLIENTS, LINE_SUBTEXT } from "../data/siteStatus";
-import { hotlineText } from "../data/hotlines";
 
 const SAGE = "#8FAF9F";
 const LINE_URL = "https://lin.ee/6H8Pzo6";
 
 // 受付ステータス: src/data/siteStatus.ts の ACCEPTING_NEW_CLIENTS で全体を切り替える
 
-type ModalType  = "privacy" | "tokusho" | "cancel" | "sent" | "sent-paused";
+type ModalType  = "sent" | "sent-paused";
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
 const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID  as string | undefined;
@@ -271,9 +270,9 @@ function CurrentStatusSection() {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Legal/Sent Modal                                                          */
+/*  Sent Modal                                                                */
 /* -------------------------------------------------------------------------- */
-function LegalModal({ isOpen, title, onClose, children }: {
+function SentModal({ isOpen, title, onClose, children }: {
   isOpen: boolean; title: string; onClose: () => void; children: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -411,12 +410,6 @@ function Home() {
     }
   }, [openModal]);
 
-  const modalTitleMap: Record<Exclude<ModalType, "sent" | "sent-paused">, string> = {
-    privacy: "プライバシーポリシー",
-    tokusho: "特定商取引法に基づく表記",
-    cancel:  "キャンセルポリシー",
-  };
-
   // 構造化データ(Organization + LocalBusiness)
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -541,6 +534,7 @@ function Home() {
                 <div key={k} className="flex justify-between gap-3 py-2"><dt className="text-stone-500 text-xs">{k}</dt><dd className="text-stone-800 text-sm">{v}</dd></div>
               ))}
             </dl>
+            <p className="mt-3 text-xs"><Link to="/service" className="inline-block py-1 text-stone-600 underline underline-offset-2 hover:text-stone-900">お支払い方法・キャンセルの条件を見る</Link></p>
           </>}
         >
           <GuideSection      accepting={ACCEPTING_NEW_CLIENTS} anchorId={null} />
@@ -559,130 +553,13 @@ function Home() {
           formStatus={formStatus}
           formError={formError}
         />
-        <FooterSection     openModal={openModal} modalTitleMap={modalTitleMap} />
+        <FooterSection     />
       </main>
 
       <AnimatePresence>
-        {activeModal === "privacy" && (
-          <LegalModal isOpen title={modalTitleMap.privacy} onClose={closeModal}>
-            <div className="space-y-6 text-stone-600 leading-loose text-sm">
-              <h2 className="text-lg font-medium text-stone-900 border-b border-stone-100 pb-5" style={{ fontFamily: "'Noto Serif JP', serif" }}>プライバシーポリシー</h2>
-              {[
-                {
-                  title: "1. 取得する情報",
-                  body: "氏名・メールアドレス・ご相談内容(セッションの記録やメモを含みます)・予約情報・決済情報。お問い合わせフォームからお預かりした内容は、ご返信およびサービス提供以外の目的では使用いたしません。",
-                },
-                {
-                  title: "2. 利用目的",
-                  body: "カウンセリングサービスの提供および予約管理のため／サービス向上・品質改善のための分析のため／法令に基づく対応や緊急時のご連絡のため。",
-                },
-                {
-                  title: "3. 第三者提供(秘密保持の例外)",
-                  body: "法令に基づく場合を除き、ご本人の同意なく第三者へ提供することはありません。ただし、以下の場合は例外として関係機関(警察・児童相談所・医療機関等)へ情報提供を行うことがあります。①ご本人や第三者の生命・身体に重大な危険が及ぶ恐れがある場合(自傷他害の恐れなど) ②児童虐待・高齢者虐待・DVなどが疑われ、法令に基づく通告義務が生じた場合。",
-                },
-                {
-                  title: "4. 情報管理およびAIツールの利用について",
-                  body: "取得した情報は厳重に管理し、不正アクセス・漏えい・改ざんの防止に努めます。お預かりした個人情報やご相談内容を、ご本人の同意なく外部の生成AIツールに入力することはありません(録音・文字起こしにご同意いただいた場合の扱いは5をご覧ください)。当サイトの「AI構造整理アシスタント」は外部のLLM API送信を行わず、すべてブラウザ内で処理されます。",
-                },
-                {
-                  title: "5. オンラインツールの利用",
-                  body: "オンラインセッションにはGoogle Meetを使用します。ご同意をいただいた場合に限り、セッションの録音・文字起こしを行い、記録の整理や面談レポートの作成に、AIを含むツールを活用することがあります。文字起こしとAIによる整理は当事業者のパソコンの中だけで行い、外部のサービスには送りません。記録にはお名前を書かず番号で管理し、録音・文字起こしは記録の一部として、最後のご利用から5年間保管したあとに消去します。同意しなくてもセッションの内容は変わりません(面談レポートは同意いただいた方にお送りします)。各ツールのデータ取り扱いは提供元の規定に準じます。",
-                },
-                {
-                  title: "6. アクセス解析ツールについて",
-                  body: "サイト改善のため、Google Analytics 4 を使用しています。収集される情報は匿名化されており、個人を特定するものではありません。ブラウザの設定によりCookieを無効化することで、収集を拒否することが可能です。",
-                },
-                {
-                  title: "7. 開示・訂正・削除",
-                  body: "ご本人からの情報の開示・訂正・削除のご請求があった場合、ご本人であることを確認の上、法令に従い速やかに対応いたします。",
-                },
-                {
-                  title: "8. 緊急時・受付対象外について",
-                  body: `本サービスは医療機関ではありません。希死念慮が強い・急性の精神症状がある・今すぐ自傷他害の危険がある場合は、本サービスよりも先に、医療機関、または${hotlineText("yorisoi")}などの緊急相談窓口にご連絡ください。`,
-                },
-              ].map(({ title, body }) => (
-                <section key={title} className="space-y-1">
-                  <h3 className="text-sm font-medium text-stone-800">{title}</h3>
-                  <p className="text-stone-500">{body}</p>
-                </section>
-              ))}
-              <div className="pt-4 border-t border-stone-100 text-xs space-y-1 text-stone-400">
-                <p>事業者名:こころの相談室 いしずえ ／ 代表:松本 龍児(公認心理師)</p>
-                <p>お問い合わせ:ish1zue.counseling@gmail.com</p>
-                <p>最終改定日:2026年5月16日</p>
-              </div>
-            </div>
-          </LegalModal>
-        )}
-
-        {activeModal === "tokusho" && (
-          <LegalModal isOpen title={modalTitleMap.tokusho} onClose={closeModal}>
-            <div className="space-y-6 text-stone-600 leading-loose text-sm">
-              <h2 className="text-lg font-medium text-stone-900 border-b border-stone-100 pb-5" style={{ fontFamily: "'Noto Serif JP', serif" }}>特定商取引法に基づく表記</h2>
-
-              {/* 現在の受付状況を冒頭に明示 */}
-              {!ACCEPTING_NEW_CLIENTS && (
-                <div className="p-4 rounded-xl" style={{ background: `${SAGE}0d`, border: `1px solid ${SAGE}40` }}>
-                  <p className="text-xs font-medium text-stone-700 mb-1">現在の受付状況</p>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    新規ご相談の受付を一時休止しております。再開時のご案内はLINEで先行してお知らせいたします。
-                    既存のご相談者様のサービスは継続提供しております。
-                  </p>
-                </div>
-              )}
-
-              {[
-                { label: "事業者名",   value: "こころの相談室 いしずえ" },
-                { label: "代表者名",   value: "松本 龍児(公認心理師)" },
-                { label: "所在地",     value: "大阪府大阪市(詳細はご請求時に開示)" },
-                { label: "連絡先",     value: "ish1zue.counseling@gmail.com" },
-                {
-                  label: "販売価格(受付再開時)",
-                  value: "初回メール相談 無料 ／ オンライン面談:体験30分 5,000円・30分 8,000円・60分 12,000円 ／ メールカウンセリング:2週間 8,000円・4週間 15,000円(全て税込)",
-                },
-                { label: "支払方法",  value: "銀行振込" },
-                { label: "支払時期",  value: "予約確定後、指定期日までにお支払いください。" },
-                { label: "提供時期",  value: "入金確認後、予約日時にサービスを提供いたします。" },
-                { label: "返金について", value: "サービスの性質上、提供開始後の返金は原則承っておりません。キャンセルポリシーをご確認ください。" },
-              ].map(({ label, value }) => (
-                <div key={label} className="space-y-0.5">
-                  <p className="text-stone-400 text-xs font-medium">{label}</p>
-                  <p className="text-stone-600">{value}</p>
-                </div>
-              ))}
-            </div>
-          </LegalModal>
-        )}
-
-        {activeModal === "cancel" && (
-          <LegalModal isOpen title={modalTitleMap.cancel} onClose={closeModal}>
-            <div className="space-y-6 text-stone-600 leading-loose text-sm">
-              <h2 className="text-lg font-medium text-stone-900 border-b border-stone-100 pb-5" style={{ fontFamily: "'Noto Serif JP', serif" }}>キャンセルポリシー</h2>
-              <ul className="divide-y divide-stone-100">
-                {[
-                  { timing: "24時間前までのキャンセル", fee: "無料" },
-                  { timing: "24時間以内のキャンセル",   fee: "料金の 50%" },
-                  { timing: "当日・無断キャンセル",     fee: "料金の 100%" },
-                ].map(({ timing, fee }) => (
-                  <li key={timing} className="flex justify-between py-3 gap-4">
-                    <span className="text-stone-500">{timing}</span>
-                    <span className="font-medium text-stone-800 flex-shrink-0">{fee}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="text-stone-500">やむを得ない事情がある場合は個別にご相談ください。誠実にお話いただければ柔軟に対応いたします。</p>
-              <div className="text-xs text-stone-400 space-y-1 pt-3 border-t border-stone-100">
-                <p>・日程変更は前日24時間前まで1回無料で承ります。</p>
-                <p>・通信トラブル等の不測の事態は個別対応いたします。</p>
-                <p>・メールカウンセリングは返信開始後のキャンセルは使用回数分を申し受けます。</p>
-              </div>
-            </div>
-          </LegalModal>
-        )}
-
         {/* 通常の送信完了モーダル */}
         {activeModal === "sent" && (
-          <LegalModal isOpen title="送信完了" onClose={closeModal}>
+          <SentModal isOpen title="送信完了" onClose={closeModal}>
             <div className="text-center space-y-6 py-3">
               <div className="w-14 h-14 mx-auto rounded-full bg-[#8FAF9F]/10 flex items-center justify-center">
                 <CheckCircle2 className="w-7 h-7" style={{ color: SAGE }} />
@@ -701,12 +578,12 @@ function Home() {
                 閉じる
               </button>
             </div>
-          </LegalModal>
+          </SentModal>
         )}
 
         {/* 受付停止中の送信完了モーダル */}
         {activeModal === "sent-paused" && (
-          <LegalModal isOpen title="送信完了" onClose={closeModal}>
+          <SentModal isOpen title="送信完了" onClose={closeModal}>
             <div className="text-center space-y-6 py-3">
               <div className="w-14 h-14 mx-auto rounded-full bg-[#8FAF9F]/10 flex items-center justify-center">
                 <CheckCircle2 className="w-7 h-7" style={{ color: SAGE }} />
@@ -748,7 +625,7 @@ function Home() {
                 閉じる
               </button>
             </div>
-          </LegalModal>
+          </SentModal>
         )}
       </AnimatePresence>
 

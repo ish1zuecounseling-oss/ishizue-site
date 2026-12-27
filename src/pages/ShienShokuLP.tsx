@@ -96,7 +96,7 @@ export default function ShienShokuLP() {
         : "基本的に支援職・医療職・介護職の方を専門としています。その他の職種の方は、受付再開後にメール相談でご確認ください。" },
     { q: "職場には知られませんか？", a: "すべての面談内容は守秘義務のもとで管理されます。職場や第三者に知られることはありません。" },
     { q: "まだ限界ではないのですが相談してもいいですか？", a: "むしろ早い段階でのご相談をお勧めします。「なんとなくしんどい」という段階からが、最も効果的なタイミングです。" },
-    { q: "料金・頻度はどうなっていますか？", a: (ACCEPTING_NEW_CLIENTS ? "" : "現在、新規のご相談は休止中です。以下は受付再開時の料金です。") + "初回メール相談は無料です。オンライン面談は体験30分 5,000円・通常30分 8,000円・60分 12,000円（税込）。メールカウンセリングは2週間プラン 8,000円・4週間プラン 15,000円（税込）。継続は隔週または月1回のペースが基本です。" },
+    { q: "料金・頻度はどうなっていますか？", a: (ACCEPTING_NEW_CLIENTS ? "" : "現在、新規のご相談は休止中です。以下は受付再開時の料金です。") + "初回メール相談は無料です。オンライン面談とメールカウンセリングは有料です。オンライン面談は初回体験30分 5,000円・通常30分 8,000円・60分 12,000円（税込）。メールカウンセリングは2週間プラン 8,000円・4週間プラン 15,000円（税込）。継続は隔週または月1回のペースが基本です。" },
   ];
 
   const inputStyle: React.CSSProperties = {
@@ -234,7 +234,7 @@ export default function ShienShokuLP() {
           <>
           {/* フォーム */}
           <section id="contact-lp" style={sec}>
-            <Label text="無料相談" />
+            <Label text="初回メール相談（無料）" />
             <H2>まず、話してみることから<br />始めませんか。</H2>
             <Muted style={{ marginBottom: "1.8rem" }}>
               無料メール相談では、現在の状況をお聞きした上でカウンセリングが合うかどうかをお伝えします。相談したこと自体が、誰かに知られることはありません。
@@ -242,7 +242,7 @@ export default function ShienShokuLP() {
 
             {/* 3ステップ */}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: "8px", marginBottom: "2rem" }}>
-              {[{ step:"1", label:"フォームを送る", sub:"2分・キャンセル可" }, { step:"2", label:"メールが届く", sub:"2営業日以内" }, { step:"3", label:"状況を整理する", sub:"初回・無料" }].map(({ step, label, sub }) => (
+              {[{ step:"1", label:"フォームを送る", sub:"2分・キャンセル可" }, { step:"2", label:"メールが届く", sub:"2営業日以内" }, { step:"3", label:"状況を整理する", sub:"初回メール相談・無料" }].map(({ step, label, sub }) => (
                 <div key={step} style={{ padding: "12px", borderRadius: "6px", background: T.creamDeep, border: `0.5px solid ${T.border}`, textAlign: "center" }}>
                   <p style={{ fontSize: "10px", color: T.accentLight, letterSpacing: "0.15em", marginBottom: "4px", fontFamily: "sans-serif" }}>{step}</p>
                   <p style={{ fontSize: "13px", fontWeight: 500, color: T.brown, marginBottom: "2px" }}>{label}</p>
@@ -279,7 +279,7 @@ export default function ShienShokuLP() {
                   <p style={{ fontSize: "13px", color: "#e07070", fontFamily: "sans-serif" }}>{formError}</p>
                 )}
                 <button type="submit" disabled={formStatus === "submitting"} style={{ padding: "14px", background: formStatus === "submitting" ? T.muted : T.brown, color: T.cream, border: "none", borderRadius: "4px", fontSize: "15px", fontWeight: 500, cursor: formStatus === "submitting" ? "not-allowed" : "pointer", fontFamily: "sans-serif", letterSpacing: "0.04em" }}>
-                  {formStatus === "submitting" ? "送信中..." : "松本に、今の状態を整理してもらう（無料）"}
+                  {formStatus === "submitting" ? "送信中..." : "初回メール相談を送る（無料）"}
                 </button>
                 <p style={{ fontSize: "12px", color: T.faint, textAlign: "center", fontFamily: "sans-serif" }}>無理な継続案内なし　／　1回のみでもOK　／　守秘義務あり</p>
               </form>

@@ -11,7 +11,6 @@ import { ArrowRight } from "lucide-react";
 /*  Types                                                                      */
 /* -------------------------------------------------------------------------- */
 
-export type ModalType  = "privacy" | "tokusho" | "cancel" | "sent";
 export type FormStatus = "idle" | "submitting" | "success" | "error";
 
 export type FeatureItem = { benefit: string; title: string; desc: string; icon: ReactNode };
