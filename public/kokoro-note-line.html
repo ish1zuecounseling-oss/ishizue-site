@@ -2,6 +2,8 @@
 <!-- こころとからだのノート(LINE特典・期間限定版)。2026-12-12 に、それまでの配布用 /kokoro-note.html をそのまま複製して保存。
      公開先:/kokoro-note-line.html。保存の名前(KEY)は配布用と同じ。期間の終わりは未定。
      2026-12-28:開いたときに「体の調子」「心の調子」の2つだけを出す最初の画面と、練習2つ(自分に優しい言葉をかける・何もしない5分)、使い方の例を追加(LINE版・サブスク用・運営者用の3つとも)。
+     2026-12-28:LINE版は「今日を少し軽くする」ための版として、出す欄を減らした。減らした欄はサブスク用(/kokoro-note.html)にある。
+     記録の保存場所と保存のしくみは、サブスク用と同じ。使い方のガイドは /kokoro-note-line-guide.html。
      元の説明:運営者用 /admin/kokoro-karada.html を複製して作成(2026-11-30)。
      運営者用とは保存の名前(KEY)を分けている。外部AIへの貼り付け機能は外している。 -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,sans-serif}img{max-width:100%}</style>
@@ -279,6 +281,7 @@ details.fold>summary .fold-s{font-size:.85em;color:var(--sub)}
 .plus-form .two>*{min-width:0}
 input[type=tel]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
 #ctList a.tel,#homeCt a.tel{color:var(--ai)}
+#p-help .alert a.tel{color:var(--ink);display:inline-block;padding:4px 0}
 #nextAppt{border-color:var(--ai)}
 #nextAppt h2{font-size:15px}
 .ex-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -383,6 +386,7 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
   <div class="card" id="liteCard">
     <div><h2>今日の体と心は、どうですか</h2>
     <p class="note" style="margin-top:6px">書いても、書かなくても大丈夫です。書いて何かが解決しなくても、気づくことがなくても、かまいません。</p></div>
+    <div id="liteNext" hidden></div>
     <div id="liteBody"></div><div id="liteMind"></div>
     <p class="note" id="liteDone" hidden style="color:var(--ink)">保存しました。これで終わりです。閉じて大丈夫です。</p>
     <div id="liteLow"></div>
@@ -392,7 +396,7 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
       <button class="btn ghost" id="liteMore">もう少し書く・見返す</button>
       <button class="btn ghost" id="liteHelp">つらいとき・相談先</button>
     </div>
-    <a class="note" href="/kokoro-note-guide.html" style="color:var(--sub)">使い方と、記録の保存について</a>
+    <a class="note" href="/kokoro-note-line-guide.html" style="color:var(--sub)">使い方と、記録の保存について</a>
     <section id="liteEx" aria-label="使い方の例">
       <h3>使い方の例</h3>
       <p class="note">説明のために作った例です。このとおりに使わなくて大丈夫です。</p>
@@ -403,40 +407,177 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
       </ul>
       <details><summary>ほかの例も見る</summary>
         <ul>
-          <li><span class="scene">受診や面談の前の日</span><span class="flow"><span>もう少し書く・見返す</span><i aria-hidden="true">→</i><span>ふりかえり</span></span><span class="end">先週の調子を見て、伝えたいことを1つだけ決めました。</span></li>
+          <li><span class="scene">受診や面談の前の日</span><span class="flow"><span>もう少し書く・見返す</span><i aria-hidden="true">→</i><span>この7日間</span></span><span class="end">この7日間の調子を見て、伝えたいことを1つだけ決めました。</span></li>
           <li><span class="scene">3週間ぶりに開いた日</span><span class="flow"><span>体 6</span></span><span class="end">空いた日は埋めず、今日の体の調子だけ押しました。</span></li>
         </ul>
       </details>
     </section>
   </div>
-  <a class="guide-link" href="/kokoro-note-guide.html">はじめての方へ:使い方と大切なこと(5分ほど)を読む →</a>
-  <div class="word" id="word"></div>
+  
 
   <!-- 自分の相談先と次の予定(自分用。この端末の中だけに保存) -->
-  <div class="card" id="nextAppt">
+  
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="t-day" aria-selected="true" data-p="day" aria-controls="p-day">書く・見返す</button>
+    <button role="tab" id="t-exp" aria-selected="false" data-p="exp" aria-controls="p-exp">ひと息つく</button>
+    <button role="tab" id="t-help" aria-selected="false" data-p="help" aria-controls="p-help">つらいとき</button>
+    <button role="tab" id="t-faq" aria-selected="false" data-p="faq" aria-controls="p-faq">Q&amp;A</button>
+  </nav>
+
+  <!-- 今日 -->
+  <section class="panel" role="tabpanel" aria-labelledby="t-day" id="p-day">
+    <!-- LINE版:今日の記録(保存のしくみは、サブスク用と同じものを使う) -->
+    <div class="card alert" id="dayNext" hidden></div>
+    <div class="card">
+      <div class="head"><h2>今日の記録</h2><span class="saved" aria-live="polite" id="sv-day"></span></div>
+      <div class="item"><span class="q" id="q-body">体の調子(1〜10)</span><div class="scale" role="group" aria-labelledby="q-body" id="sc-body"></div><p class="anchor" id="an-body"></p></div>
+      <div class="item"><span class="q" id="q-mind">心の調子(1〜10)</span><div class="scale" role="group" aria-labelledby="q-mind" id="sc-mind"></div><p class="anchor" id="an-mind"></p></div>
+      <details class="easy-hide"><summary>10段階の基準を見る</summary><div class="grid" style="margin-top:8px"><table id="scaleTable"></table></div></details>
+      <div class="item"><span class="q">気になるサイン(あれば押す)</span><div class="chips" id="signs"></div>
+        <div id="signNote" hidden style="display:flex;flex-direction:column;gap:6px">
+          <p class="note warnline">このサインがある日は、点数に関係なく、まず相談を考えます。</p>
+          <p class="note warnline" id="dieNote" hidden style="font-weight:700">消えてしまいたい気持ちがあるときは、ひとりで抱えずに今日のうちに誰かに伝えます。主治医か相談窓口へ。自分の安全を保てないと感じるときは、119に電話するか、身近な人にそばにいてもらってください。</p>
+          <div class="row"><button class="btn small" id="goHelp">相談先を見る</button></div>
+        </div>
+        <p class="note" id="lowNote" hidden>調子が低い日です。無理をせず、続くようなら、主治医や相談先に伝えます。</p></div>
+      <div class="item easy-hide">
+        <label class="q" for="memo">ひとこと(なくてもよい)</label>
+        <textarea id="memo" placeholder="例:午後に作業を止められた。夕食は簡単にすませた"></textarea>
+      </div>
+    </div>
+    <div class="card" id="weekCard">
+      <h2>この7日間の体と心</h2>
+      <div class="grid"><table id="lineWeek"></table></div>
+      <div id="lineMemo"></div>
+      <p class="note">空いている日があっても大丈夫です。7日より前の記録は、この画面には出ませんが、消してはいません。</p>
+    </div>
+    <div class="card" id="backupCard">
+      <h2>記録の控えをとる</h2>
+      <p class="note">記録は、お使いのブラウザの中だけに保存されています。長く開かなかったときや、機種を変えたときなどに、消えることがあります。なくなると困る記録があるときは、書いたあと早めに控えをとってください。残さなくてよければ、しなくて大丈夫です。</p>
+      <div class="row"><button class="btn small" id="exportBtn">書き出す(コピー)</button><button class="btn small ghost" id="exportFileBtn">ファイルで保存する</button></div>
+      <p class="note">控えに入るのは、調子・サイン・ひとことの記録です。<b>すべてが入るわけではなく、「自分の相談先」は入りません。</b>別に書き留めておいてください。控えは、記録をもとに戻すためのデータなので、読みやすい文章にはなっていません。</p>
+      <details class="fold" id="impFold"><summary><span class="fold-t">控えから記録を戻す</span><span class="fold-s">機種を変えたときや、記録が消えたときに使います</span></summary>
+        <div class="item" style="margin-top:10px">
+        <p class="note warnline"><b>読み込むと、今このノートにある記録は、控えの記録に置き換わります。</b>足し合わせにはなりません。間違えたときは、読み込んだあとに出る「読み込む前に戻す」で、直前の状態に戻せます。</p>
+        <textarea id="importText" placeholder="書き出した文字をここに貼り付けて「読み込む」" aria-label="読み込む文字"></textarea>
+      <div class="row"><button class="btn small ghost" id="importBtn">読み込む</button><button class="btn small ghost" id="undoImp" hidden>読み込む前に戻す</button><span class="saved" aria-live="polite" id="sv-io"></span></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 工夫 -->
+
+  <section class="panel" role="tabpanel" aria-labelledby="t-exp" id="p-exp" hidden>
+    <!-- 音声で行う練習(工夫タブの上) -->
+    <div class="card" id="exHome">
+      <h2>ひと息つく練習</h2>
+      <p class="note">体と気持ちを落ち着ける練習です。音声でも、文字を読みながらでも行えます。合わないときは、途中でやめてかまいません。</p>
+      <div class="ex-tiles" id="exTiles"></div>
+    </div>
+    <div id="exView" hidden></div>
+    
+  </section>
+
+  <!-- メモ -->
+  
+
+  <!-- ふりかえり -->
+  
+
+  <!-- よくある質問 -->
+  <section class="panel" role="tabpanel" aria-labelledby="t-faq" id="p-faq" hidden>
+    <div class="card">
+      <h2>書きかた</h2>
+      <details class="faq"><summary>いつ書けばいい?</summary><p>決まりはありません。書けるときだけで大丈夫です。何も書けない日があっても、そのままで大丈夫です。</p></details>
+      <details class="faq"><summary>決定ボタンはある?</summary><p>ありません。押したり書いたりした時点で、自動で保存されます。そのまま閉じて大丈夫です。</p></details>
+      <details class="faq"><summary>押し間違えたら?</summary><p>同じボタンをもう一度押すと取り消せます。「ひとこと」は、書き直せばそのまま保存されます。</p></details>
+      <details class="faq"><summary>点数で迷ったら?</summary><p>数字を押すと、その数字の目安の言葉が出ます。今日の状態に一番近いものを選びます。「10段階の基準を見る」でまとめて見ることもできます。前の日と比べて決めなくてかまいません。</p></details>
+      <details class="faq"><summary>日付が変わったらどうなる?</summary><p>新しい日は、空の状態から始まります。前の日の記録はその日付のまま残り、「この7日間の体と心」に出ます。前の日の分を、あとから書き足すことはできません。</p></details>
+      <details class="faq"><summary>「気になるサイン」を押すとどうなる?</summary><p>相談を考える目安と、相談先へのボタンが出ます。次の日にも、相談を優先する案内が出ます。どこかに連絡が行くことはありません。</p></details>
+    </div>
+    <div class="card">
+      <h2>記録の保存と安全</h2>
+      <details class="faq"><summary>記録はどこに保存される?</summary><p>あなたが使っているブラウザの中に保存されます。記録の内容がサイトの運営者に送信されることはありません。位置情報も使いません。ただし、外部との通信がまったくないわけではありません。ページを開くときには、サイトのサーバーと Google Fonts(文字の形を読み込む Google のサービス)に接続し、IPアドレスなど、通信に必要な情報が相手に伝わります。記録の内容は含まれません。端末やブラウザをほかの人と共有している場合は、記録を見られる可能性があります。ご自身の端末で使ってください。</p></details>
+      <details class="faq"><summary>記録が消えることはある?</summary><p>あります。ブラウザの履歴やデータを消したとき、機種を変えたとき、開き方を変えたとき、しばらく開かなかったときなどです。iPhoneのSafariでは、1週間ほど開かないだけで消える場合があります。プライベートブラウズで開くと保存されません。LINEの中で開く場合、Safariなどで開く場合、ホーム画面に追加したアイコンから開く場合では、保存場所が別になることがあります。開き方をどれか一つに決めてください。</p></details>
+      <details class="faq"><summary>控えをとるには?</summary><p>「書く・見返す」の「記録の控えをとる」で「書き出す(コピー)」を押し、メモアプリなどに貼っておきます。「ファイルで保存する」でも控えになります。「自分の相談先」は控えに入らないので、別に書き留めておいてください。なくなると困る記録があるときだけで大丈夫です。</p></details>
+      <details class="faq"><summary>スマホを替えたら?</summary><p>前のスマホで控えをとり、新しいスマホでこのページを開いて、「控えから記録を戻す」の欄に貼ります。「読み込む」を2回押すと戻ります。今ある記録は、控えの記録に置き換わります。</p></details>
+    </div>
+  </section>
+
+  <!-- つらいとき -->
+  <section class="panel" role="tabpanel" aria-labelledby="t-help" id="p-help" hidden>
+    <div class="card alert">
+      <h2>すぐに助けが必要なとき</h2>
+      <p class="note" style="color:var(--ink);font-weight:700">次のようなときは、ノートを書かずに、すぐに119に電話するか、近くの人に助けを求めてください。</p>
+      <ul class="plain">
+        <li>今すぐ自分を傷つけてしまいそう</li>
+        <li>すでに自分を傷つけた、または薬などをたくさん飲んだ</li>
+        <li>一人では安全を保てないと感じる</li>
+      </ul>
+      <p class="note">このノートは、危険の大きさを判断したり、安全を確かめたりするものではありません。医療や相談の代わりにもなりません。</p>
+      <h2 style="margin-top:14px">まず、相談するとき</h2>
+      <ul class="plain">
+        <li>眠れない日が何日も続く</li>
+        <li>食事がとれない、体重が急に減った</li>
+        <li>体の症状が、いつもと違う・急に強くなった</li>
+        <li>気分の落ち込みや、何も楽しめない状態が続いている</li>
+        <li>消えてしまいたい気持ちが出てきた</li>
+      </ul>
+      <p class="note">これは相談を考えるときの一つの目安で、病気かどうかを決めるものではありません。</p>
+      <p class="note" style="color:var(--ink)">当てはまったら、通院している方は次の受診を待たずに主治医に連絡します。通院していない方は、医療機関や下の窓口に相談できます。</p>
+      <div class="item">
+        <span class="q">よりそいホットライン(24時間)</span><a class="tel" href="tel:0120279338">0120-279-338</a>
+        <span class="q">こころの健康相談統一ダイヤル</span><a class="tel" href="tel:0570064556">0570-064-556</a>
+        <p class="note">かけた場所の都道府県・政令指定都市の公的な相談窓口(精神保健福祉センターなど)につながります。受付の曜日・時間は地域によって異なります。</p>
+        <span class="q">#いのちSOS(死にたい・消えたい気持ちの電話相談。無料)</span><a class="tel" href="tel:0120061338">0120-061-338</a>
+        <p class="note">受付時間は、<a href="https://www.lifelink.or.jp/inochisos/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">ライフリンクの公式ページ</a>で最新情報をご確認ください。</p>
+        <!-- #いのちSOS:2026-12 にライフリンクの公式ページ(https://www.lifelink.or.jp/inochisos/)で再開を確認して掲載。受付時間は公式情報どうしで食い違うため書かず、公式ページへ案内する(2026-12-26)。チャット・SNS は休止中のため載せない -->
+        <p class="note">受付時間は変わることがあります。つながらないときは、各窓口のサイトで確かめてください。ほかの窓口は、厚生労働省「まもろうよ こころ」の一覧で探せます。</p>
+      </div>
+    </div>
+    
+    <div class="card" id="contactCard">
+      <div class="head"><h2>自分の相談先</h2><span class="saved" aria-live="polite" id="sv-ct"></span></div>
+      <p class="note">主治医や、相談している窓口を登録しておけます。この端末の中だけに保存され、どこにも送られません。</p>
+      <ul class="plus-list" id="ctList"></ul>
+      <details class="fold" id="ctFold"><summary><span class="fold-t" id="ctFormTitle">相談先を登録する</span></summary>
+        <div class="plus-form" style="margin-top:8px">
+          <input type="hidden" id="ctId">
+          <label for="ctKind">種類</label>
+          <select id="ctKind"><option value="doc">主治医・通院先</option><option value="soudan">相談先・窓口</option><option value="other">そのほか</option></select>
+          <label for="ctName">名前(病院名・窓口名・担当の方など)</label>
+          <input type="text" id="ctName" maxlength="60" autocomplete="off" placeholder="例:〇〇クリニック 〇〇先生">
+          <label for="ctTel">電話番号(なくてもよい)</label>
+          <input type="tel" id="ctTel" maxlength="20" autocomplete="off" inputmode="tel" placeholder="例:03-1234-5678">
+          <label for="ctMemo">メモ(受付時間、伝え方など)</label>
+          <textarea id="ctMemo" maxlength="300" style="min-height:70px" placeholder="例:平日9時〜17時。予約の変更は電話で"></textarea>
+          <div class="row"><button class="btn small" id="ctSave">登録する</button><button class="btn small ghost" id="ctCancel" hidden>直すのをやめる</button></div>
+        </div>
+      </details>
+    </div>
+    
+    
+    
+    
+  </section>
+  <!-- LINE版では出さない欄。記録はサブスク用と同じ場所にあり、保存は記録全体を書き直すので、
+       項目を捨てないように、サブスク用と同じ部品とプログラムを残して隠している。中身を消さないこと。 -->
+  <div id="lineOff" hidden aria-hidden="true">
+<div class="card" id="nextAppt">
     <div class="head"><h2>次の予定</h2><button class="btn small ghost" id="apptGo">予定を登録・直す</button></div>
     <div id="nextApptBody"></div>
     <div class="head" style="margin-top:4px"><h2>自分の相談先</h2><button class="btn small ghost" id="ctGo">相談先を登録・直す</button></div>
     <div id="homeCt"></div>
   </div>
-
-  <nav class="tabs" role="tablist">
-    <button role="tab" id="t-day" aria-selected="true" data-p="day" aria-controls="p-day">今日</button>
-    <button role="tab" id="t-exp" aria-selected="false" data-p="exp" aria-controls="p-exp">工夫</button>
-    <button role="tab" id="t-memo" aria-selected="false" data-p="memo" aria-controls="p-memo">メモ</button>
-    <button role="tab" id="t-look" aria-selected="false" data-p="look" aria-controls="p-look">ふりかえり</button>
-    <button role="tab" id="t-faq" aria-selected="false" data-p="faq" aria-controls="p-faq">Q&amp;A</button>
-    <button role="tab" id="t-help" aria-selected="false" data-p="help" aria-controls="p-help">つらいとき</button>
-  </nav>
-
-  <!-- 今日 -->
-  <section class="panel" role="tabpanel" aria-labelledby="t-day" id="p-day">
-    <div class="card" id="easyBanner" hidden>
+<div class="word" id="word"></div>
+<div class="card" id="easyBanner" hidden>
       <h2>しんどい日モードです</h2>
       <p class="note" style="color:var(--ink)">体と心、気になるサイン、睡眠、服薬だけにしています。ほかの項目は消えていません。調子が戻ったら、いつもの表示に戻してください。</p>
       <div class="row"><button class="btn small" id="easyOff">いつもの表示に戻す</button></div>
     </div>
-    <div class="card status" id="statusCard">
+<div class="card status" id="statusCard">
       <div class="head"><h2 id="stTitle">今日の記録</h2><span class="date" id="stNow"></span></div>
       <div id="stBody"></div>
       <div class="row" style="justify-content:space-between;align-items:center">
@@ -452,8 +593,8 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
           </div>
         </details>
     </div>
-    <div class="card" id="sugCard"></div>
-    <div class="card">
+<div class="card" id="sugCard"></div>
+<div class="card">
       <div class="head"><h2><span class="when">朝</span>昨夜の睡眠</h2><span class="saved" aria-live="polite" id="sv-sleep"></span></div>
       <div class="sleeprow">
         <label for="bed">寝た時刻</label><input type="time" id="bed">
@@ -464,33 +605,33 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
       <p class="anchor" id="sleepHours" style="white-space:pre-line"></p>
       <div class="item"><span class="q" id="q-sq">睡眠の質(1〜5)</span><div class="scale five" role="group" aria-labelledby="q-sq" id="sc-sq"></div><p class="anchor" id="an-sq"></p></div>
     </div>
-    <div class="card">
+<div class="card">
       <details class="fold" id="medFold"><summary><span class="fold-t">服薬の記録</span><span class="fold-s">使いたい方だけ。通院している方にも、そうでない方にも使えます</span></summary>
       <div class="head" style="margin-top:10px"><h2>服薬</h2><span class="saved" aria-live="polite" id="sv-med"></span></div>
       <div id="medBody" class="sort"></div>
       </details>
     </div>
-    <div class="card">
-      <div class="head"><h2><span class="when">夜</span>今日の4つ</h2><span class="saved" aria-live="polite" id="sv-day"></span></div>
+<div class="card" id="todayExp"></div>
+<div class="card" id="wxCard">
+      <div class="head"><h2>今日の天気</h2><span class="saved" aria-live="polite" id="sv-wx"></span></div>
+      <div id="wxBody"></div>
+      <p class="note">このページを開いたときに、現在地(約10km単位に丸めた位置)を Open-Meteo に送って天気を取り、記録します(1時間に1回まで)。開かなかった日も、次に開いたときに過去7日分を埋めます。位置は保存しません。</p>
+    </div>
+<div class="card">
+      <div class="head"><h2><span class="when">夜</span>今日の4つ</h2></div>
       <p class="note easy-hide">寝る前に、今日の分だけ押します。全部「できた」でなくてかまいません。できた数や成績をはかるものではなく、その日の生活の様子をあとで振り返るための欄です。</p>
       <div id="basics" class="easy-hide"></div>
       <div class="item easy-hide"><span class="q" id="q-nap">昼寝</span><div class="seg four" role="group" aria-labelledby="q-nap" id="sc-nap"></div>
         <div class="seg" role="group" aria-label="昼寝の時間帯" id="sc-napT" hidden style="grid-template-columns:repeat(2,1fr)"></div></div>
-      <div class="item"><span class="q" id="q-body">体の調子(1〜10)</span><div class="scale" role="group" aria-labelledby="q-body" id="sc-body"></div><p class="anchor" id="an-body"></p></div>
-      <div class="item"><span class="q" id="q-mind">心の調子(1〜10)</span><div class="scale" role="group" aria-labelledby="q-mind" id="sc-mind"></div><p class="anchor" id="an-mind"></p></div>
+      
+      
       <details class="fold item easy-hide" id="symFold"><summary><span class="fold-t">症状の記録</span><span class="fold-s">使いたい方だけ。気になる症状を2つまで、自分で名前をつけて記録できます</span></summary><div class="item" id="symBox"></div></details>
       <div class="item easy-only" id="symRevealBox">
         <button class="btn small ghost" id="symReveal">症状を記録する</button>
         <p class="note">しんどい日は、症状の点数はあとでまとめてつけられます。</p>
       </div>
-      <div class="item"><span class="q">気になるサイン(あれば押す)</span><div class="chips" id="signs"></div>
-        <div id="signNote" hidden style="display:flex;flex-direction:column;gap:6px">
-          <p class="note warnline">このサインがある日は、点数に関係なく、工夫より先に相談を考えます。</p>
-          <p class="note warnline" id="dieNote" hidden style="font-weight:700">消えてしまいたい気持ちがあるときは、ひとりで抱えずに今日のうちに誰かに伝えます。主治医か相談窓口へ。自分の安全を保てないと感じるときは、119に電話するか、身近な人にそばにいてもらってください。</p>
-          <div class="row"><button class="btn small" id="goHelp">相談先を見る</button></div>
-        </div>
-        <p class="note" id="lowNote" hidden>調子が低い日です。無理をせず、続くようなら、主治医や相談先に伝えます。</p></div>
-      <details class="easy-hide"><summary>10段階の基準を見る</summary><div class="grid" style="margin-top:8px"><table id="scaleTable"></table></div></details>
+      
+      
       <div class="item easy-hide"><span class="q">食事の内容</span>
         <div class="meals">
           <label for="meal-am">朝</label><input type="text" id="meal-am" placeholder="例:トースト、ヨーグルト"><button type="button" class="skip" data-m="am">抜いた</button>
@@ -501,30 +642,9 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
         <p class="note">食べたものを短く書くだけで十分です。量やカロリーは記録しません。</p>
       </div>
       <div class="item easy-hide"><span class="q">今日あったこと(なくてもよい)</span><div class="chips" id="events"></div></div>
-      <div class="item easy-hide">
-        <label class="q" for="memo">ひとこと(なくてもよい)</label>
-        <textarea id="memo" placeholder="例:午後に作業を止められた。夕食は簡単にすませた"></textarea>
-      </div>
+      
     </div>
-    <div class="card" id="todayExp"></div>
-    <div class="card" id="wxCard">
-      <div class="head"><h2>今日の天気</h2><span class="saved" aria-live="polite" id="sv-wx"></span></div>
-      <div id="wxBody"></div>
-      <p class="note">このページを開いたときに、現在地(約10km単位に丸めた位置)を Open-Meteo に送って天気を取り、記録します(1時間に1回まで)。開かなかった日も、次に開いたときに過去7日分を埋めます。位置は保存しません。</p>
-    </div>
-  </section>
-
-  <!-- 工夫 -->
-
-  <section class="panel" role="tabpanel" aria-labelledby="t-exp" id="p-exp" hidden>
-    <!-- 音声で行う練習(工夫タブの上) -->
-    <div class="card" id="exHome">
-      <h2>ひと息つく練習</h2>
-      <p class="note">体と気持ちを落ち着ける練習です。音声でも、文字を読みながらでも行えます。合わないときは、途中でやめてかまいません。</p>
-      <div class="ex-tiles" id="exTiles"></div>
-    </div>
-    <div id="exView" hidden></div>
-    <div id="expMain">
+<div id="expMain">
     <div class="card">
       <div class="head"><h2>試す工夫(3つまで)</h2><span class="saved" aria-live="polite" id="sv-exp"></span></div>
       <p class="note">試す工夫を選び、1週間ほど続けて「使えたか・役に立ったか」を見ます。3つまで同時に試せますが、少ないほど、どれが役に立ったかが分かりやすくなります。合わなければ変えればいいので、失敗はありません。</p>
@@ -546,10 +666,7 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
       <ul class="plain list" id="keepList"></ul>
     </div>
     </div>
-  </section>
-
-  <!-- メモ -->
-  <section class="panel" role="tabpanel" aria-labelledby="t-memo" id="p-memo" hidden>
+<section class="panel" role="tabpanel" aria-labelledby="t-memo" id="p-memo" hidden>
     <!-- 夜のメモたべ(「メモ」タブの上。初めは閉じておく) -->
     <div class="card mt-wrap">
     <details class="fold" id="p-night">
@@ -559,7 +676,7 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
           <p class="note">寝る前に浮かんだ考え事や、やり忘れたこと。書いてカエルに食べさせると、朝まで預かっておきます。今日あったよかったことも、食べさせられます。書くことがない夜は、何もしなくてかまいません。</p>
           <div class="mt-stage" id="mtStage">
             <div class="mt-body" id="mtBody">
-              <img id="mtStill" src="/frog-pajama-still.webp" alt="パジャマを着て、葉の上に座っているアマガエル" decoding="async">
+              <img loading="lazy" id="mtStill" src="/frog-pajama-still.webp" alt="パジャマを着て、葉の上に座っているアマガエル" decoding="async">
               <video id="mtIdle" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
             <video id="mtVid" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
             </div>
@@ -607,9 +724,7 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
       <div id="noteList" style="display:flex;flex-direction:column;gap:8px"></div>
     </div>
   </section>
-
-  <!-- ふりかえり -->
-  <section class="panel" role="tabpanel" aria-labelledby="t-look" id="p-look" hidden>
+<section class="panel" role="tabpanel" aria-labelledby="t-look" id="p-look" hidden>
     <div class="card">
       <details class="fold" id="repFold"><summary><span class="fold-t">記録を1枚にまとめる</span><span class="fold-s">使いたい方だけ。主治医や相談先に見せたいときなどに</span></summary>
       <p class="note" style="margin-top:10px">期間を決めて記録を1枚にまとめます。入れる項目は選べます。メモやひとことなど、見せたくないものは初めから外してあります。誰かに見せる必要はありません。</p>
@@ -642,112 +757,11 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
       <details><summary>前の週の記録</summary><div id="pastWeeks" style="display:flex;flex-direction:column;gap:10px;margin-top:8px"></div></details>
     </div>
   </section>
-
-  <!-- よくある質問 -->
-  <section class="panel" role="tabpanel" aria-labelledby="t-faq" id="p-faq" hidden>
-    <div class="card">
-      <h2>書きかた</h2>
-      <details class="faq"><summary>いつ書けばいい?</summary><p>決まりはありません。書けるときだけで大丈夫です。目安としては、朝と夜の2回です。朝は「昨夜の睡眠」を、起きてからお昼(12時)までに。夜は「体と心」「今日の4つ」「食事」「症状」などを、寝る前までに書きます。「今日」タブのいちばん上に、済んだものは✓、まだのものは「・」で出ます。</p></details>
-      <details class="faq"><summary>決定ボタンはある?</summary><p>ありません。押したり書いたりした時点で自動で保存されます。入力したら、そのまま閉じて大丈夫です。各欄の右上に「保存しました」と一瞬出ます。例外は「メモ」タブの「思考の癖メモ」と「気づいたこと」で、書いたあとに「メモを残す」を押します。</p></details>
-      <details class="faq"><summary>押し間違えたら?</summary><p>同じボタンをもう一度押すと取り消せます。文字の欄は、書き直せばそのまま保存されます。</p></details>
-      <details class="faq"><summary>日付が変わったらどうなる?</summary><p>「今日」タブは空の状態から始まります。前の日の記録はその日付のまま残り、引き継がれることはありません。開いたまま日付をまたいだときは、画面に戻った時点で自動で読み込み直します。</p></details>
-      <details class="faq"><summary>書き忘れた日は?</summary><p>「今日」タブの状態カードの「別の日を書き足す」から、7日前まで追加できます。昨日の分は「昨日の分を書き足す」ボタンからも開けます。8日以上前の分は、そのまま空にします。空いた日は「ふりかえり」で「・」(未記入)になるだけで、集計にも入りません。</p></details>
-      <details class="faq"><summary>全部書けない日は?</summary><p>「体と心」の2つだけで十分です。何も書けない日があっても、そのままで大丈夫です。連続記録や達成率は出しません。</p></details>
-    </div>
-    <div class="card">
-      <h2>点数のつけかた</h2>
-      <details class="faq"><summary>体と心の点数で迷ったら?</summary><p>「10段階の基準を見る」を開き、今日の状態に一番近い言葉の数字を選びます。前の日と比べて決めなくてかまいません。</p></details>
-      <details class="faq"><summary>症状の点数は何回つける?</summary><p>1日1回、寝る前に1日分をまとめてつけます。日中に何度もつけると、かえって症状に注意が向きやすくなるためです。「強さ」は症状そのものの強さ、「生活への支障」はその日どれだけ生活の邪魔をしたかです。</p></details>
-      <details class="faq"><summary>症状の強さが「いつもより高い」と出たら?</summary><p>この7日間の平均より3以上高い日に出る案内です。いつもと違う感じがあれば「気になるサイン」の「体の症状がいつもと違う」を押し、主治医に伝える材料にします。</p></details>
-      <details class="faq"><summary>「気になるサイン」を押すとどうなる?</summary><p>相談を考える目安と、相談先へのボタンが出るだけです。どこかに連絡が行くことはありません。押した日数は、主治医へのメモの下書きに入ります。</p></details>
-      <details class="faq"><summary>服薬の記録はどう使う?</summary><p>「今日」タブの「服薬」で「薬を登録する」を押し、薬の名前と飲む時間(朝・昼・夕・寝る前)を選びます(5つまで)。必要なときだけ飲む薬は「頓服」を選ぶと、1日の回数を記録できます。毎日「飲んだ/飲み忘れた」を押すと、ふりかえりの表、提出用のまとめ、主治医へのメモの下書きに入ります。薬の名前はこの端末の中だけに保存されます。「薬の説明を見る」から、PMDAおくすりサーチとくすりのしおり(公式の患者向け説明)を開けます。気になる体の変化は「薬のことで気になる体の変化」に書くと、主治医へのメモの下書きと提出用のまとめに入ります。飲み方を変えたいときは、主治医や薬剤師に相談してください。</p></details>
-      <details class="faq"><summary>中途覚醒の「目が覚めていた時間」は正確でないとだめ?</summary><p>だいたいで大丈夫です。夜中に目が覚めた日は、これを選ぶと「眠っていた時間」の目安が出ます。選ばない日は、布団にいた時間だけを出し、睡眠時間の集計には入れません。</p></details>
-    </div>
-    <div class="card">
-      <h2>ほかのタブ</h2>
-      <details class="faq"><summary>「今日のおすすめ」はどうやって選ばれる?</summary><p>昨日の記録(体と心の点数、区切り・休憩・食事など)、昨夜の睡眠、最近7日の思考の癖メモ、30日間の傾向から、決まった規則で最大3つ選びます。同じ種類のものは1つまでです。AIなどには送っていません。「工夫として試す」を押すと「工夫」タブの試す工夫になります。気になるサインがあった日は、おすすめの代わりに相談先を案内します。</p></details>
-      <details class="faq"><summary>「工夫」はどう使う?</summary><p>試す工夫を選び(3つまで)、毎日それぞれ「使えた/使えなかった」を押します。1週間ほどたったら役立ち度(0〜10)をつけて、続ける・変える・やめるを決めます。役立ち度6以上で続けると決めたものが「自分の対処リスト」に残ります。対処リストには、メモから「対処リストに入れる」で入れたり、直接書いて追加したりもできます。</p></details>
-      <details class="faq"><summary>「こころの整理」はどう使う?</summary><p>しんどいときや考えがまとまらないときに、「つらいとき」タブの「こころの整理」から使います。今の状態を選ぶ → 引っかかっていることを書く(とばしてもよい)→ 自分で変えられることかを切り分ける、の順で進み、最後に対処の見方が出ます。「記録して終わる」を押すと「メモ」タブの「これまでのメモ」の「整理」に残り、3件以上たまると、どんな状態になりやすいかのまとめが出ます。途中で「ひと呼吸」だけして終えてもかまいません。</p></details>
-      <details class="faq"><summary>思考の癖が、どれにも当てはまらないときは?</summary><p>選ばなくてかまいません。場面と浮かんだ考えを書くだけで十分です。</p></details>
-      <details class="faq"><summary>消したメモは戻せる?</summary><p>戻せません。「消す」は2回押したときだけ消えます。</p></details>
-      <details class="faq"><summary>「傾向」が出てこない</summary><p>比べる両側に3日以上ずつ記録が必要です。2〜3週間たつと出てきます。表示されるのは「同じ日に起きていた」ことで、原因とは限りません。</p></details>
-      <details class="faq"><summary>週のふりかえりはいつ書く?</summary><p>週は月曜から始まります。週のうちいつ書いてもかまいません。前の週の分は「前の週の記録」で見られます。書き直したい週があれば、その週の「書き直す」を押すと、上の3つの問いで直せます。書き忘れた週があれば、「前の週の記録」に出ている週の「書く」を押すと、あとから書けます。</p></details>
-      <details class="faq"><summary>記録をまとめて提出するには?</summary><p>「ふりかえり」タブの「まとめを作る」で、期間(7・14・28・56日)と入れる項目を選びます。思考の癖メモ・気づき・ひとこと・食事の内容などは初めは外してあり、押すと入ります。「印刷・PDFにする」→ 共有ボタン →「ファイルに保存」でPDFになります。文字で送るときは「文字でコピー」を使います。</p></details>
-      <details class="faq"><summary>主治医に見てもらうには?</summary><p>「ふりかえり」タブの「まとめを作る」で、期間と入れる項目を選びます。体・心・睡眠・症状のグラフと日ごとの表が1枚に入ります。いちばん確実なのは「印刷・PDFにする」でPDFにして、メールやLINEなどで送るか、受診のときに画面を見せる方法です。最初から、グラフ・日ごとの表・セルフケアの取り組み(試した工夫と評価、対処リスト、週のふりかえり)・この記録ページの使い方が入ります。選んだ項目は次回も残ります。「閲覧用ファイルを保存」は、同じ内容を1つのHTMLファイルにしたものです。ページのアドレスだけで主治医が見られる仕組みは、記録を外部のサーバーに置くことになるため、作っていません。</p></details>
-      <details class="faq"><summary>主治医へのメモはどう使う?</summary><p>「最近2週間の記録から下書きを足す」で数字のまとめが入ります。自分の言葉で書き足して、受診のときに画面を見せるか、「コピー」してメモアプリなどに貼ります。</p></details>
-    </div>
-    <div class="card">
-      <h2>記録の保存と安全</h2>
-      <details class="faq"><summary>記録はどこに保存される?</summary><p>入力した記録は、あなたが使っているブラウザの中に保存されます。ノートの仕組みとして、記録の内容がサイトの運営者に送信されることはありません。ただし、ページを開くときにはサイトのサーバーと Google Fonts(文字の形)に接続します。また、天気の自動記録を使う場合は、天気を調べるための位置情報(約10km単位に丸めたもの)が Open-Meteo に送信されます。これらの通信に記録の内容は含まれません。端末やブラウザをほかの人と共有している場合は、記録を見られる可能性があります。ご自身の端末で使ってください。</p></details>
-      <details class="faq"><summary>記録が消えることはある?</summary><p>あります。ブラウザの履歴やデータを消したとき、機種を変えたとき、開き方を変えたとき、しばらく開かなかったときなどに、記録が失われることがあります。iPhoneのSafariでは、1週間ほど開かないだけで消える場合があります。プライベートブラウズで開くと保存されません。また、ホーム画面に追加したアイコンから開く場合とSafariで開く場合は、保存場所が別になることがあります。使い始めるときに、開き方をどちらか一つに決めてください。大切な記録は、ときどき書き出して、ご自身で保管してください。</p></details>
-      <details class="faq"><summary>控えをとるには?</summary><p>「つらいとき」タブの「書き出す(コピー)」を押し、メモアプリなどに貼っておきます。なくなると困る記録があるときだけで大丈夫です。その場合は、書いたあと早めにとってください。</p></details>
-      <details class="faq"><summary>スマホを替えたら?</summary><p>前のスマホで「書き出す(コピー)」→ 新しいスマホでこのページを開き、「読み込む」の欄に貼って「読み込む」を2回押します。読み込む前の記録は控えが残り、「読み込む前に戻す」で戻せます。</p></details>
-    </div>
-    <div class="card">
-      <h2>天気と通知</h2>
-      <details class="faq"><summary>天気はどうやって記録される?</summary><p>最初に「現在地の天気を自動で記録する」を押して位置情報を許可すると、以後はページを開いたときに自動で取ります(1時間に1回まで)。開かなかった日の分も、次に開いたときに過去7日分を埋めます。</p></details>
-      <details class="faq"><summary>位置情報は送られる?</summary><p>天気を取るために、約10km単位に丸めた位置だけを Open-Meteo(天気データのサービス)に送ります。位置そのものは保存しません。</p></details>
-      <details class="faq"><summary>位置情報を許可しなかったら?</summary><p>天気以外はすべて使えます。あとから使うときは、iPhoneの「設定」→「プライバシーとセキュリティ」→「位置情報サービス」→「Safariのサイト」で許可します。</p></details>
-      <details class="faq"><summary>湿度と気圧差の意味は?</summary><p>湿度はその日の平均と、最低〜最高です。気圧差はその日の気圧の最高と最低の差(hPa)で、8hPa以上の日は主治医へのメモにも書き出されます。</p></details>
-      <details class="faq"><summary>記録の時間に通知を出したい</summary><p>「今日」タブの「決まった時刻に通知を出す」で時刻を決めて「カレンダーに追加」を押し、カレンダーの画面で「追加」を押します。毎日その時刻に通知が出ます。やめるときは、カレンダーの予定を削除します。</p></details>
-    </div>
-  </section>
-
-  <!-- つらいとき -->
-  <section class="panel" role="tabpanel" aria-labelledby="t-help" id="p-help" hidden>
-    <div class="card alert">
-      <h2>すぐに助けが必要なとき</h2>
-      <p class="note" style="color:var(--ink);font-weight:700">次のようなときは、ノートを書かずに、すぐに119に電話するか、近くの人に助けを求めてください。</p>
-      <ul class="plain">
-        <li>今すぐ自分を傷つけてしまいそう</li>
-        <li>すでに自分を傷つけた、または薬などをたくさん飲んだ</li>
-        <li>一人では安全を保てないと感じる</li>
-      </ul>
-      <p class="note">このノートは、危険の大きさを判断したり、安全を確かめたりするものではありません。医療や相談の代わりにもなりません。</p>
-      <h2 style="margin-top:14px">工夫より先に、相談するとき</h2>
-      <ul class="plain">
-        <li>眠れない日が何日も続く</li>
-        <li>食事がとれない、体重が急に減った</li>
-        <li>体の症状が、いつもと違う・急に強くなった</li>
-        <li>気分の落ち込みや、何も楽しめない状態が続いている</li>
-        <li>消えてしまいたい気持ちが出てきた</li>
-      </ul>
-      <p class="note">これは相談を考えるときの一つの目安で、病気かどうかを決めるものではありません。</p>
-      <p class="note" style="color:var(--ink)">当てはまったら、通院している方は次の受診を待たずに主治医に連絡します。通院していない方は、医療機関や下の窓口に相談できます。</p>
-      <div class="item">
-        <span class="q">よりそいホットライン(24時間)</span><span class="tel">0120-279-338</span>
-        <span class="q">こころの健康相談統一ダイヤル</span><span class="tel">0570-064-556</span>
-        <p class="note">かけた場所の都道府県・政令指定都市の公的な相談窓口(精神保健福祉センターなど)につながります。受付の曜日・時間は地域によって異なります。</p>
-        <span class="q">#いのちSOS(死にたい・消えたい気持ちの電話相談。無料)</span><span class="tel">0120-061-338</span>
-        <p class="note">受付時間は、<a href="https://www.lifelink.or.jp/inochisos/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">ライフリンクの公式ページ</a>で最新情報をご確認ください。</p>
-        <!-- #いのちSOS:2026-12 にライフリンクの公式ページ(https://www.lifelink.or.jp/inochisos/)で再開を確認して掲載。受付時間は公式情報どうしで食い違うため書かず、公式ページへ案内する(2026-12-26)。チャット・SNS は休止中のため載せない -->
-        <p class="note">受付時間は変わることがあります。つながらないときは、各窓口のサイトで確かめてください。ほかの窓口は、厚生労働省「まもろうよ こころ」の一覧で探せます。</p>
-      </div>
-    </div>
-    <div class="card">
+<div class="card">
       <div class="head"><h2>こころの整理</h2><span class="saved" aria-live="polite" id="sv-sort"></span></div>
       <div id="sortBody" class="sort"></div>
     </div>
-    <div class="card" id="contactCard">
-      <div class="head"><h2>自分の相談先</h2><span class="saved" aria-live="polite" id="sv-ct"></span></div>
-      <p class="note">主治医や、相談している窓口を登録しておけます。この端末の中だけに保存され、どこにも送られません。</p>
-      <ul class="plus-list" id="ctList"></ul>
-      <details class="fold" id="ctFold"><summary><span class="fold-t" id="ctFormTitle">相談先を登録する</span></summary>
-        <div class="plus-form" style="margin-top:8px">
-          <input type="hidden" id="ctId">
-          <label for="ctKind">種類</label>
-          <select id="ctKind"><option value="doc">主治医・通院先</option><option value="soudan">相談先・窓口</option><option value="other">そのほか</option></select>
-          <label for="ctName">名前(病院名・窓口名・担当の方など)</label>
-          <input type="text" id="ctName" maxlength="60" autocomplete="off" placeholder="例:〇〇クリニック 〇〇先生">
-          <label for="ctTel">電話番号(なくてもよい)</label>
-          <input type="tel" id="ctTel" maxlength="20" autocomplete="off" inputmode="tel" placeholder="例:03-1234-5678">
-          <label for="ctMemo">メモ(受付時間、伝え方など)</label>
-          <textarea id="ctMemo" maxlength="300" style="min-height:70px" placeholder="例:平日9時〜17時。予約の変更は電話で"></textarea>
-          <div class="row"><button class="btn small" id="ctSave">登録する</button><button class="btn small ghost" id="ctCancel" hidden>直すのをやめる</button></div>
-        </div>
-      </details>
-    </div>
-    <div class="card" id="apptCard">
+<div class="card" id="apptCard">
       <div class="head"><h2>次の受診・相談の予定</h2><span class="saved" aria-live="polite" id="sv-ap"></span></div>
       <p class="note">自分の受診や相談の予定を書いておくと、「今日」の上に次の予定が出ます。この端末の中だけに保存されます。</p>
       <ul class="plus-list" id="apList"></ul>
@@ -770,7 +784,7 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
         </div>
       </details>
     </div>
-    <div class="card">
+<div class="card">
       <details class="fold" id="docFold"><summary><span class="fold-t">主治医や相談先に伝えたいこと</span><span class="fold-s">使いたい方だけ。受診や相談の前に見返すメモです</span></summary>
       <div class="head" style="margin-top:10px"><h2>主治医や相談先に伝えたいこと</h2><span class="saved" aria-live="polite" id="sv-doc"></span></div>
       <p class="note">思いついたときに書きためて、受診や相談の前にまとめて見返します。伝える相手や次の予定は、すぐ上の「自分の相談先」「次の受診・相談の予定」に登録できます。</p>
@@ -778,18 +792,12 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
       <div class="row"><button class="btn small ghost" id="docFill">最近2週間の記録から下書きを足す</button><button class="btn small" id="docCopy">コピー</button></div>
       </details>
     </div>
-    <div class="card">
+<div class="card">
       <h2>自分の対処リスト</h2>
       <ul class="plain list" id="keepList2"></ul>
     </div>
-    <div class="card">
-      <h2>記録の保管</h2>
-      <p class="note">入力した記録は、あなたが使っているブラウザの中に保存され、ノートの仕組みとして運営者に送信されることはありません(ページを開くときのサーバーと Google Fonts への接続、天気の自動記録を使うときの Open-Meteo への位置の送信があります。記録の内容は含まれません)。ブラウザのデータを消したときなどに記録が失われることがあるので、ときどき書き出して、ファイルで保存するか、メモアプリなどに貼っておいてください。</p>
-      <div class="row"><button class="btn small" id="exportBtn">書き出す(コピー)</button><button class="btn small ghost" id="exportFileBtn">ファイルで保存する</button></div>
-      <textarea id="importText" placeholder="書き出した文字をここに貼り付けて「読み込む」" aria-label="読み込む文字"></textarea>
-      <div class="row"><button class="btn small ghost" id="importBtn">読み込む</button><button class="btn small ghost" id="undoImp" hidden>読み込む前に戻す</button><span class="saved" aria-live="polite" id="sv-io"></span></div>
-    </div>
-  </section>
+  </div>
+
 </div>
 
 <div id="report" hidden>
@@ -854,11 +862,12 @@ const PRESET=[
  '外の空気を5分吸いに出る'];
 
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')return s}catch(e){}return null}
+let KNOWN=null;try{KNOWN=localStorage.getItem(KEY)}catch(e){} // この画面が最後に見た、保存ずみの記録
 let S=load()||{days:{},exps:PRESET.map((n,i)=>({id:'p'+i,name:n,uses:{},rates:[]})),active:null,weeks:{},doc:''};
 const MAX_EXP=3;
 function migrateActive(){if(!Array.isArray(S.actives))S.actives=S.active?[S.active]:[];delete S.active;S.actives=S.actives.filter((id,i,a)=>a.indexOf(id)===i&&S.exps.some(x=>x.id===id)).slice(0,MAX_EXP)}
 migrateActive();
-function save(id){try{localStorage.setItem(KEY,JSON.stringify(S));flash(id,'保存しました');return true}catch(e){flash(id,'保存できませんでした。端末の空き容量やブラウザの設定を確かめてください');return false}}
+function save(id){try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);KNOWN=j;flash(id,'保存しました');return true}catch(e){flash(id,'保存できませんでした。端末の空き容量やブラウザの設定を確かめてください');return false}}
 function flash(id,t){const el=document.getElementById(id);if(!el)return;el.textContent=t;clearTimeout(el._t);el._t=setTimeout(()=>el.textContent='',1600)}
 const $=id=>document.getElementById(id);
 // ── フォーカス保持 ──
@@ -909,14 +918,27 @@ document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',
   ['day','exp','memo','look','faq','help'].forEach(p=>$('p-'+p).hidden=p!==b.dataset.p);
   if(b.dataset.p==='look')renderLook(); if(b.dataset.p==='memo')renderNotes(); if(b.dataset.p==='exp'||b.dataset.p==='help')renderExp();
   document.querySelectorAll('.tabs button').forEach(x=>x.tabIndex=x===b?0:-1);
-  try{localStorage.setItem(KEY+'_tab',b.dataset.p)}catch(e){}
 }));
 document.querySelector('.tabs').addEventListener('keydown',e=>{const bs=[...document.querySelectorAll('.tabs button')];const i=bs.indexOf(document.activeElement);if(i<0)return;
   let n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?bs.length-1:null;if(n==null)return;e.preventDefault();n=(n+bs.length)%bs.length;bs[n].focus();bs[n].click()});
 document.querySelectorAll('.tabs button').forEach((x,i)=>x.tabIndex=i?-1:0);
 
 // today
+// LINE版:7日分の体と心、サインを押した翌日の案内。読むだけで、保存はしない
+function renderLine(){
+  const ks=last7(), D=k=>S.days[k]||{}, dt=k=>new Date(k+'T00:00:00');
+  $('lineWeek').innerHTML='<tr><th></th>'+ks.map(k=>`<th>${dt(k).getDate()}<br><span style="font-weight:400">${WD[dt(k).getDay()]}</span></th>`).join('')+'</tr>'
+   +[['体','body'],['心','mind']].map(([l,f])=>`<tr><td>${l}</td>`+ks.map(k=>`<td>${typeof D(k)[f]==='number'?D(k)[f]:'・'}</td>`).join('')+'</tr>').join('')
+   +(ks.some(k=>(D(k).signs||[]).length)?'<tr><td>サイン</td>'+ks.map(k=>`<td>${(D(k).signs||[]).length?'▲':''}</td>`).join('')+'</tr>':'');
+  const m=ks.slice().reverse().filter(k=>(D(k).memo||'').trim());
+  $('lineMemo').innerHTML=m.length?'<h3>ひとこと</h3><ul class="plain">'+m.map(k=>`<li style="white-space:pre-line;overflow-wrap:anywhere"><b>${md(k)}</b> ${esc(D(k).memo.trim())}</li>`).join('')+'</ul>':'';
+  const y=D(ymd(addDays(new Date(TODAY+'T00:00:00'),-1))), on=(y.signs||[]).length>0;
+  ['liteNext','dayNext'].forEach(id=>{const b=$(id);b.hidden=!on;
+    b.innerHTML=on?'<p class="note warnline">昨日は「気になるサイン」がありました。今日はまず、主治医や相談先に伝えることを優先してください。</p><div class="row"><button type="button" class="btn small" data-nexthelp>相談先を見る</button></div>':'';
+    const h=b.querySelector('[data-nexthelp]');if(h)h.addEventListener('click',()=>{const l=$('liteHelp');if(document.body.classList.contains('lite')&&l)l.click();else{$('t-help').click();window.scrollTo(0,0)}})});
+}
 function renderBasics(){
+  renderLine(); // 安全の案内は、ほかの欄より先に出す
   beginRender();
   const d=S.days[T]||{};
   $('basics').innerHTML=BASICS.map(b=>`<div class="item"><span class="q" id="q-${b.id}">${b.q}</span><div class="seg" role="group" aria-labelledby="q-${b.id}">`+
@@ -962,7 +984,7 @@ function renderBasics(){
   endRender();
 }
 $('scaleTable').innerHTML='<tr><th>点</th><th>体</th><th>心</th></tr>'+[10,9,8,7,6,5,4,3,2,1].map(n=>`<tr><td>${n}</td><td>${SCALE.body[n]}</td><td>${SCALE.mind[n]}</td></tr>`).join('');
-$('memo').addEventListener('input',e=>{day(T).memo=e.target.value;save('sv-day')});
+$('memo').addEventListener('input',e=>{day(T).memo=e.target.value;save('sv-day');renderLine()});
 $('goHelp').addEventListener('click',()=>{$('t-help').click();window.scrollTo(0,0)});
 S.symNames=S.symNames||['',''];
 function avg7lv(i){const a=[];for(let k=1;k<=7;k++){const x=((S.days[ymd(addDays(new Date(T+'T00:00:00'),-k))]||{}).sym||[])[i];if(x&&typeof x.lv==='number')a.push(x.lv)}return a.length>=3?a.reduce((p,q)=>p+q,0)/a.length:null}
@@ -1545,7 +1567,7 @@ function renderKeep(){
   const html=(L.length?L.map(k=>`<li class="keep-li"><span>${esc(k.text)}<small class="keep-tag">${esc(k.tag)}</small></span><button class="del" data-kdel="${k.id}">${keepDel===k.id?'本当に外す':'外す'}</button></li>`).join(''):'<li class="note" style="list-style:none;margin-left:-1.2em">まだありません。</li>')
     +prop
     +`<li style="list-style:none;margin-left:-1.2em"><div class="row" style="margin-top:6px"><input type="text" class="keep-in" aria-label="対処を直接追加" placeholder="例:温かいお茶を飲んで5分座る" style="flex:1;min-width:0"><button class="btn small keep-add">追加</button></div></li>`;
-  ['keepList','keepList2'].forEach(id=>{const ul=$(id);if(!ul)return;ul.innerHTML=html;
+  ['keepList','keepList2'].forEach(id=>{const ul=$(id);if(!ul)return;const o=ul.querySelector('.keep-in'),on=!!o&&o===document.activeElement,v=o?o.value:'',c=on?o.selectionStart:0;if(on&&composing)return;ul.innerHTML=html;if(v){const q=ul.querySelector('.keep-in');q.value=v;if(on){q.focus({preventScroll:true});q.setSelectionRange(c,c)}}
     ul.querySelector('.keep-add').addEventListener('click',()=>{const inp=ul.querySelector('.keep-in');const r=addCope(inp.value,'manual');if(r==='ok'){inp.value='';renderKeep()}else if(r==='dup'){inp.value='';inp.placeholder='すでにリストにあります'}});
     ul.querySelectorAll('[data-prop]').forEach(b=>b.addEventListener('click',()=>{const pr=copeProposals()[+b.dataset.prop];if(!pr)return;const r=addCope(pr.text,'suggest');if(r==='ok'||r==='dup')renderKeep()}));
     ul.querySelectorAll('[data-kdel]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.kdel;if(keepDel!==id){keepDel=id;renderKeep();setTimeout(()=>{if(keepDel===id){keepDel=null;renderKeep()}},4000);return}
@@ -1822,6 +1844,41 @@ try{if(localStorage.getItem(KEY+'_before_import'))$('undoImp').hidden=false}catc
 function rerenderAll(){S.notes=S.notes||[];S.copes=Array.isArray(S.copes)?S.copes:[];S.meds=Array.isArray(S.meds)?S.meds:[];migrateActive();S.symNames=S.symNames||['',''];renderBasics();renderTodayExp();renderExp();renderNotes();if(typeof renderWx==='function'){S.wx=S.wx||{};renderWx()}}
 
 
+// ── 別の画面(LINE版・サブスク用)で記録が変わったときに、記録だけを最新にする ──
+// 古い記録で上書きしないため。ページは読み込み直さないので、書きかけの欄はそのまま残る。保存はしない。
+// 仕様:同じ欄を両方の画面で書いたときは、あとから保存したほうが残る。2つの内容を自動でまとめることはしない。
+const AUTO=new Set(['memo','meal-am','meal-noon','meal-pm','meal-snack','bed','wake','medNote','doc','w-good','w-much','w-next','stDate']); // 書いた時点で保存される欄
+var composing=false, syncWait=false;
+document.addEventListener('compositionstart',()=>composing=true);
+document.addEventListener('compositionend',()=>{composing=false;if(syncWait)setTimeout(()=>{if(syncWait&&!composing)syncView()},0)});
+function syncRecord(){
+  let raw;try{raw=localStorage.getItem(KEY)}catch(e){return}
+  if(raw===KNOWN||raw===null)return;
+  let v;try{v=JSON.parse(raw)}catch(e){return}
+  if(!v||typeof v!=='object'||!v.days)return;
+  KNOWN=raw;S=v;S.exps=Array.isArray(S.exps)?S.exps:[];S.weeks=S.weeks||{};
+  S.notes=S.notes||[];S.copes=Array.isArray(S.copes)?S.copes:[];S.meds=Array.isArray(S.meds)?S.meds:[];S.symNames=S.symNames||['',''];migrateActive();
+  if(composing)syncWait=true;else syncView(); // 日本語の変換中は、表示の更新だけ後にする
+}
+function syncView(){
+  syncWait=false;
+  const a=document.activeElement, sel=a&&a.id&&/^(text|textarea|tel)$/.test(a.type||'')?[a.id,a.value,a.selectionStart,a.selectionEnd]:null;
+  const kids=medEdit?[...$('medBody').childNodes]:null; // 薬の登録の途中なら、その欄は作り直さない
+  const keep=[...document.querySelectorAll('.wrap input[id],.wrap textarea[id],.wrap select[id]')].filter(e=>e.type!=='checkbox'&&e.type!=='hidden'&&(!AUTO.has(e.id)||(e===a&&e.type==='time'))).map(e=>[e.id,e.value]);
+  const kin=[...document.querySelectorAll('.keep-in')].map(e=>e.value);
+  const open=[...document.querySelectorAll('#medBody details,#symBox details,#expList details')].map(e=>e.open);
+  rerenderAll();
+  if($('doc').value!==(S.doc||''))$('doc').value=S.doc||'';
+  if(!$('p-look').hidden)renderLook();
+  if(kids)$('medBody').replaceChildren(...kids);
+  keep.forEach(([id,v])=>{const e=$(id);if(e&&e.value!==v){e.value=v;const o=id.startsWith('rs-')&&$('ro-'+id.slice(3));if(o)o.textContent=v}});
+  document.querySelectorAll('.keep-in').forEach((e,i)=>{if(kin[i])e.value=kin[i]});
+  const D=document.querySelectorAll('#medBody details,#symBox details,#expList details');if(D.length===open.length)D.forEach((e,i)=>e.open=open[i]);
+  if(sel){const e=$(sel[0]);if(e){if(document.activeElement!==e)e.focus({preventScroll:true});if(e.value===sel[1])try{e.setSelectionRange(sel[2],sel[3])}catch(x){}}}
+  document.dispatchEvent(new Event('note-sync'));
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncRecord()});window.addEventListener('pageshow',syncRecord);window.addEventListener('focus',syncRecord);window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)syncRecord()});
+
 // weather (Open-Meteo, 位置は小数1桁に丸める)
 const WMO=c=>c===0?'快晴':c<=2?'晴れ':c===3?'くもり':c<=48?'霧':c<=57?'霧雨':c<=67?'雨':c<=77?'雪':c<=82?'にわか雨':c<=86?'にわか雪':'雷雨';
 const WSHORT=c=>{const w=WMO(c);return w==='快晴'||w==='晴れ'?'晴':w==='くもり'||w==='霧'?'曇':w.includes('雪')?'雪':w==='雷雨'?'雷':'雨'};
@@ -1839,27 +1896,8 @@ function renderWx(msg){
   if(off)off.addEventListener('click',()=>{S.wxOn=false;save();renderWx()});
   $('wxNow').addEventListener('click',()=>getWx(true));
 }
-function getWx(force){
-  if(!force&&S.wxAt&&Date.now()-S.wxAt<3600000)return renderWx();
-  if(!navigator.geolocation)return renderWx('この端末では現在地を使えません。');
-  flash('sv-wx','取得中…');
-  navigator.geolocation.getCurrentPosition(async pos=>{
-    const lat=pos.coords.latitude.toFixed(1),lon=pos.coords.longitude.toFixed(1);
-    try{
-      const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weather_code,temperature_2m_max,temperature_2m_min&hourly=pressure_msl,relative_humidity_2m&timezone=Asia%2FTokyo&past_days=7&forecast_days=1`;
-      const r=await fetch(u); if(!r.ok)throw new Error(r.status);
-      const j=await r.json();
-      j.daily.time.forEach((d,i)=>{
-        const ps=j.hourly.time.map((t,k)=>t.startsWith(d)?j.hourly.pressure_msl[k]:null).filter(v=>typeof v==='number');
-        const hs=j.hourly.time.map((t,k)=>t.startsWith(d)?(j.hourly.relative_humidity_2m||[])[k]:null).filter(v=>typeof v==='number');
-        if(j.daily.weather_code[i]==null)return;
-        S.wx[d]={code:j.daily.weather_code[i],tmax:Math.round(j.daily.temperature_2m_max[i]),tmin:Math.round(j.daily.temperature_2m_min[i]),dp:ps.length?Math.round(Math.max(...ps)-Math.min(...ps)):null,hm:hs.length?Math.round(hs.reduce((a,b)=>a+b,0)/hs.length):null,hmMin:hs.length?Math.round(Math.min(...hs)):null,hmMax:hs.length?Math.round(Math.max(...hs)):null};
-      });
-      S.wxAt=Date.now(); save('sv-wx'); renderWx(); if(!$('p-look').hidden)renderLook();
-    }catch(e){renderWx('天気を取得できませんでした。通信状態を確かめて「今すぐ更新」を押してください。')}
-  },err=>{if(err.code===1){S.wxOn=false;save();renderWx('位置情報の利用が許可されていないため、天気の自動更新を止めました。許可したら「現在地の天気を自動で記録する」からもう一度オンにできます。')}else renderWx('現在地を取得できませんでした。')},{maximumAge:3600000,timeout:15000});
-}
-renderWx(); if(S.wxOn)getWx(false);
+function getWx(){} // LINE版では天気を取らない(位置情報も使わない)。天気の設定と記録は変えずに残す
+renderWx();
 $('calBtn').addEventListener('click',()=>{
   const t=id=>$(id).value.replace(':','')+'00', st=TODAY.replace(/-/g,''), stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
   const ev=(uid,tm,title,desc)=>['BEGIN:VEVENT','UID:'+uid+'@ishizue-kokoro-note','DTSTAMP:'+stamp,'DTSTART;TZID=Asia/Tokyo:'+st+'T'+tm,'DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:'+title,'DESCRIPTION:'+desc+'\\nhttps://www.ishizue-counseling.jp/kokoro-note-line.html','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+title,'TRIGGER:PT0M','END:VALARM','END:VEVENT'];
@@ -1872,7 +1910,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)dayCheck()
 // ── しんどい日モード ──
 // 表示だけの切り替えで、記録データは変えない。設定は記録データとは別の場所に保存する。
 const EASY_KEY=KEY+'_easy';
-let easy=false; try{easy=localStorage.getItem(EASY_KEY)==='1'}catch(e){}
+let easy=false; // LINE版では使わない。サブスク用の設定は変えない
 function applyEasy(){
   document.body.classList.toggle('easy',easy);
   const b=$('easyToggle'); if(b){b.textContent=easy?'いつもの表示に戻す':'しんどい日モードにする'; b.setAttribute('aria-pressed',easy?'true':'false')}
@@ -1886,7 +1924,6 @@ $('easyOff').addEventListener('click',()=>setEasy(false));
 $('symReveal').addEventListener('click',()=>{document.body.classList.toggle('easy-show-sym'); applyEasy(); const sf=$('symFold'); if(sf&&document.body.classList.contains('easy-show-sym'))sf.open=true;});
 applyEasy();
 renderBasics(); renderTodayExp(); renderExp(); renderNotes(); renderSort();
-try{const t=localStorage.getItem(KEY+'_tab');if(t&&t!=='day'){const b=document.querySelector(`.tabs button[data-p="${t}"]`);b&&b.click()}}catch(e){}
 })();
 </script>
 <script>
@@ -1904,7 +1941,8 @@ const $=id=>document.getElementById(id);
 const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function load(){try{const s=JSON.parse(localStorage.getItem(MT_KEY)||'null');if(s&&typeof s==='object'&&Array.isArray(s.memos))return{memos:s.memos,frog:{totalFed:Math.max(0,+((s.frog||{}).totalFed)||0)}}}catch(e){}return{memos:[],frog:{totalFed:0}}}
 let M=load();
-function save(){try{localStorage.setItem(MT_KEY,JSON.stringify(M));return true}catch(e){flash('保存できませんでした。端末の空き容量やブラウザの設定を確かめてください');return false}}
+let KNOWN_M=null;try{KNOWN_M=localStorage.getItem(MT_KEY)}catch(e){}
+function save(){try{const j=JSON.stringify(M);localStorage.setItem(MT_KEY,j);KNOWN_M=j;return true}catch(e){flash('保存できませんでした。端末の空き容量やブラウザの設定を確かめてください');return false}}
 function flash(t){const el=$('sv-mt');if(!el)return;el.textContent=t;clearTimeout(el._t);el._t=setTimeout(()=>el.textContent='',2200)}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 const pad=n=>String(n).padStart(2,'0'), WD='日月火水木金土';
@@ -2034,7 +2072,8 @@ const fold=$('p-night'), OPEN_KEY=MT_KEY+'_open';
 try{if(localStorage.getItem(OPEN_KEY)==='1')fold.open=true}catch(e){}
 fold.addEventListener('toggle',()=>{if(fold.open)startIdle();else stopIdle();try{localStorage.setItem(OPEN_KEY,fold.open?'1':'0')}catch(e){}});
 $('mtText').addEventListener('focus',prepVideo); // 書き始めたら食べる動画を読み込む
-window.addEventListener('storage',e=>{if(e.key===MT_KEY){M=load();applyGirth();render()}});
+function syncMemo(){let raw;try{raw=localStorage.getItem(MT_KEY)}catch(e){return}if(raw===KNOWN_M||raw===null)return;KNOWN_M=raw;M=load();applyGirth();render()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncMemo()});window.addEventListener('pageshow',syncMemo);window.addEventListener('focus',syncMemo);window.addEventListener('storage',e=>{if(e.key===MT_KEY||e.key===null)syncMemo()});
 
 setKind('thought'); applyGirth(); render();
 if(fold.open)startIdle();
@@ -2062,7 +2101,10 @@ function clean(raw){
 }
 function nid(){try{if(crypto&&crypto.randomUUID)return crypto.randomUUID()}catch(e){}return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 let P; try{P=clean(JSON.parse(localStorage.getItem(PK)||'null'))}catch(e){P=clean(null)}
-function save(sv){try{localStorage.setItem(PK,JSON.stringify(P));flash(sv,'保存しました');return true}catch(e){flash(sv,'保存できませんでした。端末の空き容量やブラウザの設定を確かめてください');return false}}
+let KNOWN_P=null;try{KNOWN_P=localStorage.getItem(PK)}catch(e){}
+function syncPlus(){let raw;try{raw=localStorage.getItem(PK)}catch(e){return}if(raw===KNOWN_P||raw===null)return;let v;try{v=JSON.parse(raw)}catch(e){return}KNOWN_P=raw;P=clean(v);renderContacts();renderAppts()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPlus()});window.addEventListener('pageshow',syncPlus);window.addEventListener('focus',syncPlus);window.addEventListener('storage',e=>{if(e.key===PK||e.key===null)syncPlus()});
+function save(sv){try{const j=JSON.stringify(P);localStorage.setItem(PK,j);KNOWN_P=j;flash(sv,'保存しました');return true}catch(e){flash(sv,'保存できませんでした。端末の空き容量やブラウザの設定を確かめてください');return false}}
 function flash(id,msg){const el=$(id);if(!el)return;el.textContent=msg;clearTimeout(el._t);el._t=setTimeout(()=>{el.textContent=''},2500)}
 
 /* ── 音声で行う練習 ── */
@@ -2317,7 +2359,7 @@ function done(){
   $('liteDone').hidden=!(b||m);
   $('liteDone').textContent=b&&m?'保存しました。これで終わりです。閉じて大丈夫です。':'保存しました。片方だけでも大丈夫です。ここで閉じてもかまいません。';
   $('liteSos').hidden=!((b&&b<=3)||(m&&m<=3)||document.querySelector('#signs [aria-pressed="true"]'));
-  if(!$('liteSos').hidden)$('liteDone').textContent='保存しました。';
+  if(!$('liteSos').hidden||!$('liteNext').hidden)$('liteDone').textContent='保存しました。';
   let ok=false;try{const d=(JSON.parse(localStorage.getItem('kokoro_note_v1')||'{}').days||{})[today()]||{};ok=(d.body||0)===b&&(d.mind||0)===m}catch(e){}
   if(!ok)$('liteDone').textContent='保存できませんでした。端末の空き容量や、プライベートブラウズになっていないかを確かめてください。';
 }
@@ -2325,6 +2367,7 @@ function tab(p){lite(false);document.querySelector('.tabs button[data-p="'+p+'"]
   if(p==='day')scrollTo(0,0); else{const y=$('p-'+p).getBoundingClientRect().top+scrollY-document.querySelector('.tabs').offsetHeight-16;scrollTo(0,y);}}
 $('liteRest').onclick=()=>tab('exp'); $('liteMore').onclick=()=>tab('day'); $('liteHelp').onclick=()=>tab('help'); $('liteBack').onclick=()=>lite(true);
 ['sc-body','sc-mind'].forEach(i=>$(i).addEventListener('click',()=>setTimeout(done,0)));
+document.addEventListener('note-sync',done);
 lite(true);
 })();
 </script>

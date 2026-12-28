@@ -2,7 +2,8 @@
 <!-- こころとからだのノート(サブスク用)。2026-12-12 に配布用から用途を変更。LINE特典(期間限定)版は /kokoro-note-line.html。
      元の説明:LINE登録者向けの公開版として、運営者用 /admin/kokoro-karada.html を複製して作成(2026-11-30)。
      運営者用とは保存の名前(KEY)を分けている。外部AIへの貼り付け機能は外している。
-     2026-12-28:開いたときに「体の調子」「心の調子」の2つだけを出す最初の画面と、練習2つ(自分に優しい言葉をかける・何もしない5分)、使い方の例を追加(LINE版・サブスク用・運営者用の3つとも)。 -->
+     2026-12-28:開いたときに「体の調子」「心の調子」の2つだけを出す最初の画面と、練習2つ(自分に優しい言葉をかける・何もしない5分)、使い方の例を追加(LINE版・サブスク用・運営者用の3つとも)。
+     2026-12-28:LINE版と同時に開いたとき、古い記録で上書きしないように、記録だけを最新にする処理を追加。機能と保存の形は同じ。 -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,sans-serif}img{max-width:100%}</style>
 <title>こころとからだのノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -784,6 +785,7 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
     <div class="card">
       <h2>記録の保管</h2>
       <p class="note">入力した記録は、あなたが使っているブラウザの中に保存され、ノートの仕組みとして運営者に送信されることはありません(ページを開くときのサーバーと Google Fonts への接続、天気の自動記録を使うときの Open-Meteo への位置の送信があります。記録の内容は含まれません)。ブラウザのデータを消したときなどに記録が失われることがあるので、ときどき書き出して、ファイルで保存するか、メモアプリなどに貼っておいてください。</p>
+      <p class="note">控えには、すべてが入るわけではありません。「夜のメモたべ」「自分の相談先」「次の受診・相談の予定」は入らないので、別に書き留めておいてください。</p>
       <div class="row"><button class="btn small" id="exportBtn">書き出す(コピー)</button><button class="btn small ghost" id="exportFileBtn">ファイルで保存する</button></div>
       <textarea id="importText" placeholder="書き出した文字をここに貼り付けて「読み込む」" aria-label="読み込む文字"></textarea>
       <div class="row"><button class="btn small ghost" id="importBtn">読み込む</button><button class="btn small ghost" id="undoImp" hidden>読み込む前に戻す</button><span class="saved" aria-live="polite" id="sv-io"></span></div>
@@ -853,11 +855,12 @@ const PRESET=[
  '外の空気を5分吸いに出る'];
 
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')return s}catch(e){}return null}
+let KNOWN=null;try{KNOWN=localStorage.getItem(KEY)}catch(e){} // この画面が最後に見た、保存ずみの記録
 let S=load()||{days:{},exps:PRESET.map((n,i)=>({id:'p'+i,name:n,uses:{},rates:[]})),active:null,weeks:{},doc:''};
 const MAX_EXP=3;
 function migrateActive(){if(!Array.isArray(S.actives))S.actives=S.active?[S.active]:[];delete S.active;S.actives=S.actives.filter((id,i,a)=>a.indexOf(id)===i&&S.exps.some(x=>x.id===id)).slice(0,MAX_EXP)}
 migrateActive();
-function save(id){try{localStorage.setItem(KEY,JSON.stringify(S));flash(id,'保存しました');return true}catch(e){flash(id,'保存できませんでした。端末の空き容量やブラウザの設定を確かめてください');return false}}
+function save(id){try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);KNOWN=j;flash(id,'保存しました');return true}catch(e){flash(id,'保存できませんでした。端末の空き容量やブラウザの設定を確かめてください');return false}}
 function flash(id,t){const el=document.getElementById(id);if(!el)return;el.textContent=t;clearTimeout(el._t);el._t=setTimeout(()=>el.textContent='',1600)}
 const $=id=>document.getElementById(id);
 // ── フォーカス保持 ──
@@ -1544,7 +1547,7 @@ function renderKeep(){
   const html=(L.length?L.map(k=>`<li class="keep-li"><span>${esc(k.text)}<small class="keep-tag">${esc(k.tag)}</small></span><button class="del" data-kdel="${k.id}">${keepDel===k.id?'本当に外す':'外す'}</button></li>`).join(''):'<li class="note" style="list-style:none;margin-left:-1.2em">まだありません。</li>')
     +prop
     +`<li style="list-style:none;margin-left:-1.2em"><div class="row" style="margin-top:6px"><input type="text" class="keep-in" aria-label="対処を直接追加" placeholder="例:温かいお茶を飲んで5分座る" style="flex:1;min-width:0"><button class="btn small keep-add">追加</button></div></li>`;
-  ['keepList','keepList2'].forEach(id=>{const ul=$(id);if(!ul)return;ul.innerHTML=html;
+  ['keepList','keepList2'].forEach(id=>{const ul=$(id);if(!ul)return;const o=ul.querySelector('.keep-in'),on=!!o&&o===document.activeElement,v=o?o.value:'',c=on?o.selectionStart:0;if(on&&composing)return;ul.innerHTML=html;if(v){const q=ul.querySelector('.keep-in');q.value=v;if(on){q.focus({preventScroll:true});q.setSelectionRange(c,c)}}
     ul.querySelector('.keep-add').addEventListener('click',()=>{const inp=ul.querySelector('.keep-in');const r=addCope(inp.value,'manual');if(r==='ok'){inp.value='';renderKeep()}else if(r==='dup'){inp.value='';inp.placeholder='すでにリストにあります'}});
     ul.querySelectorAll('[data-prop]').forEach(b=>b.addEventListener('click',()=>{const pr=copeProposals()[+b.dataset.prop];if(!pr)return;const r=addCope(pr.text,'suggest');if(r==='ok'||r==='dup')renderKeep()}));
     ul.querySelectorAll('[data-kdel]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.kdel;if(keepDel!==id){keepDel=id;renderKeep();setTimeout(()=>{if(keepDel===id){keepDel=null;renderKeep()}},4000);return}
@@ -1821,6 +1824,41 @@ try{if(localStorage.getItem(KEY+'_before_import'))$('undoImp').hidden=false}catc
 function rerenderAll(){S.notes=S.notes||[];S.copes=Array.isArray(S.copes)?S.copes:[];S.meds=Array.isArray(S.meds)?S.meds:[];migrateActive();S.symNames=S.symNames||['',''];renderBasics();renderTodayExp();renderExp();renderNotes();if(typeof renderWx==='function'){S.wx=S.wx||{};renderWx()}}
 
 
+// ── 別の画面(LINE版・サブスク用)で記録が変わったときに、記録だけを最新にする ──
+// 古い記録で上書きしないため。ページは読み込み直さないので、書きかけの欄はそのまま残る。保存はしない。
+// 仕様:同じ欄を両方の画面で書いたときは、あとから保存したほうが残る。2つの内容を自動でまとめることはしない。
+const AUTO=new Set(['memo','meal-am','meal-noon','meal-pm','meal-snack','bed','wake','medNote','doc','w-good','w-much','w-next','stDate']); // 書いた時点で保存される欄
+var composing=false, syncWait=false;
+document.addEventListener('compositionstart',()=>composing=true);
+document.addEventListener('compositionend',()=>{composing=false;if(syncWait)setTimeout(()=>{if(syncWait&&!composing)syncView()},0)});
+function syncRecord(){
+  let raw;try{raw=localStorage.getItem(KEY)}catch(e){return}
+  if(raw===KNOWN||raw===null)return;
+  let v;try{v=JSON.parse(raw)}catch(e){return}
+  if(!v||typeof v!=='object'||!v.days)return;
+  KNOWN=raw;S=v;S.exps=Array.isArray(S.exps)?S.exps:[];S.weeks=S.weeks||{};
+  S.notes=S.notes||[];S.copes=Array.isArray(S.copes)?S.copes:[];S.meds=Array.isArray(S.meds)?S.meds:[];S.symNames=S.symNames||['',''];migrateActive();
+  if(composing)syncWait=true;else syncView(); // 日本語の変換中は、表示の更新だけ後にする
+}
+function syncView(){
+  syncWait=false;
+  const a=document.activeElement, sel=a&&a.id&&/^(text|textarea|tel)$/.test(a.type||'')?[a.id,a.value,a.selectionStart,a.selectionEnd]:null;
+  const kids=medEdit?[...$('medBody').childNodes]:null; // 薬の登録の途中なら、その欄は作り直さない
+  const keep=[...document.querySelectorAll('.wrap input[id],.wrap textarea[id],.wrap select[id]')].filter(e=>e.type!=='checkbox'&&e.type!=='hidden'&&(!AUTO.has(e.id)||(e===a&&e.type==='time'))).map(e=>[e.id,e.value]);
+  const kin=[...document.querySelectorAll('.keep-in')].map(e=>e.value);
+  const open=[...document.querySelectorAll('#medBody details,#symBox details,#expList details')].map(e=>e.open);
+  rerenderAll();
+  if($('doc').value!==(S.doc||''))$('doc').value=S.doc||'';
+  if(!$('p-look').hidden)renderLook();
+  if(kids)$('medBody').replaceChildren(...kids);
+  keep.forEach(([id,v])=>{const e=$(id);if(e&&e.value!==v){e.value=v;const o=id.startsWith('rs-')&&$('ro-'+id.slice(3));if(o)o.textContent=v}});
+  document.querySelectorAll('.keep-in').forEach((e,i)=>{if(kin[i])e.value=kin[i]});
+  const D=document.querySelectorAll('#medBody details,#symBox details,#expList details');if(D.length===open.length)D.forEach((e,i)=>e.open=open[i]);
+  if(sel){const e=$(sel[0]);if(e){if(document.activeElement!==e)e.focus({preventScroll:true});if(e.value===sel[1])try{e.setSelectionRange(sel[2],sel[3])}catch(x){}}}
+  document.dispatchEvent(new Event('note-sync'));
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncRecord()});window.addEventListener('pageshow',syncRecord);window.addEventListener('focus',syncRecord);window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)syncRecord()});
+
 // weather (Open-Meteo, 位置は小数1桁に丸める)
 const WMO=c=>c===0?'快晴':c<=2?'晴れ':c===3?'くもり':c<=48?'霧':c<=57?'霧雨':c<=67?'雨':c<=77?'雪':c<=82?'にわか雨':c<=86?'にわか雪':'雷雨';
 const WSHORT=c=>{const w=WMO(c);return w==='快晴'||w==='晴れ'?'晴':w==='くもり'||w==='霧'?'曇':w.includes('雪')?'雪':w==='雷雨'?'雷':'雨'};
@@ -1903,7 +1941,8 @@ const $=id=>document.getElementById(id);
 const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function load(){try{const s=JSON.parse(localStorage.getItem(MT_KEY)||'null');if(s&&typeof s==='object'&&Array.isArray(s.memos))return{memos:s.memos,frog:{totalFed:Math.max(0,+((s.frog||{}).totalFed)||0)}}}catch(e){}return{memos:[],frog:{totalFed:0}}}
 let M=load();
-function save(){try{localStorage.setItem(MT_KEY,JSON.stringify(M));return true}catch(e){flash('保存できませんでした。端末の空き容量やブラウザの設定を確かめてください');return false}}
+let KNOWN_M=null;try{KNOWN_M=localStorage.getItem(MT_KEY)}catch(e){}
+function save(){try{const j=JSON.stringify(M);localStorage.setItem(MT_KEY,j);KNOWN_M=j;return true}catch(e){flash('保存できませんでした。端末の空き容量やブラウザの設定を確かめてください');return false}}
 function flash(t){const el=$('sv-mt');if(!el)return;el.textContent=t;clearTimeout(el._t);el._t=setTimeout(()=>el.textContent='',2200)}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 const pad=n=>String(n).padStart(2,'0'), WD='日月火水木金土';
@@ -2033,7 +2072,8 @@ const fold=$('p-night'), OPEN_KEY=MT_KEY+'_open';
 try{if(localStorage.getItem(OPEN_KEY)==='1')fold.open=true}catch(e){}
 fold.addEventListener('toggle',()=>{if(fold.open)startIdle();else stopIdle();try{localStorage.setItem(OPEN_KEY,fold.open?'1':'0')}catch(e){}});
 $('mtText').addEventListener('focus',prepVideo); // 書き始めたら食べる動画を読み込む
-window.addEventListener('storage',e=>{if(e.key===MT_KEY){M=load();applyGirth();render()}});
+function syncMemo(){let raw;try{raw=localStorage.getItem(MT_KEY)}catch(e){return}if(raw===KNOWN_M||raw===null)return;KNOWN_M=raw;M=load();applyGirth();render()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncMemo()});window.addEventListener('pageshow',syncMemo);window.addEventListener('focus',syncMemo);window.addEventListener('storage',e=>{if(e.key===MT_KEY||e.key===null)syncMemo()});
 
 setKind('thought'); applyGirth(); render();
 if(fold.open)startIdle();
@@ -2061,7 +2101,10 @@ function clean(raw){
 }
 function nid(){try{if(crypto&&crypto.randomUUID)return crypto.randomUUID()}catch(e){}return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 let P; try{P=clean(JSON.parse(localStorage.getItem(PK)||'null'))}catch(e){P=clean(null)}
-function save(sv){try{localStorage.setItem(PK,JSON.stringify(P));flash(sv,'保存しました');return true}catch(e){flash(sv,'保存できませんでした。端末の空き容量やブラウザの設定を確かめてください');return false}}
+let KNOWN_P=null;try{KNOWN_P=localStorage.getItem(PK)}catch(e){}
+function syncPlus(){let raw;try{raw=localStorage.getItem(PK)}catch(e){return}if(raw===KNOWN_P||raw===null)return;let v;try{v=JSON.parse(raw)}catch(e){return}KNOWN_P=raw;P=clean(v);renderContacts();renderAppts()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncPlus()});window.addEventListener('pageshow',syncPlus);window.addEventListener('focus',syncPlus);window.addEventListener('storage',e=>{if(e.key===PK||e.key===null)syncPlus()});
+function save(sv){try{const j=JSON.stringify(P);localStorage.setItem(PK,j);KNOWN_P=j;flash(sv,'保存しました');return true}catch(e){flash(sv,'保存できませんでした。端末の空き容量やブラウザの設定を確かめてください');return false}}
 function flash(id,msg){const el=$(id);if(!el)return;el.textContent=msg;clearTimeout(el._t);el._t=setTimeout(()=>{el.textContent=''},2500)}
 
 /* ── 音声で行う練習 ── */
@@ -2324,6 +2367,7 @@ function tab(p){lite(false);document.querySelector('.tabs button[data-p="'+p+'"]
   if(p==='day')scrollTo(0,0); else{const y=$('p-'+p).getBoundingClientRect().top+scrollY-document.querySelector('.tabs').offsetHeight-16;scrollTo(0,y);}}
 $('liteRest').onclick=()=>tab('exp'); $('liteMore').onclick=()=>tab('day'); $('liteHelp').onclick=()=>tab('help'); $('liteBack').onclick=()=>lite(true);
 ['sc-body','sc-mind'].forEach(i=>$(i).addEventListener('click',()=>setTimeout(done,0)));
+document.addEventListener('note-sync',done);
 lite(true);
 })();
 </script>
