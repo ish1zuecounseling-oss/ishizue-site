@@ -1,7 +1,8 @@
 <!doctype html><html lang="ja"><head>
 <!-- こころとからだのノート(サブスク用)。2026-12-12 に配布用から用途を変更。LINE特典(期間限定)版は /kokoro-note-line.html。
      元の説明:LINE登録者向けの公開版として、運営者用 /admin/kokoro-karada.html を複製して作成(2026-11-30)。
-     運営者用とは保存の名前(KEY)を分けている。外部AIへの貼り付け機能は外している。 -->
+     運営者用とは保存の名前(KEY)を分けている。外部AIへの貼り付け機能は外している。
+     2026-12-28:開いたときに「体の調子」「心の調子」の2つだけを出す最初の画面と、練習2つ(自分に優しい言葉をかける・何もしない5分)、使い方の例を追加(LINE版・サブスク用・運営者用の3つとも)。 -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-family:system-ui,sans-serif}img{max-width:100%}</style>
 <title>こころとからだのノート</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -344,9 +345,69 @@ input[type=tel]{width:100%;font:inherit;color:var(--ink);background:var(--bg);bo
 @media (prefers-reduced-motion:reduce){.mt-body{transition:none}}
 </style>
 
+<style>
+/* 軽い最初の画面 */
+body.lite .wrap>*:not(.head):not(#liteCard){display:none!important}
+body:not(.lite) #liteCard{display:none}
+#liteBack{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--paper);box-shadow:0 2px 10px rgba(0,0,0,.15)}
+body.lite #liteBack{display:none}
+body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いている間は、文字や再生ボタンに重ねない */
+#liteCard{gap:18px;padding:20px 16px}
+#liteCard h2{font-size:18px}
+/* 使い方の例:代表3例を最初から見せ、残り2例は畳む。場面→したこと→終わり */
+#liteEx{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+#liteEx h3{font-size:15px;color:var(--ink);font-family:var(--display)}
+#liteEx ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+#liteEx li{background:var(--moss-soft);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+#liteEx li:nth-child(2){background:var(--ai-soft)}
+#liteEx li:nth-child(3){background:var(--ochre-soft)}
+#liteEx .scene{font-weight:700;font-size:14px}
+#liteEx .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#liteEx .flow span{background:var(--paper);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+#liteEx .flow i{font-style:normal;color:var(--sub);font-size:13px}
+#liteEx .end{font-size:14px}
+#liteEx .end::before{content:"終わり：";color:var(--sub);font-size:12px;font-weight:700}
+#liteEx details summary{font-size:14px;min-height:44px;display:flex;align-items:center;color:var(--ai);font-weight:700;cursor:pointer}
+#liteEx details summary::before{content:"＋";margin-right:6px}#liteEx details[open] summary::before{content:"−"}
+#liteEx details summary::-webkit-details-marker{display:none}
+#liteEx details ul{margin-top:4px}
+#liteCard .links{display:grid;gap:8px}
+#liteCard .links .btn{width:100%;text-align:center;min-height:48px;font-size:15px}
+#liteBack{align-self:flex-start}
+</style>
 </head><body>
 <div class="wrap">
   <div class="head"><h1>こころとからだのノート</h1><span class="date" id="today"></span></div>
+  <button class="btn small ghost" id="liteBack">← 最初の画面に戻る</button>
+  <div class="card" id="liteCard">
+    <div><h2>今日の体と心は、どうですか</h2>
+    <p class="note" style="margin-top:6px">書いても、書かなくても大丈夫です。書いて何かが解決しなくても、気づくことがなくても、かまいません。</p></div>
+    <div id="liteBody"></div><div id="liteMind"></div>
+    <p class="note" id="liteDone" hidden style="color:var(--ink)">保存しました。これで終わりです。閉じて大丈夫です。</p>
+    <div id="liteLow"></div>
+    <p class="note" id="liteSos" hidden style="color:var(--ink)">つらさが強いときは、記録より先に、下の「つらいとき・相談先」を見てください。</p>
+    <div class="links">
+      <button class="btn ghost" id="liteRest">記録せずに、ひと息つく</button>
+      <button class="btn ghost" id="liteMore">もう少し書く・見返す</button>
+      <button class="btn ghost" id="liteHelp">つらいとき・相談先</button>
+    </div>
+    <a class="note" href="/kokoro-note-guide.html" style="color:var(--sub)">使い方と、記録の保存について</a>
+    <section id="liteEx" aria-label="使い方の例">
+      <h3>使い方の例</h3>
+      <p class="note">説明のために作った例です。このとおりに使わなくて大丈夫です。</p>
+      <ul>
+        <li><span class="scene">夜勤明けで、何も書きたくない日</span><span class="flow"><span>体 4</span><i aria-hidden="true">→</i><span>心 5</span></span><span class="end">2つ押して、そのまま閉じました。</span></li>
+        <li><span class="scene">休憩中なのに、頭が仕事から離れないとき</span><span class="flow"><span>ひと息つく</span><i aria-hidden="true">→</i><span>音声を1つ</span></span><span class="end">記録はせず、2分ほど聞いて終わりにしました。</span></li>
+        <li><span class="scene">つらさが強い夜</span><span class="flow"><span>つらいとき・相談先</span></span><span class="end">記録はせず、相談先の番号を開いて電話しました。</span></li>
+      </ul>
+      <details><summary>ほかの例も見る</summary>
+        <ul>
+          <li><span class="scene">受診や面談の前の日</span><span class="flow"><span>もう少し書く・見返す</span><i aria-hidden="true">→</i><span>ふりかえり</span></span><span class="end">先週の調子を見て、伝えたいことを1つだけ決めました。</span></li>
+          <li><span class="scene">3週間ぶりに開いた日</span><span class="flow"><span>体 6</span></span><span class="end">空いた日は埋めず、今日の体の調子だけ押しました。</span></li>
+        </ul>
+      </details>
+    </section>
+  </div>
   <a class="guide-link" href="/kokoro-note-guide.html">はじめての方へ:使い方と大切なこと(5分ほど)を読む →</a>
   <div class="word" id="word"></div>
 
@@ -427,7 +488,7 @@ input[type=tel]{width:100%;font:inherit;color:var(--ink);background:var(--bg);bo
           <p class="note warnline" id="dieNote" hidden style="font-weight:700">消えてしまいたい気持ちがあるときは、ひとりで抱えずに今日のうちに誰かに伝えます。主治医か相談窓口へ。自分の安全を保てないと感じるときは、119に電話するか、身近な人にそばにいてもらってください。</p>
           <div class="row"><button class="btn small" id="goHelp">相談先を見る</button></div>
         </div>
-        <p class="note" id="lowNote" hidden>調子が低い日です。無理をせず、続くようなら主治医に伝えます。</p></div>
+        <p class="note" id="lowNote" hidden>調子が低い日です。無理をせず、続くようなら、主治医や相談先に伝えます。</p></div>
       <details class="easy-hide"><summary>10段階の基準を見る</summary><div class="grid" style="margin-top:8px"><table id="scaleTable"></table></div></details>
       <div class="item easy-hide"><span class="q">食事の内容</span>
         <div class="meals">
@@ -457,8 +518,8 @@ input[type=tel]{width:100%;font:inherit;color:var(--ink);background:var(--bg);bo
   <section class="panel" role="tabpanel" aria-labelledby="t-exp" id="p-exp" hidden>
     <!-- 音声で行う練習(工夫タブの上) -->
     <div class="card" id="exHome">
-      <h2>音声で行う練習</h2>
-      <p class="note">体と気持ちを落ち着ける練習です。それぞれの下の一言は、使う場面の目安です。それぞれ1分ほどの説明の音声と、2分ほどの練習の音声、文字の手順があります。合うものも合わないものもあるかもしれません。体調がすぐれないときは無理をせず、途中でやめてもかまいません。</p>
+      <h2>ひと息つく練習</h2>
+      <p class="note">体と気持ちを落ち着ける練習です。音声でも、文字を読みながらでも行えます。合わないときは、途中でやめてかまいません。</p>
       <div class="ex-tiles" id="exTiles"></div>
     </div>
     <div id="exView" hidden></div>
@@ -617,8 +678,8 @@ input[type=tel]{width:100%;font:inherit;color:var(--ink);background:var(--bg);bo
     <div class="card">
       <h2>記録の保存と安全</h2>
       <details class="faq"><summary>記録はどこに保存される?</summary><p>入力した記録は、あなたが使っているブラウザの中に保存されます。ノートの仕組みとして、記録の内容がサイトの運営者に送信されることはありません。ただし、ページを開くときにはサイトのサーバーと Google Fonts(文字の形)に接続します。また、天気の自動記録を使う場合は、天気を調べるための位置情報(約10km単位に丸めたもの)が Open-Meteo に送信されます。これらの通信に記録の内容は含まれません。端末やブラウザをほかの人と共有している場合は、記録を見られる可能性があります。ご自身の端末で使ってください。</p></details>
-      <details class="faq"><summary>記録が消えることはある?</summary><p>あります。ブラウザの履歴やデータを消したとき、機種を変えたとき、開き方を変えたとき、しばらく開かなかったときなどに、記録が失われることがあります。プライベートブラウズで開くと保存されません。また、ホーム画面に追加したアイコンから開く場合とSafariで開く場合は、保存場所が別になることがあります。使い始めるときに、開き方をどちらか一つに決めてください。大切な記録は、ときどき書き出して、ご自身で保管してください。</p></details>
-      <details class="faq"><summary>控えをとるには?</summary><p>「つらいとき」タブの「書き出す(コピー)」を押し、メモアプリなどに貼っておきます。月に1回くらいが目安です。</p></details>
+      <details class="faq"><summary>記録が消えることはある?</summary><p>あります。ブラウザの履歴やデータを消したとき、機種を変えたとき、開き方を変えたとき、しばらく開かなかったときなどに、記録が失われることがあります。iPhoneのSafariでは、1週間ほど開かないだけで消える場合があります。プライベートブラウズで開くと保存されません。また、ホーム画面に追加したアイコンから開く場合とSafariで開く場合は、保存場所が別になることがあります。使い始めるときに、開き方をどちらか一つに決めてください。大切な記録は、ときどき書き出して、ご自身で保管してください。</p></details>
+      <details class="faq"><summary>控えをとるには?</summary><p>「つらいとき」タブの「書き出す(コピー)」を押し、メモアプリなどに貼っておきます。なくなると困る記録があるときだけで大丈夫です。その場合は、書いたあと早めにとってください。</p></details>
       <details class="faq"><summary>スマホを替えたら?</summary><p>前のスマホで「書き出す(コピー)」→ 新しいスマホでこのページを開き、「読み込む」の欄に貼って「読み込む」を2回押します。読み込む前の記録は控えが残り、「読み込む前に戻す」で戻せます。</p></details>
     </div>
     <div class="card">
@@ -2028,11 +2089,21 @@ const EX=[
   steps:['楽な姿勢で座り、軽く目を閉じます。体の各部分に順番に力を入れて、すっと抜き、ゆるむ感じを味わいます。力は、痛みが出ない範囲の、無理のない強さにします。','両手:こぶしをぎゅっと握り、5秒ほど力を入れてから、すっと抜きます。手のひらに広がるゆるみを感じます。','両腕:ひじを曲げて、力こぶを作るように力を入れ、5秒ほど保ってから、すっと抜きます。','肩:両肩を耳に近づけるように上げて力を入れ、5秒ほど保ってから、すとんと落とします。','顔:目をぎゅっと閉じ、口にも力を入れて顔全体をくしゃっとさせ、5秒ほど保ってから、すっとゆるめます。','おなか:おなかに力を入れて5秒ほど保ち、すっと抜きます。呼吸が楽になる感じを味わいます。','両足:つま先をすねの方へ反らせ、ふくらはぎに力を入れて、5秒ほど保ってから、すっと抜きます。','全身がゆるんでいる感じをしばらく味わい、準備ができたら、ゆっくりと目を開けます。'],
   cautions:['痛みやけががあるところは、力を入れずに飛ばしてください。','力は入れすぎず、痛くならない程度にします。','血圧などに持病のある方は、始める前に主治医に相談してください。'],
   refs:['E・ジェイコブソン『積極的休養法――リラックスの理論と実際』向後英一 訳、創元社、1972年']},
+ {id:'selfkind',tip:'自分を|責めている|とき',use:['自分を責める言葉が、頭から離れないとき','休むことに、後ろめたさがあるとき','仕事はいつもどおりにできていて、誰も困っていないけれど、自分だけがつらいとき'],eff:['自分を責める気持ちが、少しやわらぐと感じる人もいます。','何も変わらない日もあります。'],figs:[['/images/exercise/selfkind-1.webp','楽な姿勢になります'],['/images/exercise/selfkind-2.webp','いまのつらさに気づきます'],['/images/exercise/selfkind-3.webp','同じようにつらくなる人は、ほかにもいることを思い出します'],['/images/exercise/selfkind-4.webp','自分に優しい言葉をかけます']],short:'自分に優しい言葉をかける',title:'自分に優しい言葉をかける',len:'約1分38秒',src:'/audio/exercise-selfkind-practice-full.mp3',exp:'/audio/exercise-selfkind-explanation.mp3',expLen:'約1分8秒',
+  about:'つらさに気づき、自分に優しい言葉をかける、短い練習です(セルフコンパッション)。役に立つためでも、早く元気になるためでもなく、つらいときに、つらいままで行えます。',
+  steps:['楽な姿勢になります。目は閉じても、開けたままでもかまいません。','いまのつらさに気づきます。「つらいな」と、心の中で言ってみます。理由は分からなくてもかまいません。','同じようにつらくなる人は、ほかにもいることを思い出します。しっくりこなければ、ここは飛ばしてください。','友人が同じ状況にいたら、どんな言葉をかけるでしょうか。それを自分に向けてみます。たとえば「つらかったね」「いまは、少し休んでいい」「無理に元気にならなくていい」などです。','優しい言葉が浮かばない日は、そのままでかまいません。ゆっくり息をして、終わりにします。'],
+  cautions:['優しい言葉をかけると、かえって苦しくなる人もいます。心が弱いからでも、やり方が悪いからでもありません。その日はやめてください。','つらい出来事を、思い出そうとしなくて大丈夫です。'],
+  refs:['クリスティン・ネフ、クリストファー・ガーマー『マインドフル・セルフ・コンパッション ワークブック』富田拓郎 監訳、星和書店、2019年(考え方を参考に、短く作り直しています)']},
+ {id:'donothing',tip:'休憩中も|スマホを|見てしまうとき',use:['休憩中も、ついスマホを見続けてしまうとき','頭を休ませたいけれど、何をすればよいか分からないとき'],eff:['新しい情報が入ってこない時間があると、少し休めたと感じる人もいます。','休めた感じがしない日もあります。'],figs:[['/images/exercise/nothing-1.webp','スマホを伏せて置きます'],['/images/exercise/nothing-2.webp','何もせず、窓の外を眺めます'],['/images/exercise/nothing-3.webp','考えごとが浮かんでも、そのままにします'],['/images/exercise/nothing-4.webp','好きなところで終わりにします']],short:'何もしない5分',title:'何もしない5分',len:'約1分13秒',src:'/audio/exercise-nothing-practice-full.mp3',exp:'/audio/exercise-nothing-explanation.mp3',expLen:'約59秒',
+  about:'何かを足すのではなく、しばらく何もしないでいる休み方です。うまくやる必要はありません。効果を確かめた方法としてではなく、休み方の一つとして置いています。音声の案内は1分ほどで終わり、残りはそのまま過ごします。',
+  steps:['時間が気になるときは、先にタイマーを5分にかけます。スマホを伏せるか、手の届かないところに置きます。','座っても、横になってもかまいません。窓の外をぼんやり見ていても、目を閉じていてもかまいません。','考えごとが浮かんでも、そのままで大丈夫です。止めようとしなくてかまいません。','5分は目安です。1分でも、途中でやめても大丈夫です。タイマーを使ったときは、鳴ったら終わりにします。'],
+  cautions:['静かにしていると、考えごとや不安が強くなる人もいます。そのときはやめて、体を少し動かす、音を流す、誰かと話すなど、別の過ごし方に変えてください。','休めなかったと感じても、うまくいっていないわけではありません。'],
+  refs:[]}
 ];
 const clk=l=>{const m=/(?:(\d+)分)?(\d+)秒/.exec(l||'');return m?(m[1]||'0')+':'+String(m[2]).padStart(2,'0'):''};
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const wb=s=>String(s).split('|').map(esc).join('<wbr>');
-function exTile(x){return `<button type="button" class="ex-tile" data-ex="${x.id}"><span class="ex-name">${wb(x.tshort||x.short)}</span><span class="ex-use">${wb(x.tip||'')}</span><small>練習 ${esc(x.len)}</small></button>`}
+function exTile(x){return `<button type="button" class="ex-tile" data-ex="${x.id}"><span class="ex-name">${wb(x.tshort||x.short)}</span><span class="ex-use">${wb(x.tip||'')}</span><small>${x.src?'練習 ':''}${esc(x.len)}</small></button>`}
 function exDetail(x){
   return `<div class="card ex-view">
   <div class="row"><button type="button" class="btn small ghost" id="exBack">← 練習の一覧へ</button></div>
@@ -2045,24 +2116,24 @@ function exDetail(x){
   <ul>${(x.eff||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
   <p class="note">感じ方には個人差があります。1回で変化を感じなくても、うまくいっていないわけではありません。</p>
   </div>
-  <h3 style="margin:2px 0 0;font-size:14px">イラストで見る流れ</h3>
-  <ol class="ex-figs">${x.figs.map(([src,cap],i)=>`<li class="ex-fig"><img src="${esc(src)}" alt="${i+1}. ${esc(cap)}" loading="lazy" decoding="async" width="720" height="${x.id==='pmr'?720:480}"><span class="cap"><b>${i+1}</b>${esc(cap)}</span></li>`).join('')}</ol>
+  ${x.figs.length?`<h3 style="margin:2px 0 0;font-size:14px">イラストで見る流れ</h3>
+  <ol class="ex-figs">${x.figs.map(([src,cap],i)=>`<li class="ex-fig"><img src="${esc(src)}" alt="${i+1}. ${esc(cap)}" loading="lazy" decoding="async" width="720" height="${x.id==='pmr'?720:480}"><span class="cap"><b>${i+1}</b>${esc(cap)}</span></li>`).join('')}</ol>`:''}
   <div class="ex">
-  <h3>手順(音声が聞けないときは、こちらを読みながら)</h3>
+  <h3>${x.src?'手順(音声が聞けないときは、こちらを読みながら)':'手順'}</h3>
   <ol>${x.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
   <h3>注意</h3>
   <ul>${x.cautions.concat(COMMON).map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
   ${SAFE}
-  <p class="refs">参考文献:${x.refs.map(esc).join(' / ')}</p>
+  ${x.refs.length?`<p class="refs">参考文献:${x.refs.map(esc).join(' / ')}</p>`:''}
   </div>
   </div>
-  <div class="ex-player" role="group" aria-label="${esc(x.short)}の音声ガイド">
+  ${x.src?`<div class="ex-player" role="group" aria-label="${esc(x.short)}の音声ガイド">
     <audio preload="none" src="${esc(x.exp)}"></audio>
     <div class="ex-mode" role="group" aria-label="聞く音声"><button type="button" data-mode="exp" aria-pressed="true">説明を聞く<small>${esc(x.expLen)}</small></button><button type="button" data-mode="do" aria-pressed="false">練習する<small>${esc(x.len)}</small></button></div>
     <div class="bar"><span id="exCur">0:00</span><input type="range" id="exSeek" min="0" max="100" step="1" value="0" aria-label="再生する位置"><span id="exDur">${esc(clk(x.expLen))}</span></div>
     <div class="ctl"><button type="button" class="btn small ghost" id="exRestart">最初から</button><button type="button" class="ex-play" id="exPlay" aria-label="再生">▶</button><span style="width:72px"></span></div>
     <div class="amsg" id="exMsg" aria-live="polite"></div>
-  </div>`;
+  </div>`:''}`;
 }
 const exTiles=$('exTiles'),exView=$('exView'),exHome=$('exHome');
 let exAudio=null;
@@ -2070,6 +2141,9 @@ function closeEx(){if(exAudio){try{exAudio.pause()}catch(e){}}exAudio=null;exVie
 function openEx(id){
   const x=EX.find(e=>e.id===id);if(!x)return;
   closeEx();exHome.hidden=true;{const em=$('expMain');if(em)em.hidden=true}exView.hidden=false;exView.innerHTML=exDetail(x);
+  $('exBack').addEventListener('click',()=>{closeEx();exHome.scrollIntoView({block:'start'})});
+  exView.onclick=e=>{if(e.target.closest('[data-gohelp]')){closeEx();const b=$('t-help');if(b){b.click();window.scrollTo({top:0,behavior:'smooth'})}}};
+  if(!x.src){exView.scrollIntoView({block:'start'});return} // 文字だけの練習
   const a=exView.querySelector('audio'),play=$('exPlay'),seek=$('exSeek'),cur=$('exCur'),dur=$('exDur'),msg=$('exMsg');exAudio=a;
   const sync=()=>{play.textContent=a.paused?'▶':'❚❚';play.setAttribute('aria-label',a.paused?'再生':'一時停止')};
   play.addEventListener('click',()=>{if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{})}else a.pause()});
@@ -2088,8 +2162,6 @@ function openEx(id){
     exView.querySelectorAll('[data-mode]').forEach(o=>o.setAttribute('aria-pressed',String(o===bt)));
     seek.value='0';cur.textContent='0:00';dur.textContent=clk(m==='do'?x.len:x.expLen);msg.textContent='';sync();
   }));
-  $('exBack').addEventListener('click',()=>{closeEx();exHome.scrollIntoView({block:'start'})});
-  exView.addEventListener('click',e=>{if(e.target.closest('[data-gohelp]')){closeEx();const b=$('t-help');if(b){b.click();window.scrollTo({top:0,behavior:'smooth'})}}});
   exView.scrollIntoView({block:'start'});
 }
 if(exTiles){
@@ -2223,6 +2295,36 @@ if($('apSave')){
 if($('apptGo'))$('apptGo').addEventListener('click',()=>{const b=$('t-help');if(b)b.click();const c=$('apptCard');if(c)c.scrollIntoView({block:'start',behavior:'smooth'})});
 if($('ctGo'))$('ctGo').addEventListener('click',()=>{const b=$('t-help');if(b)b.click();const c=$('contactCard');if(c)c.scrollIntoView({block:'start',behavior:'smooth'})});
 renderContacts();renderAppts();
+})();
+</script>
+
+<script>
+/* 軽い最初の画面。今ある入力欄を置き場所だけ移して使う(保存の仕組みは同じ) */
+(function(){
+const $=i=>document.getElementById(i);
+const items={body:$('sc-body').closest('.item'),mind:$('sc-mind').closest('.item'),low:$('lowNote')};
+const marks={}; for(const k in items){marks[k]=document.createComment(k); items[k].before(marks[k]);}
+function today(){const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())}
+function lite(on){
+  if(on&&$('stBack'))$('stBack').click(); // 前の日を直していたら、今日に戻す
+  if(on){$('liteBody').append(items.body);$('liteMind').append(items.mind);$('liteLow').append(items.low);}
+  else for(const k in items)marks[k].after(items[k]);
+  document.body.classList.toggle('lite',on); done(); scrollTo(0,0);
+}
+function done(){
+  const v=id=>{const b=document.querySelector('#'+id+' [aria-pressed="true"]');return b?+b.textContent:0},b=v('sc-body'),m=v('sc-mind');
+  $('liteDone').hidden=!(b||m);
+  $('liteDone').textContent=b&&m?'保存しました。これで終わりです。閉じて大丈夫です。':'保存しました。片方だけでも大丈夫です。ここで閉じてもかまいません。';
+  $('liteSos').hidden=!((b&&b<=3)||(m&&m<=3)||document.querySelector('#signs [aria-pressed="true"]'));
+  if(!$('liteSos').hidden)$('liteDone').textContent='保存しました。';
+  let ok=false;try{const d=(JSON.parse(localStorage.getItem('kokoro_note_v1')||'{}').days||{})[today()]||{};ok=(d.body||0)===b&&(d.mind||0)===m}catch(e){}
+  if(!ok)$('liteDone').textContent='保存できませんでした。端末の空き容量や、プライベートブラウズになっていないかを確かめてください。';
+}
+function tab(p){lite(false);document.querySelector('.tabs button[data-p="'+p+'"]').click();
+  if(p==='day')scrollTo(0,0); else{const y=$('p-'+p).getBoundingClientRect().top+scrollY-document.querySelector('.tabs').offsetHeight-16;scrollTo(0,y);}}
+$('liteRest').onclick=()=>tab('exp'); $('liteMore').onclick=()=>tab('day'); $('liteHelp').onclick=()=>tab('help'); $('liteBack').onclick=()=>lite(true);
+['sc-body','sc-mind'].forEach(i=>$(i).addEventListener('click',()=>setTimeout(done,0)));
+lite(true);
 })();
 </script>
 
