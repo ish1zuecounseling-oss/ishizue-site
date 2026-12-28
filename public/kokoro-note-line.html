@@ -1781,7 +1781,7 @@ $('exportFileBtn').addEventListener('click',()=>{S.v=2;S.exportedAt=new Date().t
 let impArm=false;
 function validData(v){
   const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
-  const isStr=(x,max)=>typeof x==='string'&&x.length<=max;
+  const isStr=(x,max=Infinity)=>typeof x==='string'&&x.length<=max; // 上限を書かない項目は、入力欄にも上限がない(書けたものは必ず読み込めるように)
   const okId=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(x);
   const realDate=k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return false;const d=new Date(k+'T00:00:00');return !isNaN(d)&&ymd(d)===k};
   const rng=(x,a,b)=>x==null||(Number.isInteger(x)&&x>=a&&x<=b);
@@ -1789,11 +1789,11 @@ function validData(v){
   if(!isObj(v)||!isObj(v.days)||!Array.isArray(v.exps))return '記録の形式が違います';
   if(v.v!=null&&!(Number.isInteger(v.v)&&v.v>=1&&v.v<=2))return 'このページでは読めない形式の記録です';
   if(v.exportedAt!=null&&!isStr(v.exportedAt,40))return '書き出した日時の形式が違います';
-  if(v.doc!=null&&!isStr(v.doc,50000))return '主治医へのメモの形式が違います';
+  if(v.doc!=null&&!isStr(v.doc))return '主治医へのメモの形式が違います';
   if(v.active!=null&&!okId(v.active))return '試している工夫の形式が違います';
   if(v.actives!=null&&(!Array.isArray(v.actives)||v.actives.length>3||v.actives.some(x=>!okId(x))))return '試している工夫の形式が違います';
   if(v.meds!=null){if(!Array.isArray(v.meds)||v.meds.length>5)return '薬の登録の形式が違います';for(const m of v.meds)if(!isObj(m)||!okId(m.id)||!isStr(m.name,30)||!Array.isArray(m.slots)||m.slots.some(x=>!MSLOT.some(y=>y[0]===x))||typeof m.prn!=='boolean')return '薬の登録の形式が違います'}
-  if(v.copes!=null){if(!Array.isArray(v.copes))return '対処リストの形式が違います';for(const c of v.copes)if(!isObj(c)||!okId(c.id)||!isStr(c.text,300)||!['manual','aware','day','thought'].includes(c.from)||!realDate(c.date))return '対処リストの形式が違います'}
+  if(v.copes!=null){if(!Array.isArray(v.copes))return '対処リストの形式が違います';for(const c of v.copes)if(!isObj(c)||!okId(c.id)||!isStr(c.text,300)||!Object.keys(COPE_FROM).includes(c.from)||!realDate(c.date))return '対処リストの形式が違います'}
   if(v.symNames!=null&&(!Array.isArray(v.symNames)||v.symNames.length>2||v.symNames.some(x=>!isStr(x,20))))return '症状の名前の形式が違います';
   for(const k of ['wxOn'])if(v[k]!=null&&typeof v[k]!=='boolean')return '設定の形式が違います';
   if(v.wxAt!=null&&typeof v.wxAt!=='number')return '設定の形式が違います';
@@ -1803,8 +1803,8 @@ function validData(v){
     if(!rng(d.body,1,10)||!rng(d.mind,1,10)||!rng(d.sq,1,5)||!rng(d.wakeN,0,3)||!rng(d.awake,1,4)||!rng(d.nap,0,3)||(d.napLate!=null&&typeof d.napLate!=='boolean'))return k+' の点数が範囲外です';
     for(const b of ['meal','rest','stop','free','sleep'])if(!rng(d[b],0,2))return k+' の記録の値が範囲外です';
     if(!tm(d.bed)||!tm(d.wake))return k+' の睡眠の時刻の形式が違います';
-    if(d.memo!=null&&!isStr(d.memo,5000))return k+' のひとことの形式が違います';
-    if(d.meals!=null){if(!isObj(d.meals))return k+' の食事の形式が違います';for(const [m,x] of Object.entries(d.meals)){if(!['am','noon','pm','snack'].includes(m)||!(x==null||x===false||isStr(x,500)))return k+' の食事の形式が違います'}}
+    if(d.memo!=null&&!isStr(d.memo))return k+' のひとことの形式が違います';
+    if(d.meals!=null){if(!isObj(d.meals))return k+' の食事の形式が違います';for(const [m,x] of Object.entries(d.meals)){if(!['am','noon','pm','snack'].includes(m)||!(x==null||x===false||isStr(x)))return k+' の食事の形式が違います'}}
     if(d.signs!=null&&(!Array.isArray(d.signs)||d.signs.some(x=>!SIG.includes(x))))return k+' の気になるサインの形式が違います';
     if(d.events!=null&&(!Array.isArray(d.events)||d.events.some(x=>!EVT.includes(x))||(d.events.includes('none')&&d.events.length>1)||new Set(d.events).size!==d.events.length))return k+' の今日あったことの形式が違います';
     if(d.signs!=null&&new Set(d.signs).size!==d.signs.length)return k+' の気になるサインの形式が違います';
@@ -1813,16 +1813,16 @@ function validData(v){
     if(d.sym!=null){if(!Array.isArray(d.sym)||d.sym.length>2)return k+' の症状の形式が違います';for(const x of d.sym)if(x!=null&&(!isObj(x)||!rng(x.lv,0,10)||!rng(x.dis,0,10)))return k+' の症状の点数が範囲外です'}
   }
   for(const x of v.exps){
-    if(!isObj(x)||!okId(x.id)||!isStr(x.name,200))return '工夫の記録の形式が違います';
+    if(!isObj(x)||!okId(x.id)||!isStr(x.name))return '工夫の記録の形式が違います';
     if(x.uses!=null){if(!isObj(x.uses))return '工夫の記録の形式が違います';for(const [k,u] of Object.entries(x.uses))if(!realDate(k)||typeof u!=='boolean')return '工夫の記録の形式が違います'}
     if(x.rates!=null){if(!Array.isArray(x.rates))return '工夫の評価の形式が違います';for(const r of x.rates)if(!isObj(r)||!realDate(r.date)||!rng(r.score,0,10)||r.score==null||!['keep','change','stop'].includes(r.keep))return '工夫の評価の形式が違います'}
   }
   if(v.notes!=null){if(!Array.isArray(v.notes))return 'メモの形式が違います';
     for(const n of v.notes){if(!isObj(n)||!okId(n.id)||!realDate(n.date)||!(n.at===''||/^([01]\d|2[0-3]):[0-5]\d$/.test(n.at||''))||!['thought','aware','sort'].includes(n.type))return 'メモの形式が違います';
       if(n.type==='sort'&&(!['can','cannot','mix'].includes(n.ctrl)||(n.feel!=null&&(!Array.isArray(n.feel)||n.feel.some(f=>!SORT_FEEL.some(x=>x[0]===f))))))return '整理の記録の形式が違います';
-      for(const f of ['scene','thought','alt','text'])if(n[f]!=null&&!isStr(n[f],5000))return 'メモの形式が違います';
+      for(const f of ['scene','thought','alt','text'])if(n[f]!=null&&!isStr(n[f]))return 'メモの形式が違います';
       if(n.tags!=null&&(!Array.isArray(n.tags)||n.tags.some(t=>!TAGS.some(x=>x[0]===t))))return 'メモの考えの癖の形式が違います'}}
-  if(v.weeks!=null){if(!isObj(v.weeks))return '週のふりかえりの形式が違います';for(const [k,w] of Object.entries(v.weeks)){if(!realDate(k)||!isObj(w))return '週のふりかえりの形式が違います';for(const f of ['good','much','next'])if(w[f]!=null&&!isStr(w[f],5000))return '週のふりかえりの形式が違います'}}
+  if(v.weeks!=null){if(!isObj(v.weeks))return '週のふりかえりの形式が違います';for(const [k,w] of Object.entries(v.weeks)){if(!realDate(k)||!isObj(w))return '週のふりかえりの形式が違います';for(const f of ['good','much','next'])if(w[f]!=null&&!isStr(w[f]))return '週のふりかえりの形式が違います'}}
   if(v.wx!=null){if(!isObj(v.wx))return '天気の記録の形式が違います';const num=x=>x==null||(typeof x==='number'&&isFinite(x));for(const [k,w] of Object.entries(v.wx)){if(!realDate(k)||!isObj(w)||!Number.isInteger(w.code)||!num(w.tmax)||!num(w.tmin)||!num(w.dp)||!num(w.hm)||!num(w.hmMin)||!num(w.hmMax))return '天気の記録の形式が違います'}}
   return null}
 $('importBtn').addEventListener('click',()=>{let v;try{v=JSON.parse($('importText').value)}catch(e){flash('sv-io','読み込めませんでした。書き出した文字をそのまま貼ってください');return}
