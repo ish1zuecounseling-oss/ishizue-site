@@ -95,7 +95,20 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-base font-medium text-stone-800 mb-3">7. お問い合わせ・開示請求</h2>
+            <h2 className="text-base font-medium text-stone-800 mb-3">7. こころノート（LINE版）を開くときの確認</h2>
+            <p>
+              LINE公式アカウントの友だちかどうかを、LINEの仕組みで確認します。この確認には、LINEのプロフィール情報へのアクセス許可が必要です。許可画面が表示されますが、この確認で、当相談室が、お名前やプロフィール画像、LINEのユーザー識別子を取得・保存することはありません。
+            </p>
+            <p className="mt-3">
+              確認ができたことを示すCookieを、お使いのブラウザに30日間保存します。Cookieに、お名前やLINEのユーザー識別子は入りません。
+            </p>
+            <p className="mt-3">
+              ノートの記録は、これまでどおりお使いのブラウザの中だけに保存されます。
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-base font-medium text-stone-800 mb-3">8. お問い合わせ・開示請求</h2>
             <p>
               ご自身の個人情報の開示・訂正・削除をご希望の場合は、メール（ish1zue.counseling@gmail.com）でご連絡ください。
               本人確認の上、合理的な期間内に対応いたします。
@@ -103,7 +116,7 @@ export default function PrivacyPolicy() {
           </section>
 
           <section>
-            <h2 className="text-base font-medium text-stone-800 mb-3">8. プライバシーポリシーの変更</h2>
+            <h2 className="text-base font-medium text-stone-800 mb-3">9. プライバシーポリシーの変更</h2>
             <p>本ポリシーは、必要に応じて変更することがあります。変更後はサイト上に掲載します。</p>
           </section>
 

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wS8/AKoTYEHMrtVLJV3c+/QGvusfM3vRPjxSwbTljUg=' 'sha256-iWESR25lJ5ZbXrzDdlf2C2yehjxYbyuAlqqUSfy5v80='; style-src 'sha256-3FEKa+ROkgkMZMLm1TnvxvVodAtUHlpbt1sE59w47M8='; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<script>
+'use strict';
+// 1. ほかの処理や通信より先に、鍵を取り出してURLから消す。鍵は、この変数のほかには残さない
+const take = () => {
+  const hash = location.hash;
+  if (location.href !== location.origin + location.pathname) try { history.replaceState(null, '', location.pathname); } catch {}
+  return { hash, clean: location.href === location.origin + location.pathname }; // URL全体を見る。?や#が少しでも残れば、送らない
+};
+let got = take();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- LINEの確認画面から、いつものブラウザへ移ってきたときに開くページ。鍵を最初にURLから消し、POSTで送る -->
+<title>こころノートを開く</title>
+<style>
+body{margin:0;background:#f7f4ee;color:#3c3a36;font:17px/1.8 "Hiragino Sans","Noto Sans CJK JP",sans-serif;overflow-wrap:anywhere}
+main{max-width:30rem;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:22px;line-height:1.5;margin:0 0 12px}
+h2{font-size:18px;border-top:1px solid #d8d1c3;padding-top:18px;margin:28px 0 8px}
+p{margin:0 0 14px}
+.b{display:block;box-sizing:border-box;width:100%;min-height:50px;padding:11px;margin:0 0 12px;border:0;border-radius:10px;background:#3f6650;color:#fff;font:inherit;font-weight:600;text-align:center;text-decoration:none}
+.g{background:#e6e0d4;color:#3c3a36}
+.b:disabled{opacity:.5}
+.m{font-size:14px;color:#5f5a52}
+label{display:block;font-weight:600}
+textarea,input{box-sizing:border-box;width:100%;min-height:50px;font:inherit;font-size:16px;margin:0 0 12px;padding:8px}
+textarea{min-height:90px}
+table{width:100%;border-collapse:collapse;margin:0 0 14px}
+td,th{border-bottom:1px solid #d8d1c3;padding:6px 4px;text-align:left}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #1c4f8a;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<div aria-live="polite"><h1 id="h">開いています</h1><p id="p">少しお待ちください。</p></div>
+<a class="b" id="b" href="/note-iriguchi.html" hidden>入口に戻る</a>
+</main>
+<script>
+'use strict';
+const NOTE = '/kokoro-note-line.html', $ = id => document.getElementById(id);
+const TEXT = {
+  expired: ['時間が切れました', '鍵は10分で使えなくなります。もう一度、LINEで確かめてください。'],
+  invalid: ['鍵を読み取れませんでした', 'もう一度、LINEで確かめてください。'],
+  stopped: ['今は確かめられませんでした', '少し待って、もう一度お試しください。記録は消えていません。'],
+  line: ['ここはLINEの中です', 'LINEの確認画面に戻り、「鍵をコピー」を押してください。次に、いつものブラウザでノートの入口を開き、「鍵を貼って開く」を押してください。'],
+};
+const show = name => { const [h, p] = TEXT[name] || TEXT.stopped; $('h').textContent = h; $('p').textContent = p; $('b').hidden = false; };
+const send = async key => {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
+  try {
+    const r = await fetch('/api/note-enter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key }), redirect: 'error', signal: stop.signal });
+    return (await r.json()).result;
+  } catch { return 'stopped'; } finally { clearTimeout(timer); }
+};
+const run = async () => {
+  const now = got; got = null;
+  if (!now) return;
+  if (!now.clean) return show('stopped'); // 2. URLから消せなかったときは、送らずに止める
+  if (!now.hash) return location.replace(NOTE); // 再読み込みなど、鍵がないとき。印がない人は、関所が入口へ戻す
+  const m = /^#k=(\d{10}\.[\w-]{22}\.[\w-]{86})$/.exec(now.hash);
+  if (!m) return show('invalid');
+  if (/\bLine\//.test(navigator.userAgent)) return show('line');
+  const r = await send(m[1]);
+  if (r === 'ok' || r === 'already') location.replace(NOTE); else show(r);
+};
+addEventListener('hashchange', () => { if (location.hash) { got = take(); run(); } });
+run();
+</script>
+</body>
+</html>

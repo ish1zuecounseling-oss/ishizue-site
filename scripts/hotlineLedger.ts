@@ -42,6 +42,7 @@ const LABELS: Record<string, string> = {
   "public/kokoro-note-line.html": "こころノート(LINE版)",
   "public/kokoro-note-guide.html": "こころノートの利用ガイド",
   "public/kokoro-note-line-guide.html": "こころノート(LINE版)の利用ガイド",
+  "public/kokoro-note-mamoru.html": "こころノートの記録を守るページ",
   "public/admin/kokoro-karada.html": "運営者用:こころとからだ",
   "public/admin/load-recovery-planner.html": "運営者用:負荷と回復の計画",
   "src/data/chronicleSafety.ts": "運営者用:成長の書(安全の案内)",

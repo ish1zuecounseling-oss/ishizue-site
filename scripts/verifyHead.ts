@@ -38,6 +38,7 @@
  * ビルドの最初の工程で生成される。古いままだと、終了コード 2 で止まる)。
  */
 
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, statSync, existsSync } from "fs";
 import { join, dirname, relative, resolve, sep } from "path";
 import { fileURLToPath } from "url";
@@ -98,7 +99,7 @@ function pagePath(file: string): string {
 }
 
 // LINE登録者向けに配る、React を使わない単独のページ(検索には出さないので noindex 必須)。運営者用HTMLと同じ扱いで検査する
-const STANDALONE_NOINDEX_FILES = new Set(["kokoro-note.html", "kokoro-note-line.html", "kokoro-note-guide.html", "kokoro-note-line-guide.html"]);
+const STANDALONE_NOINDEX_FILES = new Set(["kokoro-note.html", "kokoro-note-line.html", "kokoro-note-guide.html", "kokoro-note-line-guide.html", "kokoro-note-mamoru.html", "note-iriguchi.html", "note-enter.html"]);
 
 function isAdminFile(file: string): boolean {
   const rel = relative(DIST_DIR, file).split(sep);
@@ -316,6 +317,25 @@ function main() {
     const page = "/" + relative(DIST_DIR, file).split(sep).join("/");
     const { head } = parseHtml(readFileSync(file, "utf-8"));
     if (!head || !robotsInfo(descendants(head)).noindex) fail(page, "noindex がありません(運営者用ページ・単独ページは noindex 必須)");
+  }
+
+  // 記録を守るページ:項目の名前と検査は、ノートから文字どおり写したもの。ノートだけを直すと食い違うので、ここで止める。
+  // また、<script>・<style> が sha256 の指定と合わないと、ページが動かない
+  const mamoruFile = join(DIST_DIR, "kokoro-note-mamoru.html");
+  if (existsSync(mamoruFile)) {
+    const html = readFileSync(mamoruFile, "utf-8");
+    const copied = /\/\*ノートから写した部分\*\/\n([\s\S]*?)\n\/\*ここまで\*\//.exec(html)?.[1].split("\n/*-*/\n") ?? [];
+    if (copied.length < 10) fail("/kokoro-note-mamoru.html", "ノートから写した部分が見つかりません");
+    for (const note of ["kokoro-note.html", "kokoro-note-line.html"]) {
+      const src = readFileSync(join(DIST_DIR, note), "utf-8");
+      for (const part of copied) if (!src.includes(part)) fail("/kokoro-note-mamoru.html", note + " と食い違っています。ノートの変更に合わせて作り直してください: " + part.slice(0, 40));
+    }
+    for (const tag of ["script", "style"]) {
+      const body = new RegExp("<" + tag + ">([\\s\\S]*?)</" + tag + ">").exec(html)?.[1] ?? "";
+      const hash = "'sha256-" + createHash("sha256").update(body).digest("base64") + "'";
+      if (!html.includes(tag + "-src " + hash)) fail("/kokoro-note-mamoru.html", "<" + tag + "> が通信を禁じる設定の指定と合いません(このままでは動きません)");
+    }
+    if (!html.includes("connect-src 'none'")) fail("/kokoro-note-mamoru.html", "通信を禁じる設定がありません");
   }
 
   console.log(

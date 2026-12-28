@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AHYkH9nMBPvftX2z7cJCkhVEnKHJPNl9naOS/4f2+8w='; style-src 'sha256-3FEKa+ROkgkMZMLm1TnvxvVodAtUHlpbt1sE59w47M8='; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- こころノート(LINE版)の入口。確認ずみの印がない人が来る。外部の部品は使わない -->
+<title>こころノートの入口</title>
+<style>
+body{margin:0;background:#f7f4ee;color:#3c3a36;font:17px/1.8 "Hiragino Sans","Noto Sans CJK JP",sans-serif;overflow-wrap:anywhere}
+main{max-width:30rem;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:22px;line-height:1.5;margin:0 0 12px}
+h2{font-size:18px;border-top:1px solid #d8d1c3;padding-top:18px;margin:28px 0 8px}
+p{margin:0 0 14px}
+.b{display:block;box-sizing:border-box;width:100%;min-height:50px;padding:11px;margin:0 0 12px;border:0;border-radius:10px;background:#3f6650;color:#fff;font:inherit;font-weight:600;text-align:center;text-decoration:none}
+.g{background:#e6e0d4;color:#3c3a36}
+.b:disabled{opacity:.5}
+.m{font-size:14px;color:#5f5a52}
+label{display:block;font-weight:600}
+textarea,input{box-sizing:border-box;width:100%;min-height:50px;font:inherit;font-size:16px;margin:0 0 12px;padding:8px}
+textarea{min-height:90px}
+table{width:100%;border-collapse:collapse;margin:0 0 14px}
+td,th{border-bottom:1px solid #d8d1c3;padding:6px 4px;text-align:left}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #1c4f8a;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>LINEの友だちの方が使えます</h1>
+<p>はじめと、1か月ごとに、LINEで確かめます。</p>
+<p>次の画面で、LINEのプロフィール情報への許可を求められます。友だちかどうかを確認するために必要です。こちらでは、名前やプロフィール画像を取得・保存しません。</p>
+<a class="b" href="https://liff.line.me/2013470721-SLeChssI">LINEで確かめる</a>
+<p class="m">ホーム画面のアイコンから開いている方は、LINEの確認画面で「鍵をコピー」を押し、ここに戻って貼ってください。</p>
+<button class="b g" id="open">鍵を貼って開く</button>
+<div id="box" hidden><label for="key">コピーした鍵</label><textarea id="key" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><button class="b" id="go">この鍵で開く</button>
+<p class="m">コピーした鍵は、端末のコピー欄に残ります。10分たつと、使えなくなります。ほかの人に送ったり、メモ・メール・SNSに貼ったりしないでください。ほかの人と一緒に使う端末では、コピーしないでください。</p></div>
+<p id="msg" aria-live="polite"></p>
+<h2>確かめなくても使えます</h2>
+<a class="b g" href="/kokoro-note-mamoru.html#madoguchi">相談できる窓口</a>
+<a class="b g" href="/kokoro-note-mamoru.html#kiroku">これまでの記録を見る・控えをとる</a>
+</main>
+<script>
+'use strict';
+const NOTE = '/kokoro-note-line.html', $ = id => document.getElementById(id);
+const TEXT = {
+  expired: '時間が切れました。鍵は10分で使えなくなります。もう一度、LINEで確かめてください。',
+  invalid: '鍵を読み取れませんでした。もう一度、LINEで確かめてください。',
+  stopped: '今は確かめられませんでした。少し待って、もう一度お試しください。記録は消えていません。',
+};
+const send = async key => {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 15000);
+  try {
+    const r = await fetch('/api/note-enter', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key }), redirect: 'error', signal: stop.signal });
+    return (await r.json()).result;
+  } catch { return 'stopped'; } finally { clearTimeout(timer); }
+};
+$('open').onclick = () => { $('box').hidden = false; $('key').focus(); };
+$('go').onclick = async () => {
+  const m = /^\d{10}\.[\w-]{22}\.[\w-]{86}$/.exec($('key').value.replace(/\s/g, ''));
+  $('key').value = '';
+  if (!m) { $('msg').textContent = TEXT.invalid; return; }
+  $('go').disabled = true; $('msg').textContent = '確かめています';
+  const r = await send(m[0]);
+  if (r === 'ok' || r === 'already') return location.replace(NOTE);
+  $('go').disabled = false; $('msg').textContent = TEXT[r] || TEXT.stopped;
+};
+addEventListener('pagehide', () => { $('key').value = ''; $('go').disabled = false; });
+</script>
+</body>
+</html>

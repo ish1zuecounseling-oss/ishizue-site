@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ja"><head>
+<!-- 記録を守るページ(2026-12-28)。このブラウザにあるノートの記録を、見る・控えをとる・控えから戻す。書き足しはできない。
+     認証の外に置く。通信はしない(下の Content-Security-Policy で禁止)。外部の部品やリンクを足さないこと。
+     プログラムと見た目の部分は、1文字でも変えると動かなくなる(sha256 で照合しているため)。直すときは、作り直しが必要。 -->
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pLg/rEBsKt8cnCntYT1sYOsYPRN/S/f3ZAqply8aRDE='; style-src 'sha256-qXO33aA21X96DlimPpBydgHBHqu42EQNPPdPpcD0mFQ='; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark">
+<title>記録を守るページ｜こころとからだのノート</title><style>body{margin:0;background:#f7f4ee;color:#3c3a36;font:17px/1.8 "Hiragino Sans","Noto Sans CJK JP",sans-serif;overflow-wrap:anywhere}main{max-width:30rem;margin:0 auto;padding:28px 20px 60px}.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.vh:focus-visible+label{outline:3px solid #1c4f8a}h1{font-size:22px;line-height:1.5;margin:0 0 12px}h2{font-size:18px;border-top:1px solid #d8d1c3;padding-top:18px;margin:28px 0 8px}h3{font-size:16px;margin:16px 0 2px}p{margin:0 0 14px}.b{display:block;box-sizing:border-box;width:100%;min-height:50px;padding:11px;margin:0 0 12px;border:0;border-radius:10px;background:#3f6650;color:#fff;font:inherit;font-weight:600;text-align:center;text-decoration:none}.g{background:#e6e0d4;color:#3c3a36}.b:disabled{opacity:.5}.m{font-size:14px;color:#5f5a52}.w{background:#fff;border:1px solid #b9785a;border-radius:8px;padding:10px 12px;margin:0 0 14px}textarea{box-sizing:border-box;width:100%;min-height:90px;font:inherit;font-size:16px;margin:0 0 10px}ul{margin:0 0 12px;padding-left:1.2em}table{width:100%;border-collapse:collapse;margin:0 0 14px}td,th{border-bottom:1px solid #d8d1c3;padding:6px 4px;text-align:left}a{color:inherit}.q{display:block;font-weight:600}.tel{display:block;font-size:20px;margin:0 0 10px}.note{font-size:14px;color:#5f5a52}[hidden]{display:none!important}:focus-visible{outline:3px solid #1c4f8a;outline-offset:2px}#view,#loss{max-height:70vh;overflow:auto}#view{border:1px solid #d8d1c3;border-radius:8px;padding:0 12px}@media (prefers-color-scheme:dark){body{background:#161b22;color:#e6e8eb}.b{background:#a3b8d9;color:#161b22}.g{background:#2a323b;color:#e6e8eb}.m,.note{color:#b3bac3}.w{background:#1f262d;border-color:#d99a7c}h2,td,th,#view{border-color:#3a444e}textarea{background:#1f262d;color:#e6e8eb;border:1px solid #58636e}:focus-visible{outline-color:#9cc4ff}}</style></head>
+<body><main><h1>記録を守るページ</h1><p>このブラウザの中にある、こころとからだのノートの記録だけを扱います。このページは、記録を外に送りません。</p><p>このページのURLをほかの人が開いても、その人の端末に、あなたの記録は出ません。ただし、<b>あなたの端末を使う人には見えます。</b></p>
+<div class="w" id="kinkyu"><p><b>次のようなときは、すぐに119に電話するか、近くの人に助けを求めてください。</b></p><ul><li>今すぐ自分を傷つけてしまいそう</li><li>すでに自分を傷つけた、または薬などをたくさん飲んだ</li><li>一人では安全を保てないと感じる</li></ul></div>
+<h2 id="madoguchi">相談できる窓口</h2><div class="item">
+        <span class="q">よりそいホットライン(24時間)</span><a class="tel" href="tel:0120279338">0120-279-338</a>
+        <span class="q">こころの健康相談統一ダイヤル</span><a class="tel" href="tel:0570064556">0570-064-556</a>
+        <p class="note">かけた場所の都道府県・政令指定都市の公的な相談窓口(精神保健福祉センターなど)につながります。受付の曜日・時間は地域によって異なります。</p>
+        <span class="q">#いのちSOS(死にたい・消えたい気持ちの電話相談。無料)</span><a class="tel" href="tel:0120061338">0120-061-338</a>
+        <p class="note">受付時間は、<a href="https://www.lifelink.or.jp/inochisos/" target="_blank" rel="noopener noreferrer">ライフリンクの公式ページ</a>で最新情報をご確認ください。</p>
+        
+        <p class="note">受付時間は変わることがあります。つながらないときは、各窓口のサイトで確かめてください。ほかの窓口は、厚生労働省「まもろうよ こころ」の一覧で探せます。</p>
+      </div>
+<h2 id="kiroku">記録を見る</h2><p class="m">押すまで表示しません。書き足しはできません。見終わったら、表示を閉じてください。</p><p>つらい気持ちの記録が出てくることがあります。無理に見続けず、上の相談窓口に連絡してください。</p><button class="b" id="see" aria-expanded="false">この端末の記録を表示する</button><div id="view" tabindex="0" role="region" aria-label="記録" hidden></div>
+<h2>控えをとる</h2><button class="b g" id="xf">ノートに戻せる控えを保存</button><button class="b g" id="xc">ノートに戻せる控えをコピー</button><p class="m"><b>自分の相談先・次の予定・夜のメモたべは、この控えに入りません。</b>控えから戻しても、ノートには戻りません。</p><p class="m">下の「人が読める文字」には、相談先・予定・夜のメモたべも入ります。読むためのもので、ノートには戻せません。</p><p>保存したファイルには、つらい気持ちの記録や相談先の電話番号も入ります。この端末を使うほかの人にも読める状態になります。保存する前に、本当に必要か確認してください。</p><button class="b g" id="tf">人が読める文字で保存</button><button class="b g" id="tc">人が読める文字をコピー</button><p id="xm" aria-live="polite"></p>
+<h2>控えから戻す</h2><p>控えの記録に置き換わります。足し合わせにはなりません。</p><input type="file" id="file" class="vh" accept=".json,.txt,application/json,text/plain"><label class="b g" for="file">控えのファイルを選ぶ</label><label for="paste">または、コピーした控えを貼る</label><textarea id="paste"></textarea><button class="b g" id="chk">貼った控えを確かめる</button><p id="im" aria-live="polite"></p>
+<div id="cmp" hidden><h3>置き換える前に、確かめてください</h3><table><tbody id="tb"></tbody></table><div class="w" id="loss"></div><button class="b" id="bk">今の記録の控えをとる</button><button class="b" id="rep">控えの記録に置き換える</button><button class="b g" id="no2">やめる(今の記録のまま)</button></div>
+<button class="b g" id="undo" hidden>読み込む前の記録に戻す</button></main><script>'use strict';
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+/*ノートから写した部分*/
+const WN=['0回','1回','2回','3回以上'];
+/*-*/
+const AW=[[1,'15分未満',7],[2,'15〜30分',22],[3,'30〜60分',45],[4,'60分以上',75]];
+/*-*/
+const NAP=['しなかった','20分以内','20〜60分','1時間以上'];
+/*-*/
+const BASICS=[
+ {id:'meal',q:'食事:食事を抜かなかった'},
+ {id:'rest',q:'休憩:仕事や作業の合間に休んだ'},
+ {id:'stop',q:'区切り:決めた時間で仕事や作業を終えた'},
+ {id:'free',q:'気晴らし:仕事以外のことをした'}];
+/*-*/
+const SIGNS=[['die','消えてしまいたい気持ち'],['nosleep','眠れない日が続いている'],['noeat','食べられない'],['odd','体の症状がいつもと違う']];
+/*-*/
+const EVENTS=[['none','特になし'],['meet','人と会った'],['out','外出した'],['busy','予定が多かった'],['bad','嫌なことがあった'],['good','よいことがあった'],['work','仕事のことをした']];
+/*-*/
+const SQ=['','ほとんど眠れなかった','浅く、何度も目が覚めた','ふつう。少し寝足りない','まあ眠れた。朝に疲れが少し残る','ぐっすり眠れた。すっきり起きられた'];
+/*-*/
+const TAGS=[
+ ['bw','白か黒か','少しでも欠けると「全部だめ」と考える'],
+ ['fore','先読み','悪い結果になると決めつける'],
+ ['mind','心の読みすぎ','相手がこう思っていると決めつける'],
+ ['should','べき思考','「〜すべき」「〜しなければ」で自分や人を縛る'],
+ ['self','自分のせい','自分に関係の薄いことまで自分の責任にする'],
+ ['over','一般化しすぎ','一度のことを「いつもそうだ」と広げる'],
+ ['mag','悪いほうの拡大','悪い点を大きく、良い点を小さく見る'],
+ ['emo','気分で決めつけ','「そう感じるから、そうに違いない」と考える'],
+ ['label','レッテル貼り','「自分はだめな人間だ」と一言でまとめる']];
+/*-*/
+const SORT_FEEL=[['busy','頭がいっぱい・考えがぐるぐるする','情報・やること・心配ごとが多すぎる','頭がいっぱい'],['check','数字や結果が気になって、何度も確認したくなる','見ても変わらないと分かっているのに','何度も確認したくなる'],['zawa','気持ちがざわつく・落ち着かない','不安・焦り・イライラ','ざわつく'],['heavy','重い・動けない・無気力','エネルギーが切れている感じ','動けない'],['night','考えごとが止まらない(夜・休みの日)','休んでいるのに頭が働いている','考えが止まらない']];
+/*-*/
+const MSLOT=[['am','朝'],['noon','昼'],['eve','夕'],['bed','寝る前']];
+/*-*/
+const LABEL={2:'できた',1:'少し',0:'まだ'};
+/*-*/
+const COPE_FROM={manual:'自分で追加',aware:'気づきから',day:'ひとことから',thought:'別の見方から',suggest:'記録からの提案'};
+/*-*/
+const KIND={doc:'主治医・通院先',soudan:'相談先・窓口',other:'そのほか'};
+/*-*/
+const REP={'':'繰り返さない',w1:'毎週',w2:'2週ごと',w4:'4週ごと',m1:'毎月(同じ日)'};
+/*-*/
+const WMO=c=>c===0?'快晴':c<=2?'晴れ':c===3?'くもり':c<=48?'霧':c<=57?'霧雨':c<=67?'雨':c<=77?'雪':c<=82?'にわか雨':c<=86?'にわか雪':'雷雨';
+/*-*/
+function validData(v){
+  const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+  const isStr=(x,max=Infinity)=>typeof x==='string'&&x.length<=max; // 上限を書かない項目は、入力欄にも上限がない(書けたものは必ず読み込めるように)
+  const okId=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(x);
+  const realDate=k=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(k))return false;const d=new Date(k+'T00:00:00');return !isNaN(d)&&ymd(d)===k};
+  const rng=(x,a,b)=>x==null||(Number.isInteger(x)&&x>=a&&x<=b);
+  const tm=x=>x==null||x===''||(typeof x==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x));
+  if(!isObj(v)||!isObj(v.days)||!Array.isArray(v.exps))return '記録の形式が違います';
+  if(v.v!=null&&!(Number.isInteger(v.v)&&v.v>=1&&v.v<=2))return 'このページでは読めない形式の記録です';
+  if(v.exportedAt!=null&&!isStr(v.exportedAt,40))return '書き出した日時の形式が違います';
+  if(v.doc!=null&&!isStr(v.doc))return '主治医へのメモの形式が違います';
+  if(v.active!=null&&!okId(v.active))return '試している工夫の形式が違います';
+  if(v.actives!=null&&(!Array.isArray(v.actives)||v.actives.length>3||v.actives.some(x=>!okId(x))))return '試している工夫の形式が違います';
+  if(v.meds!=null){if(!Array.isArray(v.meds)||v.meds.length>5)return '薬の登録の形式が違います';for(const m of v.meds)if(!isObj(m)||!okId(m.id)||!isStr(m.name,30)||!Array.isArray(m.slots)||m.slots.some(x=>!MSLOT.some(y=>y[0]===x))||typeof m.prn!=='boolean')return '薬の登録の形式が違います'}
+  if(v.copes!=null){if(!Array.isArray(v.copes))return '対処リストの形式が違います';for(const c of v.copes)if(!isObj(c)||!okId(c.id)||!isStr(c.text,300)||!Object.keys(COPE_FROM).includes(c.from)||!realDate(c.date))return '対処リストの形式が違います'}
+  if(v.symNames!=null&&(!Array.isArray(v.symNames)||v.symNames.length>2||v.symNames.some(x=>!isStr(x,20))))return '症状の名前の形式が違います';
+  for(const k of ['wxOn'])if(v[k]!=null&&typeof v[k]!=='boolean')return '設定の形式が違います';
+  if(v.wxAt!=null&&typeof v.wxAt!=='number')return '設定の形式が違います';
+  const SIG=SIGNS.map(x=>x[0]),EVT=EVENTS.map(x=>x[0]);
+  for(const [k,d] of Object.entries(v.days)){
+    if(!realDate(k)||!isObj(d))return '日付 '+k.slice(0,12)+' の記録の形式が違います';
+    if(!rng(d.body,1,10)||!rng(d.mind,1,10)||!rng(d.sq,1,5)||!rng(d.wakeN,0,3)||!rng(d.awake,1,4)||!rng(d.nap,0,3)||(d.napLate!=null&&typeof d.napLate!=='boolean'))return k+' の点数が範囲外です';
+    for(const b of ['meal','rest','stop','free','sleep'])if(!rng(d[b],0,2))return k+' の記録の値が範囲外です';
+    if(!tm(d.bed)||!tm(d.wake))return k+' の睡眠の時刻の形式が違います';
+    if(d.memo!=null&&!isStr(d.memo))return k+' のひとことの形式が違います';
+    if(d.meals!=null){if(!isObj(d.meals))return k+' の食事の形式が違います';for(const [m,x] of Object.entries(d.meals)){if(!['am','noon','pm','snack'].includes(m)||!(x==null||x===false||isStr(x)))return k+' の食事の形式が違います'}}
+    if(d.signs!=null&&(!Array.isArray(d.signs)||d.signs.some(x=>!SIG.includes(x))))return k+' の気になるサインの形式が違います';
+    if(d.events!=null&&(!Array.isArray(d.events)||d.events.some(x=>!EVT.includes(x))||(d.events.includes('none')&&d.events.length>1)||new Set(d.events).size!==d.events.length))return k+' の今日あったことの形式が違います';
+    if(d.signs!=null&&new Set(d.signs).size!==d.signs.length)return k+' の気になるサインの形式が違います';
+    if(d.medNote!=null&&!isStr(d.medNote,1000))return k+' の薬のメモの形式が違います';
+    if(d.med!=null){if(!isObj(d.med))return k+' の服薬の形式が違います';for(const [id,r] of Object.entries(d.med)){if(!okId(id)||!isObj(r))return k+' の服薬の形式が違います';for(const [sl,x] of Object.entries(r)){if(sl==='prn'){if(!rng(x,0,3))return k+' の頓服の回数が範囲外です'}else if(!MSLOT.some(y=>y[0]===sl)||(x!=null&&typeof x!=='boolean'))return k+' の服薬の形式が違います'}}}
+    if(d.sym!=null){if(!Array.isArray(d.sym)||d.sym.length>2)return k+' の症状の形式が違います';for(const x of d.sym)if(x!=null&&(!isObj(x)||!rng(x.lv,0,10)||!rng(x.dis,0,10)))return k+' の症状の点数が範囲外です'}
+  }
+  for(const x of v.exps){
+    if(!isObj(x)||!okId(x.id)||!isStr(x.name))return '工夫の記録の形式が違います';
+    if(x.uses!=null){if(!isObj(x.uses))return '工夫の記録の形式が違います';for(const [k,u] of Object.entries(x.uses))if(!realDate(k)||typeof u!=='boolean')return '工夫の記録の形式が違います'}
+    if(x.rates!=null){if(!Array.isArray(x.rates))return '工夫の評価の形式が違います';for(const r of x.rates)if(!isObj(r)||!realDate(r.date)||!rng(r.score,0,10)||r.score==null||!['keep','change','stop'].includes(r.keep))return '工夫の評価の形式が違います'}
+  }
+  if(v.notes!=null){if(!Array.isArray(v.notes))return 'メモの形式が違います';
+    for(const n of v.notes){if(!isObj(n)||!okId(n.id)||!realDate(n.date)||!(n.at===''||/^([01]\d|2[0-3]):[0-5]\d$/.test(n.at||''))||!['thought','aware','sort'].includes(n.type))return 'メモの形式が違います';
+      if(n.type==='sort'&&(!['can','cannot','mix'].includes(n.ctrl)||(n.feel!=null&&(!Array.isArray(n.feel)||n.feel.some(f=>!SORT_FEEL.some(x=>x[0]===f))))))return '整理の記録の形式が違います';
+      for(const f of ['scene','thought','alt','text'])if(n[f]!=null&&!isStr(n[f]))return 'メモの形式が違います';
+      if(n.tags!=null&&(!Array.isArray(n.tags)||n.tags.some(t=>!TAGS.some(x=>x[0]===t))))return 'メモの考えの癖の形式が違います'}}
+  if(v.weeks!=null){if(!isObj(v.weeks))return '週のふりかえりの形式が違います';for(const [k,w] of Object.entries(v.weeks)){if(!realDate(k)||!isObj(w))return '週のふりかえりの形式が違います';for(const f of ['good','much','next'])if(w[f]!=null&&!isStr(w[f]))return '週のふりかえりの形式が違います'}}
+  if(v.wx!=null){if(!isObj(v.wx))return '天気の記録の形式が違います';const num=x=>x==null||(typeof x==='number'&&isFinite(x));for(const [k,w] of Object.entries(v.wx)){if(!realDate(k)||!isObj(w)||!Number.isInteger(w.code)||!num(w.tmax)||!num(w.tmin)||!num(w.dp)||!num(w.hm)||!num(w.hmMin)||!num(w.hmMax))return '天気の記録の形式が違います'}}
+  return null}
+/*ここまで*/
+const $=i=>document.getElementById(i),K='kokoro_note_v1',KP='kokoro_note_plus_v1',KM='kokoro_note_memotabe_v1',KB=K+'_before_import';
+const rd=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:null}catch{return null}};
+const raw=()=>{try{return localStorage.getItem(K)}catch{return null}},broken=()=>raw()!==null&&!rd(K);
+const has=v=>!(v==null||v===''||(typeof v==='object'&&!Object.values(v).some(has)));
+const st=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).filter(e=>has(e[1])).sort((a,b)=>a[0]<b[0]?-1:1)):x);
+const pick=(L,x)=>(L.find(y=>y[0]===x)||[0,x])[1],md=k=>k.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日');
+const LAB={body:'体の調子',mind:'心の調子',signs:'気になるサイン',events:'今日あったこと',memo:'ひとこと',sq:'睡眠の質',bed:'寝た時刻',wake:'起きた時刻',wakeN:'夜中に目が覚めた回数',awake:'起きていた時間',nap:'昼寝',napLate:'15時以降の昼寝',meals:'食事',med:'服薬',medNote:'薬のメモ',sym:'症状',sleep:'睡眠(以前の項目)'};
+for(const b of BASICS)LAB[b.id]=b.q.split(':')[0];
+const lab=f=>LAB[f]||'そのほか('+f+')';
+function val(f,v,S){
+  if(f==='signs')return v.map(x=>pick(SIGNS,x)).join('、');if(f==='events')return v.map(x=>pick(EVENTS,x)).join('、');
+  if(f==='body'||f==='mind')return v+'/10';if(f==='sq')return SQ[v]||String(v);if(f==='sleep'||BASICS.some(b=>b.id===f))return LABEL[v]??String(v);if(f==='wakeN')return WN[v]??String(v);if(f==='nap')return NAP[v]??String(v);if(f==='awake')return pick(AW,v)+'';
+  if(f==='meals')return Object.entries(v).filter(e=>e[1]!=null).map(([m,x])=>({am:'朝',noon:'昼',pm:'夜',snack:'間食'}[m]||m)+' '+(x===false?'抜いた':x)).join('、');
+  if(f==='med')return Object.entries(v).map(([id,r])=>((S.meds||[]).find(m=>m.id===id)||{name:'薬'}).name+' '+Object.entries(r).filter(e=>e[1]!=null).map(([s,x])=>s==='prn'?'頓服'+x+'回':pick(MSLOT,s)+(x?'のんだ':'のまなかった')).join('・')).join('、');
+  if(f==='sym')return v.map((x,i)=>x?((S.symNames||[])[i]||'症状'+(i+1))+' 強さ'+(x.lv??'－')+' 支障'+(x.dis??'－'):'').filter(Boolean).join('、');
+  return typeof v==='boolean'?(v?'はい':'いいえ'):typeof v==='object'?JSON.stringify(v):String(v)}
+// 表示と「人が読める文字」は、同じ中身から作る。知らない項目も落とさず出す
+function sections(){const S=rd(K),P=rd(KP),M=rd(KM),o=[];
+  if(S){for(const k of Object.keys(S.days||{}).sort().reverse())if(has(S.days[k]))o.push([md(k),Object.entries(S.days[k]).filter(e=>has(e[1])).map(([f,v])=>lab(f)+'：'+val(f,v,S))]);
+    const add=(t,a)=>{a=a.filter(Boolean);if(a.length)o.push([t,a])};
+    add('メモ・整理',(S.notes||[]).map(n=>md(n.date)+' '+(n.at?n.at+' ':'')+({thought:'(考えのメモ) ',aware:'(気づき) ',sort:'(こころの整理) '}[n.type]||'')+['scene','thought','alt','text'].map(f=>n[f]).filter(Boolean).join(' / ')+({can:' [変えられる]',cannot:' [変えられない]',mix:' [混ざっている]'}[n.ctrl]||'')+(n.tags||[]).concat().map(t=>' ['+pick(TAGS,t)+']').join('')+(n.feel||[]).map(t=>' ['+pick(SORT_FEEL,t)+']').join('')));
+    add('試した工夫',(S.exps||[]).map(x=>x.name+'(使った日 '+Object.values(x.uses||{}).filter(Boolean).length+'日)'+(x.rates||[]).map(r=>' '+md(r.date)+' 役立ち度 '+r.score+'/10 '+({keep:'続ける',change:'変えてみる',stop:'やめる'}[r.keep]||'')).join('')+((S.actives||(S.active?[S.active]:[])).includes(x.id)?' [今試している]':'')+Object.keys(x.uses||{}).sort().map(k=>' '+md(k)+(x.uses[k]?' 使えた':' 使わなかった')).join('')));
+    add('対処リスト',(S.copes||[]).map(c=>c.text+'('+(COPE_FROM[c.from]||c.from||'')+(c.date?' '+md(c.date):'')+')'));add('薬の登録',(S.meds||[]).map(m=>m.name+' '+(m.slots||[]).map(x=>pick(MSLOT,x)).join('・')+(m.prn?' 頓服':'')));add('主治医へのメモ',[S.doc]);
+    add('週のふりかえり',Object.entries(S.weeks||{}).filter(e=>has(e[1])).map(([k,w])=>md(k)+'の週 '+[['good','うまくいった'],['much','無理をした'],['next','次の週']].filter(x=>w[x[0]]).map(x=>x[1]+'：'+w[x[0]]).join(' / ')));
+    add('症状の名前',S.symNames||[]);
+    add('天気の記録',Object.keys(S.wx||{}).sort().reverse().map(k=>{const w=S.wx[k];return md(k)+' '+WMO(w.code)+' 最高'+(w.tmax??'－')+'℃ 最低'+(w.tmin??'－')+'℃'+(w.hm!=null?' 湿度'+w.hm+'%('+w.hmMin+'〜'+w.hmMax+'%)':'')+(w.dp!=null?' 気圧の変化'+w.dp+'hPa':'')}));
+    const known=['v','exportedAt','days','notes','exps','copes','meds','doc','weeks','symNames','wx','actives','active','wxOn','wxAt','repSel'];add('そのほか',Object.keys(S).filter(k=>!known.includes(k)&&has(S[k])).map(k=>k+'：'+JSON.stringify(S[k])))}
+  if(P){const c=(P.contacts||[]).map(x=>[x.name,'('+(KIND[x.kind]||x.kind||'')+')',x.tel,x.memo].filter(Boolean).join(' ')),a=(P.appts||[]).map(x=>[md(x.date),x.time,x.who,x.memo,x.rep?'('+(REP[x.rep]||x.rep)+')':''].filter(Boolean).join(' '));if(c.length)o.push(['自分の相談先',c]);if(a.length)o.push(['次の予定',a])}
+  if(M){const m=(M.memos||[]).map(x=>(x.createdAt?md(ymd(new Date(x.createdAt)))+' ':'')+({good:'(よかったこと) ',thought:'(考え事) '}[x.kind]||'')+(x.text||'')+(x.done?'(済み)':''));if(m.length)o.push(['夜のメモたべ',m])}
+  return o}
+let shown=false;
+function draw(){const v=$('view');v.textContent='';if(!shown)return;const a=sections();if(broken()){const p=document.createElement('p');p.textContent='記録はありますが、形がこわれていて読み取れません。消さないで、「ノートに戻せる控えを保存」で、そのままの形を残してください。';v.append(p)}else if(!a.length){const p=document.createElement('p');p.textContent='このブラウザには、記録がありません。ふだん使うブラウザや、ホーム画面のアイコンから開くと、見つかることがあります。';v.append(p)}
+  for(const [t,l] of a){const h=document.createElement('h3');h.textContent=t;const u=document.createElement('ul');for(const x of l){const i=document.createElement('li');i.textContent=x;u.append(i)}v.append(h,u)}}
+$('see').onclick=()=>{shown=!shown;$('view').hidden=!shown;$('see').textContent=shown?'表示を閉じる':'この端末の記録を表示する';$('see').setAttribute('aria-expanded',shown);draw()};
+const say=(i,t)=>{$(i).textContent=t},today=()=>ymd(new Date());
+const json=()=>{if(broken())return raw();const S=rd(K);return S?JSON.stringify({...S,v:2,exportedAt:new Date().toISOString()}):null};
+const text=()=>{const a=sections();return a.length?'こころとからだのノートの記録('+md(today())+'に書き出し)\n\n'+a.map(([t,l])=>'■ '+t+'\n'+l.map(x=>'・'+x).join('\n')).join('\n\n')+'\n':null};
+function dl(s,name,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}
+const NONE='このブラウザには、記録がありません';
+const file=(f,n,t)=>()=>{const s=f();if(!s)return say('xm',NONE);dl(s,n+today()+(t==='application/json'?'.json':'.txt'),t);say('xm','控えを保存しました。ファイルが開けるかも確かめてください')};
+const copy=f=>async()=>{const s=f();if(!s)return say('xm',NONE);try{await navigator.clipboard.writeText(s);say('xm','コピーしました。メモなどに貼って保存してください')}catch{say('xm','コピーできませんでした。「保存」を使ってください')}};
+$('xf').onclick=file(json,'kokoro-karada-','application/json');$('tf').onclick=file(text,'kokoro-karada-','text/plain');$('xc').onclick=copy(json);$('tc').onclick=copy(text);
+// 今の記録にあって、控えで無くなる・変わるもの
+function losses(c,b){const lost=[],chg=[];if(!c)return{lost,chg};
+  const f1=(t,x,y)=>{if(!has(x))return;if(!has(y))lost.push(t);else if(st(x)!==st(y))chg.push(t)};
+  for(const k of Object.keys(c.days||{}).sort()){const x=c.days[k],y=(b.days||{})[k];if(!has(x))continue;if(!has(y)){lost.push(md(k)+'：この日の記録すべて');continue}
+    for(const f of Object.keys(x)){if(x[f]&&typeof x[f]==='object'&&!Array.isArray(x[f])&&has(y[f]))for(const g of Object.keys(x[f]))f1(md(k)+'：'+lab(f)+'('+(({am:'朝',noon:'昼',pm:'夜',snack:'間食'})[g]||((c.meds||[]).find(m=>m.id===g)||{}).name||g)+')',x[f][g],y[f][g]);else f1(md(k)+'：'+lab(f),x[f],y[f])}}
+  const list=(t,p,n)=>{for(const x of c[p]||[])f1(t+'：'+(n(x)||'').slice(0,30),x,(b[p]||[]).find(y=>y.id===x.id))};
+  list('メモ・整理','notes',n=>md(n.date)+' '+(n.text||n.thought||n.scene||''));list('試した工夫','exps',x=>x.name);list('対処リスト','copes',x=>x.text);list('薬の登録','meds',x=>x.name);
+  for(const k of Object.keys(c.weeks||{}))for(const f of Object.keys(c.weeks[k]||{}))f1('週のふりかえり：'+md(k)+'の週',c.weeks[k][f],((b.weeks||{})[k]||{})[f]);
+  const wx=Object.keys(c.wx||{}).filter(k=>!(b.wx||{})[k]).length;if(wx)lost.push('天気の記録：'+wx+'日分');
+  const done=['days','notes','exps','copes','meds','weeks','wx','v','exportedAt'];const N={doc:'主治医へのメモ',symNames:'症状の名前',actives:'今試している工夫',active:'今試している工夫'};
+  for(const p of Object.keys(c))if(!done.includes(p))f1(N[p]||'設定('+p+')',c[p],b[p]);
+  return{lost,chg}}
+// ノートの検査は、ノート自身が書き出した控えを断ることがある(「記録からの提案」から足した対処、長い文)。
+// 形だけを確かめ、その2つでは断らない。中身は書き換えない
+function check(v){let c;try{c=JSON.parse(JSON.stringify(v),(k,x)=>typeof x==='string'&&x.length>200?x.slice(0,200):x)}catch{return '記録の形式が違います'}
+  if(c&&Array.isArray(c.copes))for(const x of c.copes)if(x&&x.from==='suggest')x.from='manual';
+  if(c&&Array.isArray(c.symNames))c.symNames=c.symNames.map(x=>typeof x==='string'?x.slice(0,20):x);
+  return validData(c)}
+let cand=null,seen=null,backed=false,arm=0;
+const close_=()=>{cand=null;backed=false;arm=0;$('cmp').hidden=true;$('rep').textContent='控えの記録に置き換える'};
+function look(s){close_();let v;try{v=JSON.parse(s)}catch{return say('im','読み込めませんでした。「ノートに戻せる控え」を選んでください')}
+  const bad=check(v);if(bad)return say('im','読み込めませんでした。'+bad);
+  v.exps.forEach(x=>{x.uses=x.uses||{};x.rates=x.rates||[]});cand=v;compare()}
+function compare(){seen=localStorage.getItem(K);const c=rd(K),keys=o=>Object.keys((o||{}).days||{}).filter(k=>has(o.days[k])).sort(),a=keys(c),b=keys(cand),{lost,chg}=losses(c,cand),old=!!localStorage.getItem(KB);
+  $('tb').textContent='';for(const r of [['','今の記録','控えの記録'],['日数',a.length+'日分',b.length+'日分'],['最後の日',a.length?md(a.at(-1)):'－',b.length?md(b.at(-1)):'－'],['書き出した日','－',cand.exportedAt?md(cand.exportedAt.slice(0,10)):'不明']]){const t=document.createElement('tr');r.forEach((x,i)=>{const e=document.createElement(i&&r[0]?'td':'th');e.textContent=x;t.append(e)});$('tb').append(t)}
+  const L=$('loss');L.textContent='';const sec=(t,l)=>{if(!l.length)return;const p=document.createElement('p'),e=document.createElement('b');e.textContent=t+'('+l.length+'件)';p.append(e);const u=document.createElement('ul');for(const x of l){const i=document.createElement('li');i.textContent=x;u.append(i)}L.append(p,u)};
+  if(broken())lost.unshift('今の記録(形がこわれていて、中身をくらべられません)');sec('置き換えると、なくなるもの',lost);sec('置き換えると、控えの内容に変わるもの',chg);
+  const need=(broken()||!!c&&(lost.length+chg.length>0||old))&&!backed;if(!lost.length&&!chg.length){const p=document.createElement('p');p.textContent='なくなる記録はありません。';L.append(p)}
+  if(need){const p=document.createElement('p');p.textContent=(old?'前回の読み込みの控えが残っていて、今回の読み込みで上書きされます。':'')+'先に、今の記録の控えをとってください。とると、置き換えのボタンを押せます。';L.append(p)}
+  $('bk').hidden=!need;$('rep').disabled=need;$('cmp').hidden=false;say('im','控えを確かめました')}
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>2e7)return say('im','ファイルが大きすぎます');look(await f.text())};
+$('chk').onclick=()=>look($('paste').value);$('no2').onclick=()=>{close_();say('im','やめました。今の記録のままです')};
+$('bk').onclick=()=>{const now=raw();if(now!==seen){compare();return say('im','今の記録が変わったので、もう一度くらべました')}
+  dl(json(),'kokoro-karada-mae-'+today()+'-'+Date.now()%1e5+'.json','application/json');backed=true;compare();say('im','今の記録の控えを保存しました。ファイルが保存されたか確かめてから、進んでください')};
+$('rep').onclick=()=>{if(!cand||$('rep').disabled)return;if(localStorage.getItem(K)!==seen){backed=false;arm=0;compare();return say('im','今の記録が変わったので、もう一度くらべました')}
+  if(!arm){arm=1;$('rep').textContent='もう一度押すと、置き換えます';return}
+  try{if(seen!==null)localStorage.setItem(KB,seen);const j=JSON.stringify(cand);localStorage.setItem(K,j);if(localStorage.getItem(K)!==j)throw 0}catch{try{if(seen!==null)localStorage.setItem(K,seen)}catch{}close_();return say('im','保存できなかったので、中止しました。今の記録はそのままです')}
+  $('paste').value='';close_();undoBtn();draw();say('im','控えの記録に置き換えました')};
+const undoBtn=()=>{$('undo').hidden=!localStorage.getItem(KB)};
+$('undo').onclick=()=>{const p=localStorage.getItem(KB);if(!p)return;try{localStorage.setItem(K,p);if(localStorage.getItem(K)!==p)throw 0;localStorage.removeItem(KB)}catch{return say('im','保存できなかったので、戻せませんでした。控えは残してあります')}undoBtn();draw();close_();say('im','読み込む前の記録に戻しました')};
+addEventListener('storage',()=>{undoBtn();draw();if(cand&&localStorage.getItem(K)!==seen){backed=false;arm=0;compare()}});undoBtn();</script></body></html>
