@@ -87,7 +87,7 @@ function prerender(html: string, path: string, useHelmetHead = false): string {
 }
 
 // 記事以外でプリレンダリングするページ(title / description / canonical は各ページの Helmet から取る)
-const EXTRA_PAGES = ["/articles", "/profile", "/for-helpers", "/service", "/ai-assistant", "/privacy", "/tokusho", "/terms", "/news", ...NEWS.map((n) => `/news/${n.id}`)];
+const EXTRA_PAGES = ["/articles", "/profile", "/for-helpers", "/service", "/ai-assistant", "/privacy", "/tokusho", "/terms", "/request", "/news", ...NEWS.map((n) => `/news/${n.id}`)];
 
 // 記事データ型
 interface Article {

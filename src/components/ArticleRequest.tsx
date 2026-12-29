@@ -21,7 +21,8 @@ function deviceType(): string {
   return "desktop"
 }
 
-export default function ArticleRequest({ query }: { query: string }) {
+/** standalone:検索とは関係なく置くとき(/request)。「見つかりませんでした」の案内を出さず、ボタンだけにする */
+export default function ArticleRequest({ query, standalone = false }: { query: string; standalone?: boolean }) {
   const [open, setOpen] = useState(false)
   const [theme, setTheme] = useState("")
   const [detail, setDetail] = useState("")
@@ -71,13 +72,15 @@ export default function ArticleRequest({ query }: { query: string }) {
 
   return (
     <>
-      <div className="max-w-md mx-auto text-left rounded-2xl p-5 space-y-3" style={{ background: "#fbf7ef", border: "1px solid #ece3d3" }}>
+      <div className={standalone ? "" : "max-w-md mx-auto text-left rounded-2xl p-5 space-y-3"} style={standalone ? undefined : { background: "#fbf7ef", border: "1px solid #ece3d3" }}>
+        {!standalone && <>
         <p className="text-sm font-medium" style={{ color: INK }}>お探しの記事は見つかりませんでした。</p>
         <p className="text-[13px] text-stone-600 leading-relaxed">せっかく検索していただいたのに、ごめんなさい。</p>
         <p className="text-[13px] text-stone-600 leading-relaxed">
           もしよろしければ、読みたい記事や知りたいテーマをリクエストしていただけます。
           いただいたリクエストは、今後の記事づくりの参考にさせていただきます。
         </p>
+        </>}
         <button type="button" onClick={start}
           className="w-full py-3 rounded-xl text-sm font-medium text-white" style={{ background: INK }}>
           {status === "done" ? "リクエストを送りました(もう一つ送る)" : "読みたい記事をリクエストする"}
@@ -149,7 +152,7 @@ export default function ArticleRequest({ query }: { query: string }) {
                   style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
 
                 <p className="text-[10px] text-stone-400 leading-relaxed mt-1 mb-3">
-                  検索していた言葉(「{query}」)と端末の種類(スマホ・パソコンなど)を一緒に送ります。お名前や連絡先は書かないでください。
+                  {standalone ? "" : `検索していた言葉(「${query}」)と`}端末の種類(スマホ・パソコンなど)を一緒に送ります。お名前や連絡先は書かないでください。
                 </p>
 
                 {status === "error" && <p role="alert" className="text-xs text-red-600 mb-2">{message}</p>}

@@ -22,6 +22,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TokushoPage from "./pages/TokushoPage";
 import ServiceTerms from "./pages/ServiceTerms";
 import ServicePage from "./pages/ServicePage";
+import RequestPage from "./pages/RequestPage";
 import ScrollToTop from "./components/ScrollToTop";
 import { ACCEPTING_NEW_CLIENTS } from "./data/siteStatus";
 import AIAssistant from "./pages/AIAssistant";
@@ -172,6 +173,7 @@ function PublicPages() {
         <Route path="/tokusho"     element={<TokushoPage />} />
         <Route path="/terms"       element={<ServiceTerms />} />
         <Route path="/ai-assistant" element={<AIAssistant />} />
+        <Route path="/request"     element={<RequestPage />} />
         {articleRoutes}
         <Route path="*"            element={<NotFound />} />
       </Routes>

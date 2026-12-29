@@ -51,9 +51,9 @@ const DIST_DIR = process.argv[2] ? resolve(process.argv[2]) : join(ROOT, "dist")
 const SITE_URL = "https://www.ishizue-counseling.jp";
 
 /** 固定ページ(静的HTMLがあるはずのもの) */
-const FIXED_PAGES = ["/articles", "/profile", "/for-helpers", "/service", "/ai-assistant", "/privacy", "/tokusho", "/terms", "/news", ...NEWS.map((n) => `/news/${n.id}`)];
+const FIXED_PAGES = ["/articles", "/profile", "/for-helpers", "/service", "/ai-assistant", "/privacy", "/tokusho", "/terms", "/request", "/news", ...NEWS.map((n) => `/news/${n.id}`)];
 /** noindex であるはずのページ。これ以外が noindex なら違反 */
-const NOINDEX_PAGES = new Set(["/privacy", "/tokusho", "/terms"]);
+const NOINDEX_PAGES = new Set(["/privacy", "/tokusho", "/terms", "/request"]);
 /** h1 を必須にするページ(記事は /articles/ で始まるもの全部) */
 const H1_REQUIRED_PAGES = new Set(["/articles", "/profile", "/for-helpers", "/service", "/ai-assistant", "/news", ...NEWS.map((n) => `/news/${n.id}`)]);
 /** ページ検査から除くファイル・フォルダ */
