@@ -20,7 +20,7 @@
 import { useState, useRef, useEffect, type MouseEvent } from "react";
 import { useBackState } from "../hooks/useBackState";
 import { motion, type Variants, AnimatePresence, useReducedMotion } from "motion/react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
   ArrowRight, BookOpen, ClipboardList, ChevronRight,
   BatteryLow, LogOut, Layers, Users, Moon, RotateCcw, FlaskConical,
@@ -376,10 +376,10 @@ const TAB_GROUPS: { id: TabGroup; label: string; desc: string; subs: { id: TabId
   {
     id: "action",
     label: "いま整える",
-    desc: "今のしんどさから探す・診断ツールで状態を可視化",
+    desc: "今のしんどさから探す・セルフチェックで状態を可視化",
     subs: [
       { id: "shindo", label: "しんどさから" },
-      { id: "tools",  label: "診断ツール" },
+      { id: "tools",  label: "セルフチェック" },
       { id: "new",    label: "新着" },
     ],
   },
@@ -438,7 +438,7 @@ const THEME_LAYERS: ThemeLayer[] = [
   {
     id: "check",
     label: "診断・チェック",
-    desc: "今の自分の状態を可視化する診断ツール・セルフチェック",
+    desc: "今の自分の状態を可視化するセルフチェック",
     sections: [
       {
         label: "消耗・疲労のチェック",
@@ -700,6 +700,24 @@ export default function Articles() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // LINEのメニューから来たとき(/articles?tab=tools#self-check)だけ:一覧から始め、記事から「戻る」ときは見ていた位置に戻す
+  const { hash: urlHash, key: historyKey } = useLocation();
+  const [backY] = useState(() => {   // 描画前に読む(描画後は、位置の記録が上書きされるため)
+    if (typeof window === "undefined" || urlHash !== "#self-check") return 0;
+    try { return Number(sessionStorage.getItem(`ishizue_scroll:${historyKey}`)) || 0; } catch { return 0; }
+  });
+  useEffect(() => {
+    if (urlHash !== "#self-check") return;
+    const go = () => {
+      const target = document.getElementById("self-check");
+      const y = backY > 0 ? backY : target ? target.getBoundingClientRect().top + window.scrollY - 80 : 0;
+      window.scrollTo({ top: y, left: 0, behavior: "instant" });
+    };
+    const raf = requestAnimationFrame(go);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // ブラウザの戻る/進む・外部リンクで URL が変わったとき、検索欄とタブを URL に合わせる
   useEffect(() => {
     const urlQuery = normalizeQuery(searchParams.get("q"));
@@ -809,7 +827,7 @@ export default function Articles() {
                     まず今の自分を可視化
                   </p>
                   <p className="text-stone-400 text-[12px] leading-relaxed">
-                    チェック・診断ツール・しんどさ別の入口
+                    セルフチェック・しんどさ別の入口
                   </p>
                   <span className="text-[11px] mt-auto pt-1 flex items-center gap-1" style={{ color: SAGE }}>
                     入口を開く <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
@@ -1011,7 +1029,7 @@ export default function Articles() {
 
             {/* サブタブ(2階層目) */}
             {!searchQuery.trim() && currentGroup.subs.length > 1 && (
-              <div className="flex gap-0 mb-6 border-b border-stone-100 overflow-x-auto overflow-y-hidden">
+              <div id="self-check" className="scroll-mt-20 flex gap-0 mb-6 border-b border-stone-100 overflow-x-auto overflow-y-hidden">
                 {currentGroup.subs.map((tab) => {
                   const count =
                     tab.id === "all"      ? articles.length :
@@ -1023,7 +1041,7 @@ export default function Articles() {
                     articles.filter((a) => !isResearchArticle(a.path) && !isThinkerArticle(a.path)).length;
                   return (
                     <button key={tab.id} onClick={() => { track("articles_tab_click", { tab: tab.id }); selectTab(tab.id); setActiveShindo(null); }}
-                      className={`relative flex-shrink-0 px-4 py-3 text-sm font-medium transition-colors border-b-2 border-transparent -mb-px whitespace-nowrap focus:outline-none focus-visible:bg-stone-50 ${activeTab === tab.id ? "text-stone-900" : "text-stone-400 hover:text-stone-600"}`}
+                      className={`relative flex-shrink-0 px-2 sm:px-4 py-3 text-sm font-medium transition-colors border-b-2 border-transparent -mb-px whitespace-nowrap focus:outline-none focus-visible:bg-stone-50 ${activeTab === tab.id ? "text-stone-900" : "text-stone-400 hover:text-stone-600"}`}
                     >
                       {activeTab === tab.id && (
                         <motion.span layoutId="articles-sub-line" aria-hidden="true" className="absolute left-0 right-0 -bottom-[2px] h-[2px]"
