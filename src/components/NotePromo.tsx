@@ -4,7 +4,7 @@
 // ・トップページと記事のページだけ。読む画面はふさがない(背景を暗くしない・スクロールを止めない)
 // ・すぐには出さない。記事は半分ほど読んだあと、トップは1画面分ほど見たあと
 // ・×かボタンを押した人には、二度と出さない。何も押さなかった人にも、30日あけて、合わせて2回まで
-// ・LINEから来た人(すでに登録している人)には出さない
+// ・登録している人には出さない。こころノート(LINE版)を開いた人と、LINEから来た人を、このブラウザの中だけで覚える
 // ・緊急の連絡先(119番など)を載せている記事や、死別・暴力などの記事には出さない
 // ・本文の中のLINEボタンが見えている間は隠す
 // パソコンには DesktopLineQr を出すので、こちらは出さない
@@ -34,6 +34,10 @@ function allowed(): boolean {
     const m = read()
     return !m.done && m.n < MAX && Date.now() - m.at > AGAIN_MS
   } catch { return false }
+}
+/** このブラウザでは、もう出さないことになっているか(登録している人、×やボタンを押した人) */
+export function promoDone(): boolean {
+  try { return read().done } catch { return false }
 }
 function finish() {
   try { write({ ...read(), done: true }) } catch { /* noop */ }

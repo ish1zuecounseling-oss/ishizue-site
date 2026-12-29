@@ -2,14 +2,14 @@
 // パソコンで見ている人向けの「スマホで読み取るLINE登録」カード(右下に小さく表示)
 // ・パソコンではLINEボタンがほぼ押されない(職場PCで読む人が多い)ため、手元のスマホで登録できるようにする
 // ・幅1024px以上かつマウス操作の端末だけに表示。スマホ・タブレットには出さない
-// ・少しスクロールしてから表示。×で閉じると、そのブラウザでは30日間出さない。緊急の連絡先を載せた記事などでは出さない
+// ・少しスクロールしてから表示。×で閉じると、そのブラウザでは30日間出さない。緊急の連絡先を載せた記事などと、登録している人には出さない
 // ・QRはリンクにしていない(クリック計測に混ざらないように)。効果は LINE 公式アカウントの「友だち追加経路」で見る
 
 import { useEffect, useState } from "react"
 import { useLocation } from "react-router-dom"
 import { X } from "lucide-react"
 import { ACCEPTING_NEW_CLIENTS } from "../data/siteStatus"
-import { isSensitivePage } from "./NotePromo"
+import { isSensitivePage, promoDone } from "./NotePromo"
 
 const HIDE_KEY = "ishizue:qr-hide-until"
 const HIDE_DAYS = 30
@@ -17,7 +17,7 @@ const HIDE_DAYS = 30
 function hiddenByUser(): boolean {
   try {
     const v = Number(localStorage.getItem(HIDE_KEY) ?? 0)
-    return v > Date.now()
+    return v > Date.now() || promoDone()
   } catch { return false }
 }
 
