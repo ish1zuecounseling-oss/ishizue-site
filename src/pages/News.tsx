@@ -7,6 +7,7 @@ import { Helmet } from "react-helmet-async";
 import { ArrowLeft, ArrowUpRight, Info } from "lucide-react";
 import { NEWS, NEWS_CATEGORY_LABEL, formatNewsDate } from "../data/news";
 import { ACCEPTING_NEW_CLIENTS, PAUSED_LINE_URL } from "../data/siteStatus";
+import HotlineList from "../components/HotlineList";
 import NewsList from "../components/news/NewsList";
 
 const SITE = "https://www.ishizue-counseling.jp";
@@ -84,6 +85,21 @@ function NewsDetail({ id }: { id: string }) {
           <div className="space-y-4 text-[15px] text-stone-700 leading-[2]">
             {n.body.map((t, k) => <p key={k}>{t}</p>)}
           </div>
+          {n.sections?.map((s) => (
+            <section key={s.heading} className="mt-10">
+              <h2 className="text-lg text-stone-800 leading-[1.7] mb-3" style={{ ...SERIF, wordBreak: "auto-phrase" } as Record<string, string>}>{s.heading}</h2>
+              <div className="space-y-3 text-[15px] text-stone-700 leading-[2]">
+                {s.body.map((t, k) => <p key={k}>{t}</p>)}
+              </div>
+              {s.hotlines && <HotlineList ids={["yorisoi", "kokoro", "inochiSos"]} className="mt-5 p-5 rounded-2xl bg-[#fbf7ef] border border-[#ece3d3] space-y-2 text-sm text-stone-700 leading-[1.9]" />}
+              {s.image && (
+                <figure className="mt-5">
+                  <img src={s.image.src} alt={s.image.alt} width={s.image.width} height={s.image.height} loading="lazy" className="block w-full max-w-[340px] h-auto mx-auto rounded-2xl border border-stone-200" />
+                  {s.image.note && <figcaption className="mt-2 text-center text-xs text-stone-500">{s.image.note}</figcaption>}
+                </figure>
+              )}
+            </section>
+          ))}
           {n.link && (
             external ? (
               <a href={n.link.href} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-medium text-white" style={{ background: "#5f8a76" }}>
