@@ -18,7 +18,7 @@
  */
 
 import { useState, useRef, useEffect, type MouseEvent } from "react";
-import { useBackState } from "../hooks/useBackState";
+import { isFreshDocumentLoad, useBackState } from "../hooks/useBackState";
 import { motion, type Variants, AnimatePresence, useReducedMotion } from "motion/react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import {
@@ -623,6 +623,8 @@ function ArticleCard({ article, showNew, plain }: { article: typeof articles[0];
   );
 }
 
+let openedBefore = false;   // このタブで、チェックだけのページを一度開いたか(記事から「戻る」と、開いたばかりを見分ける)
+
 export default function Articles() {
   // タブ状態:グループ+サブタブの2階層
   const [searchParams, setSearchParams] = useSearchParams();
@@ -704,11 +706,12 @@ export default function Articles() {
   const { hash: urlHash, key: historyKey } = useLocation();
   const checkOnly = urlHash === "#self-check" && activeTab === "tools" && !searchQuery.trim();
   const [backY] = useState(() => {   // 描画前に読む(描画後は、位置の記録が上書きされるため)
-    if (typeof window === "undefined" || urlHash !== "#self-check") return 0;
+    if (typeof window === "undefined" || urlHash !== "#self-check" || (!openedBefore && isFreshDocumentLoad())) return 0;   // 開いたばかりなら、必ず一番上から
     try { return Number(sessionStorage.getItem(`ishizue_scroll:${historyKey}`)) || 0; } catch { return 0; }
   });
   useEffect(() => {
     if (urlHash !== "#self-check") return;
+    openedBefore = true;
     const go = () => window.scrollTo({ top: backY, left: 0, behavior: "instant" });
     go();
     const raf = requestAnimationFrame(go);
@@ -789,6 +792,14 @@ export default function Articles() {
       </Helmet>
 
       <div className="bg-white min-h-screen" onClickCapture={onArticleLinkClick}>
+
+        {/* 前もって作ったHTMLだけに入れる目印(画面が動き出すと消える)。#self-check で開いたとき、ブラウザが途中まで勝手に動くのを防ぎ、一覧に変わる前の内容も見せない */}
+        {typeof window === "undefined" && (
+          <>
+            <style>{"#self-check:target~*{visibility:hidden}"}</style>
+            <span id="self-check" style={{ position: "absolute", top: 0, scrollMarginTop: 999 }} />
+          </>
+        )}
 
         {/* ========== HERO:3つの入口に集約 ========== */}
         {!checkOnly && <section className="relative bg-[#1A110A] overflow-hidden">
@@ -1038,7 +1049,7 @@ export default function Articles() {
 
             {/* サブタブ(2階層目) */}
             {!checkOnly && !searchQuery.trim() && currentGroup.subs.length > 1 && (
-              <div id="self-check" className="scroll-mt-20 flex gap-0 mb-6 border-b border-stone-100 overflow-x-auto overflow-y-hidden">
+              <div className="flex gap-0 mb-6 border-b border-stone-100 overflow-x-auto overflow-y-hidden">
                 {currentGroup.subs.map((tab) => {
                   const count =
                     tab.id === "all"      ? articles.length :
