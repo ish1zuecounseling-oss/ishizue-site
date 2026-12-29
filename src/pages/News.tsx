@@ -6,7 +6,7 @@ import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ArrowLeft, ArrowUpRight, Info } from "lucide-react";
 import { NEWS, NEWS_CATEGORY_LABEL, formatNewsDate } from "../data/news";
-import { ACCEPTING_NEW_CLIENTS, PAUSED_LINE_URL } from "../data/siteStatus";
+import { ACCEPTING_NEW_CLIENTS, LINE_SUBTEXT, PAUSED_LINE_URL, trackPausedLineClick } from "../data/siteStatus";
 import HotlineList from "../components/HotlineList";
 import NewsList from "../components/news/NewsList";
 
@@ -110,6 +110,15 @@ function NewsDetail({ id }: { id: string }) {
                 {n.link.label}<ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             )
+          )}
+          {n.lineAdd && (
+            <div className="mt-8 pt-6 border-t border-stone-200">
+              <p className="text-sm text-stone-700 leading-relaxed">まだLINEに登録していない方は、こちらから登録できます。</p>
+              <a href={PAUSED_LINE_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackPausedLineClick("NewsLineAdd")} className="mt-3 inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold text-white" style={{ background: "#057a3a" }}>
+                LINEに登録する
+              </a>
+              <p className="mt-2 text-xs text-stone-500 leading-relaxed">{LINE_SUBTEXT}</p>
+            </div>
           )}
         </article>
         {(newer || older) && (

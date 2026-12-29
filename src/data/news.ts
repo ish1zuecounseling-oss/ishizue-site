@@ -31,6 +31,7 @@ export type NewsItem = {
   body: string[];
   sections?: NewsSection[];
   link?: { href: string; label: string };
+  lineAdd?: boolean;    // true にすると、まだLINEに登録していない方のための登録ボタンを出す
 };
 
 export const NEWS_CATEGORY_LABEL: Record<NewsCategory, string> = {
@@ -116,6 +117,7 @@ export const NEWS: NewsItem[] = [
       },
     ],
     link: { href: "https://www.ishizue-counseling.jp/kokoro-note-line.html?openExternalBrowser=1", label: "こころノートを開く" },
+    lineAdd: true,
   },
   {
     id: "2026-12-28-article-search-request",

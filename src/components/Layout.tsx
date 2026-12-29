@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
 import { ACCEPTING_NEW_CLIENTS, PAUSED_LINE_URL, trackPausedLineClick } from "../data/siteStatus";
 import DesktopLineQr from "./DesktopLineQr"
+import NotePromo from "./NotePromo"
 import FeedbackButton from "./FeedbackButton"
 
 /* -------------------------------------------------------------------------- */
@@ -401,6 +402,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </motion.div>
 
       <DesktopLineQr />
+      <NotePromo />
 
       {/* ================================================================
           FOOTER
