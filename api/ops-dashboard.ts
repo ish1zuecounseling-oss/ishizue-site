@@ -72,6 +72,10 @@ const SITE_HOST = "ishizue-counseling.jp"
 // LINEへのクリックとして数えるイベント(サイト内の各ボタン)と、チェック完了
 const EVENT_REGEX = "check_complete|line_cta_click|line_click_from_check|[a-z_]*_line_click"
 
+/* こころノートのお知らせカード(src/components/NotePromo.tsx)と、パソコン右下のQRカード(DesktopLineQr.tsx)が送るイベント */
+const PROMO_EVENTS = ["note_promo_view", "note_promo_line_click", "note_promo_more", "note_promo_close", "desktop_line_qr_view", "desktop_line_qr_close"]
+const NOTE_NEWS_PATH = "/news/2026-12-29-kokoro-note"
+
 type GcpConfig = { projectNumber: string; poolId: string; providerId: string; serviceAccount: string }
 
 async function getAccessToken(oidcToken: string, cfg: GcpConfig): Promise<string> {
@@ -656,6 +660,39 @@ export default async function handler(req: Req, res: Res) {
         run({ dimensions: [{ name: "deviceCategory" }], metrics: [{ name: "totalUsers" }, { name: "eventCount" }], dimensionFilter: lineFilter }),
       ])
       const m0 = (rows: Ga4Row[], i = 0) => num(rows[0]?.metricValues[i]?.value)
+      /* こころノートのお知らせカードの、出た回数と押された回数。ここだけ失敗しても、ほかの数字は出す */
+      let notePromo: { ok: boolean; message?: string; events?: Record<string, { count: number; users: number }>; pages?: { path: string; view: number; line: number; more: number; close: number }[]; news?: { views: number; lineClicks: number } }
+      try {
+        const promoRange = [{ startDate: `${days}daysAgo`, endDate: "today" }] // 始めたばかりの数字も見えるように、今日の途中までを含める
+        const promoFilter = { filter: { fieldName: "eventName", inListFilter: { values: PROMO_EVENTS } } }
+        const [byEvent, byPage, news] = await Promise.all([
+          run({ dateRanges: promoRange, dimensions: [{ name: "eventName" }], metrics: [{ name: "eventCount" }, { name: "totalUsers" }], dimensionFilter: promoFilter }),
+          run({ dateRanges: promoRange, dimensions: [{ name: "pagePath" }, { name: "eventName" }], metrics: [{ name: "eventCount" }], dimensionFilter: { filter: { fieldName: "eventName", stringFilter: { matchType: "BEGINS_WITH", value: "note_promo_" } } }, limit: 2000 }),
+          run({ dateRanges: promoRange, dimensions: [{ name: "eventName" }], metrics: [{ name: "eventCount" }], dimensionFilter: { andGroup: { expressions: [
+            { filter: { fieldName: "pagePath", stringFilter: { matchType: "BEGINS_WITH", value: NOTE_NEWS_PATH } } },
+            { filter: { fieldName: "eventName", inListFilter: { values: ["page_view", "line_cta_click"] } } },
+          ] } } }),
+        ])
+        const events: Record<string, { count: number; users: number }> = {}
+        for (const r of byEvent) events[r.dimensionValues[0].value] = { count: num(r.metricValues[0].value), users: num(r.metricValues[1].value) }
+        const pages = new Map<string, { path: string; view: number; line: number; more: number; close: number }>()
+        for (const r of byPage) {
+          const path = normPath(r.dimensionValues[0].value)
+          const p = pages.get(path) ?? { path, view: 0, line: 0, more: 0, close: 0 }
+          const n = num(r.metricValues[0].value)
+          const ev = r.dimensionValues[1].value
+          if (ev === "note_promo_view") p.view += n
+          else if (ev === "note_promo_line_click") p.line += n
+          else if (ev === "note_promo_more") p.more += n
+          else if (ev === "note_promo_close") p.close += n
+          pages.set(path, p)
+        }
+        const newsCount = (name: string) => news.filter((r) => r.dimensionValues[0].value === name).reduce((n, r) => n + num(r.metricValues[0].value), 0)
+        notePromo = { ok: true, events, pages: [...pages.values()].sort((a, b) => b.view - a.view), news: { views: newsCount("page_view"), lineClicks: newsCount("line_cta_click") } }
+      } catch (e) {
+        notePromo = { ok: false, message: e instanceof Error ? e.message : "unknown" }
+      }
+
       // サイト内の移動(前のページ → 次のページ)。同じページの再読み込みは除く
       const pairs = new Map<string, number>()
       for (const r of transitions) {
@@ -683,6 +720,7 @@ export default async function handler(req: Req, res: Res) {
         dayHour: dayHour.map((r) => ({ day: Number(r.dimensionValues[0].value), hour: Number(r.dimensionValues[1].value), sessions: num(r.metricValues[0].value) })),
         landing: landing.map((r) => ({ path: normPath(r.dimensionValues[0].value), sessions: num(r.metricValues[0].value), engagementRate: num(r.metricValues[1].value), pagesPerSession: num(r.metricValues[2].value) })),
         transitions: [...pairs.entries()].sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, v]) => { const [from, to] = k.split(" "); return { from, to, views: v } }),
+        notePromo,
         funnel: { users: m0(summary, 0), articleUsers: m0(articleUsers), checkUsers: m0(checkUsers), lineUsers: m0(lineUsers) },
       })
     } catch (e) {

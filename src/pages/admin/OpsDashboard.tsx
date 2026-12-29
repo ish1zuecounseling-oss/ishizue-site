@@ -178,6 +178,7 @@ const LINE_EVENT_LABEL: Record<string, string> = {
   approach_line_click: "トップ(アプローチ)",
   ai_assistant_line_click: "AIアシスタント",
   ai_assistant_paused_line_click: "AIアシスタント(受付停止中の案内)",
+  note_promo_line_click: "こころノートのお知らせカード",
 }
 
 function readKey(): string {
@@ -896,6 +897,7 @@ type UsersData = {
   landing: { path: string; sessions: number; engagementRate: number; pagesPerSession: number }[]
   transitions: { from: string; to: string; views: number }[]
   funnel: { users: number; articleUsers: number; checkUsers: number; lineUsers: number }
+  notePromo?: { ok: boolean; message?: string; events?: Record<string, { count: number; users: number }>; pages?: { path: string; view: number; line: number; more: number; close: number }[]; news?: { views: number; lineClicks: number } }
 }
 
 const PREF: Record<string, string> = {
@@ -947,6 +949,64 @@ function Section({ title, desc, children }: { title: string; desc?: string; chil
       {desc && <p className="text-[10px] text-stone-500 mb-2 leading-relaxed">{desc}</p>}
       <div className="bg-white rounded-xl border border-stone-200 p-3">{children}</div>
     </div>
+  )
+}
+
+/** こころノートのお知らせカード(src/components/NotePromo.tsx)の、出た回数・押された回数・割合 */
+function NotePromoSection({ d }: { d: UsersData }) {
+  const p = d.notePromo
+  if (!p) return null
+  const title = "こころノートのお知らせカード(スマホ・タブレット)"
+  if (!p.ok) return <Section title={title}><p className="text-[12px] text-stone-500">取得できませんでした{p.message ? `(${p.message})` : ""}</p></Section>
+  const n = (k: string) => p.events?.[k]?.count ?? 0
+  const view = n("note_promo_view"), line = n("note_promo_line_click"), more = n("note_promo_more"), close = n("note_promo_close")
+  const rate = (v: number, base: number) => (base ? pct(v / base) : "—")
+  const pages = p.pages ?? []
+  const sum = (list: typeof pages) => list.reduce((a, x) => ({ view: a.view + x.view, line: a.line + x.line, more: a.more + x.more, close: a.close + x.close }), { view: 0, line: 0, more: 0, close: 0 })
+  const places = [{ label: "トップページ", ...sum(pages.filter((x) => x.path === "/")) }, { label: "記事のページ", ...sum(pages.filter((x) => x.path.startsWith("/articles/"))) }]
+  const top = pages.filter((x) => x.path.startsWith("/articles/") && x.view > 0).slice(0, 10)
+  const qrView = n("desktop_line_qr_view"), qrClose = n("desktop_line_qr_close")
+  const Row = ({ label, x, href }: { label: string; x: { view: number; line: number; more: number; close: number }; href?: string }) => (
+    <tr className="border-b border-stone-50 last:border-0">
+      <td className="py-2 pr-2">{href ? <a href={href} target="_blank" rel="noopener noreferrer" className="hover:underline">{label}</a> : label}</td>
+      <td className="text-right px-2">{fmt(x.view)}</td>
+      <td className="text-right px-2 whitespace-nowrap">{fmt(x.line)}({rate(x.line, x.view)})</td>
+      <td className="text-right px-2 whitespace-nowrap">{fmt(x.more)}({rate(x.more, x.view)})</td>
+      <td className="text-right pl-2 whitespace-nowrap">{fmt(x.close)}({rate(x.close, x.view)})</td>
+    </tr>
+  )
+  return (
+    <Section title={title} desc={`直近${d.days}日間と、今日の途中まで。2026-12-29に始めました。割合は、カードが出た回数のうち、そのボタンが押された割合です。アナリティクスに数字が入るまで、1日ほどかかることがあります。`}>
+      {view === 0 ? <p className="text-[12px] text-stone-500">まだ記録がありません</p> : (
+        <div className="space-y-4">
+          <div className="space-y-2.5">
+            <Bar label="カードが出た" value={view} max={view} right={`${fmt(view)}回(${fmt(p.events?.note_promo_view?.users ?? 0)}人)`} strong />
+            <Bar label="「LINEに登録する」を押した" value={line} max={view} right={`${fmt(line)}回(${rate(line, view)})`} strong />
+            <Bar label="「くわしく見る」を押した" value={more} max={view} right={`${fmt(more)}回(${rate(more, view)})`} />
+            <Bar label="×で閉じた" value={close} max={view} right={`${fmt(close)}回(${rate(close, view)})`} />
+          </div>
+          {view < 100 && <p className="text-[10px] text-stone-500 leading-relaxed">出た回数が100回より少ないうちは、1回押されただけで割合が大きく動きます。まだ良し悪しは決めないでください。</p>}
+          <div className="overflow-x-auto">
+            <table className="w-full text-[12px] text-stone-700 min-w-[460px]">
+              <thead>
+                <tr className="text-[10px] text-stone-500 border-b border-stone-100">
+                  <th className="text-left font-normal py-1.5">出た場所</th><th className="text-right font-normal px-2">出た</th><th className="text-right font-normal px-2">LINEに登録する</th><th className="text-right font-normal px-2">くわしく見る</th><th className="text-right font-normal pl-2">×</th>
+                </tr>
+              </thead>
+              <tbody>
+                {places.map((x) => <Row key={x.label} label={x.label} x={x} />)}
+                {top.map((x) => <Row key={x.path} label={`└ ${pageTitle(x.path)}`} x={x} href={x.path} />)}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+      <div className="mt-3 pt-3 border-t border-stone-100 space-y-1 text-[11px] text-stone-600 leading-relaxed">
+        <p>こころノートのお知らせページ：見られた {fmt(p.news?.views ?? 0)}回 ／ その中のLINEボタンが押された {fmt(p.news?.lineClicks ?? 0)}回</p>
+        <p>パソコン右下のQRカード：出た {fmt(qrView)}回 ／ ×で閉じた {fmt(qrClose)}回({rate(qrClose, qrView)})。QRを読み取った回数は、ここでは分かりません。</p>
+        <p className="text-[10px] text-stone-500">「押した回数」は、LINEを開いたところまでです。実際に登録した人数は、LINE公式アカウントの友だち追加の数字で見てください。</p>
+      </div>
+    </Section>
   )
 }
 
@@ -1085,6 +1145,8 @@ function UsersPanel({ adminKey, chip }: { adminKey: string; chip: (active: boole
             </div>
           </Section>
 
+          <NotePromoSection d={d} />
+
           <Section title="入口になっているページ" desc="最初に開かれたページ。「しっかり見た」は、すぐ帰らずに読まれた訪問の割合です。">
             <div className="divide-y divide-stone-100">
               {d.landing.filter((x) => x.path && x.path !== "(not set)").slice(0, 15).map((x) => (
@@ -1121,6 +1183,7 @@ function UsersPanel({ adminKey, chip }: { adminKey: string; chip: (active: boole
 /* ------------------------------ サイトに加えた変更 ------------------------------ */
 /** 数字が動いたときに、どの変更が効いたかを読み違えないための記録(新しいものが上) */
 const CHANGE_LOG: { date: string; text: string }[] = [
+  { date: "2026-12-29", text: "スマホのトップと記事に、LINE登録者限定「こころノート」のお知らせカードを追加(1人あわせて2回まで。登録している人と、緊急の連絡先を載せた記事には出さない)。「ユーザー」タブで、出た回数と押された割合が見られる" },
   { date: "2026-12-25", text: "シリーズ5本を記事一覧の「心理学から」のテーマ別に登録し、記事ID A279〜A283 を付与。怒りの記事に関連記事へのリンク4本を追加" },
   { date: "2026-12-20", text: "お知らせに、新シリーズ5本の公開案内を追加(トップの新着にも表示)" },
   { date: "2026-12-20", text: "新しいシリーズ「心理学の“よく聞く話”を確かめる」の記事を5本公開(怒りの発散／意志力・自我消耗／スタンフォード監獄実験／悲嘆の五段階モデル／マズローの欲求階層説)。カテゴリ登録・記事IDは未設定" },
