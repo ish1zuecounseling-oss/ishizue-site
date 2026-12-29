@@ -700,19 +700,17 @@ export default function Articles() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // LINEのメニューから来たとき(/articles?tab=tools#self-check)だけ:一覧から始め、記事から「戻る」ときは見ていた位置に戻す
+  // LINEのメニューから来たとき(/articles?tab=tools#self-check)だけ:チェックだけのページとして一番上から始め、記事から「戻る」ときは見ていた位置に戻す
   const { hash: urlHash, key: historyKey } = useLocation();
+  const checkOnly = urlHash === "#self-check" && activeTab === "tools" && !searchQuery.trim();
   const [backY] = useState(() => {   // 描画前に読む(描画後は、位置の記録が上書きされるため)
     if (typeof window === "undefined" || urlHash !== "#self-check") return 0;
     try { return Number(sessionStorage.getItem(`ishizue_scroll:${historyKey}`)) || 0; } catch { return 0; }
   });
   useEffect(() => {
     if (urlHash !== "#self-check") return;
-    const go = () => {
-      const target = document.getElementById("self-check");
-      const y = backY > 0 ? backY : target ? target.getBoundingClientRect().top + window.scrollY - 80 : 0;
-      window.scrollTo({ top: y, left: 0, behavior: "instant" });
-    };
+    const go = () => window.scrollTo({ top: backY, left: 0, behavior: "instant" });
+    go();
     const raf = requestAnimationFrame(go);
     return () => cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -793,7 +791,7 @@ export default function Articles() {
       <div className="bg-white min-h-screen" onClickCapture={onArticleLinkClick}>
 
         {/* ========== HERO:3つの入口に集約 ========== */}
-        <section className="relative bg-[#1A110A] overflow-hidden">
+        {!checkOnly && <section className="relative bg-[#1A110A] overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-stone-950/80 via-stone-950/50 to-stone-950" />
           <div className="relative max-w-5xl mx-auto px-5 md:px-8 py-14 md:py-20">
             <motion.div initial="hidden" animate="visible" variants={stagger} className="space-y-6 max-w-3xl">
@@ -889,11 +887,11 @@ export default function Articles() {
               </motion.div>
             </motion.div>
           </div>
-        </section>
+        </section>}
 
         {/* ========== スティッキーミニナビ(モバイル) ========== */}
         <AnimatePresence>
-          {showStickyNav && (
+          {showStickyNav && !checkOnly && (
             <motion.div
               initial={{ y: -50, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -934,7 +932,7 @@ export default function Articles() {
 
         {/* ========== フローティングLINEボタン(モバイル) ========== */}
         <AnimatePresence>
-          {showFloatingLine && (
+          {showFloatingLine && !checkOnly && (
             <motion.a
               href={LINE_URL}
               target="_blank"
@@ -958,6 +956,15 @@ export default function Articles() {
         <section className="py-8 md:py-12 px-5 md:px-6" itemScope itemType="https://schema.org/CollectionPage">
           <div className="max-w-4xl mx-auto">
 
+            {checkOnly && (
+              <div className="mb-7">
+                <h1 className="text-2xl md:text-3xl text-stone-800 tracking-wide leading-[1.5]" style={{ fontFamily: "'Noto Serif JP', Georgia, serif" }}>セルフチェック</h1>
+                <p className="text-sm text-stone-600 leading-[1.9] mt-2">今の状態を振り返るための入口です。気になるものを、1つ選んでください。</p>
+                <p className="text-xs text-stone-500 leading-relaxed mt-1">結果は、病気の診断ではありません。</p>
+              </div>
+            )}
+
+            {!checkOnly && <>
             {/* 状態から選ぶ(おすすめ5本) */}
             <StatePicker
               onPick={(st) => track("articles_state_pick", { state: st })}
@@ -1027,8 +1034,10 @@ export default function Articles() {
               </div>
             )}
 
+            </>}
+
             {/* サブタブ(2階層目) */}
-            {!searchQuery.trim() && currentGroup.subs.length > 1 && (
+            {!checkOnly && !searchQuery.trim() && currentGroup.subs.length > 1 && (
               <div id="self-check" className="scroll-mt-20 flex gap-0 mb-6 border-b border-stone-100 overflow-x-auto overflow-y-hidden">
                 {currentGroup.subs.map((tab) => {
                   const count =
@@ -1258,7 +1267,7 @@ export default function Articles() {
             {/* ============ いま整える:診断ツール ============ */}
             {!searchQuery.trim() && activeTab === "tools" && (
               <div>
-                <p className="text-xs text-stone-400 mb-6 leading-relaxed">スライダー・チェック・レーダーチャートなど、インタラクティブな形式で今の状態を可視化できるツールです。</p>
+                {!checkOnly && <p className="text-xs text-stone-400 mb-6 leading-relaxed">スライダー・チェック・レーダーチャートなど、インタラクティブな形式で今の状態を可視化できるツールです。</p>}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {TOOLS.map((tool) => (
                     <Link key={tool.path} to={tool.path}
@@ -1282,6 +1291,11 @@ export default function Articles() {
                     </Link>
                   ))}
                 </div>
+                {checkOnly && (
+                  <p className="text-center mt-8">
+                    <Link to="/articles" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: "instant" })} className="text-sm text-stone-600 underline underline-offset-4">心理学の記事を見る</Link>
+                  </p>
+                )}
               </div>
             )}
 
