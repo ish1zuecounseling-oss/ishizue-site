@@ -375,6 +375,8 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
 #liteCard .links{display:grid;gap:8px}
 #liteCard .links .btn{width:100%;text-align:center;min-height:48px;font-size:15px}
 #liteBack{align-self:flex-start}
+/* 考えを整理するワーク(2026-12-30 追加) */
+.wk-opts,.wk-list{display:flex;flex-direction:column;gap:8px}.wk-lead{margin:0}#wkView,#wkHome{scroll-margin-top:72px}#wkView .card{gap:14px}#wkView h2:focus{outline:none}#wkView .sort-opt{min-height:48px;justify-content:center}
 </style>
 </head><body>
 <div class="wrap">
@@ -524,6 +526,20 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
       <div class="ex-tiles" id="exTiles"></div>
     </div>
     <div id="exView" hidden></div>
+    <!-- 考えを整理するワーク(2026-12-30 追加) -->
+    <div class="card" id="wkHome">
+      <div class="head"><h2>考えを整理するワーク</h2><span class="saved" aria-live="polite" id="wkSaved"></span></div>
+      <p class="note">問いに沿って進む、短いワークです。書かずに進んでも、途中でやめてもかまいません。</p>
+      <div class="ex-tiles" id="wkTiles"></div>
+      <details class="fold"><summary><span class="fold-t">ほかのワーク(5つ)</span><span class="fold-s">気持ちの整理、別の見方、大切にしたいこと、不安など</span></summary><div class="ex-tiles" id="wkMore" style="margin-top:8px"></div></details>
+      <details class="fold" id="wkFold" hidden><summary><span class="fold-t">これまでのワーク</span></summary>
+        <div id="wkList" class="wk-list"></div>
+        <p class="note" style="margin-top:8px">ワークの記録は、この端末のブラウザの中だけにあります。「つらいとき」の「書き出す」で作る控えには入りません。残したいものは、下のボタンでコピーして、メモアプリなどに貼ってください。</p>
+        <div class="row" style="margin-top:8px"><button type="button" class="btn small ghost" id="wkCopy">文字でコピーする</button></div>
+        <textarea id="wkText" hidden readonly aria-label="ワークの記録の文字"></textarea>
+      </details>
+    </div>
+    <div id="wkView" hidden></div>
     <div id="expMain">
     <div class="card">
       <div class="head"><h2>試す工夫(3つまで)</h2><span class="saved" aria-live="polite" id="sv-exp"></span></div>
@@ -539,7 +555,7 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
       <p class="note">つらいときに見返すための、自分に効いた対処のリストです。入る道は4つあります。</p>
       <ol class="note" style="margin:0;padding-left:1.4em">
         <li>工夫を1週間ほど試し、「役に立ったかを記録する」で役立ち度を6以上にして「続ける」を押す</li>
-        <li>「メモ」タブの「これまでのメモ」で、気づき・ひとこと・思考の癖の「別の見方」にある「対処リストに入れる」を押す</li>
+        <li>「メモ」タブの「これまでのメモ」で、気づき・ひとことにある「対処リストに入れる」を押す</li>
         <li>下の欄に直接書いて「追加」を押す</li>
         <li>下の「記録からの提案」に出たものを「追加する」で入れる</li>
       </ol>
@@ -587,15 +603,6 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
     </div>
 
     <div class="card">
-      <div class="head"><h2>思考の癖メモ</h2><span class="saved" aria-live="polite" id="sv-th"></span></div>
-      <p class="note">気持ちが動いた場面で、浮かんだ考えをそのまま書きます。癖に当てはめるのは、あとからでかまいません。</p>
-      <div class="item"><label class="q" for="th-scene">場面</label><input type="text" id="th-scene" placeholder="例:メールの返信が来ない"></div>
-      <div class="item"><label class="q" for="th-thought">浮かんだ考え</label><textarea id="th-thought" placeholder="例:何か失礼なことを書いたに違いない"></textarea></div>
-      <div class="item"><span class="q">近い考えの癖(いくつでも)</span><div class="chips" id="th-tags"></div></div>
-      <div class="item"><label class="q" for="th-alt">別の見方(なくてもよい)</label><textarea id="th-alt" placeholder="例:相手が忙しいだけかもしれない。明日まで待ってみる"></textarea></div>
-      <div class="row"><button class="btn" id="th-save">メモを残す</button></div>
-    </div>
-    <div class="card">
       <div class="head"><h2>気づいたこと</h2><span class="saved" aria-live="polite" id="sv-aw"></span></div>
       <textarea id="aw-text" placeholder="例:午前中に人と話すと、午後の調子が落ちにくい"></textarea>
       <div class="row"><button class="btn" id="aw-save">メモを残す</button></div>
@@ -627,12 +634,6 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
       <div class="grid"><table id="cond"></table></div>
     </div>
     <div class="card">
-      <div class="head"><h2>同じ日に起きていた傾向</h2></div>
-      <div class="filters" id="trSpan"></div>
-      <div id="trend" class="trend"></div>
-      <p class="note">条件ごとに、その日の体と心の調子の平均を並べています。かっこ内は平均に使った日数です。どちらの側も3日以上記録があるときだけ出し、「少し」や未記入の日は比べる対象から外しています。同じ日に起きていたというだけで、原因とは限りません。</p>
-    </div>
-    <div class="card">
       <div class="head"><h2>週に一度の3つの問い</h2><span class="saved" aria-live="polite" id="sv-week"></span></div>
       <p class="note" id="weekLabel"></p>
       <div id="weekEditBar"></div>
@@ -648,7 +649,7 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
     <div class="card">
       <h2>書きかた</h2>
       <details class="faq"><summary>いつ書けばいい?</summary><p>決まりはありません。書けるときだけで大丈夫です。目安としては、朝と夜の2回です。朝は「昨夜の睡眠」を、起きてからお昼(12時)までに。夜は「体と心」「今日の4つ」「食事」「症状」などを、寝る前までに書きます。「今日」タブのいちばん上に、済んだものは✓、まだのものは「・」で出ます。</p></details>
-      <details class="faq"><summary>決定ボタンはある?</summary><p>ありません。押したり書いたりした時点で自動で保存されます。入力したら、そのまま閉じて大丈夫です。各欄の右上に「保存しました」と一瞬出ます。例外は「メモ」タブの「思考の癖メモ」と「気づいたこと」で、書いたあとに「メモを残す」を押します。</p></details>
+      <details class="faq"><summary>決定ボタンはある?</summary><p>ありません。押したり書いたりした時点で自動で保存されます。入力したら、そのまま閉じて大丈夫です。各欄の右上に「保存しました」と一瞬出ます。例外は「メモ」タブの「気づいたこと」と、「工夫」タブの「考えを整理するワーク」で、書いたあとに「メモを残す」「記録に残す」を押します。</p></details>
       <details class="faq"><summary>押し間違えたら?</summary><p>同じボタンをもう一度押すと取り消せます。文字の欄は、書き直せばそのまま保存されます。</p></details>
       <details class="faq"><summary>日付が変わったらどうなる?</summary><p>「今日」タブは空の状態から始まります。前の日の記録はその日付のまま残り、引き継がれることはありません。開いたまま日付をまたいだときは、画面に戻った時点で自動で読み込み直します。</p></details>
       <details class="faq"><summary>書き忘れた日は?</summary><p>「今日」タブの状態カードの「別の日を書き足す」から、7日前まで追加できます。昨日の分は「昨日の分を書き足す」ボタンからも開けます。8日以上前の分は、そのまま空にします。空いた日は「ふりかえり」で「・」(未記入)になるだけで、集計にも入りません。</p></details>
@@ -665,14 +666,12 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
     </div>
     <div class="card">
       <h2>ほかのタブ</h2>
-      <details class="faq"><summary>「今日のおすすめ」はどうやって選ばれる?</summary><p>昨日の記録(体と心の点数、区切り・休憩・食事など)、昨夜の睡眠、最近7日の思考の癖メモ、30日間の傾向から、決まった規則で最大3つ選びます。同じ種類のものは1つまでです。AIなどには送っていません。「工夫として試す」を押すと「工夫」タブの試す工夫になります。気になるサインがあった日は、おすすめの代わりに相談先を案内します。</p></details>
+      <details class="faq"><summary>「今日のおすすめ」はどうやって選ばれる?</summary><p>昨日の記録(体と心の点数、区切り・休憩・食事など)、昨夜の睡眠、30日間の記録から、決まった規則で最大3つ選びます。同じ種類のものは1つまでです。AIなどには送っていません。「工夫として試す」を押すと「工夫」タブの試す工夫になります。気になるサインがあった日は、おすすめの代わりに相談先を案内します。</p></details>
       <details class="faq"><summary>「工夫」はどう使う?</summary><p>試す工夫を選び(3つまで)、毎日それぞれ「使えた/使えなかった」を押します。1週間ほどたったら役立ち度(0〜10)をつけて、続ける・変える・やめるを決めます。役立ち度6以上で続けると決めたものが「自分の対処リスト」に残ります。対処リストには、メモから「対処リストに入れる」で入れたり、直接書いて追加したりもできます。</p></details>
       <details class="faq"><summary>「こころの整理」はどう使う?</summary><p>しんどいときや考えがまとまらないときに、「つらいとき」タブの「こころの整理」から使います。今の状態を選ぶ → 引っかかっていることを書く(とばしてもよい)→ 自分で変えられることかを切り分ける、の順で進み、最後に対処の見方が出ます。「記録して終わる」を押すと「メモ」タブの「これまでのメモ」の「整理」に残り、3件以上たまると、どんな状態になりやすいかのまとめが出ます。途中で「ひと呼吸」だけして終えてもかまいません。</p></details>
-      <details class="faq"><summary>思考の癖が、どれにも当てはまらないときは?</summary><p>選ばなくてかまいません。場面と浮かんだ考えを書くだけで十分です。</p></details>
       <details class="faq"><summary>消したメモは戻せる?</summary><p>戻せません。「消す」は2回押したときだけ消えます。</p></details>
-      <details class="faq"><summary>「傾向」が出てこない</summary><p>比べる両側に3日以上ずつ記録が必要です。2〜3週間たつと出てきます。表示されるのは「同じ日に起きていた」ことで、原因とは限りません。</p></details>
       <details class="faq"><summary>週のふりかえりはいつ書く?</summary><p>週は月曜から始まります。週のうちいつ書いてもかまいません。前の週の分は「前の週の記録」で見られます。書き直したい週があれば、その週の「書き直す」を押すと、上の3つの問いで直せます。書き忘れた週があれば、「前の週の記録」に出ている週の「書く」を押すと、あとから書けます。</p></details>
-      <details class="faq"><summary>記録をまとめて提出するには?</summary><p>「ふりかえり」タブの「まとめを作る」で、期間(7・14・28・56日)と入れる項目を選びます。思考の癖メモ・気づき・ひとこと・食事の内容などは初めは外してあり、押すと入ります。「印刷・PDFにする」→ 共有ボタン →「ファイルに保存」でPDFになります。文字で送るときは「文字でコピー」を使います。</p></details>
+      <details class="faq"><summary>記録をまとめて提出するには?</summary><p>「ふりかえり」タブの「まとめを作る」で、期間(7・14・28・56日)と入れる項目を選びます。気づき・ひとこと・食事の内容などは初めは外してあり、押すと入ります。「印刷・PDFにする」→ 共有ボタン →「ファイルに保存」でPDFになります。文字で送るときは「文字でコピー」を使います。</p></details>
       <details class="faq"><summary>主治医に見てもらうには?</summary><p>「ふりかえり」タブの「まとめを作る」で、期間と入れる項目を選びます。体・心・睡眠・症状のグラフと日ごとの表が1枚に入ります。いちばん確実なのは「印刷・PDFにする」でPDFにして、メールやLINEなどで送るか、受診のときに画面を見せる方法です。最初から、グラフ・日ごとの表・セルフケアの取り組み(試した工夫と評価、対処リスト、週のふりかえり)・この記録ページの使い方が入ります。選んだ項目は次回も残ります。「閲覧用ファイルを保存」は、同じ内容を1つのHTMLファイルにしたものです。ページのアドレスだけで主治医が見られる仕組みは、記録を外部のサーバーに置くことになるため、作っていません。</p></details>
       <details class="faq"><summary>主治医へのメモはどう使う?</summary><p>「最近2週間の記録から下書きを足す」で数字のまとめが入ります。自分の言葉で書き足して、受診のときに画面を見せるか、「コピー」してメモアプリなどに貼ります。</p></details>
     </div>
@@ -785,7 +784,7 @@ body:has(#exView:not([hidden])) #liteBack{display:none} /* 練習を開いてい
     <div class="card">
       <h2>記録の保管</h2>
       <p class="note">入力した記録は、あなたが使っているブラウザの中に保存され、ノートの仕組みとして運営者に送信されることはありません(ページを開くときのサーバーと Google Fonts への接続、天気の自動記録を使うときの Open-Meteo への位置の送信があります。記録の内容は含まれません)。ブラウザのデータを消したときなどに記録が失われることがあるので、ときどき書き出して、ファイルで保存するか、メモアプリなどに貼っておいてください。</p>
-      <p class="note">控えには、すべてが入るわけではありません。「夜のメモたべ」「自分の相談先」「次の受診・相談の予定」は入らないので、別に書き留めておいてください。</p>
+      <p class="note">控えには、すべてが入るわけではありません。「夜のメモたべ」「自分の相談先」「次の受診・相談の予定」「考えを整理するワーク」は入らないので、別に書き留めておいてください。</p>
       <div class="row"><button class="btn small" id="exportBtn">書き出す(コピー)</button><button class="btn small ghost" id="exportFileBtn">ファイルで保存する</button></div>
       <textarea id="importText" placeholder="書き出した文字をここに貼り付けて「読み込む」" aria-label="読み込む文字"></textarea>
       <div class="row"><button class="btn small ghost" id="importBtn">読み込む</button><button class="btn small ghost" id="undoImp" hidden>読み込む前に戻す</button><span class="saved" aria-live="polite" id="sv-io"></span></div>
@@ -1089,8 +1088,8 @@ function renderSuggest(){
     box.innerHTML=`<h2>今日のおすすめ</h2><p class="note warnline">${(tD.signs||[]).length?'今日':'昨日'}は「気になるサイン」がありました。今日は工夫より先に、主治医や相談先に伝えることを優先してください。</p><div class="row"><button class="btn small" id="sugHelp">相談先を見る</button></div>`;
     $('sugHelp').addEventListener('click',()=>{$('t-help').click();window.scrollTo(0,0)});return}
   const L=suggest();
-  if(!L.length){box.innerHTML=`<h2>今日のおすすめ</h2><p class="note">昨日の記録から、特に気になるところは見つかりませんでした。いつもどおりで大丈夫です。記録が増えると、傾向にもとづくおすすめも出てきます。</p>`;return}
-  box.innerHTML=`<h2>今日のおすすめ</h2><p class="note">昨日の記録と最近の傾向から選んでいます。よければ1つだけ。何もしない日があってもかまいません。</p>`+
+  if(!L.length){box.innerHTML=`<h2>今日のおすすめ</h2><p class="note">昨日の記録から、特に気になるところは見つかりませんでした。いつもどおりで大丈夫です。記録が増えると、30日間の記録にもとづくおすすめも出てきます。</p>`;return}
+  box.innerHTML=`<h2>今日のおすすめ</h2><p class="note">昨日の記録と、最近30日の記録から選んでいます。よければ1つだけ。何もしない日があってもかまいません。</p>`+
    L.map((o,i)=>`<div class="exp"><span class="name">${esc(o.txt)}</span><span class="note">${esc(o.why)}</span>${o.note?`<span class="note">${esc(o.note)}</span>`:''}<div class="row"><button class="btn small ghost" data-sug="${i}">工夫として試す</button></div></div>`).join('')+
    `<p class="note">記録から決まった規則で選んでいるだけで、診断や指示ではありません。</p>`;
   box.querySelectorAll('[data-sug]').forEach(b=>b.addEventListener('click',()=>{const o=L[+b.dataset.sug];let x=S.exps.find(e=>e.name===o.txt);if(!x){x={id:'u'+Date.now(),name:o.txt,uses:{},rates:[]};S.exps.push(x)}if(!addActive(x.id)){b.textContent='試せるのは'+MAX_EXP+'つまでです(「工夫」タブで外せます)';return}save();renderTodayExp();renderExp();b.textContent='試す工夫にしました';b.disabled=true}));
@@ -1104,6 +1103,7 @@ function repNote(){const e=$('repRangeNote');if(e)e.textContent=repLen()+'日間
 function refreshRep(){$('repFrom').value=repFrom;$('repTo').value=repTo;repNote();$('repDoc').innerHTML=buildReport();renderAiBox()}
 const REP_OPT=[['sum','まとめ(平均・回数)',true],['chart','グラフ(体・心・睡眠)',true],['scale','数字の見方(点数の基準)',true],['table','日ごとの表',true],['doc','主治医に伝えたいこと',true],['flow','このページの使い方(取り組みの流れ)',true],['exp','試した工夫と、その評価',true],['cope','自分の対処リスト',true],['week','週のふりかえり',true],['basics','今日の4つ(日ごとの表の列)',true],['meals','食事の内容',false],['events','今日あったこと',false],['memo','ひとこと',false],['thought','思考の癖メモ',false],['aware','気づいたこと',false],['sort','こころの整理',false],['mednote','薬のことで気になる体の変化',true],['wx','天気',false]];
 if(!document.getElementById('wxCard'))REP_OPT.splice(REP_OPT.findIndex(x=>x[0]==='wx'),1);
+if(!(S.notes||[]).some(n=>n.type==='thought'))REP_OPT.splice(REP_OPT.findIndex(x=>x[0]==='thought'),1); // 前のメモがあるときだけ選べる
 let repSel={};REP_OPT.forEach(([k,,v])=>repSel[k]=v);
 if(S.repSel&&typeof S.repSel==='object')REP_OPT.forEach(([k])=>{if(typeof S.repSel[k]==='boolean')repSel[k]=S.repSel[k]});
 function repDays(){const ks=[],s0=new Date(repFrom+'T00:00:00'),n=repLen();for(let i=0;i<n;i++)ks.push(ymd(addDays(s0,i)));return ks}
@@ -1278,7 +1278,7 @@ function buildReport(){
     let fr='';let lastW='',lastK='';FREE.forEach(([k,html])=>{const w=monday(new Date(k+'T00:00:00'));if(w!==lastW){fr+=`<h3 class="rep-ch">${md(w)}からの週</h3>`;lastW=w;lastK=''}if(k!==lastK){fr+=`<p class="rep-dh">${md(k)}</p>`;lastK=k}fr+=html});
     ap+=`<h2>自由記述(日付ごと)</h2><p class="rep-note">${kinds.join('・')}を、日付ごとにまとめています。本文は記録のままです。</p>`+(fr?`<div class="rep-free">${fr}</div>`:'<p class="rep-note">記録なし</p>')}
   if(repSel.wx){const wx=S.wx||{};const L=ks.filter(k=>wx[k]);ap+=`<h2>天気</h2>${L.length?`<div class="grid"><table class="rep-t"><thead><tr><th>日付</th><th>天気</th><th>最高/最低℃</th><th>湿度%</th><th>気圧差hPa</th></tr></thead>${L.map(k=>{const w=wx[k];return `<tr><td>${md(k)}</td><td>${WMO(w.code)}</td><td>${w.tmax}/${w.tmin}</td>${cell(w.hm)}${cell(w.dp)}</tr>`}).join('')}</table></div>`:'<p class="rep-note">記録なし</p>'}`}
-  if(repSel.flow)ap+=`<div class="rep-flow"><h2>この記録ページについて</h2><p style="margin:0 0 4px">本人がスマートフォンのブラウザで使っている記録ページです。記録は本人の端末の中だけに保存され、外部には送られません。使い方の流れは次のとおりです。</p><ol style="margin:0;padding-left:1.4em"><li>朝と夜に、睡眠・体と心の調子(10段階)・症状・食事・服薬などを記録する。点数には基準の言葉がついており、数字の意味を後から説明できる。</li><li>記録から、いつもと違う日や同じ日に起きていた傾向を見つける(原因の断定はしない)。</li><li>小さな工夫を最大3つまで選んで試し、毎日「使えた/使えなかった」を記録する。</li><li>1週間ほどで役立ち度(0〜10)をつけ、続ける・変える・やめるを決める。</li><li>役立つと分かったものを「自分の対処リスト」に残し、しんどい日に使う。</li><li>週に1回、3つの問いでふりかえる。気になるサインがある日は、工夫より先に相談先を案内する。</li></ol><p class="rep-note">診断や治療の判断を目的としたものではなく、日々の記録と、自分でできる工夫の管理のために使っています。</p></div>`;
+  if(repSel.flow)ap+=`<div class="rep-flow"><h2>この記録ページについて</h2><p style="margin:0 0 4px">本人がスマートフォンのブラウザで使っている記録ページです。記録は本人の端末の中だけに保存され、外部には送られません。使い方の流れは次のとおりです。</p><ol style="margin:0;padding-left:1.4em"><li>朝と夜に、睡眠・体と心の調子(10段階)・症状・食事・服薬などを記録する。点数には基準の言葉がついており、数字の意味を後から説明できる。</li><li>記録から、いつもと違う日に気づく(原因の断定はしない)。</li><li>小さな工夫を最大3つまで選んで試し、毎日「使えた/使えなかった」を記録する。</li><li>1週間ほどで役立ち度(0〜10)をつけ、続ける・変える・やめるを決める。</li><li>役立つと分かったものを「自分の対処リスト」に残し、しんどい日に使う。</li><li>週に1回、3つの問いでふりかえる。気になるサインがある日は、工夫より先に相談先を案内する。</li></ol><p class="rep-note">診断や治療の判断を目的としたものではなく、日々の記録と、自分でできる工夫の管理のために使っています。</p></div>`;
   if(repSel.scale)ap+=scaleGuideCompactHTML();
   if(ap)h+=`<div class="rep-apxwrap"><h2 class="rep-pb rep-apx">別紙</h2><p class="rep-note">自由記述の全文(日付ごと)、記録についての説明、点数の基準です。PDFでは「別紙のPDFを作る」で、本体とは別のファイルにできます。</p>`+ap+`</div>`;
   return h;
@@ -1563,15 +1563,8 @@ function fmtH(h){const m=Math.round(h*60);return Math.floor(m/60)+'時間'+(m%60
 
 // notes
 S.notes=S.notes||[];
-let thTags=new Set(), nFilter='all';
-function renderTagChips(){$('th-tags').innerHTML=TAGS.map(([id,l,d])=>`<button type="button" class="chip" data-t="${id}" aria-pressed="${thTags.has(id)}" title="${d}">${l}</button>`).join('')+`<p class="note" id="tagDesc" style="width:100%"></p>`;
-  $('th-tags').querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{const t=c.dataset.t;thTags.has(t)?thTags.delete(t):thTags.add(t);renderTagChips();$('tagDesc').textContent=TAGS.find(x=>x[0]===t)[1]+':'+TAGS.find(x=>x[0]===t)[2]}))}
-renderTagChips();
+let nFilter='all';
 function stamp(){const n=new Date();return {date:ymd(n),at:pad(n.getHours())+':'+pad(n.getMinutes()),id:'n'+n.getTime()}}
-$('th-save').addEventListener('click',()=>{const sc=$('th-scene').value.trim(),th=$('th-thought').value.trim(),al=$('th-alt').value.trim();
-  if(!sc&&!th){flash('sv-th','場面か考えを書いてください');return}
-  S.notes.push({...stamp(),type:'thought',scene:sc,thought:th,tags:[...thTags],alt:al});
-  $('th-scene').value='';$('th-thought').value='';$('th-alt').value='';thTags=new Set();renderTagChips();save('sv-th');renderNotes()});
 $('aw-save').addEventListener('click',()=>{const t=$('aw-text').value.trim();if(!t){flash('sv-aw','書いてから押してください');return}
   S.notes.push({...stamp(),type:'aware',text:t});$('aw-text').value='';save('sv-aw');renderNotes()});
 $('nq').addEventListener('input',renderNotes);
@@ -1579,7 +1572,8 @@ let delArm=null;
 let lastDel=null,lastDelTimer=null;
 function renderNotes(){
   beginRender();
-  const F=[['all','すべて'],['thought','思考の癖'],['aware','気づき'],['sort','整理'],['day','ひとこと']];
+  const F=[['all','すべて'],['thought','思考の癖'],['aware','気づき'],['sort','整理'],['day','ひとこと']].filter(([id])=>id!=='thought'||S.notes.some(n=>n.type==='thought')); // 入力欄は 2026-12-30 に外した。前のメモがあるときだけ出す
+  if(!F.some(x=>x[0]===nFilter))nFilter='all';
   $('nf').innerHTML=F.map(([id,l])=>`<button type="button" class="chip" data-f="${id}" aria-pressed="${nFilter===id}">${l}</button>`).join('');
   $('nf').querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{nFilter=c.dataset.f;renderNotes()}));
   let items=S.notes.map(n=>({...n}));
@@ -1667,7 +1661,6 @@ function renderLook(){
    +'<tr><td>湿度%</td>'+ks.map(k=>`<td>${wx[k]&&wx[k].hm!=null?wx[k].hm:'・'}</td>`).join('')+'</tr>'
    +'<tr><td>気圧差</td>'+ks.map(k=>`<td>${wx[k]&&wx[k].dp!=null?wx[k].dp:'・'}</td>`).join('')+'</tr>'
    +'<tr><td colspan="8" class="note" style="text-align:left;border:0">気圧差=その日の気圧の最高と最低の差(hPa)。天気と体調の関係は、数週間たってから見比べてください。</td></tr>';
-  renderTrend();
   renderWeek();
 }
 // ── 週に一度の3つの問い(前の週の書き直し) ──
@@ -1690,32 +1683,6 @@ function renderPastWeeks(){
   const past=[...keys].sort().reverse().slice(0,10);
   $('pastWeeks').innerHTML=past.map(k=>{const x=S.weeks[k]||{};const has=x.good||x.much||x.next;return `<div class="exp"><span class="name">${md(k)}からの週</span><span>うまくいった:${esc(x.good||'—')}</span><span>無理をした:${esc(x.much||'—')}</span><span>変える:${esc(x.next||'—')}</span><div class="row"><button class="btn small ghost" data-wk="${k}">${has?'書き直す':'書く'}</button></div></div>`}).join('');
   $('pastWeeks').querySelectorAll('[data-wk]').forEach(b=>b.addEventListener('click',()=>{editWeek=b.dataset.wk;renderWeek();$('w-good').focus()}));
-}
-let trN=30;
-function renderTrend(){
-  $('trSpan').innerHTML=[14,30,90].map(n=>`<button type="button" class="chip" data-n="${n}" aria-pressed="${trN===n}">${n}日</button>`).join('');
-  $('trSpan').querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{trN=+c.dataset.n;renderTrend()}));
-  const ks=[];for(let i=trN-1;i>=0;i--)ks.push(ymd(addDays(now,-i)));
-  const rows=ks.map(k=>({k,d:S.days[k]||{}})).filter(r=>typeof r.d.body==='number'||typeof r.d.mind==='number');
-  const avg=(a,id)=>{const v=a.map(r=>r.d[id]).filter(x=>typeof x==='number');return v.length?(v.reduce((x,y)=>x+y,0)/v.length).toFixed(1)+`<small style="color:var(--sub)">(${v.length})</small>`:'—'};
-  const wx=S.wx||{};
-  const C=[
-   ['睡眠6時間以上 / 未満',r=>{const h=sleepH(r.d);return h==null?null:h>=6}],
-   ['夜中に目が覚めなかった / 覚めた',r=>typeof r.d.wakeN!=='number'?null:r.d.wakeN===0],
-   ...S.symNames.map((n,i)=>n?[n.slice(0,10)+'の強さ4以下 / 5以上',r=>{const x=((r.d.sym||[])[i]||{});return typeof x.lv!=='number'?null:x.lv<=4}]:null).filter(Boolean),
-   ['昼寝なし・20分以内 / 20分より長い',r=>typeof r.d.nap!=='number'?null:r.d.nap<=1],
-   ['眠りの質4以上 / 3以下',r=>typeof r.d.sq!=='number'?null:r.d.sq>=4],
-   ['休憩できた / できなかった',r=>r.d.rest===2?true:r.d.rest===0?false:null],
-   ['区切りで終えた / 終えられなかった',r=>r.d.stop===2?true:r.d.stop===0?false:null],
-   ['食事を抜かなかった / 抜いた',r=>{const m=r.d.meals||{};const v=['am','noon','pm'].map(t=>m[t]);if(v.includes(false))return false;return v.every(y=>typeof y==='string'&&y.trim())?true:null}],
-   ['人と会った / 「特になし」の日',r=>evOf(r.d,'meet')],
-   ['予定が多かった / 「特になし」の日',r=>evOf(r.d,'busy')],
-   ['気圧の変化 8hPa未満 / 以上',r=>wx[r.k]&&wx[r.k].dp!=null?wx[r.k].dp<8:null]];
-  activeExps().forEach(x=>C.push(['「'+x.name.slice(0,12)+(x.name.length>12?'…':'')+'」を使えた / 使えなかった',r=>x.uses[r.k]===true?true:x.uses[r.k]===false?false:null]));
-  let out='<div class="t" style="color:var(--sub);font-size:12px"><span style="white-space:normal">条件</span><span>体</span><span>心</span></div>';let n=0;
-  C.forEach(([l,f])=>{const a=rows.filter(r=>f(r)===true),b=rows.filter(r=>f(r)===false);if(a.length<3||b.length<3)return;n++;
-    const [la,lb]=l.split(' / ');out+=`<div class="t"><span style="white-space:normal">${esc(la)}(${a.length}日)</span><span>${avg(a,'body')}</span><span>${avg(a,'mind')}</span></div><div class="t" style="color:var(--sub)"><span style="white-space:normal">${esc(lb.replace(/\(.*$/,''))}(${b.length}日)</span><span>${avg(b,'body')}</span><span>${avg(b,'mind')}</span></div>`});
-  $('trend').innerHTML=n?out:`<p class="note" style="color:var(--ink)">まだ比べられるだけの記録がありません(この${trN}日で、体か心を記録した日:${rows.length}日)。2〜3週間たつと出てきます。</p>`;
 }
 ['good','much','next'].forEach(f=>$('w-'+f).addEventListener('input',e=>{const w=editWeek||monday(now);(S.weeks[w]=S.weeks[w]||{})[f]=e.target.value;save('sv-week');renderPastWeeks()}));
 
@@ -2180,10 +2147,10 @@ function exDetail(x){
 }
 const exTiles=$('exTiles'),exView=$('exView'),exHome=$('exHome');
 let exAudio=null;
-function closeEx(){if(exAudio){try{exAudio.pause()}catch(e){}}exAudio=null;exView.hidden=true;exView.innerHTML='';exHome.hidden=false;const em=$('expMain');if(em)em.hidden=false}
+function closeEx(){if(exAudio){try{exAudio.pause()}catch(e){}}exAudio=null;exView.hidden=true;exView.innerHTML='';exHome.hidden=false;{const wh=$('wkHome');if(wh)wh.hidden=false}const em=$('expMain');if(em)em.hidden=false}
 function openEx(id){
   const x=EX.find(e=>e.id===id);if(!x)return;
-  closeEx();exHome.hidden=true;{const em=$('expMain');if(em)em.hidden=true}exView.hidden=false;exView.innerHTML=exDetail(x);
+  closeEx();exHome.hidden=true;{const wh=$('wkHome');if(wh)wh.hidden=true}{const em=$('expMain');if(em)em.hidden=true}exView.hidden=false;exView.innerHTML=exDetail(x);
   $('exBack').addEventListener('click',()=>{closeEx();exHome.scrollIntoView({block:'start'})});
   exView.onclick=e=>{if(e.target.closest('[data-gohelp]')){closeEx();const b=$('t-help');if(b){b.click();window.scrollTo({top:0,behavior:'smooth'})}}};
   if(!x.src){exView.scrollIntoView({block:'start'});return} // 文字だけの練習
@@ -2369,6 +2336,158 @@ $('liteRest').onclick=()=>tab('exp'); $('liteMore').onclick=()=>tab('day'); $('l
 ['sc-body','sc-mind'].forEach(i=>$(i).addEventListener('click',()=>setTimeout(done,0)));
 document.addEventListener('note-sync',done);
 lite(true);
+})();
+</script>
+<script>
+/* 考えを整理するワーク(2026-12-30 追加)。7つ(ぐるぐる考えるとき/小さな行動を1つ/気持ちを分けて書く/別の見方を探す/大切にしたいこと/小さく確かめる/不安と避けること)。
+   データは kokoro_note_work_v1 に分けて保存し、これまでの記録には触れない。外部には送らない。点数・回数・連続記録は出さない。 */
+(function(){
+const $=i=>document.getElementById(i);
+const WK='kokoro_note_work_v1';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SAFE=`<div class="warnbox"><p><b>今すぐ危ないと感じるとき</b>は、ワークより先に、119 に電話するか近くの人に助けを求めてください。死にたい・消えたい気持ちがあるときは、#いのちSOS <span class="tel">0120-061-338</span>(無料。受付時間は、<a href="https://www.lifelink.or.jp/inochisos/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline">ライフリンクの公式ページ</a>で最新情報をご確認ください)にも相談できます。<button type="button" class="btn small ghost" data-gohelp style="margin-top:6px">ほかの相談先(「つらいとき」)を見る</button></p></div>`;
+const W={
+ loop:{name:'ぐるぐる考えるとき',tip:'同じことを、何度も考えてしまう',
+  about:'考えの向きを、少しだけ変えてみるワークです。考えを止めるためのものではありません。',
+  care:'つらい出来事を、くわしく思い出す必要はありません。',
+  steps:[
+   {k:'what',n:'考えていたこと',q:'今、何のことを考えていますか',s:'短い言葉で十分です。書かなくても進めます。人の名前は書かないでください。',t:'text',ph:'例:昨日の会議のこと'},
+   {k:'how',n:'考えの様子',q:'その考えは、どれに近いですか',t:'pick',o:[['next','次にすることを考えている'],['same','同じところを回っている'],['unk','よくわからない']]},
+   {k:'turn',n:'向きを変えると',q:a=>a.how==='next'?'次にすることを、1つだけ選ぶなら':'「なぜ」を、「次は何を」に変えてみる',
+     s:a=>a.how==='next'?'今日でなくてもかまいません。思いつかなければ、書かずに進めます。':'例:「なぜ、あんなことを言ったのだろう」→「次に会ったら、最初に何と言おうか」。変えられない考えもあります。そのときは、書かずに進めます。',t:'text',ph:a=>a.how==='next'?'例:明日の朝、日程だけ確認する':'例:次に会ったら、最初に何と言おうか'},
+   {k:'shift',n:'注意を向けたもの',q:'このあと、少しだけ注意を向けるもの',s:'1つ選んでも、選ばなくてもかまいません。',t:'pick',o:[['foot','足の裏が、床に触れている感じ'],['sound','今、聞こえる音'],['drink','飲み物の温かさや冷たさ'],['task','目の前の小さな用事'],['none','何もしない']]}],
+  end:'考えがまだ続いていても、うまくいっていないわけではありません。',
+  refs:'参考文献:Watkins ER ほか(2012)Guided self-help concreteness training as an intervention for major depression in primary care. Psychological Medicine, 42(7), 1359-1371.(このワークは、考え方を参考にした独自のもので、研究で使われた方法と同じではありません)'},
+ act:{name:'小さな行動を1つ',tip:'気分が重くて、動き出しにくい',
+  about:'気分がよくなるのを待たずに、できそうなことを1つだけ選ぶワークです。',
+  care:'休むことが必要なときは、休むほうを選んでください。医師から安静や活動の制限を言われている方は、その指示を優先してください。',
+  steps:[
+   {k:'room',n:'余裕',q:'今、動く余裕はありますか',t:'pick',o:[['some','少しならある'],['few','ほとんどない'],['full','予定で手いっぱい']]},
+   {k:'do',n:'選んだこと',q:a=>a.room==='full'?'今日、減らせることを1つ選ぶなら':a.room==='few'?'今日は、休むことを選んでも大丈夫です':'できそうなことを、1つだけ',
+     s:'選ばなくてもかまいません。',t:'pick+',o:a=>a.room==='full'?[['later','急がない用事を、明日に回す'],['ask','1つだけ、人に頼む'],['short','1つだけ、短く済ませる'],['asis','今日は、このままにする']]:a.room==='few'?[['rest','休む'],['lie','横になって、画面を見ない時間を少しとる'],['water','飲み物をひと口飲む'],['window','カーテンか窓を開ける']]:[['window','カーテンか窓を開ける'],['wash','顔を洗う'],['drink','好きな飲み物を用意する'],['out','外の空気を吸う'],['song','好きな曲を1曲聴く'],['tidy','机の上の物を1つ片づける'],['msg','話しやすい人に、短い連絡をする']]},
+   {k:'when',n:'いつ',q:'いつにしますか',t:'pick',o:[['now','このあと'],['today','今日のうちに'],['tmr','明日'],['no','決めない']]}],
+  end:'できなくても、大丈夫です。その日の体調や予定で変わるのは、自然なことです。',
+  refs:'参考文献:Uphoff E ほか(2020)Behavioural activation therapy for depression in adults. Cochrane Database of Systematic Reviews, CD013305.(このワークは、考え方を参考にした独自のもので、治療として行う行動活性化と同じではありません)'},
+ feel:{name:'気持ちを分けて書く',tip:'いろいろな気持ちが、混ざっている',
+  about:'混ざっている気持ちを、1つずつ分けて置いてみるワークです。気持ちに、正しい・間違いはありません。',
+  care:'つらい出来事を、くわしく思い出す必要はありません。',
+  steps:[
+   {k:'ev',n:'あったこと',q:'どんなことがありましたか',s:'短い言葉で十分です。書かなくても進めます。人の名前は書かないでください。',t:'text',ph:'例:急に予定が変わった'},
+   {k:'emo',n:'近い気持ち',q:'近い気持ちはありますか',s:'いくつ選んでも、選ばなくてもかまいません。',t:'multi',o:[['sad','悲しい'],['frus','悔しい'],['anger','腹が立つ'],['anx','不安'],['lone','さみしい'],['shame','恥ずかしい'],['tired','疲れた'],['relief','ほっとした'],['glad','うれしい'],['none','言葉にならない']]},
+   {k:'body',n:'体の感じ',q:'体は、どんな感じですか',s:'いくつ選んでも、選ばなくてもかまいません。',t:'multi',o:[['chest','胸のあたりが重い'],['sho','肩や首に力が入っている'],['st','おなかのあたりが落ち着かない'],['slp','眠い・だるい'],['no','特に感じない']]},
+   {k:'want',n:'今ほしいもの',q:'今、ほしいものに近いのは',s:'選ばなくてもかまいません。',t:'pick+',o:[['rest','休むこと'],['talk','話を聞いてもらうこと'],['alone','ひとりの時間'],['help','手伝ってもらうこと'],['unk','まだ、わからない']]}],
+  end:'気持ちが整理できなくても、大丈夫です。分けて置いてみただけで十分です。',
+  refs:'参考文献:うつ病の認知療法・認知行動療法(患者さんのための資料)。厚生労働科学研究費補助金 こころの健康科学研究事業「精神療法の実施方法と有効性に関する研究」(このワークは、考え方を参考にした独自のもので、治療として行う認知行動療法と同じではありません)'},
+ think:{name:'別の見方を探す',tip:'悪いほうに考えて、苦しくなる',
+  about:'浮かんだ考えを少し離れて見て、ほかの見方があるかを探すワークです。前向きに考え直すためのものではありません。',
+  care:'実際に困ったことや、暴力・ハラスメントなどが起きているときは、考え方を変えることより、安全な場所や相談先につながることが先です。',
+  steps:[
+   {k:'scene',n:'場面',q:'どんな場面でしたか',s:'短い言葉で十分です。書かなくても進めます。人の名前は書かないでください。',t:'text',ph:'例:メールの返信が来ない'},
+   {k:'th',n:'浮かんだ考え',q:'そのとき、どんな考えが浮かびましたか',s:'書かなくても進めます。',t:'text',ph:'例:失礼なことを書いたに違いない'},
+   {k:'pro',n:'そう思う理由',q:'そう思うのは、どんなことからですか',s:'実際にあったことを書きます。書かなくても進めます。',t:'text',ph:'例:いつもは、その日のうちに返事が来る'},
+   {k:'con',n:'ほかの可能性',q:'ほかに考えられることはありますか',s:'見つからなければ、書かずに進めます。',t:'text',ph:'例:忙しくて、まだ読んでいないのかもしれない'},
+   {k:'alt',n:'今の言い方',q:'今の自分に合う言い方にすると',s:'無理に明るくしなくてかまいません。',t:'text',ph:'例:気にはなる。でも、まだ理由はわからない'}],
+  end:'考えや気持ちが変わらなくても、うまくいっていないわけではありません。',
+  refs:'参考文献:うつ病の認知療法・認知行動療法(患者さんのための資料)。厚生労働科学研究費補助金 こころの健康科学研究事業「精神療法の実施方法と有効性に関する研究」(このワークは、考え方を参考にした独自のもので、治療として行う認知行動療法と同じではありません)'},
+ value:{name:'大切にしたいこと',tip:'何を大事にしたいか、見えにくい',
+  about:'自分が大切にしたいことを1つ思い出して、小さな一歩を考えるワークです。',
+  care:'今できていないことを、責めるためのものではありません。',
+  first:'疲れているときは、先に休んでください。',
+  steps:[
+   {k:'area',n:'目を向けたいところ',q:'今、少し目を向けたいのは',s:'選ばなくてもかまいません。',t:'pick+',o:[['self','自分の体と心'],['fam','家族や身近な人'],['fri','友人や、人とのつながり'],['work','仕事や役割'],['hobby','楽しみや学び'],['life','ふだんの暮らし']]},
+   {k:'way',n:'どんなふうに',q:'そこで、どんなふうにいられると、自分らしいですか',s:'選ばなくてもかまいません。',t:'pick+',o:[['kind','やさしく'],['honest','正直に'],['easy','無理をせずに'],['care','ていねいに'],['fun','楽しみながら'],['unk','まだ、わからない']]},
+   {k:'step',n:'小さな一歩',q:'その方向への、小さな一歩を1つだけ',s:'5分でできるくらいのもので十分です。書かなくても進めます。',t:'text',ph:'例:寝る前に、好きな本を1ページ読む'}],
+  end:'大切にしたいことは、途中で変わってもかまいません。今日、見つからなくても大丈夫です。',
+  refs:'参考文献:World Health Organization(2020)Doing What Matters in Times of Stress: An Illustrated Guide.(このワークは、考え方を参考にした独自のもので、WHOが作ったものではありません)'},
+ exp:{name:'小さく確かめる',tip:'「きっとこうなる」が、気になる',
+  about:'気になっている予想を、安全な範囲で、小さく確かめてみるワークです。',
+  care:'<b>強い不安があるときは、このワークは使わず相談先を先にしてください。</b>安全、体調、お金、仕事の立場に大きく関わることは、選ばないでください。強い不安やパニック、つらい体験に関わること、暴力やハラスメントをする人に関わることは、一人で試さず、主治医や相談先に相談してください。',
+  steps:[
+   {k:'pred',n:'予想',q:'どんな予想が、気になっていますか',s:'短い言葉で十分です。書かなくても進めます。人の名前は書かないでください。',t:'text',ph:'例:質問したら、迷惑がられる'},
+   {k:'safe',n:'一人で試すこと',q:'一人で試しても、大丈夫そうですか',s:'迷うときは「迷う」を選んでください。',t:'pick',o:[['ok','小さなことなら、大丈夫そう'],['unk','迷う'],['no','怖い・危ないかもしれない']]},
+   {k:'try',n:'確かめること',if:a=>a.safe==='ok',q:'小さく確かめるなら、何をしますか',s:'途中でやめられることを選びます。思いつかなければ、書かずに進めます。',t:'text',ph:'例:話しやすい同僚に、1つだけ質問してみる'},
+   {k:'when',n:'いつ',if:a=>a.safe==='ok',q:'いつにしますか',t:'pick',o:[['today','今日のうちに'],['tmr','明日'],['later','余裕があるとき'],['no','決めない']]}],
+  end:a=>a.safe==='ok'?'試さなくても、途中でやめても大丈夫です。予想どおりでも違っても、1回だけで決めなくてかまいません。':'今日は、ここまでにしましょう。確かめないことも、大事な選び方です。気になるときは、主治医や相談先と一緒に考えてください。',
+  help:a=>a.safe!=='ok',
+  refs:'参考文献:パニック障害(パニック症)の認知行動療法マニュアル(治療者用)。関陽一 編集、清水栄司 監修、2016年(第2版)(このワークは、考え方を参考にした独自のもので、治療として行う認知行動療法と同じではありません)'},
+ avoid:{name:'不安と避けること',tip:'不安で、つい避けてしまう',
+  about:'不安になったときの流れを、並べて見るだけのワークです。避けていることに、向き合う練習はしません。',
+  care:'暴力やハラスメントなど、実際に危険があるときに離れることは、自分を守る行動です。無理に近づかないでください。',
+  steps:[
+   {k:'sit',n:'不安になる場面',q:'どんな場面で、不安になりますか',s:'短い言葉で十分です。くわしく思い出さなくてかまいません。書かなくても進めます。',t:'text',ph:'例:電話が鳴ったとき'},
+   {k:'act',n:'していること',q:'そのとき、どうすることが多いですか',s:'選ばなくてもかまいません。',t:'pick+',o:[['leave','その場を離れる'],['put','先延ばしにする'],['chk','何度も確かめる'],['ask','人に代わってもらう'],['bear','がまんして続ける']]},
+   {k:'soon',n:'すぐあと',q:'すると、すぐあとは',s:'選ばなくてもかまいません。',t:'pick',o:[['rel','ほっとする'],['same','あまり変わらない'],['more','かえって気になる']]},
+   {k:'late',n:'しばらくあと',q:'しばらくたつと',s:'選ばなくてもかまいません。',t:'pick',o:[['back','また、同じ場面が気になる'],['less','前ほど気にならない'],['unk','わからない']]}],
+  end:'避けると、その場ではほっとすることがあります。その分、次も避けたくなることもあります。これは意志の弱さではなく、不安のよくある仕組みです。変えたいと思ったときは、一人で進めず、主治医や相談先と一緒に考えてください。',
+  help:()=>true,
+  refs:'参考文献:パニック障害(パニック症)の認知行動療法マニュアル(治療者用)。関陽一 編集、清水栄司 監修、2016年(第2版)(このワークは、考え方を参考にした独自のもので、治療として行う認知行動療法と同じではありません)'}};
+const AFTX=[['asis','予想どおりだった'],['diff','予想と違った'],['tired','かえってつらくなった'],['not','しなかった']];
+const AFTER=[['ok','やってよかった'],['same','特に変わらない'],['tired','かえって疲れた'],['not','しなかった']];
+const afs=x=>x.kind==='act'&&x.a.do?AFTER:x.kind==='exp'&&x.a.try?AFTX:null;
+const val=(x,a)=>typeof x==='function'?x(a):x;
+// 保存のたびに読み直してから書く(ほかの画面で足した記録を消さないため)。読めない記録があるときは、上書きしない
+function read(){const raw=localStorage.getItem(WK);if(raw===null)return{v:1,items:[]};const d=JSON.parse(raw);if(!d||!Array.isArray(d.items))throw new Error('form');return d}
+function change(fn){try{const d=read();fn(d);localStorage.setItem(WK,JSON.stringify(d));return true}catch(e){return false}}
+function list(){try{return read().items.filter(x=>x&&W[x.kind]&&x.a&&typeof x.a==='object')}catch(e){return null}}
+const NG='保存できませんでした。端末の空き容量やブラウザの設定を確かめてください';
+let kind=null,st=-1,a={},stop=false,del=null;
+const home=$('wkHome'),view=$('wkView');
+function label(k,s,v,ans){const o=val(s.o,ans||{})||[];const one=v=>{const f=o.find(x=>x[0]===v);return f?f[1]:v};return s.t==='multi'?v.split(',').map(one).join('、'):one(v)}
+const live=()=>W[kind].steps.filter(s=>!s.if||s.if(a)); // 答えによって出さない問いを除く
+function rows(x){return W[x.kind].steps.filter(s=>typeof x.a[s.k]==='string'&&x.a[s.k]).map(s=>[s.n,label(x.kind,s,x.a[s.k],x.a)])}
+function show(on){home.hidden=on;$('exHome').hidden=on;$('expMain').hidden=on;view.hidden=!on}
+function open(k){kind=k;st=-1;a={};stop=false;show(true);draw()}
+function close(){kind=null;view.innerHTML='';show(false);records();home.scrollIntoView({block:'start'})}
+function draw(){
+ const w=W[kind],L=live(),n=L.length,N=w.steps.length;let h='';
+ if(st<0)h=`<h2 tabindex="-1">${w.name}</h2>${SAFE}<p class="note">入力した内容を見て危険を判定することはありません。つらいときは上の相談先を使ってください。</p><p class="wk-lead">${w.about}</p>${w.first?`<p class="wk-lead"><b>${w.first}</b></p>`:''}<p class="note">${w.care}</p>
+  <p class="note">問いは${N}つです。書かずに進んでも、途中でやめてもかまいません。病気かどうかを調べるものではなく、治療や相談の代わりにもなりません。</p>
+  <div class="row"><button type="button" class="btn" data-a="next">始める</button><button type="button" class="btn ghost" data-a="quit">やめておく</button></div>
+  <details class="fold"><summary><span class="fold-t">参考文献</span></summary><p class="note">${esc(w.refs)}</p></details>`;
+ else if(st<n){const s=L[st],v=a[s.k]||'',o=val(s.o,a),sub=val(s.s,a);
+  const own=s.t==='pick+'&&v&&!o.some(x=>x[0]===v)?v:'';
+  h=`<p class="note">${w.name}(${N}つのうち${st+1}つ目)</p><h2 tabindex="-1" id="wkQ">${val(s.q,a)}</h2>${sub?`<p class="note" id="wkS">${sub}</p>`:''}
+  ${s.t==='text'?`<textarea id="wkT" maxlength="500" aria-labelledby="wkQ"${sub?' aria-describedby="wkS"':''} placeholder="${esc(val(s.ph,a))}">${esc(v)}</textarea>`:`<div class="wk-opts" role="group" aria-labelledby="wkQ">${o.map(([id,l])=>`<button type="button" class="sort-opt" data-o="${id}" aria-pressed="${s.t==='multi'?v.split(',').includes(id):v===id}">${l}</button>`).join('')}</div>${s.t==='pick+'?`<input type="text" id="wkOwn" maxlength="100" value="${esc(own)}" placeholder="ほかのこと(自分で書く)" aria-label="ほかのことを自分で書く">`:''}`}
+  <div class="row"><button type="button" class="btn" data-a="next" id="wkNext"></button><button type="button" class="btn ghost" data-a="back">戻る</button></div>
+  <div class="row"><button type="button" class="btn small ghost" data-a="quit">${stop?'書いた内容を残さずに、やめる':'途中でやめる'}</button><button type="button" class="btn small ghost" data-gohelp>つらいとき・相談先</button></div><p class="note" aria-live="polite">${stop?'やめると、ここまでの内容は残りません。もう一度押すと、やめます。':''}</p>`}
+ else{const r=rows({kind,a});h=`<h2 tabindex="-1">ここまでで、おしまいです</h2>${r.length?`<div class="note-item">${r.map(([k,v])=>`<span class="k">${k}</span><span>${esc(v)}</span>`).join('')}</div>`:''}<p class="wk-lead">${val(w.end,a)}</p>${w.help&&w.help(a)?`<div class="row"><button type="button" class="btn small ghost" data-gohelp>つらいとき・相談先</button></div>`:''}
+  ${r.length?`<p class="note">残すと、この端末のブラウザの中だけに保存されます。あとから消せます。</p><div class="row"><button type="button" class="btn" data-a="save">記録に残す</button><button type="button" class="btn ghost" data-a="end">残さずに終わる</button></div>`:`<div class="row"><button type="button" class="btn" data-a="end">終わる</button></div>`}
+  <div class="row"><button type="button" class="btn small ghost" data-a="back">戻る</button></div><p class="note warnline" aria-live="polite" id="wkMsg"></p>`}
+ view.innerHTML=`<div class="card ex">${h}</div>`;lab();
+}
+function lab(){const b=$('wkNext');if(b){const s=live()[st];b.textContent=a[s.k]?'次へ':s.t==='text'?'書かずに次へ':'選ばずに次へ'}}
+function go(d){st+=d;stop=false;draw();view.scrollIntoView({block:'start'});const h=view.querySelector('h2');if(h)h.focus({preventScroll:true})}
+view.addEventListener('input',e=>{const s=live()[st];if(e.target.id==='wkT'||e.target.id==='wkOwn'){a[s.k]=e.target.value.trim();if(e.target.id==='wkOwn')view.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed','false'));lab()}});
+view.addEventListener('click',e=>{
+ if(e.target.closest('[data-gohelp]')){$('t-help').click();window.scrollTo({top:0});return}
+ const o=e.target.closest('[data-o]');if(o){const s=live()[st];let nv=a[s.k]===o.dataset.o?'':o.dataset.o;
+  if(s.t==='multi'){const c=(a[s.k]||'').split(',').filter(Boolean),i=c.indexOf(o.dataset.o);i<0?c.push(o.dataset.o):c.splice(i,1);a[s.k]=val(s.o,a).map(x=>x[0]).filter(x=>c.includes(x)).join(',');o.setAttribute('aria-pressed',i<0);lab();return}
+  if(s.k==='safe'&&nv!=='ok'){delete a.try;delete a.when}
+  if(s.k==='room'&&nv!==a.room)a.do='';a[s.k]=nv;view.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===nv));if($('wkOwn'))$('wkOwn').value='';lab();return}
+ const b=e.target.closest('[data-a]');if(!b)return;const c=b.dataset.a;
+ if(c==='next')go(1);else if(c==='back')go(-1);else if(c==='end')close();
+ else if(c==='quit'){if(st>=0&&!stop&&Object.values(a).some(Boolean)){stop=true;draw();view.querySelector('[data-a=quit]').focus()}else close()}
+ else if(c==='save'){const d=new Date(),z=n=>String(n).padStart(2,'0'),keep={};for(const k in a)if(a[k])keep[k]=a[k];
+  const rec={id:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind,date:d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate()),at:z(d.getHours())+':'+z(d.getMinutes()),a:keep};
+  if(change(x=>x.items.push(rec))){close();$('wkSaved').textContent='保存しました'}else $('wkMsg').textContent=NG}
+});
+const tiles=L=>L.map(([k,w])=>`<button type="button" class="ex-tile" data-w="${k}"><span class="ex-name">${w.name.replace("気持ちを","気持ちを<wbr>")}</span><span class="ex-use">${w.tip}</span></button>`).join('');
+$('wkTiles').innerHTML=tiles(Object.entries(W).slice(0,2));$('wkMore').innerHTML=tiles(Object.entries(W).slice(2));
+home.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){open(b.dataset.w);view.scrollIntoView({block:'start'});view.querySelector('h2').focus({preventScroll:true})}});
+function records(){const L=list();$('wkSaved').textContent='';$('wkFold').hidden=L!==null&&!L.length;
+ if(L===null){$('wkList').innerHTML='<p class="note warnline">ワークの記録を読み込めませんでした。今ある記録は、そのまま残しています。</p>';return}
+ $('wkList').innerHTML=L.slice().reverse().map(x=>`<div class="note-item"><div class="meta"><span>${esc(x.date)} ${esc(x.at)}</span><span>${W[x.kind].name}</span><button type="button" class="del" data-del="${esc(x.id)}">${del===x.id?'本当に消す':'消す'}</button></div>${rows(x).map(([k,v])=>`<span class="k">${k}</span><span>${esc(v)}</span>`).join('')}
+  ${afs(x)?`<span class="k">そのあと(書かなくてもかまいません)</span><div class="chips">${afs(x).map(([i,l])=>`<button type="button" class="chip" data-af="${i}" data-id="${esc(x.id)}" aria-pressed="${x.after===i}">${l}</button>`).join('')}</div>${x.after==='tired'?`<p class="note" style="color:var(--ink)">無理をして続ける必要はありません。休むことや、下の相談先を使うことも選択肢です。</p><div class="row"><button type="button" class="btn small ghost" data-gohelp>つらいとき・相談先</button></div>`:''}`:''}</div>`).join('')}
+$('wkList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.matches('[data-gohelp]')){$('t-help').click();window.scrollTo({top:0});return}let ok=true;
+ if(b.dataset.del){if(del!==b.dataset.del){del=b.dataset.del;records();const n=$('wkList').querySelector(`[data-del="${del}"]`);if(n)n.focus();return}const id=del;del=null;ok=change(d=>{d.items=d.items.filter(x=>x.id!==id)})}
+ else if(b.dataset.af)ok=change(d=>{const x=d.items.find(x=>x.id===b.dataset.id);if(x)x.after===b.dataset.af?delete x.after:x.after=b.dataset.af});
+ const f=b.dataset.af?`[data-id="${b.dataset.id}"][data-af="${b.dataset.af}"]`:null;records();$('wkSaved').textContent=ok?'保存しました':NG;const n=f&&$('wkList').querySelector(f);if(n)n.focus()});
+$('wkCopy').addEventListener('click',()=>{const L=list()||[],t=L.map(x=>`【${x.date} ${x.at} ${W[x.kind].name}】\n`+rows(x).map(r=>r.join(':')).join('\n')+(x.after?'\nそのあと:'+((afs(x)||[]).find(y=>y[0]===x.after)||['',''])[1]:'')).join('\n\n');
+ const fb=()=>{const e=$('wkText');e.hidden=false;e.value=t;e.focus();e.select();$('wkSaved').textContent='下の欄の文字を選んだので、コピーしてください'};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>{$('wkSaved').textContent='コピーしました'},fb);else fb()});
+window.addEventListener('storage',e=>{if((e.key===WK||e.key===null)&&!kind)records()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!kind)records()});
+records();
 })();
 </script>
 
