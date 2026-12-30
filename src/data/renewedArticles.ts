@@ -41,4 +41,10 @@ export const RENEWED_ARTICLES: RenewedArticle[] = [
   { path: "/articles/burnout-not-recovering", renewedAt: "2026-12-19" },
   { path: "/articles/moral-injury", renewedAt: "2026-12-19" },
   { path: "/articles/conversation-fatigue", renewedAt: "2026-12-19" },
+  { path: "/articles/burnout-recovery-methods", renewedAt: "2026-12-30" },
+  { path: "/articles/burnout-back-to-work", renewedAt: "2026-12-30" },
+  { path: "/articles/burnout-early-signs", renewedAt: "2026-12-30" },
+  { path: "/articles/burnout-syndrome-complete", renewedAt: "2026-12-30" },
+  { path: "/articles/helper-burnout-pillar", renewedAt: "2026-12-30" },
+  { path: "/articles/quit-job-no-next", renewedAt: "2026-12-30" },
 ]
