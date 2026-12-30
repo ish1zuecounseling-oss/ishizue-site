@@ -15,9 +15,10 @@ import { SEARCH_SYNONYMS } from "../../data/searchSynonyms"
 import { redirects as VERCEL_REDIRECTS } from "../../../vercel.json"
 
 const KEY_STORAGE = "ishizue_views_key"
-const SAGE = "#7C9A8A"
-const INK = "#2C1F14"
-const BG = "#F7F3EA"
+const SAGE = "#8FB09F"
+const INK = "#EDE3D6"
+const DARK_CSS = "html,body{background:#1F1812}.ish-skel{background:linear-gradient(90deg,#3A2D22 25%,#4C3D30 50%,#3A2D22 75%);background-size:200% 100%}" // この画面を開いている間だけ効く
+const BG = "#1F1812"
 
 /* 開業判断の目標値(11/1の振り返りで見直す) */
 const TARGET_USERS = 1500
@@ -197,11 +198,11 @@ function fmtTime(sec: number): string {
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`
 }
 function changeLabel(cur: number, prev: number): { text: string; color: string } {
-  if (prev === 0 && cur === 0) return { text: "—", color: "#78716c" }
-  if (prev === 0) return { text: "新規", color: "#0369a1" }
+  if (prev === 0 && cur === 0) return { text: "—", color: "#B9A998" }
+  if (prev === 0) return { text: "新規", color: "#93C3E6" }
   const p = Math.round(((cur - prev) / prev) * 100)
-  if (p === 0) return { text: "±0%", color: "#78716c" }
-  return p > 0 ? { text: `+${p}%`, color: "#047857" } : { text: `${p}%`, color: "#b91c1c" }
+  if (p === 0) return { text: "±0%", color: "#B9A998" }
+  return p > 0 ? { text: `+${p}%`, color: "#8CCBA3" } : { text: `${p}%`, color: "#EF9E8E" }
 }
 
 /* ===== 分析用の画像保存 =====
@@ -236,18 +237,19 @@ async function shareOrDownload(files: File[]) {
 function KeyGate({ onSubmit, error }: { onSubmit: (k: string) => void; error: string }) {
   const [v, setV] = useState("")
   return (
-    <div className="min-h-screen flex items-center justify-center px-5" style={{ background: BG }}>
+    <div className="min-h-screen flex items-center justify-center px-5" style={{ background: BG, color: INK, colorScheme: "dark" }}>
+      <style>{DARK_CSS}</style>
       <div className="w-full max-w-xs space-y-3">
-        <p className="text-sm text-stone-600">運営者用ページです。閲覧キーを入力してください。</p>
+        <p className="text-sm text-[#CBBDAC]">運営者用ページです。閲覧キーを入力してください。</p>
         <input
           type="password" value={v} autoFocus autoComplete="off"
           onChange={(e) => setV(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && v) onSubmit(v) }}
-          className="w-full px-3 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:border-[#7C9A8A] focus:ring-2 focus:ring-[#7C9A8A]/40"
+          className="w-full px-3 py-2.5 rounded-xl border border-[#6A5646] text-sm bg-[#2C221A] focus:outline-none focus:border-[#8FB09F] focus:ring-2 focus:ring-[#8FB09F]/40"
           placeholder="閲覧キー"
         />
-        {error && <p className="text-xs text-red-600">{error}</p>}
-        <button onClick={() => v && onSubmit(v)} className="w-full py-2.5 rounded-xl text-sm text-white" style={{ background: SAGE }}>開く</button>
+        {error && <p className="text-xs text-[#EF9E8E]">{error}</p>}
+        <button onClick={() => v && onSubmit(v)} className="w-full py-2.5 rounded-xl text-sm text-[#1B1510]" style={{ background: SAGE }}>開く</button>
       </div>
     </div>
   )
@@ -258,20 +260,20 @@ function ProgressRing({ ratio, held = false }: { ratio: number | null; held?: bo
   const size = 56, stroke = 6, r = (size - stroke) / 2, c = 2 * Math.PI * r
   const p = ratio === null ? 0 : Math.max(0, Math.min(1, ratio))
   const done = ratio !== null && ratio >= 1
-  const color = done ? "#4d8a63" : SAGE
+  const color = done ? "#7FC096" : SAGE
   const label = ratio === null ? "—" : `${Math.floor(Math.max(0, ratio) * 100)}%`
   return (
     <div className="relative flex-shrink-0" style={{ width: size, height: size }}
       role="img" aria-label={held ? "保留中" : ratio === null ? "未接続" : `達成率 ${label}`}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{ transform: "rotate(-90deg)" }}>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#ece6dc" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#3A2D22" strokeWidth={stroke} />
         {p > 0 && !held && (
           <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={stroke}
             strokeLinecap="round" strokeDasharray={`${c * p} ${c}`} />
         )}
       </svg>
       <span className="absolute inset-0 flex items-center justify-center text-[11px] font-medium"
-        style={{ color: held || ratio === null ? "#78716c" : done ? "#2f6b45" : INK }}>
+        style={{ color: held || ratio === null ? "#B9A998" : done ? "#8CCBA3" : INK }}>
         {held ? "保留" : done ? "達成" : label}
       </span>
     </div>
@@ -284,18 +286,18 @@ function GoalCard({ no, title, value, sub, goal, ratio, note }: {
 }) {
   const held = HELD_GOALS.includes(no)
   return (
-    <div className="bg-white rounded-xl border border-stone-200 p-3" style={held ? { opacity: 0.55 } : undefined}>
+    <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-3" style={held ? { opacity: 0.55 } : undefined}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[11px] text-stone-500 leading-snug">{no}. {title}</p>
+          <p className="text-[11px] text-[#B9A998] leading-snug">{no}. {title}</p>
           <p className="text-lg font-medium mt-1" style={{ color: INK }}>{value}</p>
         </div>
         <ProgressRing ratio={ratio} held={held} />
       </div>
-      {sub && <p className="text-[11px] text-stone-500 mt-0.5">{sub}</p>}
-      <p className="text-[10px] text-stone-500 mt-1">目標:{goal}</p>
-      {held ? <p className="text-[10px] text-stone-500 mt-0.5">{HELD_REASON}(開始の判断から外しています)</p>
-        : note && <p className="text-[10px] text-stone-500 mt-0.5">{note}</p>}
+      {sub && <p className="text-[11px] text-[#B9A998] mt-0.5">{sub}</p>}
+      <p className="text-[10px] text-[#B9A998] mt-1">目標:{goal}</p>
+      {held ? <p className="text-[10px] text-[#B9A998] mt-0.5">{HELD_REASON}(開始の判断から外しています)</p>
+        : note && <p className="text-[10px] text-[#B9A998] mt-0.5">{note}</p>}
     </div>
   )
 }
@@ -325,15 +327,15 @@ function MatchingItems({ data, rows }: { data: ApiResult; rows: Row[] }) {
   const total = [...counts.values()].reduce((a, b) => a + b, 0)
   return (
     <div>
-      <p className="text-xs font-medium text-stone-700">「合う人・合わない人」チェックの集計</p>
-      <p className="text-[11px] text-stone-500 mb-2 leading-relaxed">結果を見た人が、どの項目を選んだか(項目ごとの人数と、完了した人に対する割合)。どんな人がこのカウンセリングに関心を持っているかを見る材料です。少人数のうちは傾向として読み、断定しないでください。</p>
+      <p className="text-xs font-medium text-[#DACDBE]">「合う人・合わない人」チェックの集計</p>
+      <p className="text-[11px] text-[#B9A998] mb-2 leading-relaxed">結果を見た人が、どの項目を選んだか(項目ごとの人数と、完了した人に対する割合)。どんな人がこのカウンセリングに関心を持っているかを見る材料です。少人数のうちは傾向として読み、断定しないでください。</p>
       {!mi?.ok ? (
-        <p className="text-[12px] text-stone-500">取得できませんでした{mi?.message ? `(${mi.message})` : ""}。</p>
+        <p className="text-[12px] text-[#B9A998]">取得できませんでした{mi?.message ? `(${mi.message})` : ""}。</p>
       ) : total === 0 ? (
-        <p className="text-[12px] text-stone-500">この期間の項目データはまだありません(項目ごとの計測は、この機能を公開した日以降の分から集まります)。</p>
+        <p className="text-[12px] text-[#B9A998]">この期間の項目データはまだありません(項目ごとの計測は、この機能を公開した日以降の分から集まります)。</p>
       ) : (
-        <div className="bg-white rounded-xl border border-stone-200 p-3 space-y-2">
-          <p className="text-[10px] text-stone-500">
+        <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-3 space-y-2">
+          <p className="text-[10px] text-[#B9A998]">
             完了{fmt(completes)}人{lv.length > 0 ? ` ／ 結果:${lv.map((x) => `${LEVEL_LABEL[x.level] ?? x.level} ${x.completes}人`).join("・")}` : ""}
           </p>
           {MATCHING_CHECK_ITEMS.map((label, i) => {
@@ -345,13 +347,13 @@ function MatchingItems({ data, rows }: { data: ApiResult; rows: Row[] }) {
                   <span className="text-[11px] leading-snug" style={{ color: INK }}>{i + 1}. {label}</span>
                   <span className="text-[11px] font-medium flex-shrink-0 tabular-nums" style={{ color: INK }}>{fmt(n)}人{completes ? `・${pct(rate)}` : ""}</span>
                 </div>
-                <div className="h-1.5 rounded-full bg-stone-100 mt-1 overflow-hidden">
+                <div className="h-1.5 rounded-full bg-[#3A2D22] mt-1 overflow-hidden">
                   <div className="h-full rounded-full" style={{ width: `${Math.round(rate * 100)}%`, background: SAGE }} />
                 </div>
               </div>
             )
           })}
-          <p className="text-[10px] text-stone-500">割合は「その項目を選んだ人 ÷ チェックを完了した人」。完了の数え方の違いで、まれに100%近くになることがあります。</p>
+          <p className="text-[10px] text-[#B9A998]">割合は「その項目を選んだ人 ÷ チェックを完了した人」。完了の数え方の違いで、まれに100%近くになることがあります。</p>
         </div>
       )}
     </div>
@@ -365,16 +367,16 @@ function CandList({ title, desc, items, empty }: { title: string; desc: string; 
   const list = all ? items : items.slice(0, 8)
   return (
     <div>
-      <p className="text-xs font-medium text-stone-700">{title}<span className="text-stone-500 font-normal ml-1">{items.length}本</span></p>
-      <p className="text-[11px] text-stone-500 mb-2 leading-relaxed">{desc}</p>
+      <p className="text-xs font-medium text-[#DACDBE]">{title}<span className="text-[#B9A998] font-normal ml-1">{items.length}本</span></p>
+      <p className="text-[11px] text-[#B9A998] mb-2 leading-relaxed">{desc}</p>
       {items.length === 0 ? (
-        <p className="text-[12px] text-stone-500 mb-1">{empty}</p>
+        <p className="text-[12px] text-[#B9A998] mb-1">{empty}</p>
       ) : (
-        <div className="bg-white rounded-xl border border-stone-200 divide-y divide-stone-100">
+        <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] divide-y divide-[#3A2D22]">
           {list.map(({ row, reason }) => (
             <div key={row.path} className="px-3 py-2">
               <a href={row.path} target="_blank" rel="noopener noreferrer" className="block text-[12px] leading-snug hover:underline" style={{ color: INK }}>{row.title}</a>
-              <p className="text-[10px] text-stone-500 mt-0.5">{reason}</p>
+              <p className="text-[10px] text-[#B9A998] mt-0.5">{reason}</p>
             </div>
           ))}
           {items.length > 8 && (
@@ -442,12 +444,12 @@ function TodoPanel({ rows, data, days, setDays, chip }: {
 
       {/* チェック別 */}
       <div>
-        <p className="text-xs font-medium text-stone-700">チェックごとの結果→LINE</p>
-        <p className="text-[11px] text-stone-500 mb-2 leading-relaxed">完了した人のうち、結果画面からLINEに進んだ人の割合。目標は{pct(tgt3)}(年間計画の売上目標に合わせて変わります)。完了が多いのに率が低いチェックほど、結果画面を直す効果が大きくなります。</p>
+        <p className="text-xs font-medium text-[#DACDBE]">チェックごとの結果→LINE</p>
+        <p className="text-[11px] text-[#B9A998] mb-2 leading-relaxed">完了した人のうち、結果画面からLINEに進んだ人の割合。目標は{pct(tgt3)}(年間計画の売上目標に合わせて変わります)。完了が多いのに率が低いチェックほど、結果画面を直す効果が大きくなります。</p>
         {checks.length === 0 ? (
-          <p className="text-[12px] text-stone-500">この期間のチェック完了はありません。</p>
+          <p className="text-[12px] text-[#B9A998]">この期間のチェック完了はありません。</p>
         ) : (
-          <div className="bg-white rounded-xl border border-stone-200 divide-y divide-stone-100">
+          <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] divide-y divide-[#3A2D22]">
             {checks.map((r) => {
               const rate = r.checkCompletes ? r.lineFromCheckUsers / r.checkCompletes : 0
               const lv = levels.filter((x) => x.path === r.path && x.completes > 0)
@@ -455,11 +457,11 @@ function TodoPanel({ rows, data, days, setDays, chip }: {
                 <div key={r.path} className="px-3 py-2">
                   <div className="flex items-start justify-between gap-3">
                     <a href={r.path} target="_blank" rel="noopener noreferrer" className="text-[12px] leading-snug hover:underline" style={{ color: INK }}>{r.title}</a>
-                    <span className="text-[12px] font-medium flex-shrink-0" style={{ color: rate >= tgt3 ? "#047857" : "#b45309" }}>{pct(rate)}</span>
+                    <span className="text-[12px] font-medium flex-shrink-0" style={{ color: rate >= tgt3 ? "#8CCBA3" : "#E6B878" }}>{pct(rate)}</span>
                   </div>
-                  <p className="text-[10px] text-stone-500 mt-0.5">完了{fmt(r.checkCompletes)}人 ／ LINE{fmt(r.lineFromCheckUsers)}人</p>
+                  <p className="text-[10px] text-[#B9A998] mt-0.5">完了{fmt(r.checkCompletes)}人 ／ LINE{fmt(r.lineFromCheckUsers)}人</p>
                   {lv.length > 0 && (
-                    <p className="text-[10px] text-stone-500 mt-0.5">
+                    <p className="text-[10px] text-[#B9A998] mt-0.5">
                       {lv.map((x) => `${LEVEL_LABEL[x.level] ?? x.level} ${x.lines}/${x.completes}人`).join(" ／ ")}
                     </p>
                   )}
@@ -469,7 +471,7 @@ function TodoPanel({ rows, data, days, setDays, chip }: {
           </div>
         )}
         {!data.checkLevels?.ok && (
-          <p className="text-[10px] text-stone-500 mt-1">結果のレベル別(軽め・強めなど)は、GA4に「level」をカスタム定義として登録すると、その日以降の分から表示されます。</p>
+          <p className="text-[10px] text-[#B9A998] mt-1">結果のレベル別(軽め・強めなど)は、GA4に「level」をカスタム定義として登録すると、その日以降の分から表示されます。</p>
         )}
       </div>
 
@@ -499,7 +501,7 @@ function TodoPanel({ rows, data, days, setDays, chip }: {
         items={tidy}
         empty="該当なし"
       />
-      <p className="text-[10px] text-stone-500">基準は直近{days}日の数字から自動で判定しています。目安なので、最終判断は内容を見て行ってください。</p>
+      <p className="text-[10px] text-[#B9A998]">基準は直近{days}日の数字から自動で判定しています。目安なので、最終判断は内容を見て行ってください。</p>
     </div>
   )
 }
@@ -519,7 +521,7 @@ function ManualEditor({ manual, adminKey, onSaved }: {
 
   if (!manual?.ok) {
     return (
-      <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+      <p className="text-[11px] text-[#E6B878] bg-[#3B2D1A] border border-[#6B5230] rounded-lg px-3 py-2">
         手入力項目の保存先が未接続です(Vercel の Storage で Upstash Redis をこのプロジェクトにつなぐと使えます)。{manual?.message ? `(${manual.message})` : ""}
       </p>
     )
@@ -529,7 +531,7 @@ function ManualEditor({ manual, adminKey, onSaved }: {
   const months = [0, 1, 2, 3].map(monthKey)
   const setNum = (field: "igPosts" | "igLineAdds", k: string, v: string) =>
     setDraft((d) => ({ ...d, [field]: { ...(d[field] ?? {}), [k]: Math.max(0, Number(v) || 0) } }))
-  const inputCls = "w-16 px-2 py-1 rounded-lg border border-stone-300 text-right text-sm bg-white"
+  const inputCls = "w-16 px-2 py-1 rounded-lg border border-[#6A5646] text-right text-sm bg-[#2C221A]"
 
   const save = async () => {
     setStatus("保存中…")
@@ -549,18 +551,18 @@ function ManualEditor({ manual, adminKey, onSaved }: {
   }
 
   return (
-    <div className="bg-white rounded-xl border border-stone-200">
+    <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30]">
       <button onClick={() => setOpen((o) => !o)} className="w-full flex items-center justify-between px-3 py-2.5 text-left">
-        <span className="text-xs font-medium text-stone-700">手入力の項目を更新する(6〜8)</span>
+        <span className="text-xs font-medium text-[#DACDBE]">手入力の項目を更新する(6〜8)</span>
         <span className="text-[11px]" style={{ color: SAGE }}>{open ? "閉じる" : "開く"}</span>
       </button>
       {open && (
-        <div className="ish-reveal px-3 pb-3 space-y-4 border-t border-stone-100 pt-3">
+        <div className="ish-reveal px-3 pb-3 space-y-4 border-t border-[#3A2D22] pt-3">
           <div>
-            <p className="text-[11px] text-stone-500 mb-1.5">6. Instagramの投稿回数(週ごと・月曜はじまり)</p>
+            <p className="text-[11px] text-[#B9A998] mb-1.5">6. Instagramの投稿回数(週ごと・月曜はじまり)</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1.5">
               {weeks.map((w, i) => (
-                <label key={w} className="flex items-center justify-between gap-2 text-[12px] text-stone-600">
+                <label key={w} className="flex items-center justify-between gap-2 text-[12px] text-[#CBBDAC]">
                   <span>{Number(w.slice(5, 7))}/{Number(w.slice(8))}〜{i === 0 ? "(今週)" : ""}</span>
                   <input type="number" inputMode="numeric" min={0} className={inputCls}
                     value={draft.igPosts?.[w] ?? ""} onChange={(e) => setNum("igPosts", w, e.target.value)} />
@@ -569,10 +571,10 @@ function ManualEditor({ manual, adminKey, onSaved }: {
             </div>
           </div>
           <div>
-            <p className="text-[11px] text-stone-500 mb-1.5">7. Instagram経由のLINE登録(月ごと・LINE公式アカウントの「友だち追加経路」で確認)</p>
+            <p className="text-[11px] text-[#B9A998] mb-1.5">7. Instagram経由のLINE登録(月ごと・LINE公式アカウントの「友だち追加経路」で確認)</p>
             <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
               {months.map((m, i) => (
-                <label key={m} className="flex items-center justify-between gap-2 text-[12px] text-stone-600">
+                <label key={m} className="flex items-center justify-between gap-2 text-[12px] text-[#CBBDAC]">
                   <span>{monthLabel(m)}{i === 0 ? "(今月)" : ""}</span>
                   <input type="number" inputMode="numeric" min={0} className={inputCls}
                     value={draft.igLineAdds?.[m] ?? ""} onChange={(e) => setNum("igLineAdds", m, e.target.value)} />
@@ -581,10 +583,10 @@ function ManualEditor({ manual, adminKey, onSaved }: {
             </div>
           </div>
           <div>
-            <p className="text-[11px] text-stone-500 mb-1.5">8. 受け皿チェックリスト</p>
+            <p className="text-[11px] text-[#B9A998] mb-1.5">8. 受け皿チェックリスト</p>
             <div className="space-y-1">
               {CHECKLIST.map(([k, l]) => (
-                <label key={k} className="flex items-center gap-2 text-[12px] text-stone-700">
+                <label key={k} className="flex items-center gap-2 text-[12px] text-[#DACDBE]">
                   <input type="checkbox" checked={!!draft.checklist?.[k]}
                     onChange={(e) => setDraft((d) => ({ ...d, checklist: { ...(d.checklist ?? {}), [k]: e.target.checked } }))} />
                   {l}
@@ -593,16 +595,16 @@ function ManualEditor({ manual, adminKey, onSaved }: {
             </div>
           </div>
           <div>
-            <p className="text-[11px] text-stone-500 mb-1">メモ</p>
-            <textarea rows={2} maxLength={500} className="w-full px-2 py-1.5 rounded-lg border border-stone-300 text-[12px] bg-white"
+            <p className="text-[11px] text-[#B9A998] mb-1">メモ</p>
+            <textarea rows={2} maxLength={500} className="w-full px-2 py-1.5 rounded-lg border border-[#6A5646] text-[12px] bg-[#2C221A]"
               value={draft.note ?? ""} onChange={(e) => setDraft((d) => ({ ...d, note: e.target.value }))} />
           </div>
           <div className="flex items-center gap-3">
-            <button onClick={save} className="px-4 py-2 rounded-full text-xs text-white" style={{ background: SAGE }}>保存する</button>
-            <span key={status} className="ish-status text-[11px] text-stone-500">{status}</span>
+            <button onClick={save} className="px-4 py-2 rounded-full text-xs text-[#1B1510]" style={{ background: SAGE }}>保存する</button>
+            <span key={status} className="ish-status text-[11px] text-[#B9A998]">{status}</span>
           </div>
           {manual.data?.updatedAt && (
-            <p className="text-[10px] text-stone-500">最終更新:{new Date(manual.data.updatedAt).toLocaleString("ja-JP")}</p>
+            <p className="text-[10px] text-[#B9A998]">最終更新:{new Date(manual.data.updatedAt).toLocaleString("ja-JP")}</p>
           )}
         </div>
       )}
@@ -640,12 +642,12 @@ function PostCounts({ data, adminKey }: { data: ApiResult; adminKey: string }) {
 
   const round = "w-11 h-11 rounded-full border text-lg leading-none disabled:opacity-40"
   return (
-    <div className="bg-white rounded-xl border border-stone-200 p-3" style={{ color: INK }}>
+    <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-3" style={{ color: INK }}>
       <p className="text-xs font-medium mb-2">月の投稿数</p>
       <div className="grid grid-cols-6 gap-1 mb-3" role="group" aria-label="記録する月">
         {months.map((m) => (
-          <button key={m} type="button" aria-pressed={m === ym} onClick={() => setYm(m)} className="rounded-lg border py-2 text-center" style={m === ym ? { borderColor: "#4d6a5b", background: "#eef3f0" } : { borderColor: "#e7e5e4" }}>
-            <span className="block text-[11px] text-stone-600">{monthLabel(m)}</span>
+          <button key={m} type="button" aria-pressed={m === ym} onClick={() => setYm(m)} className="rounded-lg border py-2 text-center" style={m === ym ? { borderColor: "#8FB09F", background: "#33423A" } : { borderColor: "#4C3D30" }}>
+            <span className="block text-[11px] text-[#CBBDAC]">{monthLabel(m)}</span>
             {POST_CHANNELS.map(([c, l]) => <span key={c} className="block text-[11px] tabular-nums" aria-label={`${l} ${counts[`${m}:${c}`] ?? 0}件`}>{c === "note" ? "note" : "IG"} {counts[`${m}:${c}`] ?? 0}</span>)}
           </button>
         ))}
@@ -655,13 +657,13 @@ function PostCounts({ data, adminKey }: { data: ApiResult; adminKey: string }) {
         return (
           <div key={c} className="flex items-center gap-3 py-1">
             <span className="text-sm flex-1">{monthLabel(ym)}の{l}</span>
-            <button type="button" aria-label={`${l}を1つ減らす`} disabled={busy || n === 0} onClick={() => void add(c, -1)} className={round} style={{ borderColor: "#d6d3d1" }}>−</button>
+            <button type="button" aria-label={`${l}を1つ減らす`} disabled={busy || n === 0} onClick={() => void add(c, -1)} className={round} style={{ borderColor: "#6A5646" }}>−</button>
             <span className="text-lg w-8 text-center tabular-nums" aria-live="polite">{n}</span>
-            <button type="button" aria-label={`${l}を1つ増やす`} disabled={busy} onClick={() => void add(c, 1)} className={round} style={{ background: "#4d6a5b", borderColor: "#4d6a5b", color: "#fff" }}>＋</button>
+            <button type="button" aria-label={`${l}を1つ増やす`} disabled={busy} onClick={() => void add(c, 1)} className={round} style={{ background: "#8FB09F", borderColor: "#8FB09F", color: "#1B1510" }}>＋</button>
           </div>
         )
       })}
-      {err && <p role="alert" className="text-xs text-red-700 mt-1">{err}</p>}
+      {err && <p role="alert" className="text-xs text-[#EF9E8E] mt-1">{err}</p>}
     </div>
   )
 }
@@ -747,11 +749,11 @@ function AchievementTrend({ data }: { data: ApiResult }) {
   })
 
   const cellStyle = (v: Cell) => {
-    if (v === null) return { background: "#faf8f4", color: "#78716c" }
+    if (v === null) return { background: "#2C221A", color: "#B9A998" }
     const p = Math.max(0, Math.min(1, v))
-    if (p >= 1) return { background: "#4d8a63", color: "white" }
+    if (p >= 1) return { background: "#7FC096", color: "#1B1510" }
     const alpha = 0.08 + p * 0.5
-    return { background: `rgba(124,154,138,${alpha.toFixed(2)})`, color: INK }
+    return { background: `rgba(143,176,159,${(alpha * 0.6).toFixed(2)})`, color: INK }
   }
   const text = (v: Cell) => (v === null ? "—" : v >= 1 ? "達成" : `${Math.floor(Math.max(0, v) * 100)}%`)
 
@@ -763,18 +765,18 @@ function AchievementTrend({ data }: { data: ApiResult }) {
 
   return (
     <div>
-      <p className="text-xs font-medium text-stone-600 mb-1">達成率の推移</p>
-      <p className="text-[10px] text-stone-500 mb-2 leading-relaxed">
+      <p className="text-xs font-medium text-[#CBBDAC] mb-1">達成率の推移</p>
+      <p className="text-[10px] text-[#B9A998] mb-2 leading-relaxed">
         各月の「実績 ÷ 目標」。今月は途中経過。8は手入力を保存した月から記録されます(9はLINEの記録から自動)。総合は1〜8のうち保留中を除いた項目の平均(100%で頭打ち)です。
       </p>
 
-      <div className="bg-white rounded-xl border border-stone-200 p-3 mb-2">
-        <p className="text-[11px] text-stone-500 mb-1">総合({ACTIVE_GOALS.join("・")}の平均)</p>
+      <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-3 mb-2">
+        <p className="text-[11px] text-[#B9A998] mb-1">総合({ACTIVE_GOALS.join("・")}の平均)</p>
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-md" role="img" aria-label="総合達成率の推移">
           {[0, 0.5, 1].map((g) => (
             <g key={g}>
-              <line x1={padX} x2={W - padX} y1={ys(g)} y2={ys(g)} stroke="#ece6dc" strokeWidth={1} />
-              <text x={2} y={ys(g) + 3} fontSize={8} fill="#78716c">{g * 100}%</text>
+              <line x1={padX} x2={W - padX} y1={ys(g)} y2={ys(g)} stroke="#3A2D22" strokeWidth={1} />
+              <text x={2} y={ys(g) + 3} fontSize={8} fill="#B9A998">{g * 100}%</text>
             </g>
           ))}
           <polyline points={pts} fill="none" stroke={SAGE} strokeWidth={2} strokeLinejoin="round" />
@@ -782,26 +784,26 @@ function AchievementTrend({ data }: { data: ApiResult }) {
             <g key={i}>
               <circle cx={xs(i)} cy={ys(v ?? 0)} r={3} fill={SAGE} />
               <text x={xs(i)} y={ys(v ?? 0) - 6} fontSize={8} textAnchor="middle" fill={INK}>{Math.round((v ?? 0) * 100)}%</text>
-              <text x={xs(i)} y={H - 2} fontSize={8} textAnchor="middle" fill="#78716c">{monthLabel(months[i])}</text>
+              <text x={xs(i)} y={H - 2} fontSize={8} textAnchor="middle" fill="#B9A998">{monthLabel(months[i])}</text>
             </g>
           ))}
         </svg>
       </div>
 
-      <div className="bg-white rounded-xl border border-stone-200 overflow-x-auto">
+      <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] overflow-x-auto">
         <table className="w-full text-[11px] min-w-[560px]">
           <thead>
-            <tr className="text-[10px] text-stone-500 border-b border-stone-100">
-              <th className="text-left font-normal px-3 py-2 sticky left-0 bg-white">項目</th>
+            <tr className="text-[10px] text-[#B9A998] border-b border-[#3A2D22]">
+              <th className="text-left font-normal px-3 py-2 sticky left-0 bg-[#2C221A]">項目</th>
               {months.map((ym) => (
-                <th key={ym} className="font-normal px-1 text-center">{monthLabel(ym)}{ym === curYm && <span className="text-stone-500">(途中)</span>}</th>
+                <th key={ym} className="font-normal px-1 text-center">{monthLabel(ym)}{ym === curYm && <span className="text-[#B9A998]">(途中)</span>}</th>
               ))}
             </tr>
           </thead>
           <tbody>
             {rows.map((r, ri) => (
-              <tr key={r.label} className="border-b border-stone-50 last:border-0" style={HELD_GOALS.includes(ri + 1) ? { opacity: 0.5 } : undefined}>
-                <td className="px-3 py-1.5 text-stone-600 whitespace-nowrap sticky left-0 bg-white">{r.label}{HELD_GOALS.includes(ri + 1) && <span className="text-[10px] text-stone-500">(保留)</span>}</td>
+              <tr key={r.label} className="border-b border-[#3A2D22] last:border-0" style={HELD_GOALS.includes(ri + 1) ? { opacity: 0.5 } : undefined}>
+                <td className="px-3 py-1.5 text-[#CBBDAC] whitespace-nowrap sticky left-0 bg-[#2C221A]">{r.label}{HELD_GOALS.includes(ri + 1) && <span className="text-[10px] text-[#B9A998]">(保留)</span>}</td>
                 {r.cells.map((v, i) => (
                   <td key={i} className="px-1 py-1">
                     <div className="rounded-md text-center py-1" style={cellStyle(v)}>{text(v)}</div>
@@ -823,11 +825,11 @@ function ChannelTable({ months, cur }: { months: Month[]; cur?: Month }) {
   const channels = Array.from(new Set<string>(months.flatMap((mo) => Object.keys(mo.channels))))
     .sort((a, b) => (cur?.channels[b] ?? 0) - (cur?.channels[a] ?? 0))
   return (
-    <div className="bg-white rounded-xl border border-stone-200 overflow-x-auto">
-      <table className="w-full text-[12px] text-stone-700 min-w-[460px]">
+    <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] overflow-x-auto">
+      <table className="w-full text-[12px] text-[#DACDBE] min-w-[460px]">
         <thead>
-          <tr className="text-[10px] text-stone-500 border-b border-stone-100">
-            <th className="text-left font-normal px-3 py-2 sticky left-0 bg-white">流入元</th>
+          <tr className="text-[10px] text-[#B9A998] border-b border-[#3A2D22]">
+            <th className="text-left font-normal px-3 py-2 sticky left-0 bg-[#2C221A]">流入元</th>
             {months.map((mo) => <th key={mo.month} className="text-right font-normal px-3">{monthLabel(mo.month)}</th>)}
           </tr>
         </thead>
@@ -841,22 +843,22 @@ function ChannelTable({ months, cur }: { months: Month[]; cur?: Month }) {
               .slice(0, 6)
             return (
               <Fragment key={ch}>
-                <tr onClick={() => setOpen(isOpen ? null : ch)} className="border-b border-stone-50 cursor-pointer hover:bg-stone-50">
-                  <td className="px-3 py-2 sticky left-0 bg-white">
+                <tr onClick={() => setOpen(isOpen ? null : ch)} className="border-b border-[#3A2D22] cursor-pointer hover:bg-[#3A2D22]">
+                  <td className="px-3 py-2 sticky left-0 bg-[#2C221A]">
                     <span>{info ? info[0] : ch}</span>
-                    <span className="text-[10px] text-stone-500 ml-1">{ch}</span>
+                    <span className="text-[10px] text-[#B9A998] ml-1">{ch}</span>
                     <span className="text-[10px] ml-1" style={{ color: SAGE }}>{isOpen ? "▲" : "▼"}</span>
                   </td>
                   {months.map((mo) => <td key={mo.month} className="text-right px-3">{fmt(mo.channels[ch] ?? 0)}</td>)}
                 </tr>
                 {isOpen && (
-                  <tr className="ish-fade border-b border-stone-100 bg-stone-50">
+                  <tr className="ish-fade border-b border-[#3A2D22] bg-[#3A2D22]">
                     <td colSpan={months.length + 1} className="px-3 py-2">
-                      <p className="text-[11px] text-stone-600 mb-1.5">{info ? info[1] : "GA4の分類名です。"}</p>
+                      <p className="text-[11px] text-[#CBBDAC] mb-1.5">{info ? info[1] : "GA4の分類名です。"}</p>
                       {srcs.length > 0 ? (
-                        <table className="text-[11px] text-stone-600">
+                        <table className="text-[11px] text-[#CBBDAC]">
                           <thead>
-                            <tr className="text-[10px] text-stone-500">
+                            <tr className="text-[10px] text-[#B9A998]">
                               <th className="text-left font-normal pr-3">具体的な参照元</th>
                               {months.map((mo) => <th key={mo.month} className="text-right font-normal pl-3">{monthLabel(mo.month)}</th>)}
                             </tr>
@@ -865,13 +867,13 @@ function ChannelTable({ months, cur }: { months: Month[]; cur?: Month }) {
                             {srcs.map(({ src }) => (
                               <tr key={src}>
                                 <td className="pr-3 py-0.5">{sourceLabel(src)}</td>
-                                {months.map((mo) => <td key={mo.month} className="text-right pl-3 text-stone-500">{fmt(mo.sources?.[ch]?.[src] ?? 0)}</td>)}
+                                {months.map((mo) => <td key={mo.month} className="text-right pl-3 text-[#B9A998]">{fmt(mo.sources?.[ch]?.[src] ?? 0)}</td>)}
                               </tr>
                             ))}
                           </tbody>
                         </table>
                       ) : (
-                        <p className="text-[10px] text-stone-500">内訳はありません。</p>
+                        <p className="text-[10px] text-[#B9A998]">内訳はありません。</p>
                       )}
                     </td>
                   </tr>
@@ -933,9 +935,9 @@ function Bar({ label, value, max, right, strong }: { label: string; value: numbe
     <div>
       <div className="flex justify-between gap-2 text-[12px] mb-0.5">
         <span className="truncate" style={{ color: INK, fontWeight: strong ? 600 : 400 }}>{label}</span>
-        <span className="text-stone-500 flex-shrink-0">{right}</span>
+        <span className="text-[#B9A998] flex-shrink-0">{right}</span>
       </div>
-      <div style={{ height: 6, borderRadius: 3, background: "#f0ebe3" }}>
+      <div style={{ height: 6, borderRadius: 3, background: "#3A2D22" }}>
         <div style={{ width: `${max ? Math.max(2, (value / max) * 100) : 0}%`, height: 6, borderRadius: 3, background: SAGE }} />
       </div>
     </div>
@@ -945,9 +947,9 @@ function Bar({ label, value, max, right, strong }: { label: string; value: numbe
 function Section({ title, desc, children }: { title: string; desc?: string; children: ReactNode }) {
   return (
     <div>
-      <p className="text-xs font-medium text-stone-700">{title}</p>
-      {desc && <p className="text-[10px] text-stone-500 mb-2 leading-relaxed">{desc}</p>}
-      <div className="bg-white rounded-xl border border-stone-200 p-3">{children}</div>
+      <p className="text-xs font-medium text-[#DACDBE]">{title}</p>
+      {desc && <p className="text-[10px] text-[#B9A998] mb-2 leading-relaxed">{desc}</p>}
+      <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-3">{children}</div>
     </div>
   )
 }
@@ -957,7 +959,7 @@ function NotePromoSection({ d }: { d: UsersData }) {
   const p = d.notePromo
   if (!p) return null
   const title = "こころノートのお知らせカード(スマホ・タブレット)"
-  if (!p.ok) return <Section title={title}><p className="text-[12px] text-stone-500">取得できませんでした{p.message ? `(${p.message})` : ""}</p></Section>
+  if (!p.ok) return <Section title={title}><p className="text-[12px] text-[#B9A998]">取得できませんでした{p.message ? `(${p.message})` : ""}</p></Section>
   const n = (k: string) => p.events?.[k]?.count ?? 0
   const view = n("note_promo_view"), line = n("note_promo_line_click"), more = n("note_promo_more"), close = n("note_promo_close")
   const rate = (v: number, base: number) => (base ? pct(v / base) : "—")
@@ -967,7 +969,7 @@ function NotePromoSection({ d }: { d: UsersData }) {
   const top = pages.filter((x) => x.path.startsWith("/articles/") && x.view > 0).slice(0, 10)
   const qrView = n("desktop_line_qr_view"), qrClose = n("desktop_line_qr_close")
   const Row = ({ label, x, href }: { label: string; x: { view: number; line: number; more: number; close: number }; href?: string }) => (
-    <tr className="border-b border-stone-50 last:border-0">
+    <tr className="border-b border-[#3A2D22] last:border-0">
       <td className="py-2 pr-2">{href ? <a href={href} target="_blank" rel="noopener noreferrer" className="hover:underline">{label}</a> : label}</td>
       <td className="text-right px-2">{fmt(x.view)}</td>
       <td className="text-right px-2 whitespace-nowrap">{fmt(x.line)}({rate(x.line, x.view)})</td>
@@ -977,7 +979,7 @@ function NotePromoSection({ d }: { d: UsersData }) {
   )
   return (
     <Section title={title} desc={`直近${d.days}日間と、今日の途中まで。2026-12-29に始めました。割合は、カードが出た回数のうち、そのボタンが押された割合です。アナリティクスに数字が入るまで、1日ほどかかることがあります。`}>
-      {view === 0 ? <p className="text-[12px] text-stone-500">まだ記録がありません</p> : (
+      {view === 0 ? <p className="text-[12px] text-[#B9A998]">まだ記録がありません</p> : (
         <div className="space-y-4">
           <div className="space-y-2.5">
             <Bar label="カードが出た" value={view} max={view} right={`${fmt(view)}回(${fmt(p.events?.note_promo_view?.users ?? 0)}人)`} strong />
@@ -985,11 +987,11 @@ function NotePromoSection({ d }: { d: UsersData }) {
             <Bar label="「くわしく見る」を押した" value={more} max={view} right={`${fmt(more)}回(${rate(more, view)})`} />
             <Bar label="×で閉じた" value={close} max={view} right={`${fmt(close)}回(${rate(close, view)})`} />
           </div>
-          {view < 100 && <p className="text-[10px] text-stone-500 leading-relaxed">出た回数が100回より少ないうちは、1回押されただけで割合が大きく動きます。まだ良し悪しは決めないでください。</p>}
+          {view < 100 && <p className="text-[10px] text-[#B9A998] leading-relaxed">出た回数が100回より少ないうちは、1回押されただけで割合が大きく動きます。まだ良し悪しは決めないでください。</p>}
           <div className="overflow-x-auto">
-            <table className="w-full text-[12px] text-stone-700 min-w-[460px]">
+            <table className="w-full text-[12px] text-[#DACDBE] min-w-[460px]">
               <thead>
-                <tr className="text-[10px] text-stone-500 border-b border-stone-100">
+                <tr className="text-[10px] text-[#B9A998] border-b border-[#3A2D22]">
                   <th className="text-left font-normal py-1.5">出た場所</th><th className="text-right font-normal px-2">出た</th><th className="text-right font-normal px-2">LINEに登録する</th><th className="text-right font-normal px-2">くわしく見る</th><th className="text-right font-normal pl-2">×</th>
                 </tr>
               </thead>
@@ -1001,10 +1003,10 @@ function NotePromoSection({ d }: { d: UsersData }) {
           </div>
         </div>
       )}
-      <div className="mt-3 pt-3 border-t border-stone-100 space-y-1 text-[11px] text-stone-600 leading-relaxed">
+      <div className="mt-3 pt-3 border-t border-[#3A2D22] space-y-1 text-[11px] text-[#CBBDAC] leading-relaxed">
         <p>こころノートのお知らせページ：見られた {fmt(p.news?.views ?? 0)}回 ／ その中のLINEボタンが押された {fmt(p.news?.lineClicks ?? 0)}回</p>
         <p>パソコン右下のQRカード：出た {fmt(qrView)}回 ／ ×で閉じた {fmt(qrClose)}回({rate(qrClose, qrView)})。QRを読み取った回数は、ここでは分かりません。</p>
-        <p className="text-[10px] text-stone-500">「押した回数」は、LINEを開いたところまでです。実際に登録した人数は、LINE公式アカウントの友だち追加の数字で見てください。</p>
+        <p className="text-[10px] text-[#B9A998]">「押した回数」は、LINEを開いたところまでです。実際に登録した人数は、LINE公式アカウントの友だち追加の数字で見てください。</p>
       </div>
     </Section>
   )
@@ -1055,8 +1057,8 @@ function UsersPanel({ adminKey, chip }: { adminKey: string; chip: (active: boole
           <button key={n} onClick={() => setDays(n)} className="px-3 py-2.5 rounded-full border" style={chip(days === n)}>直近{n}日</button>
         ))}
       </div>
-      {err && <p className="text-sm text-red-600">{err}</p>}
-      {loading && !d && <p className="ish-loading text-sm text-stone-500">読み込み中…</p>}
+      {err && <p className="text-sm text-[#EF9E8E]">{err}</p>}
+      {loading && !d && <p className="ish-loading text-sm text-[#B9A998]">読み込み中…</p>}
 
       {d && s && (
         <>
@@ -1068,22 +1070,22 @@ function UsersPanel({ adminKey, chip }: { adminKey: string; chip: (active: boole
               ["1人あたりの滞在", fmtTime(perUser(s.engagementSec, s.users)), "実際に画面を見ていた時間"],
               ["しっかり見た訪問", pct(s.engagementRate), "10秒以上・2ページ以上など"],
             ].map(([t, v, sub]) => (
-              <div key={t} className="bg-white rounded-xl border border-stone-200 p-3">
-                <p className="text-[10px] text-stone-500">{t}</p>
+              <div key={t} className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-3">
+                <p className="text-[10px] text-[#B9A998]">{t}</p>
                 <p className="text-lg font-medium" style={{ color: INK }}>{v}</p>
-                <p className="text-[10px] text-stone-500">{sub}</p>
+                <p className="text-[10px] text-[#B9A998]">{sub}</p>
               </div>
             ))}
           </div>
 
-          <p className="text-[11px] font-medium text-stone-500 tracking-wider pt-1">どんな人が来ているか</p>
+          <p className="text-[11px] font-medium text-[#B9A998] tracking-wider pt-1">どんな人が来ているか</p>
 
           <Section title="はじめての人と、2回目以降の人" desc="2回目以降の人が増えると、サイトを覚えて戻ってきてくれる人が増えている、ということです。">
             <div className="space-y-3">
               {d.newVsReturning.filter((x) => NR[x.type]).map((x) => (
                 <div key={x.type}>
                   <Bar label={NR[x.type]} value={x.users} max={Math.max(...d.newVsReturning.map((y) => y.users))} right={`${fmt(x.users)}人`} />
-                  <p className="text-[10px] text-stone-500 mt-0.5">1人あたり {perUser(x.pageViews, x.users).toFixed(1)}ページ ／ 滞在 {fmtTime(perUser(x.engagementSec, x.users))}</p>
+                  <p className="text-[10px] text-[#B9A998] mt-0.5">1人あたり {perUser(x.pageViews, x.users).toFixed(1)}ページ ／ 滞在 {fmtTime(perUser(x.engagementSec, x.users))}</p>
                 </div>
               ))}
             </div>
@@ -1095,7 +1097,7 @@ function UsersPanel({ adminKey, chip }: { adminKey: string; chip: (active: boole
                 {d.devices.map((x) => (
                   <div key={x.device}><Bar label={DEVICE_LABEL[x.device] ?? x.device} value={x.users} max={s.users}
                     right={`${pct(perUser(x.users, d.devices.reduce((n, y) => n + y.users, 0)))}(${fmt(x.users)}人)`} />
-                    {x.users >= 20 && <p className="text-[10px] text-stone-500 mt-0.5">しっかり見た訪問 {pct(x.engagementRate)} ／ LINEボタン {fmt(x.lineUsers ?? 0)}人({pct(perUser(x.lineUsers ?? 0, x.users))})</p>}</div>
+                    {x.users >= 20 && <p className="text-[10px] text-[#B9A998] mt-0.5">しっかり見た訪問 {pct(x.engagementRate)} ／ LINEボタン {fmt(x.lineUsers ?? 0)}人({pct(perUser(x.lineUsers ?? 0, x.users))})</p>}</div>
                 ))}
               </div>
             </Section>
@@ -1108,9 +1110,9 @@ function UsersPanel({ adminKey, chip }: { adminKey: string; chip: (active: boole
             </Section>
           </div>
 
-          <Section title="よく見られる曜日・時間帯" desc="訪問の回数。色が濃いほど多い時間帯です。記事やLINEの配信時間を決める目安になります。">
+          <Section title="よく見られる曜日・時間帯" desc="訪問の回数。色が明るいほど多い時間帯です。記事やLINEの配信時間を決める目安になります。">
             <div className="overflow-x-auto">
-              <table className="text-[10px] text-stone-500 w-full">
+              <table className="text-[10px] text-[#B9A998] w-full">
                 <thead>
                   <tr><th className="w-6"></th>{blocks.map((h) => <th key={h} className="font-normal pb-1">{h}時</th>)}</tr>
                 </thead>
@@ -1121,7 +1123,7 @@ function UsersPanel({ adminKey, chip }: { adminKey: string; chip: (active: boole
                       {row.map((v, j) => (
                         <td key={j} className="p-0.5">
                           <div className="rounded text-center py-1.5" title={`${DAYS[i]} ${blocks[j]}〜${blocks[j] + 4}時 ${v}回`}
-                            style={{ background: `rgba(124,154,138,${(0.06 + (v / gridMax) * 0.85).toFixed(2)})`, color: v / gridMax > 0.55 ? "white" : INK }}>
+                            style={{ background: `rgba(143,176,159,${(0.06 + (v / gridMax) * 0.4).toFixed(2)})`, color: INK }}>
                             {v || ""}
                           </div>
                         </td>
@@ -1133,7 +1135,7 @@ function UsersPanel({ adminKey, chip }: { adminKey: string; chip: (active: boole
             </div>
           </Section>
 
-          <p className="text-[11px] font-medium text-stone-500 tracking-wider pt-1">どう動いているか</p>
+          <p className="text-[11px] font-medium text-[#B9A998] tracking-wider pt-1">どう動いているか</p>
 
           <Section title="LINEまでの流れ" desc="それぞれの行動をした人数(同じ期間内)。順番どおりに進んだ人だけを数えたものではないので、目安として見てください。">
             <div className="space-y-2.5">
@@ -1148,27 +1150,27 @@ function UsersPanel({ adminKey, chip }: { adminKey: string; chip: (active: boole
           <NotePromoSection d={d} />
 
           <Section title="入口になっているページ" desc="最初に開かれたページ。「しっかり見た」は、すぐ帰らずに読まれた訪問の割合です。">
-            <div className="divide-y divide-stone-100">
+            <div className="divide-y divide-[#3A2D22]">
               {d.landing.filter((x) => x.path && x.path !== "(not set)").slice(0, 15).map((x) => (
                 <div key={x.path} className="py-1.5 flex items-start justify-between gap-3">
                   <a href={x.path} target="_blank" rel="noopener noreferrer" className="text-[12px] leading-snug hover:underline min-w-0" style={{ color: INK }}>{pageTitle(x.path)}</a>
-                  <span className="text-[10px] text-stone-500 flex-shrink-0 text-right">{fmt(x.sessions)}回<br />しっかり{pct(x.engagementRate)}・{x.pagesPerSession.toFixed(1)}ページ</span>
+                  <span className="text-[10px] text-[#B9A998] flex-shrink-0 text-right">{fmt(x.sessions)}回<br />しっかり{pct(x.engagementRate)}・{x.pagesPerSession.toFixed(1)}ページ</span>
                 </div>
               ))}
             </div>
           </Section>
 
           <Section title="次に読まれているページ" desc="サイトの中で、あるページから別のページへ移った回数。よく使われている道すじです。">
-            {d.transitions.length === 0 ? <p className="text-[12px] text-stone-500">データがありません</p> : (
-              <div className="divide-y divide-stone-100">
+            {d.transitions.length === 0 ? <p className="text-[12px] text-[#B9A998]">データがありません</p> : (
+              <div className="divide-y divide-[#3A2D22]">
                 {d.transitions.slice(0, 20).map((x) => (
                   <div key={x.from + x.to} className="py-1.5 flex items-start justify-between gap-3">
                     <p className="text-[12px] leading-snug min-w-0" style={{ color: INK }}>
-                      <span className="text-stone-500">{pageTitle(x.from)}</span>
-                      <span className="text-stone-500"> → </span>
+                      <span className="text-[#B9A998]">{pageTitle(x.from)}</span>
+                      <span className="text-[#B9A998]"> → </span>
                       {pageTitle(x.to)}
                     </p>
-                    <span className="text-[10px] text-stone-500 flex-shrink-0">{fmt(x.views)}回</span>
+                    <span className="text-[10px] text-[#B9A998] flex-shrink-0">{fmt(x.views)}回</span>
                   </div>
                 ))}
               </div>
@@ -1231,17 +1233,17 @@ function ChangeLog() {
   const list = open ? CHANGE_LOG : CHANGE_LOG.slice(0, 4)
   return (
     <div>
-      <p className="text-xs font-medium text-stone-600 mb-1">サイトに加えた変更</p>
-      <p className="text-[10px] text-stone-500 mb-2">数字が動いたときは、その少し前に何を変えたかを見てください。効果が出るまで2〜3週間かかることが多いです。</p>
-      <div className="bg-white rounded-xl border border-stone-200 divide-y divide-stone-100">
+      <p className="text-xs font-medium text-[#CBBDAC] mb-1">サイトに加えた変更</p>
+      <p className="text-[10px] text-[#B9A998] mb-2">数字が動いたときは、その少し前に何を変えたかを見てください。効果が出るまで2〜3週間かかることが多いです。</p>
+      <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] divide-y divide-[#3A2D22]">
         {list.map((c, i) => (
           <div key={i} className="px-3 py-2 flex gap-3 text-[12px]">
-            <span className="text-stone-500 flex-shrink-0 tabular-nums">{c.date.slice(5).replace("-", "/")}</span>
-            <span className="text-stone-700 leading-snug">{c.text}</span>
+            <span className="text-[#B9A998] flex-shrink-0 tabular-nums">{c.date.slice(5).replace("-", "/")}</span>
+            <span className="text-[#DACDBE] leading-snug">{c.text}</span>
           </div>
         ))}
         {CHANGE_LOG.length > 4 && (
-          <button type="button" onClick={() => setOpen(!open)} className="w-full px-3 py-2.5 text-[11px] text-stone-500 text-left">
+          <button type="button" onClick={() => setOpen(!open)} className="w-full px-3 py-2.5 text-[11px] text-[#B9A998] text-left">
             {open ? "閉じる" : `すべて見る(${CHANGE_LOG.length}件)`}
           </button>
         )}
@@ -1267,29 +1269,29 @@ function LineAddTable({ data, months }: { data: ApiResult; months: Month[] }) {
   const show = (v: number | undefined) => (v === undefined ? "—" : fmt(v))
   return (
     <div>
-      <p className="text-xs font-medium text-stone-600 mb-1">LINEボタンと友だち追加</p>
-      <p className="text-[10px] text-stone-500 mb-2 leading-relaxed">
+      <p className="text-xs font-medium text-[#CBBDAC] mb-1">LINEボタンと友だち追加</p>
+      <p className="text-[10px] text-[#B9A998] mb-2 leading-relaxed">
         ボタンが押された回数に対して、実際に友だち追加された数。追加には、サイト以外(QRコード・LINE内の検索など)からの分も含みます。
         「追加」が「押された回数」よりずっと少なければ、押したあとにやめている人が多いということです。
       </p>
-      <div className="bg-white rounded-xl border border-stone-200 overflow-x-auto">
-        <table className="w-full text-[12px] text-stone-700 min-w-[420px]">
+      <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] overflow-x-auto">
+        <table className="w-full text-[12px] text-[#DACDBE] min-w-[420px]">
           <thead>
-            <tr className="text-[10px] text-stone-500 border-b border-stone-100">
+            <tr className="text-[10px] text-[#B9A998] border-b border-[#3A2D22]">
               <th className="text-left font-normal px-3 py-2"></th>
-              {cols.map((c) => <th key={c.mo.month} className="text-right font-normal px-3">{monthLabel(c.mo.month)}{c.mo.month === curYm && <span className="text-stone-500">(途中)</span>}</th>)}
+              {cols.map((c) => <th key={c.mo.month} className="text-right font-normal px-3">{monthLabel(c.mo.month)}{c.mo.month === curYm && <span className="text-[#B9A998]">(途中)</span>}</th>)}
             </tr>
           </thead>
           <tbody>
-            <tr className="border-b border-stone-50">
+            <tr className="border-b border-[#3A2D22]">
               <td className="px-3 py-2">LINEボタンが押された回数</td>
               {cols.map((c) => <td key={c.mo.month} className="text-right px-3">{fmt(c.mo.lineClicks)}</td>)}
             </tr>
-            <tr className="border-b border-stone-50">
+            <tr className="border-b border-[#3A2D22]">
               <td className="px-3 py-2">友だち追加された数</td>
               {cols.map((c) => <td key={c.mo.month} className="text-right px-3">{show(c.adds)}</td>)}
             </tr>
-            <tr className="border-b border-stone-50">
+            <tr className="border-b border-[#3A2D22]">
               <td className="px-3 py-2">ブロックされた数</td>
               {cols.map((c) => <td key={c.mo.month} className="text-right px-3">{show(c.blocks)}</td>)}
             </tr>
@@ -1301,7 +1303,7 @@ function LineAddTable({ data, months }: { data: ApiResult; months: Month[] }) {
         </table>
       </div>
       {(data.line?.issues ?? []).length > 0 && (
-        <p className="text-[10px] text-stone-500 mt-1.5 leading-relaxed">
+        <p className="text-[10px] text-[#B9A998] mt-1.5 leading-relaxed">
           LINEから月末の数字が取れなかった月:{(data.line?.issues ?? []).map((x) => `${monthLabel(x.month)}(${x.reason})`).join("、")}。
           今後はダッシュボードを開いた日の数字を毎日記録して(現在{data.line?.dailyCount ?? 0}日分)、取れない月末の代わりに使います。11月以降の月から埋まっていきます。
         </p>
@@ -1319,23 +1321,23 @@ function LineStepTable({ data }: { data: ApiResult }) {
   const other = rows.filter((r) => !days.includes(r.day)).reduce((n, r) => n + r.sessions, 0)
   return (
     <div>
-      <p className="text-xs font-medium text-stone-600 mb-1">ステップ配信から来た人(7日間・2026年11月版)</p>
-      <p className="text-[10px] text-stone-500 mb-2 leading-relaxed">
+      <p className="text-xs font-medium text-[#CBBDAC] mb-1">ステップ配信から来た人(7日間・2026年11月版)</p>
+      <p className="text-[10px] text-[#B9A998] mb-2 leading-relaxed">
         配信のリンクからサイトに来た数({st?.since?.slice(5).replace("-", "/") ?? "10/29"}以降の合計)。何日目で来なくなるか、どの回がよく読まれるかの目安です。
       </p>
       {!st?.ok ? (
-        <p className="text-[12px] text-stone-500">取得できませんでした{st?.message ? `(${st.message})` : ""}</p>
+        <p className="text-[12px] text-[#B9A998]">取得できませんでした{st?.message ? `(${st.message})` : ""}</p>
       ) : (
-        <div className="bg-white rounded-xl border border-stone-200 overflow-x-auto">
-          <table className="w-full text-[12px] text-stone-700 min-w-[420px]">
+        <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] overflow-x-auto">
+          <table className="w-full text-[12px] text-[#DACDBE] min-w-[420px]">
             <thead>
-              <tr className="text-[10px] text-stone-500 border-b border-stone-100">
+              <tr className="text-[10px] text-[#B9A998] border-b border-[#3A2D22]">
                 <th className="text-left font-normal px-3 py-2"></th>
                 {days.map((d) => <th key={d} className="text-right font-normal px-2">{d.replace("day", "")}日目</th>)}
               </tr>
             </thead>
             <tbody>
-              <tr className="border-b border-stone-50">
+              <tr className="border-b border-[#3A2D22]">
                 <td className="px-3 py-2">来た人</td>
                 {days.map((d) => <td key={d} className="text-right px-2">{fmt(byDay(d)?.users ?? 0)}</td>)}
               </tr>
@@ -1345,7 +1347,7 @@ function LineStepTable({ data }: { data: ApiResult }) {
               </tr>
             </tbody>
           </table>
-          {other > 0 && <p className="text-[10px] text-stone-500 px-3 pb-2">日目がわからない訪問 {fmt(other)}回</p>}
+          {other > 0 && <p className="text-[10px] text-[#B9A998] px-3 pb-2">日目がわからない訪問 {fmt(other)}回</p>}
         </div>
       )}
     </div>
@@ -1374,7 +1376,7 @@ const AI_CAT_LABEL: Record<string, string> = {
 
 function AIAssistantPanel({ data }: { data: ApiResult }) {
   const ai = data.aiAssistant
-  if (!ai?.ok) return <p className="text-[12px] text-stone-500">取得できませんでした{ai?.message ? `(${ai.message})` : ""}</p>
+  if (!ai?.ok) return <p className="text-[12px] text-[#B9A998]">取得できませんでした{ai?.message ? `(${ai.message})` : ""}</p>
   const ev = ai.events ?? {}
   const users = (k: string) => ev[k]?.users ?? 0
   const count = (k: string) => ev[k]?.count ?? 0
@@ -1393,7 +1395,7 @@ function AIAssistantPanel({ data }: { data: ApiResult }) {
   const since = AI_TRACK_SINCE.slice(5).replace("-", "/")
   return (
     <div className="space-y-5">
-      <p className="text-[11px] text-stone-500 leading-relaxed">直近{data.days}日間(昨日まで)。書かれた文章や、どの項目にチェックしたかは記録していません。</p>
+      <p className="text-[11px] text-[#B9A998] leading-relaxed">直近{data.days}日間(昨日まで)。書かれた文章や、どの項目にチェックしたかは記録していません。</p>
       <Section title="どこまで進んだか" desc="人数。おすすめ記事とLINEは、同じ人が両方押すこともあります。">
         <div className="space-y-2.5">
           {steps.map((s, i) => (
@@ -1401,21 +1403,21 @@ function AIAssistantPanel({ data }: { data: ApiResult }) {
               right={`${fmt(s.v)}人${i > 0 && seen ? `(${pct(s.v / seen)})` : ""}`} /></div>
           ))}
         </div>
-        <p className="text-[10px] text-stone-500 mt-2">「整理する」を押した回数 {fmt(count("ai_assistant_analyze"))}回</p>
+        <p className="text-[10px] text-[#B9A998] mt-2">「整理する」を押した回数 {fmt(count("ai_assistant_analyze"))}回</p>
       </Section>
       <Section title="結果のタイプ" desc={`整理した回数のうち、どのタイプの結果が出たか(${since}以降の記録)。`}>
         {typeTotal === 0
-          ? <p className="text-[12px] text-stone-500">まだ記録がありません</p>
+          ? <p className="text-[12px] text-[#B9A998]">まだ記録がありません</p>
           : <div className="space-y-2.5">{types.map((t) => <div key={t.k}><Bar label={AI_TYPE_LABEL[t.k]} value={t.v} max={types[0].v} right={`${fmt(t.v)}回(${pct(t.v / typeTotal)})`} /></div>)}</div>}
       </Section>
       <Section title="チェックが入ったカテゴリ" desc={`整理したときに、そのカテゴリの項目が1つ以上チェックされていた回数(${since}以降の記録)。`}>
         {cats.every((c) => c.v === 0)
-          ? <p className="text-[12px] text-stone-500">まだ記録がありません</p>
+          ? <p className="text-[12px] text-[#B9A998]">まだ記録がありません</p>
           : <div className="space-y-2.5">{cats.map((c) => <div key={c.k}><Bar label={AI_CAT_LABEL[c.k]} value={c.v} max={Math.max(1, cats[0].v)} right={`${fmt(c.v)}回`} /></div>)}</div>}
       </Section>
       <Section title="相談窓口の案内を出した回数" desc={`自由記述に命に関わる言葉があり、相談窓口の案内を表示した回数(${since}以降の記録)。言葉の中身は記録していません。`}>
         <p className="text-[13px]" style={{ color: INK }}>{fmt(crisis)}回{count("ai_assistant_analyze") > 0 && crisis > 0 ? `(整理した回数の${pct(crisis / count("ai_assistant_analyze"))})` : ""}</p>
-        {crisis > 0 && <p className="text-[10px] text-stone-500 mt-1 leading-relaxed">案内の文面と相談窓口の情報が今も正しいか、定期的に確かめてください。</p>}
+        {crisis > 0 && <p className="text-[10px] text-[#B9A998] mt-1 leading-relaxed">案内の文面と相談窓口の情報が今も正しいか、定期的に確かめてください。</p>}
       </Section>
     </div>
   )
@@ -1441,19 +1443,19 @@ function TitleTestCard({ r }: { r: TitleTestRow }) {
   const diff = (a: number, base: number) => (base ? `${a >= base ? "+" : ""}${Math.round(((a - base) / base) * 100)}%` : "")
   const md = r.since.slice(5).replace("-", "/")
   return (
-    <div className="bg-white rounded-xl border border-stone-200 p-3">
+    <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-3">
       <div className="flex justify-between gap-2 mb-2">
         <a href={r.path} target="_blank" rel="noopener noreferrer" className="text-[12px] font-medium hover:underline min-w-0" style={{ color: INK }}>{label}</a>
-        <span className="text-[10px] text-stone-500 flex-shrink-0 text-right">
+        <span className="text-[10px] text-[#B9A998] flex-shrink-0 text-right">
           {r.kind === "rewrite" ? "本文の改稿" : "タイトル変更"}
           <br />
           {r.days < 1 ? `${md}から集計・まだデータなし` : `${md}〜 ${r.days}日分${r.days < 14 ? "(判断はまだ早い)" : ""}`}
         </span>
       </div>
-      {!hasBefore && <p className="text-[10px] text-stone-500 mb-1">変更前の28日間は、検索での表示がありませんでした。</p>}
+      {!hasBefore && <p className="text-[10px] text-[#B9A998] mb-1">変更前の28日間は、検索での表示がありませんでした。</p>}
       {r.days >= 1 && (
-        <table className="w-full text-[11px] text-stone-600">
-          <thead><tr className="text-[10px] text-stone-500"><th className="text-left font-normal">1日あたり</th><th className="text-right font-normal">変更前</th><th className="text-right font-normal">変更後</th><th className="text-right font-normal">差</th></tr></thead>
+        <table className="w-full text-[11px] text-[#CBBDAC]">
+          <thead><tr className="text-[10px] text-[#B9A998]"><th className="text-left font-normal">1日あたり</th><th className="text-right font-normal">変更前</th><th className="text-right font-normal">変更後</th><th className="text-right font-normal">差</th></tr></thead>
           <tbody>
             <tr><td>表示回数</td><td className="text-right">{hasBefore ? bi.toFixed(1) : "—"}</td><td className="text-right">{ai.toFixed(1)}</td><td className="text-right">{diff(ai, bi)}</td></tr>
             <tr><td>クリック</td><td className="text-right">{hasBefore ? bc.toFixed(2) : "—"}</td><td className="text-right">{ac.toFixed(2)}</td><td className="text-right">{diff(ac, bc)}</td></tr>
@@ -1477,12 +1479,12 @@ function TitleTests({ data }: { data: ApiResult }) {
   const months = [...groups.keys()].sort().reverse()
   return (
     <div>
-      <p className="text-xs font-medium text-stone-600 mb-1">記事を変えた効果(タイトル・本文)</p>
-      <p className="text-[10px] text-stone-500 mb-2 leading-relaxed">
+      <p className="text-xs font-medium text-[#CBBDAC] mb-1">記事を変えた効果(タイトル・本文)</p>
+      <p className="text-[10px] text-[#B9A998] mb-2 leading-relaxed">
         変更前の28日間と、変更後の1日あたりの数字を比べます。検索の数字は3日ほど遅れて確定し、14日分たまるまでは判断しません。
       </p>
       {!tt?.ok ? (
-        <p className="text-[12px] text-stone-500">取得できませんでした{tt?.message ? `(${tt.message})` : ""}</p>
+        <p className="text-[12px] text-[#B9A998]">取得できませんでした{tt?.message ? `(${tt.message})` : ""}</p>
       ) : (
         <div className="space-y-2">
           {months.map((ym, i) => (
@@ -1505,10 +1507,10 @@ function TitleTests({ data }: { data: ApiResult }) {
 type QSort = "impressions" | "clicks" | "position" | "up"
 
 function posStyle(p: number): { background: string; color: string } {
-  if (p <= 3) return { background: "#7C9A8A", color: "#fff" }
-  if (p <= 10) return { background: "#dbe6df", color: INK }
-  if (p <= 20) return { background: "#f3ead9", color: INK }
-  return { background: "#f0ebe3", color: "#8a8178" }
+  if (p <= 3) return { background: SAGE, color: "#1B1510" }
+  if (p <= 10) return { background: "#3F5247", color: INK }
+  if (p <= 20) return { background: "#54432C", color: INK }
+  return { background: "#3A2D22", color: "#B9A998" }
 }
 
 function GscQueries({ data, chip }: { data: ApiResult; chip: (active: boolean) => { background?: string; color: string; borderColor: string } }) {
@@ -1517,7 +1519,7 @@ function GscQueries({ data, chip }: { data: ApiResult; chip: (active: boolean) =
   const [band, setBand] = useState<"all" | "top10" | "near" | "far">("all")
   const [limit, setLimit] = useState(50)
   const g = data.gsc
-  if (!g.ok) return <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">Search Console 未接続です。</p>
+  if (!g.ok) return <p className="text-[11px] text-[#E6B878] bg-[#3B2D1A] border border-[#6B5230] rounded-lg px-3 py-2">Search Console 未接続です。</p>
   const all = g.queries ?? []
   const ranked = new Map(all.map((x, i) => [x.q, i + 1])) // 表示回数の多い順の番号
   let list = all.filter((x) => !q || x.q.includes(q.trim()))
@@ -1537,8 +1539,8 @@ function GscQueries({ data, chip }: { data: ApiResult; chip: (active: boolean) =
   }
   return (
     <div>
-      <p className="text-xs font-medium text-stone-600 mb-1">Googleで検索された言葉と順位</p>
-      <p className="text-[10px] text-stone-500 mb-2 leading-relaxed">
+      <p className="text-xs font-medium text-[#CBBDAC] mb-1">Googleで検索された言葉と順位</p>
+      <p className="text-[10px] text-[#B9A998] mb-2 leading-relaxed">
         {g.startDate}〜{g.endDate}(2〜3日遅れ)。「表示」は、その言葉で検索されてこのサイトが結果に出た回数で、検索ボリュームの目安です
         (順位が低い言葉は、実際の検索数より少なく出ます)。順位は期間中の平均、▲▼は直前の同じ日数との比較です。
       </p>
@@ -1553,14 +1555,14 @@ function GscQueries({ data, chip }: { data: ApiResult; chip: (active: boolean) =
         ))}
       </div>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="言葉で絞り込む(例:バーンアウト)"
-        className="w-full mb-2 px-3 py-2 text-[12px] rounded-lg border border-stone-200 bg-white" />
-      <div className="bg-white rounded-xl border border-stone-200 divide-y divide-stone-100">
-        {list.length === 0 && <p className="px-3 py-3 text-[12px] text-stone-500">該当する言葉がありません</p>}
+        className="w-full mb-2 px-3 py-2 text-[12px] rounded-lg border border-[#4C3D30] bg-[#2C221A]" />
+      <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] divide-y divide-[#3A2D22]">
+        {list.length === 0 && <p className="px-3 py-3 text-[12px] text-[#B9A998]">該当する言葉がありません</p>}
         {list.slice(0, limit).map((x) => {
           const d = delta(x)
           return (
             <div key={x.q} className="px-3 py-2 flex items-start gap-2.5">
-              <span className="text-[10px] text-stone-500 w-6 text-right pt-1 flex-shrink-0 tabular-nums">{ranked.get(x.q)}</span>
+              <span className="text-[10px] text-[#B9A998] w-6 text-right pt-1 flex-shrink-0 tabular-nums">{ranked.get(x.q)}</span>
               <span className="text-[11px] font-medium rounded-md px-1.5 py-0.5 flex-shrink-0 tabular-nums text-center min-w-[42px]" style={posStyle(x.position)}>
                 {x.position.toFixed(1)}位
               </span>
@@ -1568,11 +1570,11 @@ function GscQueries({ data, chip }: { data: ApiResult; chip: (active: boolean) =
                 <p className="text-[12px] leading-snug" style={{ color: INK }}>
                   {x.q}
                   {d !== null && Math.abs(d) >= 1 && (
-                    <span className="ml-1.5 text-[10px]" style={{ color: d > 0 ? "#4f7a63" : "#b0654a" }}>{d > 0 ? "▲" : "▼"}{Math.abs(d).toFixed(1)}</span>
+                    <span className="ml-1.5 text-[10px]" style={{ color: d > 0 ? "#8CCBA3" : "#EF9E8E" }}>{d > 0 ? "▲" : "▼"}{Math.abs(d).toFixed(1)}</span>
                   )}
-                  {x.prevPosition === null && <span className="ml-1.5 text-[10px] text-stone-500">新規</span>}
+                  {x.prevPosition === null && <span className="ml-1.5 text-[10px] text-[#B9A998]">新規</span>}
                 </p>
-                <p className="text-[10px] text-stone-500 truncate">
+                <p className="text-[10px] text-[#B9A998] truncate">
                   表示 {fmt(x.impressions)} ・ クリック {fmt(x.clicks)}{x.page ? ` ・ ${pageTitle(x.page)}` : ""}
                 </p>
               </div>
@@ -1580,7 +1582,7 @@ function GscQueries({ data, chip }: { data: ApiResult; chip: (active: boolean) =
           )
         })}
         {list.length > limit && (
-          <button type="button" onClick={() => setLimit(limit + 50)} className="w-full px-3 py-2.5 text-[11px] text-stone-500">もっと見る(残り{list.length - limit})</button>
+          <button type="button" onClick={() => setLimit(limit + 50)} className="w-full px-3 py-2.5 text-[11px] text-[#B9A998]">もっと見る(残り{list.length - limit})</button>
         )}
       </div>
     </div>
@@ -1630,15 +1632,15 @@ function PlanRevenueChart({ rows, target, label }: { rows: { i: number; revenue:
   const h = hover !== null ? rows[hover] : null
   return (
     <div className="relative">
-      <div className="flex gap-4 text-[10px] text-stone-500 mb-1">
+      <div className="flex gap-4 text-[10px] text-[#B9A998] mb-1">
         <span className="inline-flex items-center gap-1"><span style={{ width: 10, height: 10, borderRadius: 2, background: SAGE, display: "inline-block" }} />月の売上の見込み</span>
         <span className="inline-flex items-center gap-1"><span style={{ width: 14, borderTop: `1.5px dashed ${INK}`, display: "inline-block" }} />月の平均目標 {Math.round(monthly / 10000)}万円</span>
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="1年目の月ごとの売上の見込み">
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#ece6dc" strokeWidth={1} />
-            <text x={L - 4} y={y(t) + 3} textAnchor="end" fontSize={9} fill="#78716c">{t === 0 ? "0" : `${t / 10000}万`}</text>
+            <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#3A2D22" strokeWidth={1} />
+            <text x={L - 4} y={y(t) + 3} textAnchor="end" fontSize={9} fill="#B9A998">{t === 0 ? "0" : `${t / 10000}万`}</text>
           </g>
         ))}
         {rows.map((r, k) => {
@@ -1650,17 +1652,17 @@ function PlanRevenueChart({ rows, target, label }: { rows: { i: number; revenue:
               <path d={`M${x},${base} V${top + rr} Q${x},${top} ${x + rr},${top} H${x + w - rr} Q${x + w},${top} ${x + w},${top + rr} V${base} Z`}
                 fill={SAGE} opacity={hover === null || hover === k ? 1 : 0.45} />
               {(k === 0 || (k + 1) % 3 === 0) && (
-                <text x={x + w / 2} y={H - B + 13} textAnchor="middle" fontSize={9} fill="#78716c">{label(r.i).replace("か月目", "")}</text>
+                <text x={x + w / 2} y={H - B + 13} textAnchor="middle" fontSize={9} fill="#B9A998">{label(r.i).replace("か月目", "")}</text>
               )}
             </g>
           )
         })}
         <line x1={L} x2={W - R} y1={y(monthly)} y2={y(monthly)} stroke={INK} strokeWidth={1.2} strokeDasharray="4 3" />
-        <line x1={L} x2={W - R} y1={y(0)} y2={y(0)} stroke="#d6d0c6" strokeWidth={1} />
+        <line x1={L} x2={W - R} y1={y(0)} y2={y(0)} stroke="#6A5646" strokeWidth={1} />
       </svg>
       {h && (
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-white border border-stone-200 rounded-lg shadow-sm px-2.5 py-1.5 text-[11px] pointer-events-none whitespace-nowrap" style={{ color: INK }}>
-          <span className="text-stone-500">{label(h.i)}</span> 売上 {fmt(Math.round(h.revenue / 1000) * 1000)}円 ・ 面談 {Math.round(h.sessions)}回
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-[#2C221A] border border-[#4C3D30] rounded-lg shadow-sm px-2.5 py-1.5 text-[11px] pointer-events-none whitespace-nowrap" style={{ color: INK }}>
+          <span className="text-[#B9A998]">{label(h.i)}</span> 売上 {fmt(Math.round(h.revenue / 1000) * 1000)}円 ・ 面談 {Math.round(h.sessions)}回
         </div>
       )}
     </div>
@@ -1677,12 +1679,12 @@ function PlanGapBars({ items }: { items: { label: string; now: number | null; ne
           <div key={it.label}>
             <div className="flex justify-between gap-2 text-[12px] mb-1">
               <span style={{ color: INK }}>{it.label}</span>
-              <span className="text-stone-500 flex-shrink-0">
+              <span className="text-[#B9A998] flex-shrink-0">
                 {it.now === null ? "実績なし" : `${fmt(it.now)} / ${fmt(Math.ceil(it.need))}${it.unit}`}
                 {r !== null && <span className="ml-1.5 font-medium" style={{ color: INK }}>{(r * 100).toFixed(r < 0.1 ? 1 : 0)}%</span>}
               </span>
             </div>
-            <div style={{ height: 8, borderRadius: 4, background: "#f0ebe3" }} role="img" aria-label={`${it.label} 達成 ${r === null ? "不明" : Math.round(r * 100) + "%"}`}>
+            <div style={{ height: 8, borderRadius: 4, background: "#3A2D22" }} role="img" aria-label={`${it.label} 達成 ${r === null ? "不明" : Math.round(r * 100) + "%"}`}>
               {r !== null && <div style={{ width: `${Math.max(1.5, r * 100)}%`, height: 8, borderRadius: 4, background: SAGE }} />}
             </div>
           </div>
@@ -1706,14 +1708,14 @@ function PlanProgressMini({ title, series, need, unit }: { title: string; series
   return (
     <div className="relative">
       <p className="text-[11px] mb-0.5" style={{ color: INK }}>{title}</p>
-      <p className="text-[10px] text-stone-500 mb-1 h-4">
+      <p className="text-[10px] text-[#B9A998] mb-1 h-4">
         {h ? `${monthLabel(h.month)}${h.partial ? "(途中)" : ""}:${h.value === null ? "—" : `${fmt(h.value)}${unit}(${pct(h.value / need)})`}` : `必要 ${fmt(Math.ceil(need))}${unit}/月`}
       </p>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`${title}の、必要な数に対する割合の推移`}>
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#ece6dc" strokeWidth={1} />
-            <text x={L - 3} y={y(t) + 3} textAnchor="end" fontSize={8} fill="#78716c">{Math.round(t * 100)}%</text>
+            <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#3A2D22" strokeWidth={1} />
+            <text x={L - 3} y={y(t) + 3} textAnchor="end" fontSize={8} fill="#B9A998">{Math.round(t * 100)}%</text>
           </g>
         ))}
         {series.map((x, k) => {
@@ -1727,11 +1729,11 @@ function PlanProgressMini({ title, series, need, unit }: { title: string; series
                 <path d={`M${bx},${base} V${top + rr} Q${bx},${top} ${bx + rr},${top} H${bx + w - rr} Q${bx + w},${top} ${bx + w},${top + rr} V${base} Z`}
                   fill={SAGE} opacity={x.partial ? 0.4 : hover === null || hover === k ? 1 : 0.6} />
               )}
-              <text x={bx + w / 2} y={H - 4} textAnchor="middle" fontSize={8} fill="#78716c">{Number(x.month.slice(4))}月</text>
+              <text x={bx + w / 2} y={H - 4} textAnchor="middle" fontSize={8} fill="#B9A998">{Number(x.month.slice(4))}月</text>
             </g>
           )
         })}
-        <line x1={L} x2={W - R} y1={y(0)} y2={y(0)} stroke="#d6d0c6" strokeWidth={1} />
+        <line x1={L} x2={W - R} y1={y(0)} y2={y(0)} stroke="#6A5646" strokeWidth={1} />
       </svg>
     </div>
   )
@@ -1806,13 +1808,13 @@ function Roadmap({ data }: { data: ApiResult }) {
   const status = (() => {
     if (!latestRow || !latestRow.a || latestRow.a.reach === null) {
       const first = ROADMAP[0].ym
-      return { text: `${monthLabel(first)}が締まったら(${Number(first.slice(4)) === 12 ? 1 : Number(first.slice(4)) + 1}月の頭から)、予定との比べ方が出ます。途中の月は判定しません`, color: "#78716c" }
+      return { text: `${monthLabel(first)}が締まったら(${Number(first.slice(4)) === 12 ? 1 : Number(first.slice(4)) + 1}月の頭から)、予定との比べ方が出ます。途中の月は判定しません`, color: "#B9A998" }
     }
     const plan = latestRow.p.reach, act = latestRow.a.reach
     const label = `${latestRow.p.ym.slice(2, 4)}年${Number(latestRow.p.ym.slice(4))}月末`
-    if (act >= plan) return { text: `予定どおりです(${label} 予定${plan}人 → 実績${act}人)`, color: "#4f7a63" }
+    if (act >= plan) return { text: `予定どおりです(${label} 予定${plan}人 → 実績${act}人)`, color: "#8CCBA3" }
     // 遅れは責める表示にしない。差の人数と、次にやることだけを出す
-    return { text: `予定より${plan - act}人少ないペースです(${label} 予定${plan}人 → 実績${act}人)。次の確認ポイントで、打ち手を足すか時期をずらすかを決めます`, color: "#8a6d3b" }
+    return { text: `予定より${plan - act}人少ないペースです(${label} 予定${plan}人 → 実績${act}人)。次の確認ポイントで、打ち手を足すか時期をずらすかを決めます`, color: "#E6B878" }
   })()
 
   // グラフ:リーチ累計の予定(点線)と実績(線)
@@ -1827,21 +1829,21 @@ function Roadmap({ data }: { data: ApiResult }) {
   const actLine = actPts.map((v, i) => (v === null ? null : `${x(i)},${y(v)}`)).filter(Boolean).join(" ")
   const cell = (plan: string, act: string | null, ok: boolean | null, partial: boolean) => (
     <>
-      <span className="text-stone-500">{plan}</span>
-      <span className="mx-0.5 text-stone-300">/</span>
-      <span style={{ color: act === null ? "#d6d3d1" : ok === null || partial ? INK : ok ? "#4f7a63" : "#b0654a", fontWeight: act === null ? 400 : 600 }}>{act ?? "—"}{act !== null && !partial && ok !== null ? (ok ? " ▲" : " ▼") : ""}</span>
+      <span className="text-[#B9A998]">{plan}</span>
+      <span className="mx-0.5 text-[#A39382]">/</span>
+      <span style={{ color: act === null ? "#A39382" : ok === null || partial ? INK : ok ? "#8CCBA3" : "#EF9E8E", fontWeight: act === null ? 400 : 600 }}>{act ?? "—"}{act !== null && !partial && ok !== null ? (ok ? " ▲" : " ▼") : ""}</span>
     </>
   )
 
   return (
     <div>
-      <p className="text-xs font-medium text-stone-600 mb-1">再開までの道のり</p>
-      <p className="text-[10px] text-stone-500 mb-2 leading-relaxed">目標:{ROADMAP_GOAL}。足りない年収は雇用で補う前提です。</p>
-      <div className="bg-white rounded-xl border border-stone-200 p-3 space-y-3">
+      <p className="text-xs font-medium text-[#CBBDAC] mb-1">再開までの道のり</p>
+      <p className="text-[10px] text-[#B9A998] mb-2 leading-relaxed">目標:{ROADMAP_GOAL}。足りない年収は雇用で補う前提です。</p>
+      <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-3 space-y-3">
         <p key={status.text} className="ish-status text-[12px] font-medium leading-relaxed" style={{ color: status.color }}>{status.text}</p>
 
         <div>
-          <div className="flex gap-4 text-[10px] text-stone-500 mb-1">
+          <div className="flex gap-4 text-[10px] text-[#B9A998] mb-1">
             <span className="inline-flex items-center gap-1"><span style={{ width: 14, borderTop: `1.5px dashed ${INK}`, display: "inline-block" }} />リーチ累計の予定</span>
             <span className="inline-flex items-center gap-1"><span style={{ width: 14, height: 2, background: SAGE, display: "inline-block" }} />実績</span>
           </div>
@@ -1849,24 +1851,24 @@ function Roadmap({ data }: { data: ApiResult }) {
             <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="LINEリーチ累計の予定と実績">
               {ticks.map((t) => (
                 <g key={t}>
-                  <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#ece6dc" />
-                  <text x={L - 4} y={y(t) + 3} textAnchor="end" fontSize={9} fill="#78716c">{t}</text>
+                  <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="#3A2D22" />
+                  <text x={L - 4} y={y(t) + 3} textAnchor="end" fontSize={9} fill="#B9A998">{t}</text>
                 </g>
               ))}
-              <line x1={L} x2={W - R} y1={y(80)} y2={y(80)} stroke="#c2410c" strokeOpacity={0.35} strokeDasharray="2 3" />
-              <text x={L + 2} y={y(80) - 3} fontSize={8} fill="#c2410c" fillOpacity={0.7}>開業判断の基準 80人</text>
+              <line x1={L} x2={W - R} y1={y(80)} y2={y(80)} stroke="#E6B878" strokeOpacity={0.6} strokeDasharray="2 3" />
+              <text x={L + 2} y={y(80) - 3} fontSize={8} fill="#E6B878">開業判断の基準 80人</text>
               <polyline points={planPts.map((v, i) => `${x(i)},${y(v)}`).join(" ")} fill="none" stroke={INK} strokeWidth={1.2} strokeDasharray="4 3" />
               {actLine && <polyline points={actLine} fill="none" stroke={SAGE} strokeWidth={2} strokeLinejoin="round" />}
-              {actPts.map((v, i) => v === null ? null : <circle key={i} cx={x(i)} cy={y(v)} r={4} fill={SAGE} stroke="#fff" strokeWidth={2} />)}
+              {actPts.map((v, i) => v === null ? null : <circle key={i} cx={x(i)} cy={y(v)} r={4} fill={SAGE} stroke="#2C221A" strokeWidth={2} />)}
               {xs.map((ym, i) => (
                 <g key={ym}>
-                  {((i % 3 === 0 && i < xs.length - 2) || i === xs.length - 1) && <text x={x(i)} y={H - 6} textAnchor={i === xs.length - 1 ? "end" : "middle"} fontSize={9} fill="#78716c">{`${ym.slice(2, 4)}/${Number(ym.slice(4))}`}</text>}
+                  {((i % 3 === 0 && i < xs.length - 2) || i === xs.length - 1) && <text x={x(i)} y={H - 6} textAnchor={i === xs.length - 1 ? "end" : "middle"} fontSize={9} fill="#B9A998">{`${ym.slice(2, 4)}/${Number(ym.slice(4))}`}</text>}
                   <rect x={x(i) - 12} y={T} width={24} height={H - T - B} fill="transparent" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)} onClick={() => setHover(i)} />
                 </g>
               ))}
             </svg>
             {hover !== null && (
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-white border border-stone-200 rounded-lg shadow-sm px-2.5 py-1.5 text-[11px] pointer-events-none whitespace-nowrap" style={{ color: INK }}>
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 bg-[#2C221A] border border-[#4C3D30] rounded-lg shadow-sm px-2.5 py-1.5 text-[11px] pointer-events-none whitespace-nowrap" style={{ color: INK }}>
                 {monthLabel(xs[hover])} 予定 {planPts[hover]}人 ・ 実績 {actPts[hover] ?? "—"}{actPts[hover] !== null ? "人" : ""}
               </div>
             )}
@@ -1874,9 +1876,9 @@ function Roadmap({ data }: { data: ApiResult }) {
         </div>
 
         <div className="overflow-x-auto -mx-3 px-3">
-          <table className="w-full text-[11px] text-stone-700 min-w-[460px]">
+          <table className="w-full text-[11px] text-[#DACDBE] min-w-[460px]">
             <thead>
-              <tr className="text-[10px] text-stone-500 border-b border-stone-100">
+              <tr className="text-[10px] text-[#B9A998] border-b border-[#3A2D22]">
                 <th className="text-left font-normal py-1.5">月</th>
                 <th className="text-right font-normal px-1">リーチ累計</th>
                 <th className="text-right font-normal px-1">リーチ純増</th>
@@ -1884,12 +1886,12 @@ function Roadmap({ data }: { data: ApiResult }) {
                 <th className="text-right font-normal px-1">ボタン→追加</th>
                 <th className="text-right font-normal pl-1">ユーザー</th>
               </tr>
-              <tr className="text-[9px] text-stone-500"><td colSpan={6} className="pb-1">予定 / 実績(▲は予定以上、▼は予定未満)</td></tr>
+              <tr className="text-[9px] text-[#B9A998]"><td colSpan={6} className="pb-1">予定 / 実績(▲は予定以上、▼は予定未満)</td></tr>
             </thead>
             <tbody>
               {rows.map(({ p, a, partial, future }) => (
-                <tr key={p.ym} className="border-b border-stone-50 last:border-0" style={partial ? { background: "rgba(124,154,138,0.06)" } : undefined}>
-                  <td className="py-1.5 whitespace-nowrap">{`${p.ym.slice(2, 4)}年${Number(p.ym.slice(4))}月`}{partial && <span className="text-[9px] text-stone-500">(途中)</span>}</td>
+                <tr key={p.ym} className="border-b border-[#3A2D22] last:border-0" style={partial ? { background: "rgba(143,176,159,0.06)" } : undefined}>
+                  <td className="py-1.5 whitespace-nowrap">{`${p.ym.slice(2, 4)}年${Number(p.ym.slice(4))}月`}{partial && <span className="text-[9px] text-[#B9A998]">(途中)</span>}</td>
                   <td className="text-right px-1 whitespace-nowrap">{cell(String(p.reach), a?.reach != null ? String(a.reach) : null, a?.reach != null ? a.reach >= p.reach : null, partial)}</td>
                   <td className="text-right px-1 whitespace-nowrap">{cell(`+${p.net}`, a?.net != null ? `${a.net >= 0 ? "+" : ""}${a.net}` : null, a?.net != null ? a.net >= p.net : null, partial)}</td>
                   <td className="text-right px-1 whitespace-nowrap">{cell(String(p.clicks), a?.clicks != null ? String(a.clicks) : null, a?.clicks != null ? a.clicks >= p.clicks : null, partial)}</td>
@@ -1898,15 +1900,15 @@ function Roadmap({ data }: { data: ApiResult }) {
                 </tr>
               ))}
               {rows.length > 0 && rows.every((r) => r.future) && (
-                <tr><td colSpan={6} className="py-2 text-[10px] text-stone-500">11月から実績が入ります。</td></tr>
+                <tr><td colSpan={6} className="py-2 text-[10px] text-[#B9A998]">11月から実績が入ります。</td></tr>
               )}
             </tbody>
           </table>
         </div>
 
-        <div className="rounded-lg p-2.5" style={{ background: "#f7f3ea" }}>
-          <p className="text-[11px] font-medium text-stone-600 mb-1">数字を見たあとの動き方(先に決めておく)</p>
-          <ul className="text-[11px] text-stone-600 leading-relaxed space-y-0.5">
+        <div className="rounded-lg p-2.5" style={{ background: "#3A2D22" }}>
+          <p className="text-[11px] font-medium text-[#CBBDAC] mb-1">数字を見たあとの動き方(先に決めておく)</p>
+          <ul className="text-[11px] text-[#CBBDAC] leading-relaxed space-y-0.5">
             <li>・見るのは月に1回、月の初めだけ。途中の月は見なくていい</li>
             <li>・予定どおりの月は、何も足さない(休む)</li>
             <li>・予定より少ない月は、打ち手を1つだけ足す</li>
@@ -1915,11 +1917,11 @@ function Roadmap({ data }: { data: ApiResult }) {
         </div>
 
         <div>
-          <p className="text-[11px] font-medium text-stone-600 mb-1">途中の確認ポイント</p>
+          <p className="text-[11px] font-medium text-[#CBBDAC] mb-1">途中の確認ポイント</p>
           <div className="space-y-1">
             {Object.entries(ROADMAP_CHECKPOINTS).map(([ym, t]) => (
-              <p key={ym} className="text-[11px] leading-relaxed" style={{ color: ym <= curYm ? INK : "#78716c" }}>
-                <span className="inline-block w-[52px] text-stone-500">{`${ym.slice(2, 4)}年${Number(ym.slice(4))}月`}</span>{t}
+              <p key={ym} className="text-[11px] leading-relaxed" style={{ color: ym <= curYm ? INK : "#B9A998" }}>
+                <span className="inline-block w-[52px] text-[#B9A998]">{`${ym.slice(2, 4)}年${Number(ym.slice(4))}月`}</span>{t}
               </p>
             ))}
           </div>
@@ -1986,17 +1988,17 @@ function PlanPanel({ data, adminKey, onSaved }: { data: ApiResult; adminKey: str
     const shown = v === null || v === undefined ? "" : opts.scale ? +(Number(v) * opts.scale).toFixed(2) : v
     return (
       <label className="block">
-        <span className="text-[11px] text-stone-600">{label}</span>
+        <span className="text-[11px] text-[#CBBDAC]">{label}</span>
         <span className="flex items-center gap-1.5 mt-0.5">
           <input
             type={opts.type ?? "number"} step={opts.step ?? "any"} inputMode="decimal"
             value={shown as string | number} placeholder={opts.placeholder}
             onChange={(e) => opts.type === "month" ? setP((d) => ({ ...d, launchMonth: e.target.value || null })) : set(k, e.target.value, opts.scale ?? 1)}
-            className="w-full px-2.5 py-1.5 text-[13px] rounded-lg border border-stone-200 bg-white"
+            className="w-full px-2.5 py-1.5 text-[13px] rounded-lg border border-[#4C3D30] bg-[#2C221A]"
           />
-          {opts.unit && <span className="text-[11px] text-stone-500 flex-shrink-0">{opts.unit}</span>}
+          {opts.unit && <span className="text-[11px] text-[#B9A998] flex-shrink-0">{opts.unit}</span>}
         </span>
-        {opts.hint && <span className="text-[10px] text-stone-500 leading-snug block mt-0.5">{opts.hint}</span>}
+        {opts.hint && <span className="text-[10px] text-[#B9A998] leading-snug block mt-0.5">{opts.hint}</span>}
       </label>
     )
   }
@@ -2006,8 +2008,8 @@ function PlanPanel({ data, adminKey, onSaved }: { data: ApiResult; adminKey: str
       <Roadmap data={data} />
 
       {/* 結論 */}
-      <div className="bg-white rounded-xl border border-stone-200 p-4">
-        <p className="text-[11px] text-stone-500">年間売上 {fmt(p.annualTarget)}円 を1年目で出すには、毎月これだけ必要です</p>
+      <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-4">
+        <p className="text-[11px] text-[#B9A998]">年間売上 {fmt(p.annualTarget)}円 を1年目で出すには、毎月これだけ必要です</p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
           {[
             ["新規の相談者", `${N.toFixed(1)}人`, null],
@@ -2015,36 +2017,36 @@ function PlanPanel({ data, adminKey, onSaved }: { data: ApiResult; adminKey: str
             ["LINEボタンが押される", `${Math.ceil(clicks)}回`, act.lineClicks],
             ["サイトのユーザー", `${fmt(Math.ceil(users))}人`, act.users],
           ].map(([t, v, now]) => (
-            <div key={t as string} className="rounded-lg p-2.5" style={{ background: "#f7f3ea" }}>
-              <p className="text-[10px] text-stone-500">{t}</p>
+            <div key={t as string} className="rounded-lg p-2.5" style={{ background: "#3A2D22" }}>
+              <p className="text-[10px] text-[#B9A998]">{t}</p>
               <p className="text-[17px] font-medium" style={{ color: INK }}>{v}</p>
-              <p className="text-[10px] text-stone-500">
+              <p className="text-[10px] text-[#B9A998]">
                 {now === null ? "今の実績:—" : `今 ${fmt(now as number)} → ${times(Number(String(v).replace(/[^\d.]/g, "")), now as number)}`}
               </p>
             </div>
           ))}
         </div>
-        <p className="text-[11px] text-stone-600 mt-2">
+        <p className="text-[11px] text-[#CBBDAC] mt-2">
           経費({pct(p.expenseRate ?? 0.2)})を引いた手元のもうけ:年 約{fmt(Math.round(p.annualTarget * (1 - (p.expenseRate ?? 0.2)) / 10000))}万円
           {(p.employmentIncome ?? 0) > 0 && <>　＋ 雇用の年収 {fmt(Math.round((p.employmentIncome ?? 0) / 10000))}万円 ＝ <strong>合計 約{fmt(Math.round((p.annualTarget * (1 - (p.expenseRate ?? 0.2)) + (p.employmentIncome ?? 0)) / 10000))}万円</strong></>}
         </p>
         {(p.targetIncome ?? 0) > 0 && (() => {
           const need = Math.max(0, Math.round(((p.targetIncome ?? 0) - (p.employmentIncome ?? 0)) / (1 - (p.expenseRate ?? 0.2)) / 100000) * 100000)
           return (
-            <p className="text-[11px] text-stone-600 mt-1 leading-relaxed">
+            <p className="text-[11px] text-[#CBBDAC] mt-1 leading-relaxed">
               めざす年収 {fmt(Math.round((p.targetIncome ?? 0) / 10000))}万円 − 雇用の年収 {fmt(Math.round((p.employmentIncome ?? 0) / 10000))}万円 を、経費率で割り戻すと、開業で必要な売上は<strong>年 約{fmt(Math.round(need / 10000))}万円</strong>です。
               {need !== p.annualTarget
-                ? <button type="button" onClick={() => setP((d) => ({ ...d, annualTarget: need }))} className="ml-2 underline text-stone-700">年間の売上目標にする</button>
-                : <span className="ml-2 text-stone-500">(売上目標と同じです)</span>}
-              <span className="block text-[10px] text-stone-500">売上目標を変えたら「前提を保存」を押すと、開業判断の基準3の目標率({pct(checkRateTarget({ annualTarget: p.annualTarget }))})も変わります。</span>
+                ? <button type="button" onClick={() => setP((d) => ({ ...d, annualTarget: need }))} className="ml-2 underline text-[#DACDBE]">年間の売上目標にする</button>
+                : <span className="ml-2 text-[#B9A998]">(売上目標と同じです)</span>}
+              <span className="block text-[10px] text-[#B9A998]">売上目標を変えたら「前提を保存」を押すと、開業判断の基準3の目標率({pct(checkRateTarget({ annualTarget: p.annualTarget }))})も変わります。</span>
             </p>
           )
         })()}
-        <p className="text-[10px] text-stone-500 mt-1 leading-relaxed">
+        <p className="text-[10px] text-[#B9A998] mt-1 leading-relaxed">
           「今」は {act.month ? monthLabel(act.month) : "直近の月"} の実績。1年目は相談者が少しずつ積み上がるので、2年目以降の毎月の面談は約{Math.round(steadySessions)}回({fmt(Math.round(steadySessions * p.unitPrice))}円/月)になります。
         </p>
         {over && (
-          <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-2">
+          <p className="text-[11px] text-[#E6B878] bg-[#3B2D1A] border border-[#6B5230] rounded-lg px-3 py-2 mt-2">
             面談が多い月で約{Math.round(peak)}回になり、上限の月{p.capacity}回を超えます。単価を上げるか、目標を下げる必要があります。
           </p>
         )}
@@ -2052,9 +2054,9 @@ function PlanPanel({ data, adminKey, onSaved }: { data: ApiResult; adminKey: str
 
       {/* 今どこまで来ているか */}
       <div>
-        <p className="text-xs font-medium text-stone-600 mb-1">今どこまで来ているか</p>
-        <p className="text-[10px] text-stone-500 mb-2">{act.month ? monthLabel(act.month) : "直近の月"}の実績 ÷ 毎月必要な数。</p>
-        <div className="bg-white rounded-xl border border-stone-200 p-3">
+        <p className="text-xs font-medium text-[#CBBDAC] mb-1">今どこまで来ているか</p>
+        <p className="text-[10px] text-[#B9A998] mb-2">{act.month ? monthLabel(act.month) : "直近の月"}の実績 ÷ 毎月必要な数。</p>
+        <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-3">
           <PlanGapBars items={[
             { label: "サイトのユーザー", now: act.users, need: users, unit: "人" },
             { label: "LINEボタンが押される", now: act.lineClicks, need: clicks, unit: "回" },
@@ -2085,18 +2087,18 @@ function PlanPanel({ data, adminKey, onSaved }: { data: ApiResult; adminKey: str
         })()
         return (
           <div>
-            <p className="text-xs font-medium text-stone-600 mb-1">現在比の推移(毎月必要な数の何%まで来たか)</p>
-            <p className="text-[10px] text-stone-500 mb-2">薄い棒は今月(途中)。棒を押すと実数が出ます。開業判断の目標とは別に、売上目標から逆算した「必要な数」と比べています。</p>
-            <div className="bg-white rounded-xl border border-stone-200 p-3">
+            <p className="text-xs font-medium text-[#CBBDAC] mb-1">現在比の推移(毎月必要な数の何%まで来たか)</p>
+            <p className="text-[10px] text-[#B9A998] mb-2">薄い棒は今月(途中)。棒を押すと実数が出ます。開業判断の目標とは別に、売上目標から逆算した「必要な数」と比べています。</p>
+            <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-3">
               <div className="grid grid-cols-3 gap-2">
                 <PlanProgressMini title="サイトのユーザー" series={usersSer} need={users} unit="人" />
                 <PlanProgressMini title="LINEボタン" series={clicksSer} need={clicks} unit="回" />
                 <PlanProgressMini title="LINE友だち追加" series={addsSer} need={friends} unit="人" />
               </div>
               {reach && reachText && (
-                <p className="text-[11px] text-stone-600 mt-3 leading-relaxed">
+                <p className="text-[11px] text-[#CBBDAC] mt-3 leading-relaxed">
                   サイトのユーザーは直近、月{(reach.growth * 100).toFixed(0)}%ずつ伸びています。このペースが続くと、必要な{fmt(Math.ceil(users))}人に届くのは<strong>{reachText}</strong>。
-                  <span className="text-[10px] text-stone-500 block mt-0.5">検索流入の伸びはいずれ鈍るので、楽観的な見込みです。</span>
+                  <span className="text-[10px] text-[#B9A998] block mt-0.5">検索流入の伸びはいずれ鈍るので、楽観的な見込みです。</span>
                 </p>
               )}
             </div>
@@ -2106,9 +2108,9 @@ function PlanPanel({ data, adminKey, onSaved }: { data: ApiResult; adminKey: str
 
       {/* 何を動かすと楽になるか */}
       <div>
-        <p className="text-xs font-medium text-stone-600 mb-1">どの数字を良くすると、必要なユーザーが減るか</p>
-        <p className="text-[10px] text-stone-500 mb-2">それぞれ1つだけ良くした場合の、毎月必要なサイトのユーザー数。</p>
-        <div className="bg-white rounded-xl border border-stone-200 divide-y divide-stone-100 text-[12px]">
+        <p className="text-xs font-medium text-[#CBBDAC] mb-1">どの数字を良くすると、必要なユーザーが減るか</p>
+        <p className="text-[10px] text-[#B9A998] mb-2">それぞれ1つだけ良くした場合の、毎月必要なサイトのユーザー数。</p>
+        <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] divide-y divide-[#3A2D22] text-[12px]">
           {[
             ["今の前提のまま", users],
             [`ユーザー→LINEボタン ${pct(userToClick)} → ${pct(userToClick * 2)}`, users / 2],
@@ -2121,27 +2123,27 @@ function PlanPanel({ data, adminKey, onSaved }: { data: ApiResult; adminKey: str
             })()],
           ].map(([l, v]) => (
             <div key={l as string} className="px-3 py-2 flex justify-between gap-3">
-              <span className="text-stone-700">{l}</span>
-              <span className="text-stone-500 flex-shrink-0">{fmt(Math.ceil(v as number))}人/月</span>
+              <span className="text-[#DACDBE]">{l}</span>
+              <span className="text-[#B9A998] flex-shrink-0">{fmt(Math.ceil(v as number))}人/月</span>
             </div>
           ))}
         </div>
-        <p className="text-[10px] text-stone-500 mt-1.5 leading-relaxed">
+        <p className="text-[10px] text-[#B9A998] mt-1.5 leading-relaxed">
           サイトの検索流入だけでは届かない差は、Instagram・広告など別の入口からのLINE登録で埋めることになります(その分は「LINE友だち追加」の数で見ます)。
         </p>
       </div>
 
       {/* 月ごとの推移 */}
       <div>
-        <p className="text-xs font-medium text-stone-600 mb-1">1年目の月ごとの推移(目安)</p>
-        <p className="text-[10px] text-stone-500 mb-2">毎月 {N.toFixed(1)}人ずつ新しい相談者が来て、1人が約{D.toFixed(1)}か月通う前提。棒を押すと金額が出ます。</p>
-        <div className="bg-white rounded-xl border border-stone-200 p-3 mb-2">
+        <p className="text-xs font-medium text-[#CBBDAC] mb-1">1年目の月ごとの推移(目安)</p>
+        <p className="text-[10px] text-[#B9A998] mb-2">毎月 {N.toFixed(1)}人ずつ新しい相談者が来て、1人が約{D.toFixed(1)}か月通う前提。棒を押すと金額が出ます。</p>
+        <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-3 mb-2">
           <PlanRevenueChart rows={rows} target={p.annualTarget} label={monthName} />
         </div>
-        <div className="bg-white rounded-xl border border-stone-200 overflow-x-auto">
-          <table className="w-full text-[12px] text-stone-700 min-w-[420px]">
+        <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] overflow-x-auto">
+          <table className="w-full text-[12px] text-[#DACDBE] min-w-[420px]">
             <thead>
-              <tr className="text-[10px] text-stone-500 border-b border-stone-100">
+              <tr className="text-[10px] text-[#B9A998] border-b border-[#3A2D22]">
                 <th className="text-left font-normal px-3 py-2">月</th>
                 <th className="text-right font-normal px-2">通っている人</th>
                 <th className="text-right font-normal px-2">面談</th>
@@ -2153,10 +2155,10 @@ function PlanPanel({ data, adminKey, onSaved }: { data: ApiResult; adminKey: str
               {rows.map((r) => {
                 cum += r.revenue
                 return (
-                  <tr key={r.i} className="border-b border-stone-50 last:border-0">
+                  <tr key={r.i} className="border-b border-[#3A2D22] last:border-0">
                     <td className="px-3 py-1.5">{monthName(r.i)}</td>
                     <td className="text-right px-2">{r.active.toFixed(1)}人</td>
-                    <td className="text-right px-2" style={{ color: p.capacity !== null && r.sessions > p.capacity ? "#b0654a" : undefined }}>{Math.round(r.sessions)}回</td>
+                    <td className="text-right px-2" style={{ color: p.capacity !== null && r.sessions > p.capacity ? "#EF9E8E" : undefined }}>{Math.round(r.sessions)}回</td>
                     <td className="text-right px-2">{fmt(Math.round(r.revenue / 1000) * 1000)}円</td>
                     <td className="text-right px-3">{fmt(Math.round(cum / 1000) * 1000)}円</td>
                   </tr>
@@ -2169,12 +2171,12 @@ function PlanPanel({ data, adminKey, onSaved }: { data: ApiResult; adminKey: str
 
       {/* 段階目標 */}
       <div>
-        <p className="text-xs font-medium text-stone-600 mb-1">段階目標(月の面談件数ごと)</p>
-        <p className="text-[10px] text-stone-500 mb-2">事業計画のシートと同じ考え方。その件数を1年続けた場合の数字です。</p>
-        <div className="bg-white rounded-xl border border-stone-200 overflow-x-auto">
-          <table className="w-full text-[12px] text-stone-700 min-w-[380px]">
+        <p className="text-xs font-medium text-[#CBBDAC] mb-1">段階目標(月の面談件数ごと)</p>
+        <p className="text-[10px] text-[#B9A998] mb-2">事業計画のシートと同じ考え方。その件数を1年続けた場合の数字です。</p>
+        <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] overflow-x-auto">
+          <table className="w-full text-[12px] text-[#DACDBE] min-w-[380px]">
             <thead>
-              <tr className="text-[10px] text-stone-500 border-b border-stone-100">
+              <tr className="text-[10px] text-[#B9A998] border-b border-[#3A2D22]">
                 <th className="text-left font-normal px-3 py-2">月の件数</th>
                 <th className="text-right font-normal px-2">年間売上</th>
                 <th className="text-right font-normal px-2">手元のもうけ</th>
@@ -2186,9 +2188,9 @@ function PlanPanel({ data, adminKey, onSaved }: { data: ApiResult; adminKey: str
                 const rev = n * p.unitPrice * 12
                 const hit = rev >= p.annualTarget
                 return (
-                  <tr key={n} className="border-b border-stone-50 last:border-0" style={hit ? { background: "rgba(124,154,138,0.08)" } : undefined}>
-                    <td className="px-3 py-1.5">{n}件{p.capacity !== null && n > p.capacity && <span className="text-[10px] text-[#b0654a]">(上限超え)</span>}</td>
-                    <td className="text-right px-2">{fmt(Math.round(rev / 10000))}万円{hit && <span className="text-[10px] text-stone-500">(目標以上)</span>}</td>
+                  <tr key={n} className="border-b border-[#3A2D22] last:border-0" style={hit ? { background: "rgba(143,176,159,0.08)" } : undefined}>
+                    <td className="px-3 py-1.5">{n}件{p.capacity !== null && n > p.capacity && <span className="text-[10px] text-[#EF9E8E]">(上限超え)</span>}</td>
+                    <td className="text-right px-2">{fmt(Math.round(rev / 10000))}万円{hit && <span className="text-[10px] text-[#B9A998]">(目標以上)</span>}</td>
                     <td className="text-right px-2">{fmt(Math.round((rev * (1 - (p.expenseRate ?? 0.2))) / 10000))}万円</td>
                     <td className="text-right px-3">約{Math.ceil(n / p.sessionsPerMonth)}人</td>
                   </tr>
@@ -2201,11 +2203,11 @@ function PlanPanel({ data, adminKey, onSaved }: { data: ApiResult; adminKey: str
 
       {/* 前提 */}
       <div>
-        <p className="text-xs font-medium text-stone-600 mb-1">前提(変えると上の数字がすぐ変わります)</p>
-        <p className="text-[10px] text-stone-500 mb-2 leading-relaxed">
+        <p className="text-xs font-medium text-[#CBBDAC] mb-1">前提(変えると上の数字がすぐ変わります)</p>
+        <p className="text-[10px] text-[#B9A998] mb-2 leading-relaxed">
           「仮」の数字は、開業後の実績が出たら置き換えてください。空欄の項目は、今のサイトの実績を使います。
         </p>
-        <div className="bg-white rounded-xl border border-stone-200 p-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
           {field("年間の売上目標", "annualTarget", { unit: "円", step: "100000" })}
           {field("面談1回あたりの平均単価", "unitPrice", { unit: "円", step: "500", hint: "仮:30分8,000円と60分12,000円の中間。メールカウンセリングも含めた平均で考える" })}
           {field("1人あたりの平均の面談回数", "sessionsPerClient", { unit: "回", step: "1", hint: "仮:初回から終わるまでの合計" })}
@@ -2220,9 +2222,9 @@ function PlanPanel({ data, adminKey, onSaved }: { data: ApiResult; adminKey: str
           {field("開業(再開)した月", "launchMonth", { type: "month", hint: "決まるまでは「1か月目」で表示" })}
         </div>
         <div className="flex items-center gap-3 mt-2">
-          <button type="button" onClick={save} className="px-4 py-2 rounded-lg text-[12px] font-medium" style={{ background: INK, color: "#fff" }}>前提を保存</button>
-          <button type="button" onClick={() => setP({ ...PLAN_DEFAULT })} className="text-[11px] text-stone-500 underline">はじめの値に戻す</button>
-          <span key={status} className="ish-status text-[11px] text-stone-500">{status}</span>
+          <button type="button" onClick={save} className="px-4 py-2 rounded-lg text-[12px] font-medium" style={{ background: SAGE, color: "#1B1510" }}>前提を保存</button>
+          <button type="button" onClick={() => setP({ ...PLAN_DEFAULT })} className="text-[11px] text-[#B9A998] underline">はじめの値に戻す</button>
+          <span key={status} className="ish-status text-[11px] text-[#B9A998]">{status}</span>
         </div>
       </div>
     </div>
@@ -2264,36 +2266,36 @@ function FeedbackPanel({ adminKey, onOpenCount }: { adminKey: string; onOpenCoun
   // 対応済みに切り替えたら、タブの数字もすぐ合わせる
   useEffect(() => { if (items) onOpenCount?.(items.filter((x) => !x.done).length) }, [items, onOpenCount])
 
-  if (err) return <p className="text-sm text-red-600">{err}</p>
-  if (!items) return <p className="ish-loading text-sm text-stone-500">読み込み中…</p>
+  if (err) return <p className="text-sm text-[#EF9E8E]">{err}</p>
+  if (!items) return <p className="ish-loading text-sm text-[#B9A998]">読み込み中…</p>
   const open = items.filter((x) => !x.done)
   const list = showDone ? items : open
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-xs text-stone-600">未対応 {open.length}件 ／ 全{items.length}件</p>
-        <label className="text-[11px] text-stone-500 flex items-center gap-1.5">
+        <p className="text-xs text-[#CBBDAC]">未対応 {open.length}件 ／ 全{items.length}件</p>
+        <label className="text-[11px] text-[#B9A998] flex items-center gap-1.5">
           <input type="checkbox" checked={showDone} onChange={(e) => setShowDone(e.target.checked)} />対応済みも表示
         </label>
       </div>
-      <p className="text-[10px] text-stone-500 leading-relaxed">
+      <p className="text-[10px] text-[#B9A998] leading-relaxed">
         全ページの下の「サイトの不具合・ご意見を送る」から届いた内容です(匿名・返信不可)。新しいものから500件まで残ります。
       </p>
-      {list.length === 0 && <p className="text-[12px] text-stone-500 bg-white rounded-xl border border-stone-200 p-4">{items.length === 0 ? "まだ届いていません" : "未対応のものはありません"}</p>}
+      {list.length === 0 && <p className="text-[12px] text-[#B9A998] bg-[#2C221A] rounded-xl border border-[#4C3D30] p-4">{items.length === 0 ? "まだ届いていません" : "未対応のものはありません"}</p>}
       {list.map((it) => (
-        <div key={it.id} className="bg-white rounded-xl border border-stone-200 p-3" style={it.done ? { opacity: 0.55 } : undefined}>
+        <div key={it.id} className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-3" style={it.done ? { opacity: 0.55 } : undefined}>
           <div className="flex items-start justify-between gap-3 mb-1.5">
-            <div className="text-[10px] text-stone-500 leading-relaxed">
-              <span className="inline-block px-2 py-0.5 rounded-full mr-1.5" style={{ background: "#f0ebe3", color: INK }}>{FB_CATEGORY[it.category] ?? it.category}</span>
+            <div className="text-[10px] text-[#B9A998] leading-relaxed">
+              <span className="inline-block px-2 py-0.5 rounded-full mr-1.5" style={{ background: "#3A2D22", color: INK }}>{FB_CATEGORY[it.category] ?? it.category}</span>
               {new Date(it.at).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })} ・ {FB_DEVICE[it.device] ?? it.device}
             </div>
             <button type="button" onClick={() => toggle(it)} className="text-[11px] px-2.5 py-2.5 rounded-full border flex-shrink-0"
-              style={it.done ? { borderColor: "#d6d3d1", color: "#78716c" } : { borderColor: SAGE, color: "#fff", background: SAGE }}>
+              style={it.done ? { borderColor: "#6A5646", color: "#B9A998" } : { borderColor: SAGE, color: "#1B1510", background: SAGE }}>
               {it.done ? "未対応に戻す" : "対応済みにする"}
             </button>
           </div>
           <p className="text-[13px] leading-relaxed whitespace-pre-wrap break-words" style={{ color: INK }}>{it.text}</p>
-          <a href={it.page} target="_blank" rel="noopener noreferrer" className="text-[11px] text-stone-500 underline underline-offset-2 mt-1.5 inline-block break-all">{pageTitle(it.page)}</a>
+          <a href={it.page} target="_blank" rel="noopener noreferrer" className="text-[11px] text-[#B9A998] underline underline-offset-2 mt-1.5 inline-block break-all">{pageTitle(it.page)}</a>
         </div>
       ))}
     </div>
@@ -2362,44 +2364,44 @@ function RequestPanel({ adminKey, onOpenCount }: { adminKey: string; onOpenCount
     }
   }
 
-  if (err) return <p className="text-sm text-red-600">記事リクエスト:{err}</p>
-  if (!items) return <p className="ish-loading text-sm text-stone-500">記事リクエストを読み込み中…</p>
+  if (err) return <p className="text-sm text-[#EF9E8E]">記事リクエスト:{err}</p>
+  if (!items) return <p className="ish-loading text-sm text-[#B9A998]">記事リクエストを読み込み中…</p>
   const unread = items.filter((x) => x.status === "unread").length
   const list = items.filter((x) => filter === "all" ? true : filter === "open" ? !["skip", "published"].includes(x.status) : x.status === filter)
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-medium text-stone-600">記事リクエスト <span className="font-normal">未確認 {unread}件 ／ 全{items.length}件</span></p>
-        <select value={filter} onChange={(e) => setFilter(e.target.value)} className="text-[11px] px-2 py-1.5 rounded-lg border border-stone-200 bg-white text-stone-600" aria-label="対応状況で絞り込む">
+        <p className="text-xs font-medium text-[#CBBDAC]">記事リクエスト <span className="font-normal">未確認 {unread}件 ／ 全{items.length}件</span></p>
+        <select value={filter} onChange={(e) => setFilter(e.target.value)} className="text-[11px] px-2 py-1.5 rounded-lg border border-[#4C3D30] bg-[#2C221A] text-[#CBBDAC]" aria-label="対応状況で絞り込む">
           <option value="open">見送り・公開済みを除く</option>
           <option value="all">すべて</option>
           {REQ_STATUS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
         </select>
       </div>
-      <p className="text-[10px] text-stone-500 leading-relaxed">
+      <p className="text-[10px] text-[#B9A998] leading-relaxed">
         記事一覧の検索が0件だったときに、読者が送ったリクエストです(匿名・返信不可)。新しいものから500件まで残ります。
         「似たリクエスト」と「サイト内で一致」は判断の材料です。件数で記事にする順番は決めません。note35テーマとの重複は、ここでは確かめていません。
       </p>
-      {saveErr && <p className="text-[11px] text-red-600">{saveErr}</p>}
-      {list.length === 0 && <p className="text-[12px] text-stone-500 bg-white rounded-xl border border-stone-200 p-4">{items.length === 0 ? "まだ届いていません" : "この状況のリクエストはありません"}</p>}
+      {saveErr && <p className="text-[11px] text-[#EF9E8E]">{saveErr}</p>}
+      {list.length === 0 && <p className="text-[12px] text-[#B9A998] bg-[#2C221A] rounded-xl border border-[#4C3D30] p-4">{items.length === 0 ? "まだ届いていません" : "この状況のリクエストはありません"}</p>}
       {list.map((it) => {
         const sim = similarCount(it, items)
         const hits = siteMatches(it)
         return (
-          <div key={it.id} className="bg-white rounded-xl border border-stone-200 p-3" style={["skip", "published"].includes(it.status) ? { opacity: 0.55 } : undefined}>
+          <div key={it.id} className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-3" style={["skip", "published"].includes(it.status) ? { opacity: 0.55 } : undefined}>
             <div className="flex items-start justify-between gap-3 mb-1.5">
-              <div className="text-[10px] text-stone-500 leading-relaxed">
+              <div className="text-[10px] text-[#B9A998] leading-relaxed">
                 {new Date(it.at).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })} ・ {FB_DEVICE[it.device] ?? it.device}
               </div>
               <select value={it.status} onChange={(e) => setStatus(it, e.target.value)} aria-label="対応状況"
                 className="text-[11px] px-2 py-2 rounded-lg border flex-shrink-0"
-                style={it.status === "unread" ? { borderColor: SAGE, color: "#fff", background: SAGE } : { borderColor: "#d6d3d1", color: "#57534e", background: "#fff" }}>
+                style={it.status === "unread" ? { borderColor: SAGE, color: "#1B1510", background: SAGE } : { borderColor: "#6A5646", color: "#CBBDAC", background: "#2C221A" }}>
                 {REQ_STATUS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
               </select>
             </div>
             <p className="text-[14px] font-medium leading-relaxed whitespace-pre-wrap break-words" style={{ color: INK }}>{it.theme}</p>
-            {it.detail && <p className="text-[13px] leading-relaxed whitespace-pre-wrap break-words mt-1 text-stone-700">{it.detail}</p>}
-            <div className="text-[11px] text-stone-500 mt-2 space-y-0.5">
+            {it.detail && <p className="text-[13px] leading-relaxed whitespace-pre-wrap break-words mt-1 text-[#DACDBE]">{it.detail}</p>}
+            <div className="text-[11px] text-[#B9A998] mt-2 space-y-0.5">
               {it.query && <p>検索した言葉:「{it.query}」</p>}
               <p>似たリクエスト:{sim}件 ／ サイト内で一致:{hits.length}本</p>
               {hits.length > 0 && (
@@ -2554,7 +2556,7 @@ export default function OpsDashboard() {
   if (!key) return <KeyGate onSubmit={(k) => setKey(k)} error={error} />
 
   const chip = (active: boolean) =>
-    active ? { background: SAGE, color: "white", borderColor: SAGE } : { borderColor: "#d6d3d1", color: "#57534e" }
+    active ? { background: SAGE, color: "#2C221A", borderColor: SAGE } : { borderColor: "#6A5646", color: "#CBBDAC" }
 
   /* ---- 月別 ---- */
   const months = data?.months ?? []
@@ -2630,7 +2632,8 @@ export default function OpsDashboard() {
   const zeroCount = base.filter((r) => r.views === 0).length
 
   return (
-    <div className="min-h-screen" style={{ background: BG }}>
+    <div className="min-h-screen" style={{ background: BG, color: INK, colorScheme: "dark" }}>
+      <style>{DARK_CSS}</style>
       <Helmet>
         <title>{fbOpen > 0 ? `(${fbOpen}) ` : ""}運営ダッシュボード(運営者用)</title>
         <meta name="robots" content="noindex, nofollow" />
@@ -2638,18 +2641,18 @@ export default function OpsDashboard() {
 
       <div className="max-w-3xl mx-auto px-4 py-6">
         <div className="flex items-center justify-between mb-3">
-          <p className="text-[11px] tracking-[0.2em] text-stone-500">運営ダッシュボード ｜ 運営者用</p>
-          <button onClick={() => { saveKey(""); setKey(""); setData(null) }} className="text-[11px] text-stone-500 underline">キーを消す</button>
+          <p className="text-[11px] tracking-[0.2em] text-[#B9A998]">運営ダッシュボード ｜ 運営者用</p>
+          <button onClick={() => { saveKey(""); setKey(""); setData(null) }} className="text-[11px] text-[#B9A998] underline">キーを消す</button>
         </div>
 
         {/* タブ */}
         <div className="flex flex-wrap gap-1.5 mb-4 text-xs">
           {([["launch", "開業判断"], ["plan", "年間計画"], ["users", "ユーザー"], ["todo", "改善候補"], ["articles", "記事ごと"], ["search", "検索された言葉"], ["ai", "AIアシスタント"], ["feedback", "ご意見・リクエスト"]] as [Tab, string][]).map(([v, l]) => (
-            <button key={v} onClick={() => setTab(v)} className="relative px-3.5 py-2.5 rounded-full border transition-colors" style={tab === v ? { borderColor: SAGE, color: "white" } : chip(false)}>
+            <button key={v} onClick={() => setTab(v)} className="relative px-3.5 py-2.5 rounded-full border transition-colors" style={tab === v ? { borderColor: SAGE, color: "#1B1510" } : chip(false)}>
               {tab === v && <motion.span layoutId="ops-tab-pill" aria-hidden="true" className="absolute inset-[-1px] rounded-full" style={{ background: SAGE }} transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 520, damping: 42 }} />}
               <span className="relative">{l}</span>
               {v === "feedback" && fbOpen + reqOpen > 0 && (
-                <span aria-label={`未対応のご意見 ${fbOpen}件・未確認の記事リクエスト ${reqOpen}件`} className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold leading-[18px] text-center text-white" style={{ background: "#c2410c" }}>
+                <span aria-label={`未対応のご意見 ${fbOpen}件・未確認の記事リクエスト ${reqOpen}件`} className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold leading-[18px] text-center text-white" style={{ background: "#B84A1E" }}>
                   {fbOpen + reqOpen > 99 ? "99+" : fbOpen + reqOpen}
                 </span>
               )}
@@ -2659,23 +2662,23 @@ export default function OpsDashboard() {
 
         <div className="flex items-center gap-2 mb-4">
           <button type="button" onClick={saveSnapshots} disabled={!!snap || !data}
-            className="px-3.5 py-2.5 rounded-full border text-xs disabled:opacity-50" style={{ background: "white", color: INK, borderColor: SAGE }}>
+            className="px-3.5 py-2.5 rounded-full border text-xs disabled:opacity-50" style={{ background: "#2C221A", color: INK, borderColor: SAGE }}>
             📷 分析用の画像を保存(開業判断・年間計画・ユーザー・改善候補)
           </button>
-          {snap && <span className="text-[11px] text-stone-500" role="status">{snap}</span>}
+          {snap && <span className="text-[11px] text-[#B9A998]" role="status">{snap}</span>}
         </div>
 
-        {error && <p className="text-sm text-red-600 mb-3">{error}</p>}
-        {loading && !data && <p className="ish-loading text-sm text-stone-500">読み込み中…</p>}
+        {error && <p className="text-sm text-[#EF9E8E] mb-3">{error}</p>}
+        {loading && !data && <p className="ish-loading text-sm text-[#B9A998]">読み込み中…</p>}
 
         <div ref={contentRef} style={{ background: BG }}>
-        {snap && <p className="text-[11px] text-stone-500 mb-2">運営ダッシュボード ｜ {SNAP_TABS.find(([t]) => t === tab)?.[1] ?? ""} ｜ {new Date().toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" })} 時点</p>}
+        {snap && <p className="text-[11px] text-[#B9A998] mb-2">運営ダッシュボード ｜ {SNAP_TABS.find(([t]) => t === tab)?.[1] ?? ""} ｜ {new Date().toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" })} 時点</p>}
 
         {/* ===================== 開業判断 ===================== */}
         {tab === "launch" && data && (
           <div className="space-y-5">
-            <div className="rounded-xl p-3 border" style={{ background: launchReady ? "#dcfce7" : "white", borderColor: launchReady ? "#86efac" : "#e7e5e4" }}>
-              <p className="text-[11px] text-stone-500">開始の判断({ACTIVE_GOALS.join("・")}をすべて達成、または9を達成で開始{HELD_GOALS.length > 0 ? `。${HELD_GOALS.join("・")}は${HELD_REASON}` : ""})</p>
+            <div className="rounded-xl p-3 border" style={{ background: launchReady ? "#24392C" : "#2C221A", borderColor: launchReady ? "#4F7F61" : "#4C3D30" }}>
+              <p className="text-[11px] text-[#B9A998]">開始の判断({ACTIVE_GOALS.join("・")}をすべて達成、または9を達成で開始{HELD_GOALS.length > 0 ? `。${HELD_GOALS.join("・")}は${HELD_REASON}` : ""})</p>
               <p className="text-base font-medium mt-0.5" style={{ color: INK }}>
                 {launchReady ? "開始の目安に到達しています" : `${ACTIVE_GOALS.length}項目のうち ${metCount}/${ACTIVE_GOALS.length} 達成 ／ 9は ${waiting}/${TARGET_WAITING}人`}
               </p>
@@ -2768,11 +2771,11 @@ export default function OpsDashboard() {
 
             {/* 月別推移 */}
             <div>
-              <p className="text-xs font-medium text-stone-600 mb-2">月ごとの推移</p>
-              <div className="bg-white rounded-xl border border-stone-200 overflow-x-auto">
-                <table className="w-full text-[12px] text-stone-700 min-w-[600px]">
+              <p className="text-xs font-medium text-[#CBBDAC] mb-2">月ごとの推移</p>
+              <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] overflow-x-auto">
+                <table className="w-full text-[12px] text-[#DACDBE] min-w-[600px]">
                   <thead>
-                    <tr className="text-[10px] text-stone-500 border-b border-stone-100">
+                    <tr className="text-[10px] text-[#B9A998] border-b border-[#3A2D22]">
                       <th className="text-left font-normal px-3 py-2">月</th>
                       <th className="text-right font-normal px-2">ユーザー</th>
                       <th className="text-right font-normal px-2">うち新規</th>
@@ -2785,8 +2788,8 @@ export default function OpsDashboard() {
                   </thead>
                   <tbody>
                     {months.map((mo, i) => (
-                      <tr key={mo.month} className="border-b border-stone-50 last:border-0">
-                        <td className="px-3 py-2">{monthLabel(mo.month)}{i === months.length - 1 && <span className="text-[10px] text-stone-500">(途中)</span>}</td>
+                      <tr key={mo.month} className="border-b border-[#3A2D22] last:border-0">
+                        <td className="px-3 py-2">{monthLabel(mo.month)}{i === months.length - 1 && <span className="text-[10px] text-[#B9A998]">(途中)</span>}</td>
                         <td className="text-right px-2">{fmt(mo.users)}</td>
                         <td className="text-right px-2">{fmt(mo.newUsers)}</td>
                         <td className="text-right px-2">{fmt(mo.pageViews)}</td>
@@ -2807,25 +2810,25 @@ export default function OpsDashboard() {
 
             {/* 流入元 */}
             <div>
-              <p className="text-xs font-medium text-stone-600 mb-1">流入元(ユーザー数)</p>
-              <p className="text-[10px] text-stone-500 mb-2">行を押すと、説明と、具体的にどのサイト・サービスから来たかが出ます。</p>
+              <p className="text-xs font-medium text-[#CBBDAC] mb-1">流入元(ユーザー数)</p>
+              <p className="text-[10px] text-[#B9A998] mb-2">行を押すと、説明と、具体的にどのサイト・サービスから来たかが出ます。</p>
               <ChannelTable months={months} cur={cur} />
             </div>
 
             {/* LINEクリックの内訳 */}
             <div>
-              <p className="text-xs font-medium text-stone-600 mb-2">LINEクリックの内訳(どのボタンから)</p>
-              <div className="bg-white rounded-xl border border-stone-200 overflow-x-auto">
-                <table className="w-full text-[12px] text-stone-700 min-w-[420px]">
+              <p className="text-xs font-medium text-[#CBBDAC] mb-2">LINEクリックの内訳(どのボタンから)</p>
+              <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] overflow-x-auto">
+                <table className="w-full text-[12px] text-[#DACDBE] min-w-[420px]">
                   <thead>
-                    <tr className="text-[10px] text-stone-500 border-b border-stone-100">
+                    <tr className="text-[10px] text-[#B9A998] border-b border-[#3A2D22]">
                       <th className="text-left font-normal px-3 py-2">ボタン</th>
                       {months.map((mo) => <th key={mo.month} className="text-right font-normal px-3">{monthLabel(mo.month)}</th>)}
                     </tr>
                   </thead>
                   <tbody>
                     {Array.from(new Set<string>(months.flatMap((mo) => Object.keys(mo.lineByEvent)))).map((ev) => (
-                      <tr key={ev} className="border-b border-stone-50 last:border-0">
+                      <tr key={ev} className="border-b border-[#3A2D22] last:border-0">
                         <td className="px-3 py-2">{LINE_EVENT_LABEL[ev] ?? ev}</td>
                         {months.map((mo) => <td key={mo.month} className="text-right px-3">{fmt(mo.lineByEvent[ev] ?? 0)}</td>)}
                       </tr>
@@ -2848,7 +2851,7 @@ export default function OpsDashboard() {
           <div className="space-y-8">
             <RequestPanel adminKey={key} onOpenCount={setReqOpen} />
             <div>
-              <p className="text-xs font-medium text-stone-600 mb-2">サイトの不具合・ご意見</p>
+              <p className="text-xs font-medium text-[#CBBDAC] mb-2">サイトの不具合・ご意見</p>
               <FeedbackPanel adminKey={key} onOpenCount={setFbOpen} />
             </div>
           </div>
@@ -2871,22 +2874,22 @@ export default function OpsDashboard() {
             </div>
 
             {data && !data.gsc.ok && (
-              <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mb-3">
+              <p className="text-[11px] text-[#E6B878] bg-[#3B2D1A] border border-[#6B5230] rounded-lg px-3 py-2 mb-3">
                 Search Console 未接続のため、検索の数字は表示されません。({data.gsc.message})
               </p>
             )}
 
             <div className="grid grid-cols-3 gap-2 mb-3">
-              <div className="bg-white rounded-xl border border-stone-200 p-3">
-                <p className="text-[10px] text-stone-500">閲覧数</p>
+              <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-3">
+                <p className="text-[10px] text-[#B9A998]">閲覧数</p>
                 <p className="text-lg font-medium" style={{ color: INK }}>{loading ? "…" : fmt(totalViews)}</p>
               </div>
-              <div className="bg-white rounded-xl border border-stone-200 p-3">
-                <p className="text-[10px] text-stone-500">記事からのLINE</p>
+              <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] p-3">
+                <p className="text-[10px] text-[#B9A998]">記事からのLINE</p>
                 <p className="text-lg font-medium" style={{ color: INK }}>{loading ? "…" : fmt(totalLine)}</p>
               </div>
-              <button onClick={() => setZeroOnly((z) => !z)} className="text-left rounded-xl border p-3" style={{ background: zeroOnly ? "#ecf3ef" : "white", borderColor: zeroOnly ? SAGE : "#e7e5e4" }}>
-                <p className="text-[10px] text-stone-500">閲覧0{zeroOnly ? "(表示中)" : ""}</p>
+              <button onClick={() => setZeroOnly((z) => !z)} className="text-left rounded-xl border p-3" style={{ background: zeroOnly ? "#33423A" : "#2C221A", borderColor: zeroOnly ? SAGE : "#4C3D30" }}>
+                <p className="text-[10px] text-[#B9A998]">閲覧0{zeroOnly ? "(表示中)" : ""}</p>
                 <p className="text-lg font-medium" style={{ color: INK }}>{loading ? "…" : `${zeroCount}本`}</p>
               </button>
             </div>
@@ -2894,7 +2897,7 @@ export default function OpsDashboard() {
             <input
               type="search" value={q} onChange={(e) => setQ(e.target.value)}
               placeholder="タイトル・検索語句で絞り込む(例:燃え尽き)"
-              className="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-sm mb-2 focus:outline-none focus:border-[#7C9A8A] focus:ring-2 focus:ring-[#7C9A8A]/40"
+              className="w-full px-3 py-2.5 rounded-xl border border-[#6A5646] bg-[#2C221A] text-sm mb-2 focus:outline-none focus:border-[#8FB09F] focus:ring-2 focus:ring-[#8FB09F]/40"
             />
             <div className="flex flex-wrap gap-1.5 mb-2 text-xs">
               {([["all", "すべて"], ["normal", "通常の記事"], ["thinker", "偉人・学者"]] as ["all" | "normal" | "thinker", string][]).map(([v, l]) => (
@@ -2902,12 +2905,12 @@ export default function OpsDashboard() {
               ))}
             </div>
             <div className="flex flex-wrap gap-1.5 mb-4 text-xs items-center">
-              <span className="text-stone-500">並べ替え:</span>
+              <span className="text-[#B9A998]">並べ替え:</span>
               {([["views", "閲覧数"], ["change", "増えた順"], ["line", "LINE"], ["impressions", "検索表示"], ["position", "検索順位"]] as [SortKey, string][]).map(([v, l]) => (
                 <button key={v} onClick={() => setSort(v)} className="px-3 py-2.5 rounded-full border" style={chip(sort === v)}>{l}</button>
               ))}
-              <button onClick={downloadCsv} disabled={!data || loading} className="px-3 py-2.5 rounded-full border" style={{ borderColor: "#d6d3d1", color: "#57534e", opacity: !data || loading ? 0.4 : 1 }}>CSVで保存</button>
-              <span className="ml-auto text-stone-500">{shown.length}本</span>
+              <button onClick={downloadCsv} disabled={!data || loading} className="px-3 py-2.5 rounded-full border" style={{ borderColor: "#6A5646", color: "#CBBDAC", opacity: !data || loading ? 0.4 : 1 }}>CSVで保存</button>
+              <span className="ml-auto text-[#B9A998]">{shown.length}本</span>
             </div>
 
             <div className="space-y-2">
@@ -2915,41 +2918,41 @@ export default function OpsDashboard() {
                 const ch = changeLabel(r.views, r.prevViews)
                 const isOpen = open === r.path
                 return (
-                  <div key={r.path} className="bg-white rounded-xl border border-stone-200 px-3 py-2.5">
+                  <div key={r.path} className="bg-[#2C221A] rounded-xl border border-[#4C3D30] px-3 py-2.5">
                     <div className="flex items-start gap-3">
-                      <span className="text-[11px] text-stone-500 w-6 flex-shrink-0 pt-0.5 text-right">{i + 1}</span>
+                      <span className="text-[11px] text-[#B9A998] w-6 flex-shrink-0 pt-0.5 text-right">{i + 1}</span>
                       <div className="flex-1 min-w-0">
                         <a href={r.path} target="_blank" rel="noopener noreferrer" className="block text-[13px] leading-snug hover:underline" style={{ color: INK }}>{r.title}</a>
-                        <p className="text-[10px] text-stone-500 mt-1">
+                        <p className="text-[10px] text-[#B9A998] mt-1">
                           閲覧者 {fmt(r.users)} ／ 平均 {fmtTime(r.users ? r.engagementSec / r.users : 0)}
-                          {r.lineClicks > 0 && <> ／ <span style={{ color: "#047857" }}>LINE {r.lineClicks}</span></>}
+                          {r.lineClicks > 0 && <> ／ <span style={{ color: "#8CCBA3" }}>LINE {r.lineClicks}</span></>}
                           {r.checkCompletes > 0 && <> ／ チェック完了 {r.checkCompletes}人</>}
                         </p>
-                        <p className="text-[10px] text-stone-500">
+                        <p className="text-[10px] text-[#B9A998]">
                           {r.gsc ? <>検索:表示 {fmt(r.gsc.impressions)} ／ クリック {fmt(r.gsc.clicks)} ／ 平均 {r.gsc.position}位</> : data?.gsc.ok ? "検索:表示なし" : null}
                         </p>
                         <button onClick={() => setOpen(isOpen ? null : r.path)} className="text-[10px] underline mt-1" style={{ color: SAGE }}>
                           {isOpen ? "閉じる" : "詳しく"}
                         </button>
                         {isOpen && (
-                          <div className="ish-reveal mt-2 border-t border-stone-100 pt-2 space-y-2">
-                            <p className="text-[10px] text-stone-500">公開/更新 {r.date || "—"} ／ {r.path}</p>
+                          <div className="ish-reveal mt-2 border-t border-[#3A2D22] pt-2 space-y-2">
+                            <p className="text-[10px] text-[#B9A998]">公開/更新 {r.date || "—"} ／ {r.path}</p>
                             {r.gsc && r.gsc.queries.length > 0 && (
                               <div>
-                                <p className="text-[10px] text-stone-500 mb-1">この記事が表示された検索語句</p>
-                                <ul className="text-[11px] text-stone-600 space-y-0.5">
+                                <p className="text-[10px] text-[#B9A998] mb-1">この記事が表示された検索語句</p>
+                                <ul className="text-[11px] text-[#CBBDAC] space-y-0.5">
                                   {r.gsc.queries.map((x) => (
                                     <li key={x.q}>
                                       <span>{x.q}</span>
-                                      <span className="text-stone-500 text-[10px] ml-2">表示{x.impressions}・クリック{x.clicks}・{x.position}位</span>
+                                      <span className="text-[#B9A998] text-[10px] ml-2">表示{x.impressions}・クリック{x.clicks}・{x.position}位</span>
                                     </li>
                                   ))}
                                 </ul>
                               </div>
                             )}
                             <div className="flex items-center gap-2 flex-wrap">
-                              <button onClick={() => runInspect(r.path)} className="text-[10px] px-2.5 py-2.5 rounded-full border" style={{ borderColor: "#d6d3d1", color: "#57534e" }}>Googleの登録状況を確認</button>
-                              {inspect[r.path] && <span className="text-[10px] text-stone-500">{inspect[r.path]}</span>}
+                              <button onClick={() => runInspect(r.path)} className="text-[10px] px-2.5 py-2.5 rounded-full border" style={{ borderColor: "#6A5646", color: "#CBBDAC" }}>Googleの登録状況を確認</button>
+                              {inspect[r.path] && <span className="text-[10px] text-[#B9A998]">{inspect[r.path]}</span>}
                             </div>
                           </div>
                         )}
@@ -2972,18 +2975,18 @@ export default function OpsDashboard() {
             <GscQueries data={data} chip={chip} />
 
             <div>
-              <p className="text-xs font-medium text-stone-600 mb-1">サイト内の検索欄で入力された言葉(直近{days}日)</p>
+              <p className="text-xs font-medium text-[#CBBDAC] mb-1">サイト内の検索欄で入力された言葉(直近{days}日)</p>
               {!data.siteSearch.ok ? (
-                <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                <p className="text-[11px] text-[#E6B878] bg-[#3B2D1A] border border-[#6B5230] rounded-lg px-3 py-2">
                   GA4に「search_term」がカスタム定義として登録されていないため表示できません。登録した日以降の分から表示されます。
                 </p>
               ) : (data.siteSearch.terms ?? []).length === 0 ? (
-                <p className="text-[12px] text-stone-500">まだデータがありません。</p>
+                <p className="text-[12px] text-[#B9A998]">まだデータがありません。</p>
               ) : (
-                <div className="bg-white rounded-xl border border-stone-200 divide-y divide-stone-50">
+                <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30] divide-y divide-[#3A2D22]">
                   {(data.siteSearch.terms ?? []).map((t) => (
-                    <div key={t.term} className="flex justify-between px-3 py-2 text-[12px] text-stone-700">
-                      <span>{t.term}</span><span className="text-stone-500">{t.count}回</span>
+                    <div key={t.term} className="flex justify-between px-3 py-2 text-[12px] text-[#DACDBE]">
+                      <span>{t.term}</span><span className="text-[#B9A998]">{t.count}回</span>
                     </div>
                   ))}
                 </div>
@@ -2994,7 +2997,7 @@ export default function OpsDashboard() {
         )}
 
         {data && (
-          <p className="text-[10px] text-stone-500 mt-6">
+          <p className="text-[10px] text-[#B9A998] mt-6">
             取得:{new Date(data.fetchedAt).toLocaleString("ja-JP")} ／ 月の数字は日本時間の暦月、記事ごとの数字は昨日までの{data.days}日間(比較はその直前の同じ日数)。
           </p>
         )}
