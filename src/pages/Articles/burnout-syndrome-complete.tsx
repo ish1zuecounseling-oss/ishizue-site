@@ -10,15 +10,15 @@ import LegacyRelated from "../../components/rec/LegacyRelated"
 const FAQ_ITEMS = [
   {
     q: "燃え尽き症候群とは何ですか?",
-    a: "燃え尽き症候群(バーンアウト)とは、長期的なストレスや過剰な要求にさらされ続けた結果、心身のエネルギーが枯渇した状態を指します。1974年にアメリカの心理学者ハーバート・フロイデンバーガーが提唱し、その後クリスティーナ・マスラックが「情緒的消耗・脱人格化・達成感の低下」の3要素モデルを確立しました。2019年にはWHOが「職業に関連する症候群」として国際疾病分類(ICD-11)に追加しました。性格や弱さではなく、構造的な問題として理解することが重要です。",
+    a: "燃え尽き症候群(バーンアウト)とは、長期的なストレスや過剰な要求にさらされ続けた結果、心身のエネルギーが枯渇した状態を指します。1974年にアメリカの心理学者ハーバート・フロイデンバーガーが提唱し、その後クリスティーナ・マスラックが「情緒的消耗・脱人格化・達成感の低下」の3要素モデルを確立しました。WHOの国際疾病分類(ICD-11)では、医学的な疾患としてではなく、職業上の現象として位置づけられていますが、つらさが続くときは医療機関に相談できます。性格や弱さではなく、構造的な問題として理解することが重要です。",
   },
   {
     q: "燃え尽き症候群とうつ病の違いは?",
-    a: "燃え尽きは「職業・役割との関連が強い」のが特徴で、仕事から離れると少し楽になる傾向があります。一方、うつ病は生活全般に気分の落ち込みが及び、休日でも症状が続きます。ただし両者は重なることが多く、燃え尽きが長期化するとうつ病に発展することもあります。気になる場合は心療内科・精神科で評価を受けてください。",
+    a: "燃え尽きは「職業・役割との関連が強い」のが特徴で、仕事から離れると少し楽になる傾向があります。一方、うつ病は生活全般に気分の落ち込みが及び、休日でも症状が続きます。ただし、両者は重なることがあり、燃え尽きからうつ病へと、決まった順番で進むわけではありません。落ち込みや興味のなさが続くときは、仕事との関係だけで考えず、心療内科・精神科に相談してください。",
   },
   {
     q: "燃え尽き症候群の症状は?",
-    a: "代表的な症状は、①身体症状(慢性疲労・不眠・頭痛・胃腸の不調)、②心理症状(意欲低下・無力感・感情の鈍化・イライラ)、③行動症状(欠勤の増加・集中力低下・対人回避)です。Maslachの3要素モデルでは「情緒的消耗(エネルギー枯渇)」「脱人格化(感情の鈍化)」「達成感の低下」が中核症状とされています。",
+    a: "代表的な症状は、①身体症状(慢性疲労・不眠・頭痛・胃腸の不調)、②心理症状(意欲低下・無力感・感情の鈍化・イライラ)、③行動症状(欠勤の増加・集中力低下・対人回避)です。Maslachの3要素モデルでは燃え尽きを「情緒的消耗(エネルギー枯渇)」「脱人格化(感情の鈍化)」「達成感の低下」の3つの側面から捉えています。",
   },
   {
     q: "燃え尽き症候群の原因は?",
@@ -26,15 +26,15 @@ const FAQ_ITEMS = [
   },
   {
     q: "どのくらいで治りますか?",
-    a: "個人差はありますが、軽度なら1〜3ヶ月、中度なら3〜6ヶ月、重度なら半年〜1年以上が一般的です。重要なのは「症状の改善」と「再発しない構造の整理」を両方進めることです。詳しくは「燃え尽き症候群はどれくらいで治る?」を参照してください。",
+    a: "一律の目安は示せません。燃え尽きの深さ、休める環境、戻る職場の条件などが関わると考えられます。症状だけでなく、消耗につながった負担も合わせて見直していくことが大切です。詳しくは「燃え尽き症候群の回復期間の目安」で整理しています。",
   },
   {
     q: "何科に行けばいいですか?",
-    a: "心療内科または精神科がメインです。身体症状が強い場合は心療内科、気分の落ち込みが中心なら精神科が向いています。並行してカウンセラー(公認心理師など)による構造整理、産業医による職場調整も組み合わせることで、回復が早まります。詳しくは「燃え尽き症候群は何科に行くべき?」を参照してください。",
+    a: "心療内科または精神科がメインです。身体症状が強い場合は心療内科、気分の落ち込みが中心なら精神科が向いています。並行してカウンセラー(公認心理師など)による構造整理、産業医による職場調整を組み合わせることもできます。詳しくは「燃え尽き症候群は何科に行くべき?」を参照してください。",
   },
   {
     q: "「自分は燃え尽きかな?」と思ったらどうすべきですか?",
-    a: "セルフチェックで状態を確認することから始めます。本記事内のチェックリスト、または「バーンアウトチェック(20項目)」を活用してください。気になる項目が複数当てはまる場合は、医療機関への相談を検討してください。「受診するほどではないかも」と感じる初期段階での相談が、最も悪化を防ぎます。",
+    a: "セルフチェックで状態を確認することから始めます。本記事内のチェックリスト、または「バーンアウトチェック(20項目)」を活用してください。気になる項目がある場合は、数にかかわらず、医療機関への相談を検討してください。「受診するほどではないかも」と迷う段階でも、早めに相談してください。",
   },
 ]
 
@@ -90,7 +90,7 @@ export default function BurnoutSyndromeComplete() {
       </p>
 
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 「消えてしまいたい」「いなくなりたい」感覚が続いている方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
+        ※ 「消えてしまいたい」「いなくなりたい」感覚がある方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
       </p>
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
@@ -103,7 +103,7 @@ export default function BurnoutSyndromeComplete() {
           <li>・<strong>5つの構造的原因</strong>と、研究からわかること(要求と裁量)</li>
           <li>・燃え尽きやすい人の特徴</li>
           <li>・うつ病・適応障害との<strong>違い</strong></li>
-          <li>・回復までの流れ(期間・方法・受診)</li>
+          <li>・回復までの流れ(方法・受診)</li>
         </ul>
       </nav>
 
@@ -118,7 +118,8 @@ export default function BurnoutSyndromeComplete() {
       </p>
 
       <p>
-        2019年には<strong>WHO(世界保健機関)</strong>が、国際疾病分類(ICD-11)に「<strong>職業に関連する症候群</strong>」として燃え尽き症候群を追加。医学的にも公式に認められた状態となっています。
+        <strong>WHO(世界保健機関)</strong>の国際疾病分類(ICD-11)では、燃え尽きは、医学的な疾患としてではなく、<strong>職業上の現象</strong>として位置づけられています。
+        ただし、医療の助けが要らないという意味ではありません。うつ病など、治療が必要な状態が重なっていることもあります。つらさが続くときは、医療機関に相談してください。
       </p>
 
       <div className="card">
@@ -137,13 +138,13 @@ export default function BurnoutSyndromeComplete() {
 
       <h2>Maslachの3要素モデル——燃え尽きの中核</h2>
       <p>
-        マスラックは燃え尽きを<strong>3つの要素</strong>で整理しました。これらは独立した症状ではなく、相互に関連し、進行するごとに深刻化します。
+        マスラックは燃え尽きを<strong>3つの要素</strong>で整理しました。3つは関わり合っていて、現れ方や順番は人によって違います。
       </p>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">① 情緒的消耗(Emotional Exhaustion)</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          燃え尽きの中核症状で、最も早く現れます。
+          燃え尽きを捉える中心的な側面の一つです。
           「<strong>もう何も感じる余裕がない</strong>」「<strong>仕事のことを考えるだけで疲れる</strong>」という、エネルギーが完全に枯渇した感覚。
           身体的疲労とは異なり、休んでも回復しにくいのが特徴です。
         </p>
@@ -167,11 +168,6 @@ export default function BurnoutSyndromeComplete() {
         </p>
       </div>
 
-      <p className="text-sm text-stone-600 leading-relaxed">
-        この3要素は、通常「情緒的消耗 → 脱人格化 → 達成感の低下」の順で進行します。
-        ただし、進行スピードや組み合わせは人によって異なります。
-      </p>
-
       <h2>Edelwich & Brodskyの4段階モデル——燃え尽きの進行</h2>
       <p>
         1980年に提唱された<strong>Edelwich & Brodsky(エーデルウィッチ&ブロドスキー)の4段階モデル</strong>は、燃え尽きが時間軸でどう進行するかを示しています。
@@ -188,7 +184,7 @@ export default function BurnoutSyndromeComplete() {
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
-        各段階で症状・心理状態・対処法が異なるため、「<strong>今自分はどの段階か</strong>」を理解することで、適切な対処を選べるようになります。
+        この4段階は、今の状態を考える目安の一つです。実際の進み方は、人によって違います。
         詳しくは<Link to="/articles/burnout-early-signs" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群の4段階</Link>を参照してください。
       </p>
 
@@ -235,8 +231,8 @@ export default function BurnoutSyndromeComplete() {
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
-        これらの症状が<strong>2週間以上継続している</strong>場合、燃え尽き症候群が進行している可能性があります。
-        初期段階での気づきが、回復を早めます。詳しくは<Link to="/articles/burnout-early-signs" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群の初期症状・前兆</Link>を参照してください。
+        <strong>こうした変化が続くとき</strong>や、休んでも戻らないときは、消耗が重なっているサインかもしれません。日数だけで決めず、つらさや、生活・仕事への影響も手がかりにしてください。
+        早めに気づくと、負担を調整しやすくなります。詳しくは<Link to="/articles/burnout-early-signs" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群の初期症状・前兆</Link>を参照してください。
       </p>
 
       <LineCtaCompassion />
@@ -284,7 +280,7 @@ export default function BurnoutSyndromeComplete() {
           <p className="text-stone-600 leading-[1.9]">
             労働時間・業務量・責任といった<strong>仕事の要求度</strong>が高いほど、情緒的消耗感と脱人格化が強くなります。
             さらに「仕事の量や進め方を自分で決められない」(<strong>裁量が低い</strong>)状態は、消耗を深め、達成感を下げることが確認されています。
-            要求が高く裁量が低い職場は、どんなに強い人でも消耗させます。
+            要求が高く裁量が低い職場では、本人の強さにかかわらず、消耗しやすくなります。
           </p>
         </div>
         <div className="border-t border-stone-100 pt-3">
@@ -357,13 +353,13 @@ export default function BurnoutSyndromeComplete() {
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
-        これらは重なることも多く、特に燃え尽きが長期化するとうつ病に発展することがあります。
-        気になる場合は心療内科・精神科で評価を受けてください。
+        これらは重なることがあります。ただし、燃え尽きからうつ病へと、決まった順番で進むわけではありません。
+        落ち込みや興味のなさが続くときは、仕事との関係だけで考えず、心療内科・精神科に相談してください。
       </p>
 
       <h2>「自分は燃え尽き?」セルフチェック</h2>
       <p>
-        以下の項目で当てはまるものを数えてみてください。
+        以下の項目に、当てはまるものがあるか確かめてみてください。
       </p>
 
       <div className="card">
@@ -381,8 +377,8 @@ export default function BurnoutSyndromeComplete() {
           <li>□ 「もう辞めたい」「逃げ出したい」が口癖になっている</li>
         </ul>
         <p className="text-sm text-stone-600 leading-[1.9] mt-2">
-          <strong>5項目以上</strong>当てはまる場合、燃え尽き症候群が進行している可能性があります。
-          <strong>8項目以上</strong>なら、すでに中度以上の段階に達している可能性があります。
+          このチェックは、医学的な診断や重症度の判定ではありません。当てはまる数で、状態の重さが決まるわけでもありません。
+          気になる項目があるときや、つらさが続くとき、生活や仕事に支障が出ているときは、数にかかわらず、医療機関などに相談してください。
         </p>
       </div>
 
@@ -390,17 +386,14 @@ export default function BurnoutSyndromeComplete() {
         より詳細なチェックは<Link to="/articles/helper-burnout-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">バーンアウトチェック(20項目)</Link>を活用してください。
       </p>
 
-      <h2>回復までの流れ——期間と方法</h2>
+      <h2>回復までの流れ</h2>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">回復期間の目安</p>
-        <ul className="space-y-1.5 text-sm text-stone-600 leading-[1.9]">
-          <li>・<strong>軽度</strong>(疲労感・モチベーション低下):1〜3ヶ月</li>
-          <li>・<strong>中度</strong>(身体症状・脱人格化が出始める):3〜6ヶ月</li>
-          <li>・<strong>重度</strong>(出勤困難・希死念慮):半年〜1年以上</li>
-        </ul>
-        <p className="text-sm text-stone-600 leading-[1.9] mt-2">
-          詳しくは<Link to="/articles/burnout-recovery-period" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群はどれくらいで治る?</Link>を参照してください。
+        <p className="text-sm font-medium text-stone-700 mb-2">回復にかかる時間</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          「軽度なら何か月」という確立した目安はありません。回復の経過は一様ではなく、スウェーデンの面接調査に参加した人からは、調子に波があることも語られています(Aronsson et al., 2024)。
+          どのくらい消耗しているか、休める環境があるか、戻る職場の負担を調整できるかによって、道のりは変わると考えられます。
+          詳しくは<Link to="/articles/burnout-recovery-period" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群の回復期間の目安</Link>で整理しています。
         </p>
       </div>
 
@@ -416,6 +409,10 @@ export default function BurnoutSyndromeComplete() {
         </p>
       </div>
 
+      <p className="text-xs text-stone-400 leading-relaxed">
+        参考文献:Aronsson, I., Stigsdotter Neely, A., Boraxbekk, C.-J., Eskilsson, T., &amp; Gavelin, H. M. (2024). “Recovery activities are needed every step of the way”—exploring the process of long-term recovery in people previously diagnosed with exhaustion disorder. BMC Psychology, 12, 248.
+      </p>
+
       <h2>受診のタイミング——何科に行くか</h2>
       <p>
         以下の場合、医療機関への受診を検討してください。
@@ -430,20 +427,27 @@ export default function BurnoutSyndromeComplete() {
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
+        2週間は、あくまで目安です。つらさが強いときや、生活や仕事に支障が出ているときは、2週間を待たずに相談してください。
+      </p>
+
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        ※ 特に「消えてしまいたい」「いなくなりたい」感覚があるときは、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。今にも自分を傷つけてしまいそうなときは、119番（救急）に連絡してください。
+      </p>
+
+      <p className="text-sm text-stone-600 leading-relaxed">
         受診先は心療内科または精神科が基本。詳しくは<Link to="/articles/burnout-which-clinic" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群は何科に行くべき?</Link>を参照してください。
       </p>
 
       <h2>「治らない」と感じている方へ</h2>
       <p>
-        「何ヶ月経っても回復しない」「再発を繰り返している」と感じる方は、慢性化の可能性があります。
-        これは「治らない」のではなく「<strong>治っても再発する</strong>」状態であることが多く、構造の整理が必要です。
-        詳しくは<Link to="/articles/burnout-not-recovering" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群が治らない</Link>を参照してください。
+        「何ヶ月経っても回復しない」「再発を繰り返している」と感じるときは、「治る・治らない」の二択ではなく、症状、職場の環境、負担の戻り方などに分けて見直すことができます。
+        別の病気が重なっていることもあるため、医療機関にも相談してください。
+        詳しくは<Link to="/articles/burnout-not-recovering" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群が治らないと感じる支援職へ</Link>で整理しています。
       </p>
 
       <h2>復職について</h2>
       <p>
-        燃え尽きから復職する際は、症状の改善だけでなく「構造の変化」が重要です。
-        症状だけ良くなって元の環境に戻ると、再発のリスクが高まります。
+        燃え尽きから復職する際は、症状だけでなく、戻ったあとの職場の負担も確かめておくことが大切です。負担が変わらないまま戻ると、また消耗することがあります。
         詳しくは<Link to="/articles/burnout-back-to-work" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群からの復職</Link>を参照してください。
       </p>
 

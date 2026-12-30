@@ -199,7 +199,7 @@ export default function BurnoutRecoveryPeriod() {
           </div>
           <div className="p-4 text-xs text-stone-600 leading-relaxed space-y-1.5">
             <p><strong className="text-stone-700">目標</strong></p>
-            <p>身体と心を安定させる。「何もしない」が最重要タスク。</p>
+            <p>身体と心を安定させる。強い消耗がある時期には、活動を意図的に減らし、休息を優先することが、回復を支える場合があります。ただ、何もしないことがかえってつらい人もいます。自分の状態に合った休み方を考えることが大切です。</p>
             <p className="pt-2 mt-2 border-t border-stone-200">
               <strong className="text-stone-700">この時期にやること</strong>
             </p>
@@ -340,22 +340,22 @@ export default function BurnoutRecoveryPeriod() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">① 休息で疲れが取れるようになる</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          燃え尽きの中核症状は「休んでも回復しない」状態です。休日に疲れが取れる感覚が戻ってきたら、身体の回復が進んでいる証拠です。
+          燃え尽きているときは、「休んでも疲れが取れない」と感じることがあります。休日に疲れが取れる感覚が戻ってきたかどうかは、回復の様子を考える手がかりの一つです。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">② 感情が動き始める</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          燃え尽き中は感情が平坦になります。喜怒哀楽が戻ってきた感覚があれば、心理的回復が進んでいるサインです。
-          特に「楽しい」「興味深い」というポジティブな感情の回復は重要な指標です。
+          燃え尽きているときは、感情が平坦に感じられることがあります。喜怒哀楽や、「楽しい」「興味深い」といった気持ちが戻ってきたかどうかも、手がかりになります。
+          戻り方や順番は、人によって違います。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">③ 仕事への関心が戻る</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          燃え尽き中は仕事のことを考えたくない状態が続きます。少しずつ「もう一度やってみたい」「あの仕事はどうなっただろう」という関心が戻ってきたら、復職への準備が整い始めています。
+          燃え尽きているときは、仕事のことを考えたくないと感じることがあります。「もう一度やってみたい」「あの仕事はどうなっただろう」という関心が戻ってきたかどうかも、手がかりの一つです。ただし、関心が戻ったことだけで、復職の時期が決まるわけではありません。
         </p>
       </div>
 

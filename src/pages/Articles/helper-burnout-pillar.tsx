@@ -9,7 +9,7 @@ import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../dat
 const FAQ_ITEMS = [
   {
     q: "支援職のバーンアウトとは何ですか?",
-    a: "支援職のバーンアウト(燃え尽き症候群)とは、看護師・介護士・福祉職・心理職・教員など、人を支える仕事をする人に起こる慢性的な心身の消耗状態です。情緒的消耗・脱人格化・達成感の低下が3つの中核症状とされ、長期的なストレスと感情労働が背景にあります。一般のバーンアウトと異なり、対人援助職特有の構造(感情労働・共感疲労・「弱音を吐けない」文化)が関わるのが特徴です。",
+    a: "支援職のバーンアウト(燃え尽き症候群)とは、看護師・介護士・福祉職・心理職・教員など、人を支える仕事をする人に起こる慢性的な心身の消耗状態です。情緒的消耗・脱人格化・達成感の低下という3つの側面から捉えられ、長期的なストレスと感情労働が背景にあります。一般のバーンアウトと異なり、対人援助職特有の構造(感情労働・共感疲労・「弱音を吐けない」文化)が関わるのが特徴です。",
   },
   {
     q: "バーンアウトは「ただの疲れ」と何が違いますか?",
@@ -17,19 +17,19 @@ const FAQ_ITEMS = [
   },
   {
     q: "「気合いで乗り切る」では本当にダメですか?",
-    a: "短期的には可能でも、長期的にはバーンアウトを深刻化させます。バーンアウトの状態で気合いを入れて働き続けると、ある日突然動けなくなる「燃え尽き」状態に陥ります。「気合いで乗り切れた」と感じる人の多くは、実は別の形(身体症状・人間関係の破綻・うつ症状)で代償を払っています。早めの整理が結果的に最も効率的な対処です。",
+    a: "気合いで乗り切ろうとすると、疲れや不調を後回しにしてしまうことがあります。眠れない、休んでも疲れが取れないなどの変化がないか、自分の状態を確かめてみてください。",
   },
   {
     q: "受診のタイミングはいつですか?",
-    a: "①身体症状(不眠・頭痛・動悸・吐き気)が2週間以上続いている、②朝の起床がつらく出勤が困難、③「消えてしまいたい」感覚がある、のいずれかに当てはまる場合は心療内科・精神科への受診を検討してください。「受診するほどではないかも」と思っている段階での受診が、重症化を防ぎます。",
+    a: "①身体症状(不眠・頭痛・動悸・吐き気)が2週間以上続いている、②朝の起床がつらく出勤が困難、③「消えてしまいたい」感覚がある、のいずれかに当てはまる場合は心療内科・精神科への受診を検討してください。2週間は、あくまで目安です。つらさが強いときや、生活や仕事に支障が出ているときは、2週間を待たずに相談してください。「受診するほどではないかも」と迷う段階でも、早めに相談してください。",
   },
   {
     q: "休職は「逃げ」になりますか?",
-    a: "なりません。むしろ、バーンアウトを放置して働き続けることが、利用者・同僚・自分自身にとってのリスクになります。休職は「キャリアの終わり」ではなく「継続するための一時停止」です。回復には3〜6ヶ月程度の休養が必要なケースもあり、早めに休んだ方が結果的に職場復帰が早くなります。",
+    a: "休職は、逃げかどうかで決めるものではありません。心や体の状態と、職場で負担をどこまで減らせるかを見ながら、主治医などと相談して選ぶ方法の一つです。業務量や担当、勤務時間を変えることで、負担を下げられる場合もあります。負担の調整は、本人だけの努力で進めるものではなく、職場の側にも関わる課題です。職場に話しにくいときは、主治医や社外の相談窓口に先に相談する方法もあります。休む・休まないのどちらが正しいということではなく、そのときの状態に合わせて選ぶことが大切です。",
   },
   {
     q: "バーンアウトから回復するまでどのくらいかかりますか?",
-    a: "状態の深さによって個人差が大きく、軽度であれば数週間〜数ヶ月、中程度以上では半年〜1年以上かかることもあります。重要なのは「症状の改善」ではなく「再発しない構造を作ること」です。「治った」と感じても、職場環境や個人の対処パターンが変わっていないと再発します。回復期間中に構造の整理を進めることが、持続可能な回復につながります。",
+    a: "人によって大きく違い、一律の期間は示せません。症状が軽くなることに加えて、職場の負担や、自分の対処のしかたを見直していくことが、続けられる働き方につながります。詳しくは「燃え尽き症候群の回復期間の目安」で整理しています。",
   },
   {
     q: "支援職を辞めるべきかどうか、どう判断すればいいですか?",
@@ -48,7 +48,7 @@ export default function HelperBurnoutPillar() {
       faq={FAQ_ITEMS}
     >
       <p className="text-stone-600 text-sm leading-relaxed mb-2 pl-4 border-l-2 border-stone-200">
-        「もしかして燃え尽きかも」と感じているあなたへ。気合いで乗り切るのではなく、構造を知って段階に応じた対処をすることが、回復への最短ルートです。
+        「もしかして燃え尽きかも」と感じているあなたへ。気合いで乗り切るのではなく、今の状態を知り、合った対処を考えるための記事です。
       </p>
 
       {/* ▼ 監修者ボックス */}
@@ -73,8 +73,8 @@ export default function HelperBurnoutPillar() {
 
       <p>
         バーンアウトは「気合い」で乗り切れる状態ではありません。
-        無理を続けると、ある日突然動けなくなる本格的な燃え尽きに発展します。
-        重要なのは、<strong>今がどの段階かを把握し、段階に応じた対処をする</strong>ことです。
+        働けていても、消耗が重なっていることがあります。
+        今の状態に近いものを知ることは、対処を考える手がかりになります。
       </p>
 
       <p>
@@ -83,7 +83,7 @@ export default function HelperBurnoutPillar() {
       </p>
 
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 「消えてしまいたい」「いなくなりたい」感覚が続いている方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
+        ※ 「消えてしまいたい」「いなくなりたい」感覚がある方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
       </p>
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
@@ -103,11 +103,11 @@ export default function HelperBurnoutPillar() {
       <p>
         バーンアウト(burnout / 燃え尽き症候群)とは、長期的なストレスにより心身のエネルギーが枯渇した状態を指します。
         1974年に米国の心理学者ハーバート・フロイデンバーガーが提唱した概念で、
-        その後マスラックらが3つの中核症状を整理しました。
+        その後マスラックらが、バーンアウトを捉える3つの側面を整理しました。
       </p>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">バーンアウトの3つの中核症状</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">バーンアウトを捉える3つの側面</p>
         <ul className="space-y-2 text-sm text-stone-600 leading-[1.9]">
           <li>① <strong>情緒的消耗感</strong>——感情のエネルギーが枯渇し、何も感じなくなる</li>
           <li>② <strong>脱人格化</strong>——利用者・同僚に対して冷たく機械的になる</li>
@@ -116,8 +116,7 @@ export default function HelperBurnoutPillar() {
       </div>
 
       <p>
-        この3つは独立して起きるのではなく、<strong>連動して進行する</strong>のが特徴です。
-        情緒的消耗が進むと脱人格化が起き、達成感が低下する——という流れです。
+        この3つは<strong>関わり合っていて</strong>、現れ方や順番は人によって違います。
       </p>
 
       <p className="text-sm text-stone-600 leading-relaxed">
@@ -144,8 +143,8 @@ export default function HelperBurnoutPillar() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           支援職は利用者の苦しみに共感し続ける仕事です。
           この<Link to="/articles/compassion-fatigue-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労</Link>が、バーンアウトと重なって進行することが多いです。
-          共感疲労単独でも辛いところに、バーンアウトが加わると<strong>2倍の負荷</strong>がかかります。
-          だから一般のバーンアウトより回復に時間がかかります。
+          共感疲労だけでもつらいところに、バーンアウトが重なることがあります。
+          そのため、仕事の量だけでなく、共感による疲れにも目を向ける必要があります。
         </p>
       </div>
 
@@ -154,7 +153,7 @@ export default function HelperBurnoutPillar() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           支援職の職場には「自分が頑張るべき」「弱音は禁物」という文化が残っています。
           結果、限界が来てもサインを無視し続け、<strong>身体が反応として表現するまで気づけない</strong>構造があります。
-          「自分が辛い」と認めること自体が難しい——これが回復を遅らせる最大の要因の一つです。
+          「自分が辛い」と認めること自体が難しい——そのために、休むことや相談することが遅れる場合があります。
         </p>
       </div>
 
@@ -184,8 +183,8 @@ export default function HelperBurnoutPillar() {
         </div>
       </div>
       <p>
-        この3つははっきり分かれるものではなく、<strong>続けて進むことがよくあります</strong>。
-        共感疲労が長引くと燃え尽きに、燃え尽きを放置するとうつ病に移ることがあるため、早めに気づくことが大切です。
+        この3つは、はっきり分かれるものではなく、<strong>重なることがあります</strong>。
+        ただし、共感疲労から燃え尽き、うつ病へと、決まった順番で進むわけではありません。落ち込みや興味のなさが続くときは、仕事との関係だけで考えず、医療機関に相談してください。
       </p>
 
       <h2>職種によって違う燃え尽きのかたち</h2>
@@ -227,8 +226,8 @@ export default function HelperBurnoutPillar() {
 
       <h2>バーンアウトの3段階——今、自分はどこにいるか</h2>
       <p>
-        バーンアウトは一気に起きるのではなく、<strong>段階的に進行</strong>します。
-        段階によって対処法が異なるため、まず自分がどこにいるかを把握することが重要です。
+        以下の3段階は、対処を考えるために<strong>筆者が整理した目安</strong>です。医学的な重症度の判定ではありません。
+        実際の経過は、順番どおりに進むとは限りません。今の状態に近いものを、対処を考える手がかりにしてください。
       </p>
 
       {/* ▼ 段階表示ブロック */}
@@ -250,7 +249,7 @@ export default function HelperBurnoutPillar() {
             <p>・休日も仕事のことが頭から離れない</p>
             <p>・「自分は頑張れている」と思いたい気持ちが強い</p>
             <p className="pt-2 mt-2 border-t border-stone-200">
-              <strong className="text-stone-700">この段階の対処</strong>:休息の質を上げる(<Link to="/articles/helper-rest-types" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">7つの要素</Link>)・業務量の調整・自分の限界を認める。早めに気づければ、ここで止められます。
+              <strong className="text-stone-700">この段階の対処</strong>:休息の質を上げる(<Link to="/articles/helper-rest-types" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">7つの要素</Link>)・業務量の調整・自分の限界を認める。早めに気づくと、負担を調整しやすくなります。
             </p>
           </div>
         </div>
@@ -312,14 +311,14 @@ export default function HelperBurnoutPillar() {
       <h2>「気合いで乗り切る」がなぜダメか</h2>
       <p>
         日本の職場文化では「気合いで乗り切れ」「皆そうやって乗り越えてきた」が美徳のように語られます。
-        しかし、心理学的にこれは<strong>合理的な対処法ではない</strong>ことが明らかになっています。
+        しかし、このやり方には、次のような見落としやすい点があります。
       </p>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">① 限界サインを抑え込むほど、症状が深まる</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           身体は「限界です」とサインを出しています。それを意志で抑え込んでも、限界自体は消えません。
-          むしろ無理を続けることで、より大きな反応(動けなくなる・パニック発作)へと進みます。
+          無理を続けるうちに、動けなくなるなど、より大きな不調につながることもあります。
         </p>
       </div>
 
@@ -332,26 +331,24 @@ export default function HelperBurnoutPillar() {
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 急に動けなくなる「燃え尽き」のリスク</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">③ 働けていても、消耗していることがある</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          気合いで抑え込み続けると、ある日突然「何もできない」状態に陥ることがあります。
-          周囲には「いつも元気そうだったのに」と見えますが、内側では限界が蓄積し続けていた結果です。
-          こうなると回復に半年〜1年以上かかることも珍しくありません。
+          いつもどおりに働けていると、自分でも消耗に気づきにくいことがあります。
+          休んでも疲れが取れない、眠れない、気持ちが動きにくいといった変化がないかを、ときどき確かめてみてください。
         </p>
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 利用者へのリスクも増える</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">④ 仕事に影響が出ることもある</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          バーンアウト状態で働き続けると、判断ミス・対応の質低下・利用者への冷淡な対応など、
-          支援の質そのものが低下します。「自分が頑張る」ことが、結果的に利用者にとってのリスクになります。
-          「休む」ことが、自分だけでなく利用者を守ることでもあります。
+          疲れが強いときは、集中や判断がいつもどおりにいかなかったり、利用者に気持ちを向けにくくなったりすることがあります。
+          努力や思いやりが足りないからではありません。業務量や休息のとり方、人員や相談できる体制など、職場の側で整えることも合わせて考える必要があります。
         </p>
       </div>
 
       <h2>受診の目安——心療内科・精神科に行くべきタイミング</h2>
       <p>
-        「受診するほどではないかも」と思っている段階での受診が、最も悪化を防ぎます。
+        「受診するほどではないかも」と迷う段階でも、早めに相談してください。
         以下に当てはまる場合は受診を検討してください。
       </p>
 
@@ -368,14 +365,22 @@ export default function HelperBurnoutPillar() {
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
+        2週間は、あくまで目安です。つらさが強いときや、生活や仕事に支障が出ているときは、2週間を待たずに相談してください。
+      </p>
+
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        ※ 特に「消えてしまいたい」「いなくなりたい」感覚があるときは、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。今にも自分を傷つけてしまいそうなときは、119番（救急）に連絡してください。
+      </p>
+
+      <p className="text-sm text-stone-600 leading-relaxed">
         受診先は「心療内科」または「精神科」が適切です。初診予約は数日〜数週かかることがあるため、早めの予約をおすすめします。
         「予約だけ取って、行くかどうかは別」でも構いません。予約を取るだけでも心が少し楽になることがあります。
       </p>
 
       <h2>休職の判断軸</h2>
       <p>
-        休職は「キャリアの終わり」ではなく「<strong>継続するための一時停止</strong>」です。
-        以下に当てはまる場合は休職を検討するタイミングです。
+        休職は、心や体の状態を整えるために、いったん仕事の負担から離れる方法の一つです。業務量や担当、勤務時間の調整など、ほかの方法と合わせて考えられます。
+        以下のようなことがあるときは、主治医などに相談してみてください。
       </p>
 
       <div className="card">
@@ -391,26 +396,27 @@ export default function HelperBurnoutPillar() {
 
       <p className="text-sm text-stone-600 leading-relaxed">
         休職への抵抗には「迷惑をかける」「戻れなくなる」「評価が下がる」など複数の側面があります。
-        しかし、限界を超えて働き続けることのリスクの方が、結果的には大きいことが多いです。
-        判断は焦らず、医師・カウンセラー・産業医と相談しながら決めることをおすすめします。
+        どれも自然な心配です。一人で決めようとせず、今の状態を医師やカウンセラー、産業医などに伝えて、一緒に考えてください。
         詳しくは<Link to="/articles/helper-leave-of-absence-hesitation" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">休職をためらう心理</Link>もご覧ください。
       </p>
 
       <h2>回復までのロードマップ</h2>
       <p>
-        バーンアウトからの回復は、段階を踏んだプロセスです。「治す」というより「<strong>再発しない構造を作る</strong>」というイメージが正確です。
+        ここでは、バーンアウトからの回復を、4つのフェーズに分けて整理します。筆者による整理で、医学的に決まった段階ではありません。
+        順番どおりに進むとは限らず、決まった期間もありません。回復期間の考え方は、<Link to="/articles/burnout-recovery-period" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群の回復期間の目安</Link>で整理しています。
       </p>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">フェーズ1:休養・安定化(1〜3ヶ月)</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">フェーズ1:休養・安定化</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           まずは身体と心を休めることが最優先。仕事のことを考えない時間を確保し、睡眠・食事・身体の整えを優先します。
-          この段階では「何かしなければ」という焦りが出ますが、<strong>意図的に何もしない</strong>ことが回復を進めます。
+          この段階では「何かしなければ」という焦りが出ることがあります。強い消耗がある時期には、意図的に活動を減らし、休息を優先することが、回復を支える場合があります。
+          ただ、何もしないでいることがつらい人もいます。その場合は、無理に続けず、過ごし方を主治医などと相談してください。
         </p>
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">フェーズ2:振り返り・整理(2〜4ヶ月)</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">フェーズ2:振り返り・整理</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           体力が戻ってきたら、「なぜバーンアウトに至ったのか」を構造的に整理します。
           職業構造・職場環境・個人の対処パターン・関係性——複数の視点から原因を見つめ直します。
@@ -419,11 +425,11 @@ export default function HelperBurnoutPillar() {
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">フェーズ3:再構築(3〜6ヶ月)</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">フェーズ3:再構築</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           振り返りで見えた構造を元に、新しい働き方・関わり方を再構築します。
           <Link to="/articles/boundary-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">境界線</Link>の引き方・<Link to="/articles/self-function-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己機能</Link>の回復・<Link to="/articles/self-compassion-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">セルフコンパッション</Link>の練習など。
-          ここで「何が変わったか」を実感できれば、再発リスクが大きく下がります。
+          ここで「何が変わったか」を確かめておくと、続けられる働き方を考える手がかりになります。
         </p>
       </div>
 
@@ -437,14 +443,12 @@ export default function HelperBurnoutPillar() {
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
-        重要なのは、<strong>各フェーズを飛ばさない</strong>こと。
-        「早く復職しなければ」と焦ってフェーズ2・3を飛ばすと、再発しやすくなります。
-        時間をかけることが、結果的に最も早い回復につながります。
+        「早く復職しなければ」と焦るときほど、今の状態で何が必要かを、主治医などと確かめてみてください。
       </p>
 
       <h2>一人で抱え込まないために</h2>
       <p>
-        バーンアウトを一人で乗り越えるのは困難です。以下の選択肢を組み合わせて使うことをおすすめします。
+        一人で抱えなくて大丈夫です。以下の選択肢を、状態に合わせて組み合わせることができます。
       </p>
 
       <div className="card space-y-3 text-sm">
@@ -454,11 +458,11 @@ export default function HelperBurnoutPillar() {
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700">② カウンセラー(公認心理師など)</p>
-          <p className="text-stone-600 leading-[1.9]">バーンアウトの構造整理・関係性の整理・再構築のサポートに。職場外の専門家を選ぶことで、安心して話せます。</p>
+          <p className="text-stone-600 leading-[1.9]">バーンアウトの構造整理・関係性の整理・再構築のサポートに。職場の外の専門家を選ぶと、職場では話しにくいことを話しやすい場合があります。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700">③ 産業医・産業保健スタッフ</p>
-          <p className="text-stone-600 leading-[1.9]">職場に産業医がいる場合、守秘義務があるため安心して相談できます。職場への配慮事項の伝達も依頼できます。</p>
+          <p className="text-stone-600 leading-[1.9]">産業医には守秘義務がありますが、職場と調整するために、必要な範囲の情報が会社に伝わる場合もあります。何を、誰に伝えてよいかを、面談のときに確認しておくとよいです。職場への配慮事項の伝達も依頼できます。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700">④ スーパーバイザー(心理職など)</p>
@@ -497,6 +501,8 @@ export default function HelperBurnoutPillar() {
         </ul>
         <p className="font-medium text-stone-700 mb-2 mt-4">回復・対処について</p>
         <ul className="space-y-1.5 text-stone-600">
+          <li>・<Link to="/articles/burnout-recovery-period" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群の回復期間の目安</Link></li>
+          <li>・<Link to="/articles/burnout-not-recovering" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群が治らないと感じる支援職へ</Link></li>
           <li>・<Link to="/articles/compassion-fatigue-coping" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労からの回復方法</Link></li>
           <li>・<Link to="/articles/helper-rest-types" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">休息に必要な7つの要素</Link></li>
           <li>・<Link to="/articles/why-self-care-doesnt-work" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">セルフケアが効かない理由</Link></li>

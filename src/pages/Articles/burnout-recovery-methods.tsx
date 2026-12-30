@@ -9,23 +9,23 @@ import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../dat
 const FAQ_ITEMS = [
   {
     q: "燃え尽き症候群の回復方法で最も大事なことは何ですか?",
-    a: "「気合いで治す」「もっと頑張る」というアプローチをやめることです。燃え尽きは長期的な消耗から起きるもので、努力で乗り越えるものではありません。むしろ「離れる」「やめる」「休む」を意識的に選ぶことが、最も効果的な回復方法です。「何かをする」より「何をしないか」を決めることが鍵になります。",
+    a: "「気合いで治す」「もっと頑張る」というアプローチをやめることです。燃え尽きは長期的な消耗から起きるもので、努力で乗り越えるものではありません。むしろ「離れる」「やめる」「休む」を意識的に選ぶことを、大切にしてください。「何かをする」より「何をしないか」を決めることが鍵になります。",
   },
   {
     q: "セルフケアだけで治りますか?",
-    a: "軽度なら可能ですが、中度以上はセルフケアだけでは難しいです。燃え尽きの中核問題は「消耗を生む構造」にあり、職場環境・対人パターン・自己否定など構造への対処が必要です。これは一人で見えにくいことが多く、医療機関・カウンセラー・産業医など、複数の専門家サポートを組み合わせることが現実的です。「セルフケアで何とかしよう」と粘りすぎると、慢性化のリスクが高まります。",
+    a: "セルフケアで楽になる人もいますが、それだけで足りるかどうかは、人や状況によって違います。消耗には、仕事の量や職場の環境など、自分だけでは変えにくいことも関わります。セルフケアを続けてもつらさが変わらないときや、生活や仕事に支障が出ているときは、医療機関・カウンセラー・産業医などに相談してください。うまくいかないのは、努力が足りないからではありません。",
   },
   {
     q: "回復までどれくらいかかりますか?",
-    a: "軽度なら1〜2ヶ月、中度で3〜6ヶ月、重度で半年〜1年以上が一般的です。ただし「症状の改善」と「持続可能な回復」は別で、症状が消えてもすぐ復職すると再発しやすいです。詳しくは「燃え尽き症候群はどれくらいで治る?」を参照してください。",
+    a: "かかる時間は人によって大きく違い、「軽ければ何か月」という確立した目安はありません。期間の長さそのものが、回復の良し悪しを表すものでもありません。日数よりも、休んで疲れが取れるようになったか、感情や関心が戻ってきたかを手がかりにしてください。症状が軽くなっても、すぐに元の働き方へ戻すと、また消耗することがあります。詳しくは「燃え尽き症候群の回復期間の目安」で整理しています。",
   },
   {
     q: "やってはいけない回復方法はありますか?",
-    a: "あります。①「気合いで治す」精神論、②「セルフケアだけで何とかする」抱え込み、③「早く復職しよう」と焦る、④「休みすぎは怠け」と自分を責める、⑤「気分転換にもっと活動する」逆効果のアプローチ。これらは慢性化を最大化します。本記事内の「避けたい3つの罠」を参照してください。",
+    a: "あります。①「気合いで治す」精神論、②「セルフケアだけで何とかする」抱え込み、③「早く復職しよう」と焦る、④「休みすぎは怠け」と自分を責める、⑤「気分転換にもっと活動する」逆効果のアプローチ。こうしたやり方は、消耗を重ねてしまうことがあります。本記事内の「避けたい3つの罠」を参照してください。",
   },
   {
     q: "復職するまでに何をすべきですか?",
-    a: "回復の確認ポイントは4つ。①休息で疲れが取れる、②感情が動き始める、③仕事への関心が戻る、④職場・関係性のパターンが変わった。特に④が重要で、構造的な変化なしに戻ると再発しやすいです。詳しくは「燃え尽き症候群からの復職」を参照してください。",
+    a: "回復の確認ポイントは4つ。①休息で疲れが取れる、②感情が動き始める、③仕事への関心が戻る、④職場・関係性のパターンが変わった。すべてがそろわないと戻れない、という条件ではありません。主治医や産業医と相談しながら決めてください。詳しくは「燃え尽き症候群からの復職」を参照してください。",
   },
   {
     q: "「治った」とどうやって判断しますか?",
@@ -33,7 +33,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "「治らない」と感じる時はどうすればいいですか?",
-    a: "「治らない」のではなく「治っても再発する」状態であることが多いです。構造を整理しないまま症状の改善だけを追っていることが原因の場合があります。詳しくは「燃え尽き症候群が治らない」を参照してください。一人で抱えず、専門家サポートを使うタイミングです。",
+    a: "「治る・治らない」の二択ではなく、症状、職場の環境、負担の戻り方などに分けて見直すことができます。別の病気が重なっていることもあるため、医療機関にも相談してください。詳しくは「燃え尽き症候群が治らない」を参照してください。一人で抱えず、専門家サポートを使うタイミングです。",
   },
 ]
 
@@ -74,7 +74,7 @@ export default function BurnoutRecoveryMethods() {
 
       <p>
         こうした状態の方は少なくありません。
-        燃え尽き症候群(バーンアウト)の<strong>回復方法</strong>には実はパターンがあり、効果的な順序と組み合わせがあります。
+        燃え尽き症候群(バーンアウト)の回復を支える方法は、いくつかの方向に分けて考えることができます。
       </p>
 
       <p>
@@ -84,11 +84,11 @@ export default function BurnoutRecoveryMethods() {
 
       <p>
         結論からお伝えすると、回復の鍵は<strong>「何かをする」より「何をしないか」を決めること</strong>です。
-        「気合いで治す」「もっと頑張る」というアプローチは、慢性化を最大化します。
+        「気合いで治す」「もっと頑張る」というやり方は、消耗を重ねてしまうことがあります。
       </p>
 
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 「消えてしまいたい」「いなくなりたい」感覚が続いている方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
+        ※ 「消えてしまいたい」「いなくなりたい」感覚がある方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
       </p>
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
@@ -105,8 +105,7 @@ export default function BurnoutRecoveryMethods() {
 
       <h2>結論——「気合い」より「構造」を変える</h2>
       <p>
-        燃え尽き症候群の回復で最も多い誤解が、「<strong>もっと頑張れば治る</strong>」「<strong>気合いで乗り越えられる</strong>」というアプローチです。
-        これは慢性化を最大化する最大の要因です。
+        燃え尽き症候群の回復では、「もっと頑張れば治る」「気合いで乗り越えられる」と考えてしまうことがあります。ただ、無理を重ねるうちに、休むことや相談することが後回しになる場合があります。
       </p>
 
       <div className="card">
@@ -120,8 +119,7 @@ export default function BurnoutRecoveryMethods() {
 
       <h2>回復方法の3つの方向</h2>
       <p>
-        燃え尽きの回復は、<strong>3つの方向</strong>を組み合わせることで効果が最大化します。
-        どれか一つではなく、複数を並行することが基本です。
+        回復を支える方法は、大きく3つの方向に分けられます。状態や事情に合わせて、組み合わせて使うことができます。
       </p>
 
       <div className="card">
@@ -143,7 +141,7 @@ export default function BurnoutRecoveryMethods() {
           カウンセラー(公認心理師など)による対話。<br />
           <strong>対象</strong>:構造を整理したい・対処パターンを見直したい・自己否定が強い<br />
           <strong>役割</strong>:消耗を生む構造の整理・対処パターンの見直し<br />
-          <strong>重要性</strong>:中度以上の場合、心理的アプローチなしでの回復は難しいことが多いです
+          <strong>使いどころ</strong>:消耗につながった負担や関わり方を、一人では整理しにくいと感じるとき
         </p>
         <p className="text-xs text-stone-500 mt-2">
           詳しくは→ <Link to="/articles/structural-counseling-method" className="underline underline-offset-2">構造整理型カウンセリングとは</Link>
@@ -154,9 +152,9 @@ export default function BurnoutRecoveryMethods() {
         <p className="text-sm font-medium text-stone-700 mb-2">③ セルフケア</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           自分でできる日常的なケア。<br />
-          <strong>対象</strong>:軽度〜中度・回復過程の維持<br />
+          <strong>対象</strong>:日々の過ごし方を整えたいとき・回復の途中を支えたいとき<br />
           <strong>役割</strong>:身体の回復・日常的なエネルギー保持<br />
-          <strong>注意</strong>:セルフケアだけで何とかしようとすると、慢性化のリスクが高まります
+          <strong>注意</strong>:つらさが続くときは、セルフケアだけで抱えず、相談することも考えてください
         </p>
         <p className="text-xs text-stone-500 mt-2">
           詳しくは→ <Link to="/articles/why-self-care-doesnt-work" className="underline underline-offset-2">セルフケアが効かない理由</Link>
@@ -164,8 +162,8 @@ export default function BurnoutRecoveryMethods() {
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
-        この3つを<strong>並行して使う</strong>ことが、最も効果的な回復方法です。
-        単独ではなく組み合わせで使うことで、症状の管理・構造の整理・日常のケアが同時に進みます。
+        この3つは、状態に合わせて組み合わせることができます。
+        全部を同時に行う必要はありません。
       </p>
 
       <h2>今日からできる7つの回復アプローチ</h2>
@@ -181,7 +179,7 @@ export default function BurnoutRecoveryMethods() {
           消耗源(職場・人間関係・過剰な責任)から、可能な範囲で物理的に離れます。
           休職・有給取得・業務調整・配置変更——どんな手段でも構いません。
           「離れる」が罪悪感を伴うのは正常な反応ですが、それに従わないでください。
-          燃え尽きは「離れないと回復しない」状態です。
+          すぐに離れるのが難しいときは、業務量や担当を減らせないか相談する方法もあります。
         </p>
       </div>
 
@@ -218,7 +216,7 @@ export default function BurnoutRecoveryMethods() {
           ・カウンセリングを受ける<br />
           ・信頼できる人に話を聞いてもらう<br />
           ・家事を誰かにお願いする<br />
-          「ケアされること」自体が、回復の最重要要素です。
+          「ケアされること」も、回復を支える時間になります。
         </p>
       </div>
 
@@ -249,12 +247,11 @@ export default function BurnoutRecoveryMethods() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">⑦ 専門家サポートに繋がる</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          中度以上の燃え尽きでは、一人で回復するのはほぼ不可能です。
-          ためらわず専門家サポートに繋がります。<br />
+          つらさが続くときや、一人で抱えるのが難しいと感じるときは、専門家に相談する方法があります。<br />
           ・心療内科・精神科(症状管理・診断書)<br />
           ・カウンセラー(構造の整理)<br />
           ・産業医(職場との橋渡し)<br />
-          「迷ったらまず受診」が安全です。詳しくは<Link to="/articles/burnout-which-clinic" className="underline underline-offset-2">何科に行くべきか</Link>を参照してください。
+          迷う段階でも、早めに相談してください。詳しくは<Link to="/articles/burnout-which-clinic" className="underline underline-offset-2">何科に行くべきか</Link>を参照してください。
         </p>
       </div>
 
@@ -269,7 +266,7 @@ export default function BurnoutRecoveryMethods() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">罠① 「気合いで治す」精神論</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          「もう少し頑張れば良くなる」「自分の意志で乗り越えよう」というアプローチは、最も慢性化を招きます。
+          「もう少し頑張れば良くなる」「自分の意志で乗り越えよう」というアプローチは、消耗を重ねてしまうことがあります。
           燃え尽きは「努力不足」ではなく「努力過多の結果」です。
           ここで「気合い」を入れると、消耗源が増えるだけです。
           むしろ「<strong>頑張らない</strong>」「<strong>気を抜く</strong>」を意識的に練習することが、回復への道です。
@@ -280,24 +277,21 @@ export default function BurnoutRecoveryMethods() {
         <p className="text-sm font-medium text-stone-700 mb-2">罠② 「セルフケアだけで何とかしよう」抱え込み</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           「専門家に頼るのは申し訳ない」「自分で解決すべき」と思う方は多いです。
-          しかし中度以上の燃え尽きは、セルフケアだけでは回復が難しいです。
-          特に「<strong>構造の整理</strong>」は、一人では見えにくく、第三者の視点が必要です。
-          一人で抱え込むことが「自立」ではありません。「<strong>適切に頼る</strong>」が本当の自立です。
+          しかし、セルフケアを続けても、つらさが変わらないことがあります。仕事の負担や人との関わり方は一人では見えにくいこともあり、第三者と話すと整理しやすくなる場合があります。頼ることも、自分を守る方法の一つです。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">罠③ 「早く復職しよう」の焦り</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          「迷惑をかけている」「早く戻らなければ」という焦りが、早期復職→再発の悪循環を生みます。
-          症状が一時改善しても、構造が変わっていないと再発します。
-          「<strong>急がば回れ</strong>」が燃え尽き回復の鉄則。詳しくは<Link to="/articles/burnout-back-to-work" className="underline underline-offset-2">燃え尽き症候群からの復職</Link>を参照してください。
+          「迷惑をかけている」「早く戻らなければ」という焦りから、負担を一度に戻してしまうことがあります。症状が軽くなっても、職場の負担が変わらないまま戻ると、また消耗することがあります。詳しくは<Link to="/articles/burnout-back-to-work" className="underline underline-offset-2">燃え尽き症候群からの復職</Link>を参照してください。
         </p>
       </div>
 
       <h2>段階別の回復方法</h2>
       <p>
-        燃え尽きの段階によって、適切なアプローチが変わります。
+        以下の「軽度」「中度」「重度」は、対処を考えるために筆者が整理した目安です。医学的な重症度の判定ではなく、必ず順番に進むものでもありません。今の状態や事情に合わせて、参考にしてください。
+        どの段階でも、回復にかかる期間は一律には決められません。人によって違う理由は、<Link to="/articles/burnout-recovery-period" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群の回復期間の目安</Link>で整理しています。
       </p>
 
       <div className="card">
@@ -305,8 +299,7 @@ export default function BurnoutRecoveryMethods() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           <strong>症状</strong>:疲労感・少しのモチベーション低下・休日に回復できる<br />
           <strong>適切なアプローチ</strong>:セルフケア中心(睡眠・食事・離れる時間)+ 産業医面談<br />
-          <strong>期間</strong>:1〜2ヶ月で回復可能<br />
-          <strong>注意</strong>:この段階で気づけるかどうかが分かれ目です。「まだ大丈夫」と放置すると重症化します。
+          <strong>注意</strong>:「まだ大丈夫」と感じるときも、負担を見直す機会にしてください。
         </p>
       </div>
 
@@ -314,8 +307,7 @@ export default function BurnoutRecoveryMethods() {
         <p className="text-sm font-medium text-stone-700 mb-2">中度の段階</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           <strong>症状</strong>:慢性的疲労・出勤前の身体症状・脱人格化・達成感の低下<br />
-          <strong>適切なアプローチ</strong>:医療機関の受診 + カウンセリング + セルフケア<br />
-          <strong>期間</strong>:3〜6ヶ月<br />
+          <strong>適切なアプローチ</strong>:医療機関への相談も選択肢に含め、カウンセリングやセルフケアを状態に合わせて検討する<br />
           <strong>注意</strong>:休職の検討も視野に入れる段階です。
         </p>
       </div>
@@ -325,7 +317,6 @@ export default function BurnoutRecoveryMethods() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           <strong>症状</strong>:出勤困難・希死念慮・身体症状の長期化・感情麻痺<br />
           <strong>適切なアプローチ</strong>:即時の医療機関受診 + 休職 + カウンセリング<br />
-          <strong>期間</strong>:半年〜1年以上<br />
           <strong>注意</strong>:一人で何とかしようとする時期ではありません。専門家サポートを最優先してください。
         </p>
       </div>
@@ -418,8 +409,12 @@ export default function BurnoutRecoveryMethods() {
         <p>・「消えてしまいたい」「いなくなりたい」感覚がある</p>
       </div>
 
+      <p className="text-sm text-stone-600 leading-relaxed">
+        2週間は、あくまで目安です。つらさが強いときや、生活や仕事に支障が出ているときは、2週間を待たずに相談してください。
+      </p>
+
       <p className="text-xs text-stone-500 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 特に「消えてしまいたい」「いなくなりたい」感覚が続いている場合は、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。
+        ※ 特に「消えてしまいたい」「いなくなりたい」感覚があるときは、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。今にも自分を傷つけてしまいそうなときは、119番（救急）に連絡してください。
       </p>
 
       <h2>よくある質問</h2>
