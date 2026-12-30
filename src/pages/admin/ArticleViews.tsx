@@ -15,15 +15,28 @@ const INK = "#2C1F14"
 
 type ApiRow = { path: string; views: number; users: number; engagementSec: number; prevViews: number }
 type ApiResult = { days: number; fetchedAt: string; rows: ApiRow[] }
-type Row = ApiRow & { title: string; date: string; thinker: boolean; renewedAt: string }
+type Row = ApiRow & { title: string; date: string; thinker: boolean; check: boolean; renewedAt: string }
 type SortKey = "views" | "change" | "date"
-type Scope = "all" | "normal" | "thinker" | "renewed"
+type Scope = "all" | "normal" | "check" | "thinker" | "renewed"
+/** 閲覧0の一覧での、リニューアル済み/前の絞り込み */
+type ZeroFilter = "all" | "done" | "notyet"
 type DailyResult = { mode: "daily"; start: string; fetchedAt: string; rows: { path: string; date: string; views: number }[] }
 /** リニューアル前後の比較:リニューアル当日を除き、翌日〜昨日(N日)と、前日までの同じN日を比べる。最長90日 */
 type Renewal = { days: number; before: number; after: number }
 
 const RENEWED = new Map(RENEWED_ARTICLES.map((r) => [r.path, r.renewedAt]))
 const COMPARE_MAX_DAYS = 90
+
+/** セルフチェックの記事か。記事一覧(Articles.tsx)の「セルフチェック」と同じ範囲にする。
+ *  URL が -check で終わる(または -check- を含む)ものと、名前に check が付かない3本 */
+const CHECK_EXTRA = new Set([
+  "/articles/helper-boundary-board",
+  "/articles/helper-jdr-balance",
+  "/articles/helper-mabi-radar",
+])
+function isCheckPath(path: string): boolean {
+  return /-check(-|$)/.test(path) || CHECK_EXTRA.has(path)
+}
 
 /** 日本時間の今日から n 日ずらした日付(YYYY-MM-DD) */
 function jstDate(offsetDays: number, from?: string): string {
@@ -105,6 +118,7 @@ export default function ArticleViews() {
   const [sort, setSort] = useState<SortKey>("views")
   const [q, setQ] = useState("")
   const [zeroOnly, setZeroOnly] = useState(false)
+  const [zeroFilter, setZeroFilter] = useState<ZeroFilter>("all")
   const [daily, setDaily] = useState<DailyResult | null>(null)
   const [dailyLoading, setDailyLoading] = useState(false)
   const [dailyError, setDailyError] = useState("")
@@ -176,6 +190,7 @@ export default function ArticleViews() {
           title: a.title,
           date: (a as { updatedAt?: string }).updatedAt ?? "",
           thinker: a.path.startsWith("/articles/thinker-"),
+          check: isCheckPath(a.path),
           renewedAt: RENEWED.get(a.path) ?? "",
           views: r?.views ?? 0,
           users: r?.users ?? 0,
@@ -189,7 +204,7 @@ export default function ArticleViews() {
   const base = useMemo(() => {
     const kw = q.trim()
     const list = rows.filter((r) =>
-      (scope === "all" || (scope === "renewed" ? !!r.renewedAt : scope === "thinker" ? r.thinker : !r.thinker)) &&
+      (scope === "all" || (scope === "renewed" ? !!r.renewedAt : scope === "thinker" ? r.thinker : scope === "check" ? r.check : !r.thinker && !r.check)) &&
       (!kw || r.title.includes(kw) || r.path.includes(kw))
     )
     const diff = (r: Row) => r.views - r.prevViews
@@ -200,25 +215,30 @@ export default function ArticleViews() {
     )
   }, [rows, scope, sort, q])
 
-  const shown = useMemo(() => (zeroOnly ? base.filter((r) => r.views === 0) : base), [base, zeroOnly])
+  const shown = useMemo(
+    () => zeroOnly
+      ? base.filter((r) => r.views === 0 && (zeroFilter === "all" || (zeroFilter === "done") === !!r.renewedAt))
+      : base,
+    [base, zeroOnly, zeroFilter]
+  )
 
   // 表示中の一覧をCSVで保存(Excelで文字化けしないようBOM付き)
   const downloadCsv = () => {
     const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`
-    const header = ["path", "title", "views", "prev_views", "users", "avg_engagement_sec", "date", "thinker", "renewed_at", "renewal_days", "renewal_before", "renewal_after"]
+    const header = ["path", "title", "views", "prev_views", "users", "avg_engagement_sec", "date", "thinker", "renewed_at", "renewal_days", "renewal_before", "renewal_after", "self_check"]
     const lines = shown.map((r) => {
       const rn = renewal.get(r.path)
       return [
         r.path, r.title, r.views, r.prevViews, r.users,
         r.users ? Math.round(r.engagementSec / r.users) : 0, r.date, r.thinker ? 1 : 0,
-        r.renewedAt, rn ? rn.days : "", rn ? rn.before : "", rn ? rn.after : "",
+        r.renewedAt, rn ? rn.days : "", rn ? rn.before : "", rn ? rn.after : "", r.check ? 1 : 0,
       ].map(esc).join(",")
     })
     const blob = new Blob(["\uFEFF" + [header.join(","), ...lines].join("\n")], { type: "text/csv;charset=utf-8" })
     const url = URL.createObjectURL(blob)
     const a = document.createElement("a")
     a.href = url
-    a.download = `article-views-${days}d${zeroOnly ? "-zero" : ""}-${new Date().toISOString().slice(0, 10)}.csv`
+    a.download = `article-views-${days}d${zeroOnly ? (zeroFilter === "all" ? "-zero" : `-zero-${zeroFilter}`) : ""}-${new Date().toISOString().slice(0, 10)}.csv`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -228,7 +248,9 @@ export default function ArticleViews() {
   const total = base.reduce((n, r) => n + r.views, 0)
   const prevTotal = base.reduce((n, r) => n + r.prevViews, 0)
   const zero = base.filter((r) => r.views === 0).length
+  const zeroDone = base.filter((r) => r.views === 0 && r.renewedAt).length
   const totalChange = changeLabel(total, prevTotal)
+  const checkCount = rows.filter((r) => r.check).length
   // リニューアルした記事の合計(記事ごとに、それぞれの前後N日を足す)
   const renewedShown = base.filter((r) => r.renewedAt)
   const rnTotal = renewedShown.reduce((acc, r) => {
@@ -273,7 +295,7 @@ export default function ArticleViews() {
             <p className="text-lg font-medium" style={{ color: totalChange.color }}>{loading ? <span className="ish-skel" aria-label="読み込み中" /> : totalChange.text}</p>
           </div>
           <button
-            onClick={() => setZeroOnly((v) => !v)}
+            onClick={() => { setZeroOnly((v) => !v); setZeroFilter("all") }}
             className="text-left rounded-xl border p-3"
             style={zeroOnly ? { background: `${SAGE}22`, borderColor: SAGE } : { background: "white", borderColor: "#e7e5e4" }}
           >
@@ -289,10 +311,18 @@ export default function ArticleViews() {
           className="w-full px-3 py-2.5 rounded-xl border border-stone-300 bg-white text-sm mb-2 focus:outline-none"
         />
         <div className="flex flex-wrap gap-1.5 mb-2 text-xs">
-          {([["all", "すべて"], ["normal", "通常の記事"], ["thinker", "偉人・学者"], ["renewed", `リニューアル(${RENEWED_ARTICLES.length})`]] as [Scope, string][]).map(([v, l]) => (
+          {([["all", "すべて"], ["normal", "通常の記事"], ["check", `セルフチェック(${checkCount})`], ["thinker", "偉人・学者"], ["renewed", `リニューアル(${RENEWED_ARTICLES.length})`]] as [Scope, string][]).map(([v, l]) => (
             <button key={v} onClick={() => setScope(v)} className="px-3 py-1 rounded-full border" style={chip(scope === v)}>{l}</button>
           ))}
         </div>
+        {zeroOnly && (
+          <div className="flex flex-wrap gap-1.5 mb-2 text-xs items-center">
+            <span className="text-stone-400">閲覧0:</span>
+            {([["all", `すべて(${zero})`], ["done", `リニューアル済み(${zeroDone})`], ["notyet", `リニューアル前(${zero - zeroDone})`]] as [ZeroFilter, string][]).map(([v, l]) => (
+              <button key={v} onClick={() => setZeroFilter(v)} className="px-3 py-1 rounded-full border" style={chip(zeroFilter === v)}>{l}</button>
+            ))}
+          </div>
+        )}
         <div className="flex flex-wrap gap-1.5 mb-4 text-xs items-center">
           <span className="text-stone-400">並べ替え:</span>
           {([["views", "閲覧数"], ["change", "増えた順"], ["date", "新しい記事"]] as [SortKey, string][]).map(([v, l]) => (
@@ -343,6 +373,14 @@ export default function ArticleViews() {
                     <a href={r.path} target="_blank" rel="noopener noreferrer" className="block text-[13px] leading-snug hover:underline" style={{ color: INK }}>
                       {r.title}
                     </a>
+                    {zeroOnly && (
+                      <span
+                        className="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] border"
+                        style={r.renewedAt ? { background: `${SAGE}22`, borderColor: SAGE, color: "#3f5f50" } : { background: "white", borderColor: "#d6d3d1", color: "#57534e" }}
+                      >
+                        {r.renewedAt ? "リニューアル済み" : "リニューアル前"}
+                      </span>
+                    )}
                     <p className="text-[10px] text-stone-400 mt-1">
                       公開/更新 {r.date || "—"} ／ 閲覧者 {r.users.toLocaleString()} ／ 平均閲覧時間 {fmtTime(r.users ? r.engagementSec / r.users : 0)}
                       {r.renewedAt && <> ／ <span style={{ color: SAGE }}>リニューアル {r.renewedAt}</span></>}
