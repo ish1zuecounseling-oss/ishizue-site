@@ -1,186 +1,221 @@
 import ArticleLayout from "../../components/ArticleLayout"
-import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 import EmergencyText from "../../components/EmergencyText"
 import HotlineList from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 
 const FAQ_ITEMS = [
   {
-    q: "共感疲労とうつの一番大きな違いは何ですか？",
-    a: "影響が及ぶ範囲の違いです。共感疲労は、仕事・支援という文脈に結びつきやすい言葉です。うつ病は仕事に限らず、仕事以外の生活にも影響が及ぶことがあります。ただし、休日に楽になるかどうかだけでは見分けられません。",
+    q: "共感疲労は、うつ病になりますか？",
+    a: "必ずなるとは言えません。看護師の研究では、共感疲労と抑うつの症状との関連が報告されていますが、どちらが先か、どちらが原因かは分かっていません。順番を気にするより、今のつらさを相談してください。",
   },
   {
-    q: "共感疲労はうつに進行しますか？",
-    a: "共感疲労からバーンアウト、うつへと、決まった順番で進むとは確認されていません。ただ、重なって見られることはあります。落ち込みや楽しめない感じが続くときは、共感疲労かどうかを決める前に、医療機関に相談してください。",
+    q: "休みの日に楽になるなら、うつ病ではありませんか？",
+    a: "それだけでは決められません。楽になる日があっても、眠れない、仕事に支障が出ているなどのときは、医療機関に相談してください。楽になったことは、仕事の負担を見直す手がかりになります。",
   },
   {
-    q: "自分が共感疲労かうつかわかりません。どう判断すればいいですか？",
-    a: "消耗した状態では自己評価が難しくなるため、一人で正確に判断することには限界があります。休日に楽になるかどうかや、自分を責める気持ちの向かう先だけで、決めることはできません。見分けるためではなく、「いつから、どんなことで困っているか」を伝えるために書き留めておくと、医療機関で相談しやすくなります。",
-  },
-  {
-    q: "共感疲労とうつの両方が同時に起きることはありますか？",
-    a: "あります。実際の支援現場では両方が重なって現れることは珍しくありません。担当ケースのことが頭から離れない（共感疲労的な側面）と、休日にも気分が晴れず自己否定が続く（うつ的な側面）が同時に起きている場合は、専門家への相談が重要になります。",
-  },
-  {
-    q: "共感疲労とうつでは相談先は変わりますか？",
-    a: "状態の深刻さによって変わります。共感疲労の段階で日常生活が送れているなら、カウンセリングで消耗の構造を整理することが助けになります。うつ症状が強く、強い自己否定や希死念慮、生活全般への影響がある場合は、精神科・心療内科などの医療機関での相談を優先することが重要です。",
-  },
-  {
-    q: "「自分はうつだ」と思い込んでいるが実は共感疲労、ということはありますか？",
-    a: "あります。支援職は自分の消耗を「この程度で」と過小評価しやすい一方で、深く消耗した状態では「自分はうつかもしれない」と感じることもあります。逆に、本当はうつの段階に入っているのに「ただの共感疲労だ」と過小評価してしまうケースもあります。どちらの方向の誤認も起こり得るため、専門家による評価が助けになります。",
+    q: "カウンセリングと医療機関、どちらに相談すればよいですか？",
+    a: "眠れない、食べられない、生活や仕事に支障が出ているときは、まず医療機関に相談してください。気持ちや働き方を整理したいときは、心理カウンセリングも選択肢です。どちらか迷うときは、医療機関を先にしてください。",
   },
 ]
+
+const LINK = "underline underline-offset-2 text-stone-600 hover:text-stone-900"
 
 export default function CompassionFatigueVsDepression() {
   return (
     <ArticleLayout
-      title="共感疲労とうつの違い｜「自分はどっち？」がわからない支援職へ【公認心理師】"
-      description="「ただの疲れ？それともうつ？」が判断できない状態が続いていませんか。共感疲労とうつの違い・両者が重なるケース・相談先までを、支援職15年・累計300名以上の公認心理師が整理します。"
+      title="共感疲労とうつの違いとは？｜「どちらか分からない」ときの考え方と相談の目安【支援職向け】"
+      description="共感疲労とうつは、一緒に見られることがあり、自分だけで見分けることはできません。二つの言葉の意味、研究で分かっていること、相談のときに伝えること、受診の目安を、支援職向けに整理します。"
       url="https://www.ishizue-counseling.jp/articles/compassion-fatigue-vs-depression"
       date="2026-04-12"
       faq={FAQ_ITEMS}
     >
-      {/* ▼ 監修者ボックス（E-E-A-T 強化） */}
-      <div className="my-4 p-4 rounded-2xl border border-stone-200 bg-white">
-        <div className="flex items-start gap-3">
-          <div className="flex-shrink-0 w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center">
-            <span className="text-[10px] text-stone-500 tracking-wider">監修</span>
-          </div>
-          <div className="flex-1">
-            <p className="text-sm font-medium text-stone-800 mb-0.5">公認心理師による解説</p>
-            <p className="text-[11px] text-stone-500 leading-relaxed">
-              障害福祉15年・カウンセリング累計300名以上の臨床経験／こころの相談室いしずえ運営
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* ▼ カニバリ解消：ピラー記事への誘導 */}
-      <div className="my-4 p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-        <p className="text-[11px] text-stone-500 mb-1.5 tracking-wide">この記事は「共感疲労」シリーズの一部です</p>
-        <p className="text-xs text-stone-600 leading-relaxed">
-          共感疲労の症状・原因・診断・治し方の全体像は
-          <Link to="/articles/compassion-fatigue-complete" className="underline underline-offset-2 text-stone-700 hover:text-stone-900 mx-1 font-medium">
-            共感疲労とは（総合解説）
-          </Link>
-          にまとめています。本記事はそのうち「うつとの違い」を詳しく扱います。
-        </p>
-      </div>
-
+      <p className="text-stone-600 text-sm leading-relaxed mb-2 pl-4 border-l-2 border-stone-200">
+        共感疲労とうつは、自分だけで見分けることはできません。どちらか分からないままでも、相談してかまいません。
+      </p>
       <p>
-        共感疲労とうつの違いとは、消耗の原因・症状の範囲・回復のプロセスにおける本質的な差異のことです。
-        この二つは症状が似ており混同されやすいものですが、正しく区別することで、自分に必要なケアや相談先が
-        見えてきます。
+        利用者のことが頭から離れない。休みの日も、気持ちが重い。「仕事で疲れているだけなのか、うつなのか」と迷う方もいると思います。
+      </p>
+      <p>
+        この記事では、二つの言葉の意味と、研究で分かっていること、相談のときに伝えられることを整理します。どちらかを判定するための記事ではありません。
       </p>
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※「消えてしまいたい」気持ちがあるときは、先に<a href="#tsurasa" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">「つらさが強いとき」</a>をお読みください。
+        ※「消えてしまいたい」気持ちがあるときは、この記事を読み進める前に、下の<a href="#tsurasa" className={LINK}>「つらさが強いとき」</a>の案内を確認してください。
       </p>
 
-      <h2>なぜ混同されやすいのか：定義と心理的メカニズム</h2>
+      <h2>先に短い答え</h2>
+      <ul>
+        <li><strong>うつ病</strong>は、医師が診断する病気の名前です。</li>
+        <li><strong>共感疲労</strong>は、人を支える仕事の消耗を表すときに使われる言葉で、病気の診断名ではありません。</li>
+      </ul>
       <p>
-        共感疲労（Compassion Fatigue）とは、支援者が利用者・患者・相談者の苦しみに継続的に共感することで生じる、
-        心理的・感情的・身体的な消耗状態のことです。侵入症状（利用者の話が頭から離れない）・回避症状（特定のケースを
-        避けたくなる）・過覚醒（常に緊張している）・感情の麻痺が主な症状です。仕事から離れたときに楽になるかどうかは、人や時期によって違います。
+        種類の違う言葉なので、「どちらか一つ」とは限りません。共感疲労だと感じている人に、うつ病の治療が必要なこともあります。
       </p>
       <p>
-        うつ（抑うつ状態）は、持続的な抑うつ気分・興味と喜びの喪失・疲労感・自己否定感などを特徴とする状態です。
-        仕事以外の生活全般にわたって影響が及ぶ点が重要な特徴です。
-      </p>
-      <p>
-        疲労感・睡眠障害・集中力の低下という症状が共通して現れること、消耗した状態では自己評価が難しくなること、
-        支援職は自分の消耗を「この程度で」として過小評価しやすいことが、混同を生みやすくしています。
+        眠れない、食べられない、生活や仕事に支障が出ている。そんなときは、名前が分からなくても、医療機関に相談してください。
       </p>
 
-      <h2>現場で起こる具体例：「どちらかわからない」が生まれる場面</h2>
-      <h3>■ 相談支援の現場：休暇中に少し楽になった</h3>
+      <h2>言葉の意味</h2>
+
+      <h3>共感疲労</h3>
       <p>
-        担当ケースのことが頭から離れず、夜も眠れない日が続く。しかし長期休暇中に仕事のことを考えない時間が増えると、
-        少し気持ちが楽になる感覚がある。休暇中に楽になっても、それだけで「うつではない」とは言えません。眠れない日が続いているなら、医療機関に相談する目安になります。
+        人の苦痛やトラウマに関わる援助の負担に、重点を置いて使われることがある言葉です。研究者や質問紙によって、何を含めるかが違います。
       </p>
-      <h3>■ 福祉職の現場：休日も趣味が楽しめない</h3>
       <p>
-        仕事のことを考えていないはずの時間でも気持ちが晴れない。「何もしていない自分がダメな気がする」という
-        強い自己否定が続く。仕事以外の生活全般への影響と強い自己否定感は、うつのサインとして注意が必要です。
-      </p>
-      <h3>■ 心理職の現場：クライアントへの共感が急に戻る体験</h3>
-      <p>
-        長期休暇に入った直後から学校にいたときの緊張が緩み、数日後には「また生徒たちに関わりたい」という気持ちが
-        戻ってきた。休むことで楽になったのは、仕事の負担を見直す手がかりになります。どちらの状態かを決める材料にはなりません。
-      </p>
-      <h3>■ 就労支援の現場：両方が重なっている状態</h3>
-      <p>
-        担当利用者の状況が頭から離れず（共感疲労的な側面）、かつ仕事を離れた休日にも気分が晴れず自分を責め続ける
-        （うつ的な側面）状態が続く。実際の現場では両方が重なって現れることは珍しくなく、専門家への相談が
-        重要になります。
+        くわしくは、<Link to="/articles/compassion-fatigue-complete" className={LINK}>共感疲労とは</Link>で説明しています。
       </p>
 
-      <h2>関連概念とのつながり：共感疲労・うつとバーンアウトの関係</h2>
+      <h3>うつ病・抑うつ状態・気分の落ち込み</h3>
       <p>
-        共感疲労・うつ・バーンアウト（燃え尽き症候群）はそれぞれ異なる概念ですが、深く絡み合っています。
-        バーンアウトは、仕事との関わりで使われる言葉です。共感疲労と重なる部分もありますが、共感疲労からバーンアウト、うつへと、決まった順番で進むとは確認されていません。
+        日常の「うつ」という言葉は、いろいろな意味で使われます。この記事では、次のように分けます。
+      </p>
+      <ul>
+        <li><strong>気分の落ち込み</strong>：悲しいことや疲れがあったときに、誰にでも起こりうる気持ちの変化</li>
+        <li><strong>抑うつ状態</strong>：気分の落ち込みなどが続いている状態を表す言葉。それだけで病名が決まるものではない</li>
+        <li><strong>うつ病</strong>：強い苦痛や、生活への支障を引き起こす病気。医師が、症状や経過を確かめて診断する</li>
+      </ul>
+      <p>
+        世界保健機関（WHO）も、うつ病は日々の気分の変化とは違うものだと説明しています。
       </p>
       <p>
-        感情労働の蓄積は共感疲労とうつの両方のリスクを高めます。感情を抑制し続けることで感情の自己疎外が生じ、
-        これが両者の区別をさらに難しくします。共感疲労の段階では適切なバウンダリーの維持と多層的な休息が回復の鍵に
-        なり、うつの段階では医療的なサポートが不可欠になることが多くあります。
+        この三つを、自分で分ける必要はありません。
       </p>
 
-      <h2>実践的な整理：明日からできる3つの視点</h2>
-      <h3>① 仕事以外の生活への影響を見る</h3>
+      <h2>研究で分かっていること</h2>
       <p>
-        気分の重さや、好きなことを楽しめない状態が続いていないかを見てみてください。2週間以上続くときは、医療機関に相談する目安です。つらさが強いときや、生活や仕事に支障が出ているときは、2週間を待たずに相談してください。休日に楽になるかどうかで、どちらかを決めることはできません。
+        看護師の共感疲労や関連する職業上の負担について、18の研究をまとめたレビューがあります。その中では、共感疲労と、抑うつや不安の症状との関連も報告されています。ただし、研究によって定義や尺度が異なり、結果を統計的にまとめたものではありません。
       </p>
-      <h3>② 「自己否定の強さ」を観察する</h3>
       <p>
-        共感疲労では「仕事の対応への不全感」が中心になりやすい一方、うつでは「自分という存在への否定」が中心に
-        なりやすい傾向があります。「自分はダメな人間だ」という気持ちが続くときは、早めに医療機関に相談してください。
+        オーストラリアの病院の看護師132人を対象にした調査でも、バーンアウトや二次的外傷性ストレスの得点が高い人は、抑うつや不安の得点も高い傾向がありました。二次的外傷性ストレスとは、トラウマとなる出来事を経験した人に、仕事を通じて間接的に触れることに関連するストレス反応です。
       </p>
-      <h4 id="tsurasa" className="text-base font-medium text-stone-800 mt-6 mb-2" style={{ scrollMarginTop: 88 }}>つらさが強いとき</h4>
       <p>
-        「消えてしまいたい」気持ちがあるときは、心療内科・精神科への受診を優先してください。
+        ただし、次の点には注意が必要です。
       </p>
+      <ul>
+        <li>どちらも看護師の研究で、ほかの支援職にそのまま当てはまるとは限りません。</li>
+        <li>レビューに入っている18の研究のうち17は、一つの時点で調べたものです。オーストラリアの調査も同じです。どちらが先か、どちらが原因かは分かりません。</li>
+        <li>抑うつの得点は、うつ病の診断ではありません。</li>
+      </ul>
+      <p>
+        「共感疲労が進むと、うつ病になる」と決まっているわけではありません。反対に、「共感疲労だから、うつ病ではない」とも言えません。
+      </p>
+
+      <h2>自分で見分けにくい理由</h2>
+      <p>
+        「休みの日に楽になるなら、うつではない」「仕事の外でもつらいなら、うつだ」。こうした見分け方を、目にすることがあるかもしれません。けれども、一つの様子だけでは決められません。
+      </p>
+      <p>
+        たとえば、連休に少し楽になる人がいます。それは、仕事の負担を見直す手がかりになります。ただ、楽になる日があることは、うつ病ではないと決める材料にはなりません。
+      </p>
+      <p>
+        休みの日に、好きだったことを楽しめない人もいます。疲れがたまっていることも、うつ病のことも、体の病気や飲んでいる薬が関わっていることもあります。医療機関では、そうした点も含めて確かめます。薬は自分の判断でやめず、主治医に相談してください。
+      </p>
+      <p>
+        自分を責める気持ちが、仕事に向くか、自分自身に向くかでも、決めることはできません。
+      </p>
+
+      <h2>相談で伝えること</h2>
+      <p>
+        見分ける代わりに、困っていることを伝えてみてください。次のうち、話せるものが一つあれば十分です。準備をしなくても相談できます。
+      </p>
+      <ul>
+        <li><strong>困っていること</strong>：「眠れない」「仕事でミスが増えた」「朝、動けない」</li>
+        <li><strong>いつごろから</strong>：「秋ごろから」「異動してから」。はっきりしなくてもかまいません</li>
+        <li><strong>仕事の状況</strong>：「担当が増えた」「夜勤が続いている」「つらい場面が重なった」</li>
+      </ul>
+      <p>
+        話すのが難しいときは、短いメモを見せる方法もあります。
+      </p>
+      <p className="text-stone-600 text-sm leading-relaxed pl-4 border-l-2 border-stone-200">
+        例：「11月ごろから眠りにくいです。担当が増えて、休みの日も疲れが取れません。うつなのかどうかは、自分では分かりません」
+      </p>
+      <p>
+        「消えてしまいたい」気持ちがあるときは、続いているかどうかに関係なく、伝えてください。
+      </p>
+      <p>
+        つらい出来事を、くわしく思い出したり、話したりする必要はありません。利用者の名前や、本人が特定される内容は伏せて話してください。
+      </p>
+
+      <h2>職場の負担にも目を向ける</h2>
+      <p>
+        つらさが続くときに見直したいのは、休み方だけではありません。看護師のレビューでは、長い勤務や、人手の問題、周りの支えの少なさなども、共感疲労に関わるものとして挙げられています。
+      </p>
+      <p>
+        職場に相談できることには、次のようなものがあります。
+      </p>
+      <ul>
+        <li>担当の数や、重い内容のケースの偏りを見直す</li>
+        <li>夜勤や残業を調整する</li>
+        <li>休憩や休みを、実際に取れるようにする</li>
+        <li>困ったときに相談できる人や、ケースを振り返る場をつくる</li>
+      </ul>
+      <p>
+        これらは、本人の努力だけで整えられるものではありません。上司に話しにくいときは、産業医や保健師、職場の相談窓口に話す方法もあります。
+      </p>
+      <p>
+        仕事の負担の振り返り方は、<Link to="/articles/compassion-fatigue-vs-burnout" className={LINK}>共感疲労とバーンアウトの違い</Link>で紹介しています。
+      </p>
+
+      <h2>受診や相談の目安</h2>
+      <p>
+        次のようなときは、心療内科・精神科や、かかりつけの医療機関に相談してください。
+      </p>
+      <ul>
+        <li>眠れない、食べられない</li>
+        <li>気分の落ち込みや、楽しめない感じが続いている</li>
+        <li>何も感じない、空虚な感じが続いている</li>
+        <li>生活や仕事に支障が出ている</li>
+      </ul>
+      <p>
+        つらさが強いときや、生活や仕事に支障が出ているときは、<strong>期間にかかわらず、待たずに相談してください。</strong> 「受診するほどではないかも」と迷う段階でも、早めに相談してください。
+      </p>
+      <p>
+        「2週間」という目安を聞いたことがあるかもしれません。WHOは、抑うつエピソードについて、抑うつ気分や興味・喜びの喪失が、一日の大半、ほぼ毎日、少なくとも2週間続く状態として説明しています。ただし、これは相談や受診を待つ期間ではありません。
+      </p>
+      <p>
+        心理カウンセリングは、気持ちや働き方を整理するための選択肢です。病気の診断や薬の処方は、医療機関で行います。受診と並行して利用することもできます。通院中の方は、主治医にも伝えてください。
+      </p>
+
+      <h3 id="tsurasa" style={{ scrollMarginTop: 88 }}>つらさが強いとき</h3>
       <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
         <p className="font-medium text-stone-800 mb-1">命の危険が差し迫っているとき</p>
         <p className="mb-3"><EmergencyText />近くに頼れる人がいれば、そばにいてもらってください。</p>
+        <p className="mb-3">「消えてしまいたい」気持ちがあるときは、心療内科・精神科への受診を優先してください。</p>
         <p className="font-medium text-stone-800 mb-1">つらい気持ちを話したいとき</p>
         <p className="mb-1">以下の電話相談は、気持ちを聞いてもらう窓口です。</p>
         <HotlineList ids={["yorisoi", "inochiFree", "inochiNavi"]}>
           <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
         </HotlineList>
       </div>
-      <h3>③ 「判断しない」という選択を意識的に持つ</h3>
-      <p>
-        消耗した状態では「これは共感疲労か、うつか」を自分一人で判断しようとすることに限界があります。
-        主治医・心療内科・精神科・カウンセラーへの相談を、「自分で判断できないから相談する」という形で
-        活用することが助けになります。
-      </p>
 
-      <h2>まとめ</h2>
-      <ul className="space-y-2">
-        <li>影響の範囲：共感疲労は仕事・支援という文脈に結びつきやすく、うつは生活全般に及ぶ</li>
-        <li>仕事から離れたときの変化：楽になるかどうかだけでは、見分けられない</li>
-        <li>自己否定の質と強さ：共感疲労は仕事への不全感、うつは自己存在への否定が中心になりやすい</li>
-        <li>関係：重なることはあるが、決まった順番で進むとは確認されていない</li>
-        <li>自己判断の限界：消耗した状態での自己評価は偏りやすく、専門家への相談が正確な理解を助ける</li>
-      </ul>
-
-      {/* ▼ FAQ セクション（FAQPage Schema 取得） */}
       <h2>よくある質問</h2>
-      <div className="space-y-2">
+      <div className="space-y-4">
         {FAQ_ITEMS.map((item, i) => (
-          <details key={i} className="rounded-xl border border-stone-200 overflow-hidden">
-            <summary className="px-4 py-3 text-sm font-medium text-stone-700 cursor-pointer hover:bg-stone-50">{item.q}</summary>
-            <div className="px-4 pb-4 pt-2 text-sm text-stone-600 leading-[1.9]">{item.a}</div>
-          </details>
+          <div key={i} className="card">
+            <p className="font-medium text-stone-900 mb-2 text-sm">Q. {item.q}</p>
+            <p className="text-stone-600 text-sm leading-[1.85]">A. {item.a}</p>
+          </div>
         ))}
       </div>
 
-      <CounselingServiceNotice>
-        <p>
-          こころの相談室 いしずえ では、「共感疲労かうつかわからない」「自分の状態を整理したい」という支援職・
-          対人援助職の方のご相談を承っています。お気軽にご連絡ください。
-        </p>
-      </CounselingServiceNotice>
+      <h2>合わせて読む</h2>
+      <ul>
+        <li><Link to="/articles/compassion-fatigue-complete" className={LINK}>共感疲労とは（症状・原因・相談先の全体像）</Link></li>
+        <li><Link to="/articles/compassion-fatigue-vs-burnout" className={LINK}>共感疲労とバーンアウトの違い（二つの重なりや、仕事の負担を振り返る）</Link></li>
+        <li><Link to="/articles/helper-burnout-vs-depression" className={LINK}>バーンアウトとうつの違い（仕事の燃え尽きとうつで迷うとき）</Link></li>
+        <li>点数で振り返りたいとき：<Link to="/articles/helper-depression-check" className={LINK}>うつチェック</Link>（診断ではありません）</li>
+      </ul>
+
+      <p className="text-xs text-stone-500 leading-relaxed mt-6">
+        参考文献：<br />
+        Hegney DG, Craigie M, Hemsworth D, Osseiran-Moisson R, Aoun S, Francis K, Drury V（2014）Compassion satisfaction, compassion fatigue, anxiety, depression and stress in registered nurses in Australia: study 1 results. Journal of Nursing Management, 22(4), 506-518. <a href="https://doi.org/10.1111/jonm.12160" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 break-all">https://doi.org/10.1111/jonm.12160</a> <br />
+        Mahsoon A, Alharthi Y（2026）Compassion fatigue in general and psychiatric hospital nurses: A systematic review of patterns, determinants, and consequences. Nursing Reports, 16(11), 376. <a href="https://doi.org/10.3390/nursrep16110376" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 break-all">https://doi.org/10.3390/nursrep16110376</a> <br />
+        World Health Organization（2026）Depressive disorder (depression)（ファクトシート、2026年9月11日）. <a href="https://www.who.int/en/news-room/fact-sheets/detail/Depression" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 break-all">https://www.who.int/en/news-room/fact-sheets/detail/Depression</a> <br />
+        厚生労働省「こころの耳」うつ病. <a href="https://kokoro.mhlw.go.jp/depression" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 break-all">https://kokoro.mhlw.go.jp/depression</a>
+      </p>
+
+      <div className="text-[11px] text-stone-400 mt-6 pt-4 border-t border-stone-100">
+        この記事は、こころの相談室 いしずえ（公認心理師・松本 龍児）が、公的資料と研究をもとに作成しています。医学的な診断ではありません。
+      </div>
     </ArticleLayout>
   )
 }

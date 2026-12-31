@@ -194,12 +194,10 @@ export default function CompassionFatigueVsBurnout() {
       </p>
 
       <h3 id="tsurasa" style={{ scrollMarginTop: 88 }}>つらさが強いとき</h3>
-      <p>
-        「消えてしまいたい」気持ちがあるときは、心療内科・精神科への受診を優先してください。
-      </p>
       <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
         <p className="font-medium text-stone-800 mb-1">命の危険が差し迫っているとき</p>
         <p className="mb-3"><EmergencyText />近くに頼れる人がいれば、そばにいてもらってください。</p>
+        <p className="mb-3">「消えてしまいたい」気持ちがあるときは、心療内科・精神科への受診を優先してください。</p>
         <p className="font-medium text-stone-800 mb-1">つらい気持ちを話したいとき</p>
         <p className="mb-1">以下の電話相談は、気持ちを聞いてもらう窓口です。</p>
         <HotlineList ids={["yorisoi", "inochiFree", "inochiNavi"]}>
