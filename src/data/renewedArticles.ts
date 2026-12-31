@@ -47,4 +47,6 @@ export const RENEWED_ARTICLES: RenewedArticle[] = [
   { path: "/articles/burnout-syndrome-complete", renewedAt: "2026-12-30" },
   { path: "/articles/helper-burnout-pillar", renewedAt: "2026-12-30" },
   { path: "/articles/quit-job-no-next", renewedAt: "2026-12-30" },
+  { path: "/articles/compassion-fatigue-vs-burnout", renewedAt: "2026-12-31" },
+  { path: "/articles/compassion-fatigue-vs-depression", renewedAt: "2026-12-31" },
 ]

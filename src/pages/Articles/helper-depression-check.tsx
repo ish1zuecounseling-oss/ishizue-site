@@ -27,7 +27,8 @@ const checkItems = [
 ]
 
 /** この項目に印が付いたら、点数にかかわらず、その場で窓口を出す(結果を見ずに離れる人にも届くように)。
-    印を外すと消える。同じ窓口が2回出ないよう、その間は結果の中の窓口を出さない */
+    印が付いているあいだは、ほかの項目がいくつでも、点数・結果の文・LINEの案内・記事のすすめを出さず、完了の計測も送らない(2026-12-31)。
+    「安定している」などの結果が、危険を小さく見せないようにするため。印を外すと、通常の表示に戻る */
 const CRISIS_ITEM = checkItems.findIndex((t) => t.includes("消えてしまいたい"))
 
 type ResultLevel = "low" | "mid" | "high" | null
@@ -136,7 +137,7 @@ export default function HelperDepressionCheck() {
 
   const score  = checked.filter(Boolean).length
   const showCrisis = checked[CRISIS_ITEM]
-  const level  = getLevel(score)
+  const level  = showCrisis ? null : getLevel(score)
   const result = level ? resultConfig[level] : null
   // ▼ GA4: 結果が2秒表示されたら完了を1回送る/結果が出たあとのLINEクリックを数える
   const resultRef = useCheckCompleteOnView(CHECK_NAME, score, level, 15)
@@ -186,14 +187,14 @@ export default function HelperDepressionCheck() {
 
       <h2>支援職うつチェック(15項目・無料)</h2>
 
-      <div className="score-header">
+      <div className="score-header" aria-hidden={showCrisis} style={showCrisis ? { visibility: "hidden" } : undefined}>
         <span className="score-label">選択した項目</span>
         <span className="score-number">
           {score}
           <span className="score-total"> / 15</span>
         </span>
       </div>
-      <div className="bar-bg">
+      <div className="bar-bg" aria-hidden={showCrisis} style={showCrisis ? { visibility: "hidden" } : undefined}>
         <div
           className={`bar-fill ${score <= 4 ? "bar-low" : score <= 8 ? "bar-mid" : "bar-high"}`}
           style={{ width: `${barPct}%` }}
@@ -230,7 +231,7 @@ export default function HelperDepressionCheck() {
         ])}
       </div>
 
-      {!result && (
+      {!result && !showCrisis && (
         <div className="my-4 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-600 leading-[1.8]">
           <p className="font-medium text-stone-700 mb-1">採点の目安</p>
           <p>・1〜4項目:比較的安定 ／ ・5〜8項目:抑うつ傾向が出ている可能性 ／ ・9項目以上:抑うつ症状が強い可能性</p>
@@ -245,8 +246,8 @@ export default function HelperDepressionCheck() {
             <p className="result-message">{result.message}</p>
           </div>
 
-          {/* 専門窓口情報 - 高スコア時に目立たせる(上の項目の窓口が出ているときは、同じ内容なので出さない) */}
-          {level === "high" && !showCrisis && (
+          {/* 専門窓口情報 - 高スコア時に目立たせる */}
+          {level === "high" && (
             <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
               <p className="font-medium text-stone-800 mb-1">専門の窓口に相談できます</p>
               <HotlineList ids={["yorisoi", "inochiNavi"]}>
