@@ -1,197 +1,210 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import EmergencyText from "../../components/EmergencyText"
+import HotlineList from "../../components/HotlineList"
 import { Link } from "react-router-dom"
-import { LineCtaSmall } from "../../components/LineCta"
-import ArticleFooterLinks from "../../components/ArticleFooterLinks"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
 
 const FAQ_ITEMS = [
   {
-    q: "共感疲労とバーンアウトの一番大きな違いは何ですか？",
-    a: "原因の違いです。共感疲労は「他者のトラウマ・苦痛への共感」が主因で、相手の感情を引き受けることで生じます。バーンアウトは「長期的な職業上の過負荷」が主因で、業務量・組織問題・成果プレッシャーから生じます。共感疲労は対人援助職に特有ですが、バーンアウトは職種を問わず起こります。",
+    q: "共感疲労とバーンアウトの、いちばん大きな違いは何ですか？",
+    a: "重点の置き方です。共感疲労は、人の苦痛やトラウマに関わる援助の負担に重点を置いて使われることがあり、バーンアウトは、長く続く仕事のストレスに重点があります。ただし、バーンアウトを共感疲労の一部とする使い方もあり、はっきり分けられないこともあります。",
   },
   {
-    q: "両方同時に起きることはありますか？",
-    a: "あります。支援職では両方が同時に進行することが一般的です。共感疲労が長期化するとバーンアウトに移行することも多く、両者は重なり合って現れます。「自分はどちらか」と区別しようとするより、「両方が起きている可能性」を前提に整理するほうが現実に即しています。",
+    q: "共感疲労が進むと、バーンアウトになりますか？",
+    a: "共感疲労全体について、決まった順番で進むとは確認されていません。関係する研究は、本文の「両方あると感じるとき」で紹介しています。順番よりも、今の負担を減らすことを考えてください。",
   },
   {
-    q: "共感疲労とバーンアウトでは対処法が違いますか？",
-    a: "対処の方向性が違います。共感疲労はバウンダリーの再設定・神経系の回復・共感の質の調整が中心になります。バーンアウトは業務量の削減・休息・職場環境の調整・価値観の整理が中心になります。両者が重なる場合は、まず急性の症状（不眠・身体症状）の安定を優先します。",
-  },
-  {
-    q: "症状が似ているのですが、見分け方はありますか？",
-    a: "見分けの一つは「仕事を離れた直後に、特定の利用者やケースの場面が頭から離れないか」です。離れない場合は共感疲労の側面が強い可能性があります。一方、「業務そのものへの意欲喪失」「成果が出ないことへの絶望」が中心であれば、バーンアウトの側面が強いと言えます。ただし両者が重なることが多いため、専門家による整理が助けになります。",
-  },
-  {
-    q: "共感疲労がバーンアウトに進行することはありますか？",
-    a: "進行することがあります。共感疲労が放置されると、徐々にバーンアウトへ移行する段階的な深刻化が起きることがあります。共感疲労の段階で気づいて対処することが、バーンアウトを予防する重要なステップになります。",
-  },
-  {
-    q: "バーンアウトの方が深刻なのですか？",
-    a: "「どちらが深刻か」を比較することにあまり意味はありません。共感疲労もバーンアウトも、放置すれば抑うつ・離職・身体疾患などの深刻な状態に進行する可能性があります。どちらの段階であっても、早めに整理することが回復への近道です。",
+    q: "どちらか分からないままでも、相談してよいですか？",
+    a: "相談してかまいません。「何がつらいか」「いつからか」「生活や仕事で困っていること」を伝えられれば十分です。",
   },
 ]
+
+const LINK = "underline underline-offset-2 text-stone-600 hover:text-stone-900"
 
 export default function CompassionFatigueVsBurnout() {
   return (
     <ArticleLayout
-      title="共感疲労とバーンアウトの違い｜支援職が「自分はどちら？」を整理する5つの視点【公認心理師】"
-      description="共感疲労とバーンアウトは似ていますが、原因も対処法も異なります。「自分はどちらなのか」「両方が重なっているのか」を整理する5つの視点を、支援職15年・累計300名以上の公認心理師が解説します。"
+      title="共感疲労とバーンアウトの違いとは？｜重なりと、今の状態の整理のしかた【支援職向け】"
+      description="共感疲労とバーンアウトの違いと重なりを、研究をもとに整理します。「どちらか分からない」ときに、今の負担を振り返る4つの問いと、職場や医療機関に相談する目安も紹介します。"
       url="https://www.ishizue-counseling.jp/articles/compassion-fatigue-vs-burnout"
       date="2026-05-17"
       tags={["compassion", "burnout"]}
       faq={FAQ_ITEMS}
     >
       <p className="text-stone-600 text-sm leading-relaxed mb-2 pl-4 border-l-2 border-stone-200">
-        共感疲労とバーンアウトは似ていますが、原因も対処も異なります。整理することが回復の第一歩です。
+        共感疲労とバーンアウトは、重点の置き方が違う言葉です。重なることもあり、どちらか一つに決めなくてかまいません。
       </p>
-
-      {/* ▼ 監修者ボックス */}
-      <div className="my-4 p-4 rounded-2xl border border-stone-200 bg-white">
-        <div className="flex items-start gap-3">
-          <div className="flex-shrink-0 w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center">
-            <span className="text-[10px] text-stone-500 tracking-wider">監修</span>
-          </div>
-          <div className="flex-1">
-            <p className="text-sm font-medium text-stone-800 mb-0.5">公認心理師による解説</p>
-            <p className="text-[11px] text-stone-500 leading-relaxed">
-              障害福祉15年・カウンセリング累計300名以上の臨床経験／こころの相談室いしずえ運営
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* ▼ カニバリ解消：ピラー記事への誘導 */}
-      <div className="my-4 p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-        <p className="text-[11px] text-stone-500 mb-1.5 tracking-wide">この記事は「共感疲労」シリーズの一部です</p>
-        <p className="text-xs text-stone-600 leading-relaxed">
-          共感疲労の症状・原因・診断・治し方の全体像は
-          <Link to="/articles/compassion-fatigue-complete" className="underline underline-offset-2 text-stone-700 hover:text-stone-900 mx-1 font-medium">
-            共感疲労とは（総合解説）
-          </Link>
-          にまとめています。本記事はそのうち「バーンアウトとの違い」を詳しく扱います。
-        </p>
-      </div>
-
       <p>
-        「共感疲労なのか、バーンアウトなのか、よくわからない」——支援職の方からよく聞く声です。
-        両者は症状が似ており、混同されがちですが、<strong>原因も対処法も異なる別の概念</strong>です。
-        この記事では、両者を区別する5つの視点と、両方が同時に起きている場合の整理を解説します。
+        利用者のつらい話が、家に帰っても頭に残る。仕事に向かう気力も出ない。「これは共感疲労なのか、バーンアウトなのか」と迷う方もいると思います。
       </p>
-
-      <h2>共感疲労とバーンアウト——まず一言で違いを整理</h2>
-      <div className="my-5 space-y-3">
-        <div className="rounded-2xl border border-stone-200 overflow-hidden">
-          <div className="px-4 py-2.5 bg-stone-100 border-b border-stone-200">
-            <p className="text-[11px] text-stone-500 tracking-wider mb-0.5">共感疲労（Compassion Fatigue）</p>
-            <p className="text-sm font-medium text-stone-800" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-              「他者のトラウマへの共感」が主因
-            </p>
-          </div>
-          <div className="p-4 text-xs text-stone-600 leading-relaxed">
-            <p>支援職が利用者・患者・相談者の苦しみに継続的に共感することで生じる消耗。チャールズ・フィグリー（1995）が提唱。侵入症状・回避・過覚醒が特徴で、PTSD的な反応に近い。</p>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-stone-300 overflow-hidden">
-          <div className="px-4 py-2.5 bg-stone-200 border-b border-stone-300">
-            <p className="text-[11px] text-stone-600 tracking-wider mb-0.5 font-medium">バーンアウト（Burnout）</p>
-            <p className="text-sm font-medium text-stone-900" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-              「長期的な職業上の過負荷」が主因
-            </p>
-          </div>
-          <div className="p-4 text-xs text-stone-700 leading-relaxed bg-stone-50/40">
-            <p>長期にわたる業務量・組織問題・成果プレッシャーによる消耗。マスラック（Maslach）の研究では、情緒的消耗感・脱人格化・達成感の低下の3要素で定義される。職種を問わず起こる。</p>
-          </div>
-        </div>
-      </div>
-
-      <h2>5つの視点で違いを整理する</h2>
       <p>
-        以下の5つの視点が、両者を区別するための実用的な手がかりになります。
+        この記事では、二つの言葉の意味と、今の様子を振り返る手がかりを整理します。診断や判定のためのものではありません。
+      </p>
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        ※「消えてしまいたい」気持ちがあるときは、先に<a href="#tsurasa" className={LINK}>「つらさが強いとき」</a>をお読みください。
       </p>
 
-      <h3>視点①：「何が原因か」——他者か、業務量か</h3>
+      <h2>先に短い答え</h2>
+      <ul>
+        <li><strong>共感疲労</strong>は、人の苦痛やトラウマに関わる援助の負担に重点を置いて使われることがある言葉です。</li>
+        <li><strong>バーンアウト</strong>は、うまく対処しきれないまま長く続く、仕事のストレスに重点を置いた言葉です。</li>
+      </ul>
       <p>
-        共感疲労の原因は<strong>他者の苦痛への共感</strong>です。利用者のトラウマ・苦しみ・絶望を「自分の中に引き受ける」ことで起きます。
-        一方、バーンアウトの原因は<strong>業務量と組織問題</strong>です。人手不足・長時間労働・成果プレッシャー・組織の理不尽から起きます。
+        二つは、きれいに分かれるものではありません。両方に当てはまると感じることもあります。
       </p>
-
-      <h3>視点②：「いつ強くなるか」——特定のケース後か、慢性的にか</h3>
       <p>
-        共感疲労は<strong>特定のケース・場面の後</strong>に強く出ます。「あの利用者の話を聞いた後から眠れない」「あのケースのことが頭から離れない」など、対象がはっきりしています。
-        バーンアウトは<strong>慢性的・全般的</strong>です。「特定のケースではなく、仕事全体に対する意欲が落ちている」「すべてがどうでもよく感じる」状態。
+        名前を決めることより、「何が負担になっているか」「何を減らせそうか」を考えるほうが、次の一歩につながりやすいと筆者は考えています。
       </p>
 
-      <h3>視点③：「症状の質」——侵入か、消耗か</h3>
+      <h2>言葉の意味は、研究者によって違います</h2>
+
+      <h3>共感疲労</h3>
       <p>
-        共感疲労の症状は<strong>侵入症状・回避・過覚醒</strong>です。PTSDに近い反応で、利用者の話が頭から離れない・特定のケースを避けたい・常に警戒状態にある、などです。
-        バーンアウトの症状は<strong>情緒的消耗感・脱人格化・達成感の低下</strong>です。「気力が出ない」「利用者を機械的に扱ってしまう」「何をやっても達成感がない」などです。
+        共感疲労には、一つに決まった定義がありません。
       </p>
-
-      <h3>視点④：「仕事を離れたとき」——少し回復するか、変わらないか</h3>
       <p>
-        共感疲労は<strong>仕事を離れると比較的回復する</strong>傾向があります。長期休暇中に少しずつ症状が落ち着くことが多いです。
-        バーンアウトは<strong>仕事を離れてもなかなか回復しない</strong>ことが多くなります。休んでも気力が戻らず、職場復帰のたびに同じ消耗が繰り返されます。
+        たとえば、支援者の仕事の状態を振り返る質問紙「ProQOL」の手引きでは、共感疲労を、バーンアウトと「二次的外傷性ストレス」の二つからなるものとしています。二次的外傷性ストレスとは、トラウマとなる出来事を経験した人の話や体験に、仕事を通じて間接的に触れることに関連するストレス反応です。怖さや眠りにくさ、場面が頭に浮かぶこと、避けたくなることなどがあります。
       </p>
-
-      <h3>視点⑤：「対処の方向」——バウンダリーか、業務調整か</h3>
       <p>
-        共感疲労の対処は<strong>バウンダリーの再設定・神経系の回復・共感の質の調整</strong>が中心になります。
-        バーンアウトの対処は<strong>業務量の削減・組織との交渉・職場環境の調整・価値観の整理</strong>が中心になります。
+        一方で、看護師の共感疲労について、日本語と英語の文献をまとめて検討した日本の研究では、共感疲労とバーンアウトを別のものとして整理しています。
       </p>
-
-      <LineCtaSmall />
-
-      <h2>「両方同時に起きている」が支援職には一般的</h2>
       <p>
-        ここまで違いを整理しましたが、実際の支援職では<strong>両方が同時に進行している</strong>ことが一般的です。
-        共感疲労が長期化するとバーンアウトに移行することも多く、両者は段階的・複合的に重なります。
+        つまり、バーンアウトを「共感疲労の一部」とする使い方と、「別のもの」とする使い方の両方があります。医療分野の文献をまとめたレビューには、共感疲労という言葉そのものを見直すべきだとするものもあります。
       </p>
-
       <p>
-        「自分はどちらか」と二択で整理するより、<strong>「どの側面が強いか」</strong>を見ることが現実に即した整理になります。
+        共感疲労の全体像は、<Link to="/articles/compassion-fatigue-complete" className={LINK}>共感疲労とは</Link>で説明しています。
       </p>
 
+      <h3>バーンアウト</h3>
+      <p>
+        世界保健機関（WHO）は、バーンアウトを、うまく対処されないまま続いた職場のストレスによるものとし、次の三つの面を挙げています。
+      </p>
+      <ul>
+        <li>気力や体力が尽きたように感じる</li>
+        <li>仕事から気持ちが離れる、仕事に否定的になる</li>
+        <li>仕事をうまくやれていないと感じる</li>
+      </ul>
+      <p>
+        WHOは、バーンアウトを病気とは分類していません。仕事との関わりで使う言葉としています。
+      </p>
+
+      <h3>重なりについて、研究で言われていること</h3>
+      <p>
+        トラウマとなる出来事に、仕事を通じて間接的に触れる人を対象にした41の研究をまとめた分析では、バーンアウトと二次的外傷性ストレスに、強い関連がありました。片方の得点が高い人は、もう片方も高い傾向があったということです。
+      </p>
+      <p>
+        ただし、関連が強いことは、二つが同じものだという意味ではありません。どちらかが、もう一方の原因だと示すものでもありません。
+      </p>
+
+      <h2>今の様子から考える</h2>
+      <p>
+        次の問いは、「共感疲労か、バーンアウトか」を判定するものではありません。何が負担になっているかを、言葉にするための手がかりです。答えられるものだけでかまいません。
+      </p>
+      <p>
+        つらい場面を、くわしく思い出す必要はありません。苦しくなったら、ここは読み飛ばしてください。
+      </p>
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">支援職に典型的な進行パターン</p>
-        <div className="space-y-2 text-xs text-stone-600 leading-relaxed mt-2">
-          <p><strong className="text-stone-800">段階1：</strong>特定ケースへの共感疲労が始まる（侵入症状）</p>
-          <p><strong className="text-stone-800">段階2：</strong>共感疲労が複数ケースに広がる（慢性化）</p>
-          <p><strong className="text-stone-800">段階3：</strong>業務量との重なりで情緒的消耗が深まる（バーンアウト初期）</p>
-          <p><strong className="text-stone-800">段階4：</strong>脱人格化・達成感低下が出る（バーンアウト本格化）</p>
-          <p><strong className="text-stone-800">段階5：</strong>うつ・適応障害への進行リスク</p>
-        </div>
+        <p className="text-sm font-medium text-stone-700 mb-2">どんな場面で、つらさが強くなりますか</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">特定の利用者や出来事のあとでしょうか。業務が重なった日や、仕事全体に対してでしょうか。両方のこともあります。</p>
       </div>
-
-      <p className="text-sm text-stone-600 leading-relaxed mt-3">
-        早めに気づくほど、対処の選択肢が多く残ります。
-        <Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック（20項目）</Link> や
-        <Link to="/articles/helper-burnout-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">バーンアウト診断</Link> で現在地を確認できます。
-      </p>
-
-      <h2>対処の優先順位——両方が起きているとき</h2>
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">仕事のあと、何が頭に残りますか</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">聞いた話や、見た場面でしょうか。終わらなかった仕事や、職場でのやりとりでしょうか。何も考えられないほど疲れている、ということもあります。</p>
+      </div>
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">仕事の量や体制は、どうなっていますか</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">人手、担当の数、休憩、夜勤や残業はどうでしょうか。困ったときに相談できる人はいますか。自分の判断で調整できることは、どのくらいありますか。</p>
+      </div>
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">休みの日は、どう過ごせていますか</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">少し楽になる、あまり変わらない、日によって違う。どれもありえます。「休むと楽になるから、こちら」と決める材料にはしないでください。楽になるときも、負担が続いているなら、仕事の調整を考える理由になります。</p>
+      </div>
       <p>
-        両者が重なっている場合の対処の優先順位を整理します。
+        答えを一つ書いておくと、上司や医療機関に話すときに、そのまま使えます。
+      </p>
+      <p className="text-stone-600 text-sm leading-relaxed pl-4 border-l-2 border-stone-200">
+        例：「つらい場面を担当したあと、2、3日眠りにくくなります。今月は担当が増えて、振り返る時間も取れていません」
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">優先1：急性症状の安定</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">不眠・身体症状・希死念慮など、急性の症状がある場合は、まずその安定を優先します。必要なら医療機関の利用も検討します。</p>
-      </div>
+      <h2>両方あると感じるとき</h2>
+      <p>
+        「共感疲労が進むと、バーンアウトになる」と説明されることがあります。けれども、<strong>決まった順番で進むとは言えません。</strong>
+      </p>
+      <p>
+        アメリカとポーランドで、支援の仕事をする人を、6か月あけて2回調べた研究があります。この研究では、先にバーンアウトの得点が高かった人ほど、あとで二次的外傷性ストレスの得点も高い傾向がありました。反対の向きは確かめられませんでした。
+      </p>
+      <p>
+        ただし、途中で回答しなくなった人が多く、原因と結果を証明した研究でもありません。調べたのは二次的外傷性ストレスで、共感疲労の全体ではありません。
+      </p>
+      <p>
+        そのため、「今はどの段階か」と考えなくてかまいません。人の苦しみに触れる負担と、仕事の量や体制の負担の、両方を見てみてください。
+      </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">優先2：業務量の確保（バーンアウト側へのアプローチ）</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">過剰な業務が続いている状況では、共感疲労の対処をしても効果が出にくくなります。まず業務量・休息時間の確保を優先します。</p>
-      </div>
+      <h2>負担を減らす手がかり</h2>
+      <p>
+        二つの言葉に合わせて、対処を分ける必要はありません。減らせそうな負担から、一つ選んでみてください。体調が悪いときは、休むことや相談することを先にしてください。
+      </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">優先3：共感疲労へのケア（バウンダリー・神経系）</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">業務量が安定してきたら、共感疲労のケアに取り組みます。バウンダリーの再設定・神経系を整える小さな習慣・話せる場所の確保などです。</p>
-      </div>
+      <h3>人の苦しみに触れる負担</h3>
+      <ul>
+        <li>つらい場面のあとに、短くてもよいので、一息つく時間や、話す時間をとる</li>
+        <li>重い内容のケースが一人に集まっていないか、職場で確かめる</li>
+        <li>スーパービジョンや、ケースを振り返る場を使う</li>
+      </ul>
+      <p>
+        話すときは、相手のプライバシーを守り、つらい場面をくわしく話し直さなくてかまいません。
+      </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">優先4：構造の再点検</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">回復が安定してきたら、「なぜこの消耗が起きたか」の構造を整理します。再発予防の土台になります。</p>
+      <h3>仕事の量と体制の負担</h3>
+      <ul>
+        <li>担当の数、夜勤、残業を見直せないか相談する</li>
+        <li>「今週、減らせる仕事」「誰かに代われる仕事」を、上司と一緒に決める</li>
+        <li>休憩や休みが、実際に取れているかを確かめる</li>
+      </ul>
+      <p>
+        これは、本人の努力だけで解決することではありません。WHOは、多すぎる仕事や人手不足、仕事を自分で調整できないこと、支えの少なさを、働く人の心の健康に関わる職場の問題として挙げ、職場の側の対策をすすめています。
+      </p>
+
+      <h3>休むこと</h3>
+      <p>
+        休む時間を先に決めておくことも、負担を減らす方法の一つです。休んでもつらさが残るときは、「休み方が悪い」と考えず、仕事の調整や受診を考えてください。
+      </p>
+      <p>
+        共感疲労を減らす取り組みについて、13件の介入研究をまとめたレビューでは、検討された方法はいずれも個人に焦点を当てたものでした。ただし、研究の質や規模には限界があり、効果が長く続くかどうかも十分には確かめられていません。一つの方法で楽にならなくても、あなたのやり方が悪いとは限りません。
+      </p>
+      <p>
+        具体的な方法は、<Link to="/articles/compassion-fatigue-coping" className={LINK}>共感疲労の対処法と回復方法</Link>でも紹介しています。
+      </p>
+
+      <h2>受診や相談を考える目安</h2>
+      <p>
+        次のようなときは、共感疲労かバーンアウトかを決めないまま、心療内科・精神科や、かかりつけの医療機関に相談してください。
+      </p>
+      <ul>
+        <li>眠れない、食べられない</li>
+        <li>気分の落ち込みや、楽しめない感じが続いている</li>
+        <li>何も感じない、空虚な感じが続いている</li>
+        <li>つらい場面が何度も浮かび、生活や仕事に支障が出ている</li>
+        <li>仕事に行けない、いつもの家事ができない</li>
+      </ul>
+      <p>
+        「受診するほどではないかも」と迷う段階でも、早めに相談してください。職場に産業医や相談窓口がある場合は、そこに話すこともできます。
+      </p>
+      <p>
+        どの科に行くか迷うときは、<Link to="/articles/burnout-which-clinic" className={LINK}>燃え尽き症候群は何科に行くべき？</Link>も参考にしてください。
+      </p>
+
+      <h3 id="tsurasa" style={{ scrollMarginTop: 88 }}>つらさが強いとき</h3>
+      <p>
+        「消えてしまいたい」気持ちがあるときは、心療内科・精神科への受診を優先してください。
+      </p>
+      <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+        <p className="font-medium text-stone-800 mb-1">命の危険が差し迫っているとき</p>
+        <p className="mb-3"><EmergencyText />近くに頼れる人がいれば、そばにいてもらってください。</p>
+        <p className="font-medium text-stone-800 mb-1">つらい気持ちを話したいとき</p>
+        <p className="mb-1">以下の電話相談は、気持ちを聞いてもらう窓口です。</p>
+        <HotlineList ids={["yorisoi", "inochiFree", "inochiNavi"]}>
+          <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
+        </HotlineList>
       </div>
 
       <h2>よくある質問</h2>
@@ -204,24 +217,28 @@ export default function CompassionFatigueVsBurnout() {
         ))}
       </div>
 
-      <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
-        <p className="text-[10px] text-stone-500 mb-1">「どちらかわからない」段階でも大丈夫です</p>
-        <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-          共感疲労とバーンアウトの整理を一緒にしたい方へ
-        </p>
-        <p className="text-xs text-stone-400 leading-relaxed mb-4">
-          支援職特有の「共感疲労×バーンアウトの重なり」を理解した上で、今の状態と対処の優先順位を整理します。「どちらか決めてから」ではなく「整理するために」相談していただけます。
-        </p>
-        <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
-          {ctaText("今の状態を整理してみる" + FREE_FIRST)}
-        </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
-      </div>
+      <h2>合わせて読む</h2>
+      <ul>
+        <li><Link to="/articles/compassion-fatigue-complete" className={LINK}>共感疲労とは（症状・原因・相談先の全体像）</Link></li>
+        <li><Link to="/articles/empathy-fatigue-vs-secondary-trauma" className={LINK}>二次受傷とは（つらい体験に触れたあとの反応）</Link></li>
+        <li><Link to="/articles/helper-burnout-pillar" className={LINK}>支援職のバーンアウト（回復のために知っておきたいこと）</Link></li>
+        <li>点数で振り返りたいとき：<Link to="/articles/helper-empathy-check" className={LINK}>共感疲労チェック</Link>／<Link to="/articles/helper-burnout-check" className={LINK}>バーンアウトチェック</Link>（どちらも診断ではありません）</li>
+      </ul>
 
-      <ArticleFooterLinks type="concept" exclude={["/articles/compassion-fatigue-vs-burnout"]} />
+      <p className="text-xs text-stone-500 leading-relaxed mt-6">
+        参考文献：<br />
+        Cieslak R, Shoji K, Douglas A, Melville E, Luszczynska A, Benight CC（2014）A meta-analysis of the relationship between job burnout and secondary traumatic stress among workers with indirect exposure to trauma. Psychological Services, 11(1), 75-86. <br />
+        Cocker F, Joss N（2016）Compassion fatigue among healthcare, emergency and community service workers: A systematic review. International Journal of Environmental Research and Public Health, 13(6), 618. <br />
+        Nukui Y, Yamada S, Mizuta M, Miyai N（2023）看護師における共感疲労の概念分析. 日本看護科学会誌, 43, 919-929. <br />
+        Shoji K, Lesnierowska M, Smoktunowicz E, Bock J, Luszczynska A, Benight CC, Cieslak R（2015）What comes first, job burnout or secondary traumatic stress? Findings from two longitudinal studies from the U.S. and Poland. PLoS ONE, 10(8), e0136730. <br />
+        Sinclair S, Raffin-Bouchal S, Venturato L, Mijovic-Kondejewski J, Smith-MacDonald L（2017）Compassion fatigue: A meta-narrative review of the healthcare literature. International Journal of Nursing Studies, 69, 9-24. <br />
+        Stamm BH（2010）The Concise ProQOL Manual, 2nd ed. <br />
+        World Health Organization. Burn-out an "occupational phenomenon": International Classification of Diseases. <br />
+        World Health Organization. Mental health at work（ファクトシート）.
+      </p>
 
       <div className="text-[11px] text-stone-400 mt-6 pt-4 border-t border-stone-100">
-        本記事は支援職支援の臨床経験（公認心理師・障害福祉15年・累計300名以上）をもとに作成しています。
+        本記事は、支援職支援の臨床経験（公認心理師・障害福祉15年・累計300名以上）と、公的資料・研究をもとに作成しています。医学的な診断ではありません。
       </div>
     </ArticleLayout>
   )

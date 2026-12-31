@@ -39,7 +39,7 @@ export const HOTLINES: Record<HotlineId, Hotline> = {
   inochiFree: {
     name: "いのちの電話（フリーダイヤル）", tel: "0120-783-556",
     hours: "毎日16時〜21時、毎月10日は8時〜翌日8時", fee: "無料",
-    ip: "IP電話からは03-6634-7830、通話料がかかります",
+    ip: "IP電話から0120の番号につながらないときの代わりの番号は03-6634-7830、通話料がかかります",
     url: "https://www.inochinodenwa.org/",
   },
   inochiNavi: {

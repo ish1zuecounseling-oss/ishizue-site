@@ -171,7 +171,7 @@ export default function HelperBurnoutPillar() {
       <div className="card space-y-3 text-sm">
         <div>
           <p className="font-medium text-stone-700 mb-1">燃え尽き(バーンアウト)</p>
-          <p className="text-stone-600 leading-[1.9]">長期的な仕事の過負荷が原因。情緒的消耗・脱人格化・達成感の低下が中心で、仕事を離れると少し楽になります。</p>
+          <p className="text-stone-600 leading-[1.9]">長期的な仕事の過負荷が原因。情緒的消耗・脱人格化・達成感の低下が中心です。休みの日に少し楽になるかどうかだけでは、見分けられません。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700 mb-1">共感疲労</p>
@@ -179,7 +179,7 @@ export default function HelperBurnoutPillar() {
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700 mb-1">うつ病</p>
-          <p className="text-stone-600 leading-[1.9]">症状が生活全般に及び、休日でも回復しにくい。強い落ち込み・興味の喪失・自責が中心です。</p>
+          <p className="text-stone-600 leading-[1.9]">症状が、仕事以外の生活にも及ぶことがある。強い落ち込み・興味の喪失・自責が中心です。</p>
         </div>
       </div>
       <p>
