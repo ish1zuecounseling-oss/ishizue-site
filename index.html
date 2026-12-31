@@ -14,10 +14,11 @@
     <!-- =====================================================
          Google Analytics
     ===================================================== -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BSTXP0BZC2"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      // 閲覧の記録を広告に使わせない(2026-12-31)。アクセス解析だけを許可する。必ず js・config より前に置く
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
       // 運営者のアクセスを数えない: /admin のページと、運営ページの閲覧キーを保存している端末では計測を止める
       // 確認作業用のブラウザ: URLに ?ga_off=1 を付けて一度開くと、そのブラウザでは以後計測しない(?ga_off=0 で解除)
       try { var gaOff = new URLSearchParams(location.search).get('ga_off'); if (gaOff === '1') localStorage.setItem('ishizue_no_ga', '1'); if (gaOff === '0') localStorage.removeItem('ishizue_no_ga'); } catch (e) {}
@@ -25,6 +26,7 @@
       gtag('js', new Date());
       gtag('config', 'G-BSTXP0BZC2');
     </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BSTXP0BZC2"></script>
 
     <!-- =====================================================
          Favicon
