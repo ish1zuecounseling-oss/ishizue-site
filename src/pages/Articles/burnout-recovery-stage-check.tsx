@@ -54,7 +54,7 @@ const STAGES: {
     lineDesc: "消耗がどう進むか、どこで立ち止まればいいかを、段階ごとにLINEで送っています。",
     links: [
       { to: "/articles/burnout-early-signs", text: "燃え尽き症候群の初期症状・前兆——10のサイン" },
-      { to: "/articles/helper-burnout-check", text: "バーンアウト診断(20項目)で、今の重さを確かめる" },
+      { to: "/articles/helper-burnout-check", text: "バーンアウトチェック(20項目)で、仕事の消耗を振り返る" },
       { to: "/articles/helper-cannot-rest-on-days-off", text: "休日なのに休めない理由" },
     ],
   },
@@ -156,7 +156,7 @@ const STAGES: {
     lineDesc: "再び消耗しないためのセルフチェックの視点を、LINEで順にお届けしています。",
     links: [
       { to: "/articles/burnout-early-signs", text: "燃え尽きの初期症状——再発のサインに気づく" },
-      { to: "/articles/helper-burnout-check", text: "バーンアウト診断(20項目)" },
+      { to: "/articles/helper-burnout-check", text: "バーンアウトチェック(20項目)" },
     ],
   },
 ]

@@ -99,7 +99,7 @@ export default function BeyondMbti() {
           タイプは固定ですが、機能の状態は変化します。
           「今どの機能が過活動か」「今どの機能が消耗しているか」を把握することが、
           現在地に合ったセルフケアにつながります。
-          <Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック</Link>や<Link to="/articles/helper-burnout-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">バーンアウト診断</Link>が手がかりになります。
+          <Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック</Link>や<Link to="/articles/helper-burnout-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">バーンアウトチェック</Link>が手がかりになります。
         </p>
       </div>
 

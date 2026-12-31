@@ -57,7 +57,7 @@ export default function QuitJobCounseling() {
           今、自分がどの段階にいるかわからない方へ
         </p>
         <p className="text-xs text-stone-600 leading-relaxed mb-3">
-          「辞めるかどうか」を考える前に、消耗の深さを確認するセルフチェックがあります。記事を読み進める前にチェックしておくと、自分にとって必要な情報を整理しやすくなります。
+          「辞めるかどうか」を考える前に、今の状態を振り返るセルフチェックがあります。記事を読み進める前にチェックしておくと、自分にとって必要な情報を整理しやすくなります。
         </p>
         <div className="flex flex-col sm:flex-row gap-2">
           <Link
@@ -70,7 +70,7 @@ export default function QuitJobCounseling() {
             to="/articles/helper-burnout-check"
             className="flex-1 text-center py-2 px-3 rounded-xl text-xs font-medium bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 no-underline"
           >
-            バーンアウト診断 →
+            バーンアウトチェック →
           </Link>
         </div>
       </div>

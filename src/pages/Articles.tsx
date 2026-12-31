@@ -230,7 +230,7 @@ type WorryCategory = {
 const WORRY_CATEGORIES: WorryCategory[] = [
   {
     id: "check", phase: "フェーズ1", label: "まず自分の状態を知りたい",
-    desc: "共感疲労チェック・バーンアウト診断・消耗度の確認",
+    desc: "共感疲労チェックやバーンアウトチェックで、今の状態を振り返る",
     keywords: ["empathy", "check", "burnout", "fatigue", "compassion", "diagnosis", "brain"],
     exitPath: "/articles/helper-empathy-check", exitLabel: "共感疲労チェック(20項目・3分)",
   },

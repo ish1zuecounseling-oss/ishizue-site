@@ -220,7 +220,7 @@ export default function CompassionFatigueVsBurnout() {
         <li><Link to="/articles/compassion-fatigue-complete" className={LINK}>共感疲労とは（症状・原因・相談先の全体像）</Link></li>
         <li><Link to="/articles/empathy-fatigue-vs-secondary-trauma" className={LINK}>二次受傷とは（つらい体験に触れたあとの反応）</Link></li>
         <li><Link to="/articles/helper-burnout-pillar" className={LINK}>支援職のバーンアウト（回復のために知っておきたいこと）</Link></li>
-        <li>点数で振り返りたいとき：<Link to="/articles/helper-empathy-check" className={LINK}>共感疲労チェック</Link>／<Link to="/articles/helper-burnout-check" className={LINK}>バーンアウトチェック</Link>（どちらも診断ではありません）</li>
+        <li>今の状態を振り返りたいとき：<Link to="/articles/helper-empathy-check" className={LINK}>共感疲労チェック</Link>／<Link to="/articles/helper-burnout-check" className={LINK}>バーンアウトチェック</Link>（どちらも診断ではありません）</li>
       </ul>
 
       <p className="text-xs text-stone-500 leading-relaxed mt-6">

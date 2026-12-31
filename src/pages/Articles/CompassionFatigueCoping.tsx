@@ -8,7 +8,7 @@ export default function CompassionFatigueCoping() {
   return (
     <ArticleLayout
       title="共感疲労の対処法と回復方法｜今日からできる7つのセルフケアと、回復の正しい順番【公認心理師】"
-      description="「セルフケアが続かない」「休んでも回復しない」——共感疲労の対処法と回復方法を、7つの視点で支援職向けに解説。回復を妨げる3つの落とし穴、回復の正しい順番、チェックの点数別に次にすること、今日からできるケアまで公認心理師がまとめました。"
+      description="「セルフケアが続かない」「休んでも回復しない」——共感疲労の対処法と回復方法を、7つの視点で支援職向けに解説。回復を妨げる3つの落とし穴、回復の正しい順番、医療機関に相談する目安、今日からできるケアまで公認心理師がまとめました。"
       url="https://www.ishizue-counseling.jp/articles/compassion-fatigue-coping"
       date="2026-03-29"
     >
@@ -249,28 +249,10 @@ export default function CompassionFatigueCoping() {
         ただし直線的ではなく、良くなったり戻ったりを繰り返しながら進みます。期間はあくまで目安で、個人差があります。
       </p>
 
-      <h2>共感疲労チェックの点数別:次にすること</h2>
-      <p className="text-sm text-stone-600">
-        <Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック(20項目)</Link>の結果に合わせた、次の一手の目安です。
+      <h2>医療機関に相談するとき</h2>
+      <p>
+        眠れない・食べられないときは、医療機関への相談を優先してください。期間にかかわらず、待たずに相談してください。
       </p>
-      <div className="card space-y-3 text-sm">
-        <div>
-          <p className="font-medium text-stone-700 mb-1">0〜5項目:今の状態を言葉にしておく</p>
-          <p className="text-stone-600 leading-[1.9]">「まだ大丈夫」な段階でも、支援職が消耗する構造を知っておくことが予防になります。消耗が始まったときに「これだ」と気づけます。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">6〜10項目:消耗の構造を整理する</p>
-          <p className="text-stone-600 leading-[1.9]">感情労働・境界線のあいまいさ・自己犠牲など、「なぜこんなに疲れるのか」が見えると、「自分のせいではなかった」という理解につながります。この記事の7つの対処が中心になる段階です。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">11〜15項目:ひとりで抱えず、回復の入口を探す</p>
-          <p className="text-stone-600 leading-[1.9]">「休んでも回復しない」段階では、セルフケアだけでは限界があります。消耗が続くと、気分の落ち込みや体の不調につながることもあります。カウンセリングや信頼できる人への相談を検討してください。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">16〜20項目:外に出して整理してもらう</p>
-          <p className="text-stone-600 leading-[1.9]">ひとりで整理するより、外に出して整理してもらうほうが回復は早くなります。眠れない・食べられない状態が続く場合は、医療機関への相談を優先してください(<Link to="/articles/compassion-fatigue-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">何科に相談するか</Link>)。</p>
-        </div>
-      </div>
 
       <h2>まとめ</h2>
       <ul className="space-y-2">

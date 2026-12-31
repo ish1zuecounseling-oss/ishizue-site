@@ -227,7 +227,7 @@ export default function ThinkerMaslachBurnout() {
         <ul className="space-y-1.5 text-stone-600">
           <li>・<Link to="/articles/burnout-syndrome-complete" className={linkCls}>燃え尽き症候群とは——症状・原因・回復まで構造から理解する完全ガイド</Link></li>
           <li>・<Link to="/articles/burnout-causes" className={linkCls}>燃え尽き症候群の原因——「性格」ではなく構造から起きる5つの要因</Link></li>
-          <li>・<Link to="/articles/helper-burnout-check" className={linkCls}>支援職バーンアウト診断(20項目)</Link></li>
+          <li>・<Link to="/articles/helper-burnout-check" className={linkCls}>支援職バーンアウトチェック(20項目)</Link></li>
           <li>・<Link to="/articles/thinker-schmidbauer-helper-syndrome" className={linkCls}>ヘルパー・シンドローム(シュミットバウアーから読む)</Link></li>
           <li>・<Link to="/articles/thinker-hochschild-feeling-rules" className={linkCls}>「笑顔も仕事のうち」が心を削る理由(ホックシールドから読む)</Link></li>
         </ul>

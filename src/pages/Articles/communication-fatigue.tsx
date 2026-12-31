@@ -153,7 +153,7 @@ export default function CommunicationFatigue() {
       </p>
 
       <p className="text-sm text-stone-500">
-        今の消耗の深さを確認→ <Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック（20項目）</Link>
+        今の状態を振り返る→ <Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック（20項目）</Link>
       </p>
 
       <div className="my-4 p-4 rounded-xl bg-stone-50 border border-stone-200">

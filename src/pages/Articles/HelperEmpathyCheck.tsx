@@ -1,11 +1,6 @@
-import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
-import { useCheckCompleteOnView } from "../../lib/useCheckCompleteOnView"
-import { trackLineClickFromCheck } from "../../lib/analytics"
-import { FREE_FIRST, ACCEPTING_NEW_CLIENTS, LINE_SUBTEXT } from "../../data/siteStatus"
-
-const CHECK_NAME = "helper-empathy-check"
+import ReflectList, { SafetyLead, SafetyNotice } from "../../components/ReflectList"
 
 const checkItems = [
   "利用者の問題が仕事後も頭から離れない",
@@ -30,85 +25,10 @@ const checkItems = [
   "支援の仕事を続けられないかもしれないと感じる",
 ]
 
-type ResultLevel = "low" | "mid" | "high" | null
-
-function getLevel(score: number): ResultLevel {
-  if (score === 0) return null
-  if (score <= 5) return "low"
-  if (score <= 10) return "mid"
-  return "high"
-}
-
-const resultConfig = {
-  low: {
-    label: "比較的安定している状態です",
-    color: "result-low",
-    message: "大きな消耗は見られませんが、支援職の疲れは『自覚がないまま蓄積する』のが特徴です。余裕がある今の段階で整えておくことが、後から崩れないための分かれ目になります。",
-    lineHref: "https://lin.ee/6H8Pzo6?type=compassion",
-    lineLabel: "この状態がどう進むか知っておく(無料・読むだけOK)",
-    lineDesc: "あなたがどのタイプの消耗パターンなのか(他人軸・境界線のどこに偏っているか)をLINEで具体的に解説しています。",
-    nextLabel: "今の状態を予防に活かす記事",
-    links: [
-      { href: "/articles/helper-rest-types",   text: "休息に必要な7つの要素｜ただ休むだけでは回復しない理由" },
-      { href: "/articles/helper-boundary",     text: "境界線(バウンダリー)とは｜支援職が抱え込みやすい理由" },
-      { href: "/articles/boundary-what",       text: "境界線とは?人間関係で疲れやすい人のためのバウンダリーの基本" },
-    ],
-    cvBlock: {
-      heading: "余裕がある今の状態を、崩れる前に整えておく",
-      body: "今は大きな問題はない状態です。ただ、支援職の消耗は『気づかないまま進む』のが特徴です。崩れてから整えるのは時間も負担も大きくなります。余裕がある今のうちに、一度言語化しておきませんか?",
-      buttonText: `今の状態を整理しておく${FREE_FIRST}`,
-      href: "/#contact",
-      sub: "勧誘なし ／ 1回のみでもOK ／ 支援職専門",
-    },
-  },
-  mid: {
-    label: "共感疲労が蓄積している可能性があります",
-    color: "result-mid",
-    message: "『まだ大丈夫』と思えているかもしれませんが、実際には共感疲労が静かに進みはじめている状態です。この段階で気づけるかどうかが、その後の消耗を大きく分けます。",
-    lineHref: "https://lin.ee/6H8Pzo6?type=compassion",
-    lineLabel: "今どの段階か知っておく(無料・読むだけOK)",
-    lineDesc: "この段階の人に多いのが「他人軸の強さ」「境界線の薄さ」です。あなたがどのタイプか、LINEで具体的に解説しています。",
-    nextLabel: "6〜10項目の方に読んでほしい記事",
-    links: [
-      { href: "/articles/compassion-fatigue-complete",      text: "共感疲労とは｜なぜ優しい人ほど消耗するのか" },
-      { href: "/articles/burnout-early-signs",         text: "バーンアウトの前兆(サイン)とは｜気づきたい心と体の変化" },
-      { href: "/articles/emotional-labor-what-pillar",  text: "感情労働とは?仕事で消耗する構造と回復の考え方" },
-    ],
-    cvBlock: {
-      heading: "この段階で止められるかどうかが分かれ目です",
-      body: "まだ日常は回せているかもしれませんが、共感疲労はここから一気に深くなることが多いです。この段階で整理しておくと、大きく崩れずに抜けられる可能性が高くなります。",
-      buttonText: `今の状態を整理しておく${FREE_FIRST}`,
-      href: "/#contact",
-      sub: "勧誘なし ／ 1回のみでもOK ／ 送った後もキャンセル可",
-    },
-  },
-  high: {
-    label: "共感疲労が強くなっている可能性があります",
-    color: "result-high",
-    message: "共感疲労がかなり強くなっている可能性があります。『休めば戻る』段階を超えている場合もあり、一人で何とかしようとするほど回復が遅れることがあります。",
-    lineHref: "https://lin.ee/6H8Pzo6?type=compassion",
-    lineLabel: "この状態から回復した人がどうしたか読む(無料)",
-    lineDesc: "共感疲労が強い人の多くに「他人軸」「境界線の薄さ」が関係しています。あなたがどのタイプか、LINEで具体的に解説しています。",
-    nextLabel: "11項目以上の方へ——まずこの記事を読んでください",
-    links: [
-      { href: "/articles/compassion-fatigue-coping", text: "共感疲労からの回復方法｜支援職が実践できる5つのケア" },
-      { href: "/articles/compassion-fatigue-complete",      text: "共感疲労とは｜なぜ優しい人ほど消耗するのか" },
-      { href: "/articles/why-self-care-doesnt-work",   text: "セルフケアが効かない理由｜休んでも回復しない構造" },
-    ],
-    cvBlock: {
-      heading: "このまま抱え続けるより、外に出した方が早い状態です",
-      body: "今の状態は『自分の中で処理し続ける』よりも、外に出して整理した方が回復しやすい段階の可能性があります。一度、そのままの状態を言葉にしてみませんか?",
-      buttonText: `今の状態をそのまま話してみる${FREE_FIRST}`,
-      href: "/#contact",
-      sub: "支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK",
-    },
-  },
-}
-
 const FAQ_ITEMS = [
   {
-    q: "共感疲労は何項目当てはまったら注意ですか?",
-    a: "目安として6項目以上で蓄積の可能性、11項目以上で強く出ている可能性があります。ただしこのチェックは診断ではなく、自分の状態を可視化するためのものです。項目数より「日常生活への影響が出ているか」が重要な判断基準です。少ない数でも消耗を強く感じている場合は、早めの整理をおすすめします。",
+    q: "いくつ選んだら、受診したほうがよいですか？",
+    a: "数の目安はありません。一つでも、つらさが強いときや、生活や仕事に支障が出ているときは、相談してください。",
   },
   {
     q: "共感疲労は甘えですか?",
@@ -132,46 +52,21 @@ const FAQ_ITEMS = [
   },
   {
     q: "このチェックは診断として使えますか?",
-    a: "このチェックは医学的・心理学的な診断ではなく、今の状態に気づくための目安です。結果に関わらず、気になることがあれば専門家への相談をおすすめします。",
+    a: "このチェックは医学的・心理学的な診断ではなく、今の状態に気づくための目安です。選んだ数に関わらず、気になることがあれば専門家への相談をおすすめします。",
   }
 ]
 
 export default function HelperEmpathyCheck() {
-  const [checked, setChecked] = useBackState<boolean[]>("checked", new Array(20).fill(false))
-
-  const toggle = (i: number) => {
-    setChecked((prev) => {
-      const next = [...prev]
-      next[i] = !next[i]
-      return next
-    })
-  }
-
-  const score  = checked.filter(Boolean).length
-  const level  = getLevel(score)
-  const result = level ? resultConfig[level] : null
-  const barPct = Math.round((score / 20) * 100)
-
-  // ▼ GA4イベント送信:結果が画面に表示されて2秒たったときに1回だけ送信(タップのたびに送らない)
-  const resultRef = useCheckCompleteOnView(CHECK_NAME, score, level, 20)
-
-  // ▼ LINEクリック時のハンドラ
-  const handleLineClick = () => {
-    if (level) {
-      trackLineClickFromCheck(CHECK_NAME, level)
-    }
-  }
-
   return (
     <ArticleLayout
-      title="共感疲労チェック20項目｜支援職のための無料セルフ診断【公認心理師監修】"
-      description="共感疲労を20項目・3分で無料セルフチェック。看護師・介護士・福祉職など支援職に多い消耗度を確認し、結果別に原因の構造(他人軸・境界線・感情労働)と次のステップを解説。公認心理師・松本龍児監修。"
+      title="共感疲労チェック20項目｜支援職のための無料の振り返り【公認心理師監修】"
+      description="看護師・介護士・福祉職など支援職のための共感疲労セルフチェック。20項目から、今の状態を振り返れます。点数や判定は出ません。消耗の構造(感情労働・他人軸・境界線)と、よくある質問も解説します。公認心理師・松本龍児監修。"
       url="https://www.ishizue-counseling.jp/articles/helper-empathy-check"
       date="2026-03-22"
       tags={["compassion", "check"]}
       faq={FAQ_ITEMS}
     >
-
+      <SafetyLead />
 
       {/* カニバリ解消:ピラー記事への誘導 */}
       <div className="my-4 p-3.5 rounded-xl bg-stone-50 border border-stone-200">
@@ -194,7 +89,7 @@ export default function HelperEmpathyCheck() {
       </p>
       <p>
         この共感疲労チェックでは、<strong>看護師・介護士・福祉職・心理職など支援職に多い20項目</strong>から
-        今の消耗度を約3分で確認できます。
+        今の状態を振り返れます。
         真剣に仕事に向き合っている人ほど、気づかないうちに深刻化しやすいのが共感疲労の特徴です。
       </p>
 
@@ -202,181 +97,17 @@ export default function HelperEmpathyCheck() {
         <p className="font-medium text-stone-500 mb-2">この記事でわかること</p>
         <ul className="space-y-1 text-stone-600 list-none pl-0">
           <li>・20項目の無料セルフチェック(下にスクロール)</li>
-          <li>・スコア別の状態解説(1〜5 / 6〜10 / 11以上)と次のステップ</li>
           <li>・共感疲労が支援職に起こる<strong>3つの構造</strong>(感情労働・他人軸・境界線)</li>
-          <li>・よくある質問(何項目で注意?バーンアウトとの違い?二次受傷との違い?)</li>
+          <li>・よくある質問(受診の目安?バーンアウトとの違い?二次受傷との違い?)</li>
         </ul>
       </nav>
 
-      <p>
-        以下の項目を読んで、当てはまると感じるものをタップしてください。直感で構いません。
-      </p>
+      <h2 id="tsurasa">つらさが強いとき</h2>
+      <SafetyNotice />
 
       <h2>共感疲労セルフチェック(20項目・無料)</h2>
 
-      <div className="score-header">
-        <span className="score-label">選択した項目</span>
-        <span className="score-number">
-          {score}
-          <span className="score-total"> / 20</span>
-        </span>
-      </div>
-      <div className="bar-bg">
-        <div
-          className={`bar-fill ${score <= 5 ? "bar-low" : score <= 10 ? "bar-mid" : "bar-high"}`}
-          style={{ width: `${barPct}%` }}
-        />
-      </div>
-
-      <div className="checklist">
-        {checkItems.map((text, i) => (
-          <div
-            key={i}
-            className={`check-item${checked[i] ? " checked" : ""}`}
-            onClick={() => toggle(i)}
-            role="checkbox"
-            aria-checked={checked[i]}
-            tabIndex={0}
-            onKeyDown={(e) => e.key === " " && toggle(i)}
-          >
-            <div className="checkbox">
-              <div className="checkmark" />
-            </div>
-            <p className="item-text">{text}</p>
-          </div>
-        ))}
-      </div>
-
-      {!result && (
-        <div className="my-4 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-600 leading-[1.8]">
-          <p className="font-medium text-stone-700 mb-1">採点の目安</p>
-          <p>・1〜5項目:比較的安定 ／ ・6〜10項目:蓄積している可能性 ／ ・11項目以上:強く出ている可能性</p>
-        </div>
-      )}
-
-      {result && (
-        <div ref={resultRef}>
-          <div className={`result-box ${result.color}`}>
-            <p className="result-score-label">{score}項目 / 20項目</p>
-            <p className="result-title">{result.label}</p>
-            <p className="result-message">{result.message}</p>
-          </div>
-
-          {/* LINE誘導 - onClickハンドラで計測 */}
-          <div style={{ borderLeft: "3px solid #8FAF9F", paddingLeft: "1rem", margin: "1.25rem 0", display: "flex", flexDirection: "column", gap: "8px" }}>
-            <p style={{ fontSize: "13px", color: "#2C1F14", lineHeight: 1.8, fontFamily: "'Noto Serif JP', serif", margin: 0 }}>
-              {result.lineDesc}
-            </p>
-            <a href={result.lineHref} target="_blank" rel="noopener noreferrer"
-              onClick={handleLineClick}
-              style={{ display: "inline-flex", alignItems: "center", gap: "6px", background: "#06C755", color: "#fff", borderRadius: "5px", padding: "9px 16px", fontSize: "13px", fontWeight: 700, textDecoration: "none", alignSelf: "flex-start" }}>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="white" aria-hidden="true">
-                <path d="M12 2C6.48 2 2 5.92 2 10.74c0 3.22 1.97 6.04 4.93 7.72L6 21l3.38-1.77c.84.23 1.73.35 2.62.35 5.52 0 10-3.92 10-8.84C22 5.92 17.52 2 12 2z"/>
-              </svg>
-              {result.lineLabel}
-            </a>
-            <p style={{ fontSize: "11px", color: "rgba(44,31,20,0.6)", fontFamily: "sans-serif", margin: 0 }}>
-              {LINE_SUBTEXT}
-            </p>
-          </div>
-
-          {/* 他人軸チェックへの気づき導線 */}
-          <div className="p-4 rounded-xl mb-4" style={{ background: "rgba(143,175,159,0.06)", border: "1px solid rgba(143,175,159,0.35)" }}>
-            <p className="text-sm text-stone-700 leading-[1.9] mb-3" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-              ここまで当てはまる場合、<br />
-              「共感しすぎ」ではなく、<br />
-              <strong>「他人軸がベースになっている状態」の可能性が高いです。</strong>
-            </p>
-            <p className="text-sm text-stone-600 leading-[1.9] mb-3">
-              この状態は放っておくと、人間関係だけでなく<strong>「仕事の消耗」も強くなります。</strong><br />
-              共感しすぎる人の多くは、他人軸が強く・境界線が薄いという共通点があります。
-            </p>
-            <Link to="/articles/other-axis-check"
-              className="inline-block text-sm font-medium underline underline-offset-2 text-stone-700 hover:text-stone-900">
-              → 他人軸チェック(15項目)——どの程度影響を受けているか確認する
-            </Link>
-          </div>
-
-          {/* 構造理解リンク */}
-          <div className="p-4 rounded-xl bg-stone-50 border border-stone-100 mb-4">
-            <p className="text-xs font-medium text-stone-600 mb-2">「なぜこうなるのか」を構造から理解する</p>
-            <div className="flex flex-col gap-1.5">
-              <Link to="/articles/boundary-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">
-                → 境界線チェック(15項目)——断れない・抱え込む状態を確認する
-              </Link>
-              <Link to="/articles/emotional-labor-what-pillar" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">
-                → 感情労働とは?仕事で消耗する構造と回復の考え方
-              </Link>
-              <Link to="/articles/boundary-what" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">
-                → 境界線とは?抱え込みの構造を理解する
-              </Link>
-              <Link to="/articles/other-axis-what" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">
-                → 他人軸とは?抜け出せない理由と原因
-              </Link>
-              <Link to="/articles/working-model" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">
-                → ワーキングモデルとは?断れない・自己否定の構造的な理由
-              </Link>
-            </div>
-          </div>
-
-          {/* AIアシスタント導線 */}
-          <div className="p-3 rounded-xl mb-3" style={{ background: "linear-gradient(135deg, #2C1F14 0%, #3D2B1F 100%)" }}>
-            <p className="text-xs text-stone-300 mb-1.5">言葉にしづらい・もう少し整理したい方へ</p>
-            <Link to="/ai-assistant"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-200 hover:text-amber-100 transition-colors">
-              → AIに今の状態を整理してもらう(無料)
-            </Link>
-            <p className="text-[10px] text-stone-500 mt-1">原因・現状・次の一歩を3点で整理します</p>
-          </div>
-
-          {/* マッチング誘導ブロック(受付休止中は出さない) */}
-          {ACCEPTING_NEW_CLIENTS && (
-            <div className="p-4 rounded-xl mb-3" style={{ background: "rgba(245, 158, 11, 0.04)", border: "1px solid rgba(245, 158, 11, 0.2)" }}>
-              <p className="text-[10px] font-medium mb-1.5 tracking-wider" style={{ color: "#c4904a" }}>カウンセリングを検討する前に</p>
-              <p className="text-sm text-stone-700 leading-[1.9] mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-                いしずえカウンセリングが、あなたに合うかどうか
-              </p>
-              <p className="text-xs text-stone-600 leading-relaxed mb-2.5">
-                カウンセリングは「合う・合わない」がはっきり分かれます。
-                10項目で相性を確認できます(合わないと出たら別の選択肢も案内しています)。
-              </p>
-              <Link to="/articles/counseling-matching-check"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium text-stone-700 border border-stone-300 hover:border-stone-400 hover:bg-stone-50 transition-all bg-white">
-                合う人・合わない人チェック(10項目)を見る →
-              </Link>
-            </div>
-          )}
-
-          {result.cvBlock && (
-            <div style={{ background: "linear-gradient(135deg, #F5F7F5 0%, #ffffff 50%, #EFF4F1 100%)", border: "1.5px solid rgba(143,175,159,0.35)", borderRadius: "14px", padding: "1.5rem", marginBottom: "1.25rem", textAlign: "center" }}>
-              <p style={{ fontWeight: 600, fontSize: "1rem", color: "#222", marginBottom: "0.6rem" }}>
-                {result.cvBlock.heading}
-              </p>
-              <p style={{ fontSize: "0.875rem", color: "#666", lineHeight: 1.75, marginBottom: "1.25rem" }}>
-                {result.cvBlock.body}
-              </p>
-              <p style={{ fontSize: "0.8rem", color: "#888", marginBottom: "0.75rem" }}>
-                ※まだ申し込むか決めていなくても大丈夫です。無理に続ける必要もありません。今の状態を整理するだけでもOKです。
-              </p>
-              <a href={result.cvBlock.href}
-                style={{ display: "inline-block", background: "#2C1F14", color: "#fff", borderRadius: "99px", padding: "13px 24px", fontSize: "0.875rem", fontWeight: 600, textDecoration: "none", marginBottom: "0.6rem" }}>
-                {result.cvBlock.buttonText}
-              </a>
-              <p style={{ fontSize: "0.75rem", color: "#aaa", margin: 0 }}>
-                {result.cvBlock.sub}
-              </p>
-            </div>
-          )}
-
-          <p className="next-section-label">{result.nextLabel}</p>
-          {result.links.map((link) => (
-            <a key={link.href} href={link.href} className="next-link">
-              {link.text}
-              <span className="next-link-arrow">→</span>
-            </a>
-          ))}
-        </div>
-      )}
+      <ReflectList groups={[{ items: checkItems }]} />
 
       <h2>共感疲労とは——支援職に起こる「ケアの代償」</h2>
       <p>
@@ -408,7 +139,7 @@ export default function HelperEmpathyCheck() {
         真剣に利用者と向き合ってきたからこそ起こる消耗です。
       </p>
       <p>
-        チェックの結果に関わらず、<Link to="/articles/helper-client-stuck-in-head" className="underline underline-offset-2 text-stone-600">利用者の話が頭から離れない</Link>・<Link to="/articles/helper-emotional-numbness" className="underline underline-offset-2 text-stone-600">感情が麻痺している</Link>・<Link to="/articles/cannot-sleep-thinking-work" className="underline underline-offset-2 text-stone-600">眠れない</Link>といった症状が続いている場合は、早めに状態を整理することをおすすめします。
+        選んだ数に関わらず、<Link to="/articles/helper-client-stuck-in-head" className="underline underline-offset-2 text-stone-600">利用者の話が頭から離れない</Link>・<Link to="/articles/helper-emotional-numbness" className="underline underline-offset-2 text-stone-600">感情が麻痺している</Link>・<Link to="/articles/cannot-sleep-thinking-work" className="underline underline-offset-2 text-stone-600">眠れない</Link>といった症状が続いている場合は、早めに状態を整理することをおすすめします。
       </p>
 
       <h2>共感疲労についてよくある質問(FAQ)</h2>
@@ -460,7 +191,7 @@ export default function HelperEmpathyCheck() {
 
       <p className="check-disclaimer">
         このチェックは診断ではなく、自分の状態に気づくための目安として活用してください。
-        結果に関わらず、気になることがあれば専門家への相談をお勧めします。
+        選んだ数に関わらず、気になることがあれば専門家への相談をお勧めします。
       </p>
 
     </ArticleLayout>

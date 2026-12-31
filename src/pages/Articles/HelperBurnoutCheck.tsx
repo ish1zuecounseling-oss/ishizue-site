@@ -1,12 +1,6 @@
-import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
-import { useCheckCompleteOnView } from "../../lib/useCheckCompleteOnView"
-import LineCta from "../../components/LineCta"
-import { useLineClickFromCheck } from "../../lib/useCheckTracking"
-import { ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus"
-
-const CHECK_NAME = "helper-burnout-check"
+import ReflectList, { SafetyLead, SafetyNotice } from "../../components/ReflectList"
 
 /* -------------------------------------------------------------------------- */
 /*  チェック項目(既存15項目 + 新規5項目 = 20項目・3軸構成)                     */
@@ -54,103 +48,29 @@ const FAQ_ITEMS = [
     a: "バーンアウトは長期的な職業上の過負荷が主な原因で、情緒的消耗・脱人格化・達成感の低下が中核症状です。共感疲労は他者のトラウマへの共感が主な原因で、侵入症状・回避・過覚醒が特徴的です。両者は重なり合って現れることが多いです。",
   },
   {
-    q: "バーンアウトは休めば回復しますか?",
-    a: "軽度であれば休息と環境調整で回復することもあります。ただし中程度以上の場合、「ただ休む」だけでは不十分で、消耗の構造を理解した対処が必要です。早めに気づいて動くほど回復が早くなります。",
+    q: "休むと楽になるなら、バーンアウトですか？",
+    a: "そうとは限りません。休んで楽になるかどうかだけでは見分けられません。休んでも戻らない状態が続くときや、つらさが強いときは、どちらかにかかわらず相談してください。",
   },
   {
     q: "バーンアウトとうつ病の違いは?",
-    a: "バーンアウトは仕事との関連が強く、「仕事を離れると少し楽になる」という特徴があります。うつ病は生活全般に影響が及び、休日でも回復しにくい点が異なります。ただし長期化すると区別が難しくなるため、気になる場合は専門家への相談をおすすめします。",
+    a: "WHOはバーンアウトを仕事の文脈に特有の症候群とし、医学的な病気としては分類していません。うつ病は医師が診断する病気で、影響は仕事に限りません。ただし症状は重なりやすく、区別のしかたは研究者の間でも議論があります。自分でどちらかを決める必要はありません。",
   },
 ]
-
-/* -------------------------------------------------------------------------- */
-/*  結果設定                                                                    */
-/* -------------------------------------------------------------------------- */
-
-type ResultLevel = "low" | "mid" | "high" | null
-
-function getLevel(score: number): ResultLevel {
-  if (score === 0) return null
-  if (score <= 5) return "low"
-  if (score <= 12) return "mid"
-  return "high"
-}
-
-const resultConfig = {
-  low: {
-    label: "今のところバーンアウトのリスクは低い状態です",
-    color: "result-low",
-    message: "現時点では安定しています。ただし支援職は消耗が蓄積しやすい仕事です。今のうちにセルフケアの習慣を整えておくことが予防につながります。",
-    nextLabel: "今の状態を予防に活かす記事",
-    links: [
-      { href: "/articles/helper-rest-types", text: "休むことの大切さ｜支援職のための休息の考え方" },
-      { href: "/articles/helper-stress-coping", text: "自分に合ったストレスコーピングを見つける" },
-      { href: "/articles/helper-boundary", text: "境界線の引き方｜利用者を思いすぎていませんか" },
-    ],
-  },
-  mid: {
-    label: "バーンアウトの初期サインが出ている可能性があります",
-    color: "result-mid",
-    message: "疲労や消耗のサインが積み重なっています。今の状態を放置すると、回復に時間がかかる本格的なバーンアウトに進む可能性があります。この段階で整えることが重要です。",
-    nextLabel: "6〜12項目の方へ",
-    links: [
-      { href: "/articles/helper-burnout-pillar", text: "バーンアウトとは｜支援職に起こる燃え尽きの正体" },
-      { href: "/articles/burnout-early-signs", text: "バーンアウトのサインを見逃さないために" },
-      { href: "/articles/compassion-fatigue-coping", text: "共感疲労からの回復方法" },
-    ],
-  },
-  high: {
-    label: "バーンアウトがかなり進んでいる可能性があります",
-    color: "result-high",
-    message: "多くのサインが当てはまっています。これはあなたが弱いからではなく、限界まで頑張ってきた結果です。一人で抱え込まず、外部サポートを受けることが回復を早めます。",
-    nextLabel: "13項目以上の方へ",
-    links: [
-      { href: "/articles/compassion-fatigue-coping", text: "共感疲労からの回復方法" },
-      { href: "/articles/compassion-fatigue-complete", text: "何科に相談すべきか" },
-      { href: "/articles/burnout-recovery-period", text: "回復にかかる期間の目安" },
-    ],
-  },
-}
 
 /* -------------------------------------------------------------------------- */
 /*  Component                                                                  */
 /* -------------------------------------------------------------------------- */
 
 export default function HelperBurnoutCheck() {
-  const [checked, setChecked] = useBackState<boolean[]>("checked", new Array(20).fill(false))
-
-  const toggle = (i: number) => {
-    setChecked((prev) => {
-      const next = [...prev]
-      next[i] = !next[i]
-      return next
-    })
-  }
-
-  const score  = checked.filter(Boolean).length
-  const level  = getLevel(score)
-  const result = level ? resultConfig[level] : null
-  const barPct = Math.round((score / 20) * 100)
-
-  const catScores = catRanges.map(({ label, start, end }) => ({
-    label,
-    score: checked.slice(start, end).filter(Boolean).length,
-    max: end - start,
-  }))
-
-  // ▼ GA4イベント送信:結果が画面に表示されて2秒たったときに1回だけ送信(タップのたびに送らない)
-  const resultRef = useCheckCompleteOnView(CHECK_NAME, score, level, 20)
-  // ▼ GA4: 結果が出たあとのLINEクリックを数える
-  useLineClickFromCheck(CHECK_NAME, level)
-
   return (
     <ArticleLayout
-      title="バーンアウト(燃え尽き症候群)チェック20項目｜支援職のセルフ診断【公認心理師・3分】"
-      description="支援職・看護師・介護士・福祉職向けのバーンアウト(燃え尽き症候群)セルフチェック。情緒的消耗・脱人格化・達成感の低下の3軸で今の状態を確認できます。"
+      title="バーンアウト(燃え尽き症候群)チェック20項目｜支援職の振り返り【公認心理師・3分】"
+      description="支援職・看護師・介護士・福祉職のためのバーンアウト(燃え尽き症候群)セルフチェック。20項目から、仕事の消耗を振り返れます。点数や判定は出ません。"
       url="https://www.ishizue-counseling.jp/articles/helper-burnout-check"
       date="2026-03-29"
       faq={FAQ_ITEMS}
     >
+      <SafetyLead />
 
       <p>
         支援職では、長期間にわたって感情を使い続けることで、徐々に心のエネルギーが枯渇していきます。
@@ -160,99 +80,15 @@ export default function HelperBurnoutCheck() {
         バーンアウトは突然起こるのではなく、じわじわと進行するのが特徴です。
         <Link to="/articles/helper-empathy-overload" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感しすぎる消耗</Link>の蓄積や、
         <Link to="/articles/helper-emotional-numbness" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感情麻痺</Link>が深まった結果として起きることもあります。
-        以下の項目を読んで、当てはまると感じるものをタップしてください。
       </p>
+
+      <h2 id="tsurasa">つらさが強いとき</h2>
+      <SafetyNotice />
 
       {/* ── チェックリスト ── */}
       <h2>バーンアウトセルフチェック(20項目)</h2>
 
-      <div className="score-header">
-        <span className="score-label">選択した項目</span>
-        <span className="score-number">{score}<span className="score-total"> / 20</span></span>
-      </div>
-      <div className="bar-bg">
-        <div
-          className={`bar-fill ${score <= 5 ? "bar-low" : score <= 12 ? "bar-mid" : "bar-high"}`}
-          style={{ width: `${barPct}%` }}
-        />
-      </div>
-
-      <div className="checklist">
-        {catRanges.map(({ label, start, end }) => (
-          <div key={label}>
-            <p className="text-xs font-medium text-stone-400 mt-4 mb-2 px-1">{label}</p>
-            {checkItems.slice(start, end).map((text, i) => {
-              const idx = start + i
-              return (
-                <div
-                  key={idx}
-                  className={`check-item${checked[idx] ? " checked" : ""}`}
-                  onClick={() => toggle(idx)}
-                  role="checkbox"
-                  aria-checked={checked[idx]}
-                  tabIndex={0}
-                  onKeyDown={(e) => e.key === " " && toggle(idx)}
-                >
-                  <div className="checkbox"><div className="checkmark" /></div>
-                  <p className="item-text">{text}</p>
-                </div>
-              )
-            })}
-          </div>
-        ))}
-      </div>
-
-      {/* ── 結果 ── */}
-      {result && (
-        <div ref={resultRef}>
-          <div className={`result-box ${result.color}`}>
-            <p className="result-score-label">{score}項目 / 20項目</p>
-            <p className="result-title">{result.label}</p>
-            <p className="result-message">{result.message}</p>
-          </div>
-
-          {/* 3軸の内訳 */}
-          <div className="card mb-4">
-            <p className="text-xs font-medium text-stone-600 mb-3">3軸の内訳</p>
-            {catScores.map(({ label, score: s, max }) => (
-              <div key={label} className="flex items-center gap-3 mb-2">
-                <span className="text-xs text-stone-500 w-24 flex-shrink-0">{label}</span>
-                <div className="flex-1 bg-stone-100 rounded-full h-1.5">
-                  <div className="h-1.5 rounded-full transition-all" style={{ width: `${Math.round((s / max) * 100)}%`, background: "#8FAF9F" }} />
-                </div>
-                <span className="text-xs text-stone-500 w-10 text-right">{s}/{max}</span>
-              </div>
-            ))}
-          </div>
-
-          <p className="next-section-label">{result.nextLabel}</p>
-          {result.links.map((link) => (
-            <a key={link.href} href={link.href} className="next-link">
-              {link.text}<span className="next-link-arrow">→</span>
-            </a>
-          ))}
-
-          {/* マッチング誘導ブロック(受付休止中は出さない) */}
-          {ACCEPTING_NEW_CLIENTS && (
-            <div className="p-4 rounded-xl mb-3 mt-4" style={{ background: "rgba(245, 158, 11, 0.04)", border: "1px solid rgba(245, 158, 11, 0.2)" }}>
-              <p className="text-[10px] font-medium mb-1.5 tracking-wider" style={{ color: "#c4904a" }}>カウンセリングを検討する前に</p>
-              <p className="text-sm text-stone-700 leading-[1.9] mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-                いしずえカウンセリングが、あなたに合うかどうか
-              </p>
-              <p className="text-xs text-stone-600 leading-relaxed mb-2.5">
-                カウンセリングは「合う・合わない」がはっきり分かれます。
-                10項目で相性を確認できます(合わないと出たら別の選択肢も案内しています)。
-              </p>
-              <Link to="/articles/counseling-matching-check"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium text-stone-700 border border-stone-300 hover:border-stone-400 hover:bg-stone-50 transition-all bg-white">
-                合う人・合わない人チェック(10項目)を見る →
-              </Link>
-            </div>
-          )}
-        </div>
-      )}
-
-      <LineCta />
+      <ReflectList groups={catRanges.map(({ label, start, end }) => ({ label, items: checkItems.slice(start, end) }))} />
 
       {/* ── バーンアウトが起こる理由 ── */}
       <h2>バーンアウトが支援職に起こりやすい理由</h2>
@@ -300,9 +136,9 @@ export default function HelperBurnoutCheck() {
         ))}
       </div>
 
-      {/* ── 診断クラスター ── */}
+      {/* ── ほかのチェック ── */}
       <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 mt-6">
-        <p className="text-xs font-medium text-stone-600 mb-3">診断クラスター——あわせて確認する</p>
+        <p className="text-xs font-medium text-stone-600 mb-3">あわせて振り返る</p>
         <div className="flex flex-col gap-2">
           <Link to="/articles/helper-empathy-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 共感疲労チェック(20項目・3分)</Link>
           <Link to="/articles/secondary-trauma-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 二次受傷チェック(15項目)</Link>
@@ -313,7 +149,7 @@ export default function HelperBurnoutCheck() {
 
       <p className="check-disclaimer">
         このチェックは診断ではなく、自分の状態に気づくための目安として活用してください。
-        結果に関わらず、気になることがあれば専門家への相談をお勧めします。
+        選んだ数に関わらず、気になることがあれば専門家への相談をお勧めします。
       </p>
 
     </ArticleLayout>

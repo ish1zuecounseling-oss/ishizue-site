@@ -137,7 +137,7 @@ export default function SelfFunctionDecline() {
             これは自己機能が消耗し、自分の欲求・価値観へのアクセスが失われているサインです。
             バーンアウトの達成感喪失とも深く関連します。
           </p>
-          <Link to="/articles/helper-burnout-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ バーンアウト診断（20項目）</Link>
+          <Link to="/articles/helper-burnout-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ バーンアウトチェック（20項目）</Link>
           <span className="mx-2 text-stone-300">／</span>
           <Link to="/articles/helper-aptitude-doubt" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 向いていないと感じる</Link>
         </div>

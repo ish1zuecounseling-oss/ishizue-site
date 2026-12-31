@@ -302,8 +302,7 @@ export default function HelperBurnoutPillar() {
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
-        自分の段階をより詳しく確認したい場合は、<Link to="/articles/helper-burnout-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">バーンアウトチェック(20項目)</Link>もご活用ください。
-        情緒的消耗・脱人格化・達成感の低下の3軸でスコアが見えます。
+        今の状態を振り返りたいときは、<Link to="/articles/helper-burnout-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">バーンアウトチェック(20項目)</Link>もご活用ください。
       </p>
 
       <LineCtaCompassion />

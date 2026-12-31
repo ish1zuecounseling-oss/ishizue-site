@@ -1185,6 +1185,7 @@ function UsersPanel({ adminKey, chip }: { adminKey: string; chip: (active: boole
 /* ------------------------------ サイトに加えた変更 ------------------------------ */
 /** 数字が動いたときに、どの変更が効いたかを読み違えないための記録(新しいものが上) */
 const CHANGE_LOG: { date: string; text: string }[] = [
+  { date: "2026-12-31", text: "計測の条件が変わった日:共感疲労・バーンアウト・感情麻痺のチェックと振り返りシート(旧うつチェック)は、完了数と結果からのLINEクリックを数えなくなった。基準3「チェック結果→LINE」は、これ以降は残りのチェックだけの数字で、前の月とは比べない" },
   { date: "2026-12-29", text: "スマホのトップと記事に、LINE登録者限定「こころノート」のお知らせカードを追加(1人あわせて2回まで。登録している人と、緊急の連絡先を載せた記事には出さない)。「ユーザー」タブで、出た回数と押された割合が見られる" },
   { date: "2026-12-25", text: "シリーズ5本を記事一覧の「心理学から」のテーマ別に登録し、記事ID A279〜A283 を付与。怒りの記事に関連記事へのリンク4本を追加" },
   { date: "2026-12-20", text: "お知らせに、新シリーズ5本の公開案内を追加(トップの新着にも表示)" },
@@ -2705,7 +2706,7 @@ export default function OpsDashboard() {
                 sub={last ? `完了${fmt(last.checkCompleteUsers)}人中 ${fmt(last.lineFromCheckUsers)}人` : undefined}
                 goal={`${pct(tgt3)}以上(売上目標${fmt(Math.round((manualData.plan?.annualTarget ?? BASE_ANNUAL_TARGET) / 10000))}万円に合わせた値)`}
                 ratio={last ? checkRate(last) / tgt3 : 0}
-                note={cur ? `今月 ${pct(checkRate(cur))}(${fmt(cur.lineFromCheckUsers)}/${fmt(cur.checkCompleteUsers)}人)` : undefined}
+                note={`${cur ? `今月 ${pct(checkRate(cur))}(${fmt(cur.lineFromCheckUsers)}/${fmt(cur.checkCompleteUsers)}人)。` : ""}2026年12月31日から、数える対象のチェックが減りました。前の月とは比べられません`}
               />
               <GoalCard
                 no={4} title="LINEターゲットリーチ(累計)"
