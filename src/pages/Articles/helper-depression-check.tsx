@@ -1,346 +1,287 @@
-import { useBackState } from "../../hooks/useBackState"
+import { useEffect, useRef, useState } from "react"
 import ArticleLayout from "../../components/ArticleLayout"
-import HotlineList, { HotlineInline } from "../../components/HotlineList"
+import EmergencyText from "../../components/EmergencyText"
+import HotlineList from "../../components/HotlineList"
 import { Link } from "react-router-dom"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen, PAUSED_COPY } from "../../data/siteStatus"
-import { useCheckCompleteOnView } from "../../lib/useCheckCompleteOnView"
-import { useLineClickFromCheck } from "../../lib/useCheckTracking"
 
-const CHECK_NAME = "helper-depression-check"
+/**
+ * 困っていることを選ぶと、相談で伝える文にまとまるシート(2026-12-31 に「うつチェック」から作り直し)。
+ *
+ * 守ること
+ * - 点数・段階・評価を出さない。選んだ数も出さない。
+ * - 選んだ項目・数・期間・時刻を、保存も送信もしない。計測の関数(analytics)、localStorage、sessionStorage、履歴の state を使わない。
+ *   コピーの回数も数えない。
+ * - 外部リンクは、選んだ項目によって出したり消したりしない(押した記録から、何を選んだかが分かってしまうため)。
+ * - 安全案内は、選ぶ欄より前に、いつも出す。
+ * - 選ぶ欄を <form> で囲まない(アクセス解析の自動計測に、フォームの操作として拾わせないため)。
+ */
 
-const checkItems = [
-  "朝、起きるのがつらい・布団から出られない",
-  "出勤前に気分が重く、吐き気・動悸がある",
-  "利用者・同僚と会うのが怖く感じる",
-  "以前は楽しめた仕事の場面が、何も感じなくなった",
-  "ミスや判断の遅れが増えてきた",
-  "「自分は支援職に向いていない」という思考が止まらない",
-  "休日も仕事のことが頭から離れず、休めない",
-  "食欲が落ちている・または過剰に食べてしまう",
-  "夜中に何度も目が覚める・眠りが浅い",
-  "「消えてしまいたい」「いなくなりたい」と感じることがある",
-  "自分を責める思考が一日中続く",
-  "他人と話すのが億劫で、避けるようになった",
-  "身体症状(頭痛・胃痛・めまい)が続いている",
-  "感情の起伏が極端になっている(無感情 or 急に泣く)",
-  "「もう限界だ」と感じているのに、休めずにいる",
+type Item = { label: string; memo: string }
+
+const BODY: Item[] = [
+  { label: "朝、起きるのがつらい", memo: "朝、起きるのがつらいです。" },
+  { label: "寝つけない、夜中に目が覚める", memo: "寝つけなかったり、夜中に目が覚めたりします。" },
+  { label: "食欲がない、または食べる量が増えた", memo: "食欲がなかったり、食べる量が増えたりしています。" },
+  { label: "仕事に向かう前に、吐き気や動悸がすることがある", memo: "仕事に向かう前に、吐き気や動悸がすることがあります。" },
+  { label: "頭痛、胃痛、めまいなどが続いている", memo: "頭痛、胃痛、めまいなどが続いています。" },
 ]
 
-/** この項目に印が付いたら、点数にかかわらず、その場で窓口を出す(結果を見ずに離れる人にも届くように)。
-    印が付いているあいだは、ほかの項目がいくつでも、点数・結果の文・LINEの案内・記事のすすめを出さず、完了の計測も送らない(2026-12-31)。
-    「安定している」などの結果が、危険を小さく見せないようにするため。印を外すと、通常の表示に戻る */
-const CRISIS_ITEM = checkItems.findIndex((t) => t.includes("消えてしまいたい"))
+const MOOD: Item[] = [
+  { label: "気分が落ち込む", memo: "気分が落ち込みます。" },
+  { label: "好きだったことを楽しめない", memo: "好きだったことを楽しめません。" },
+  { label: "涙が出る", memo: "涙が出ることがあります。" },
+  { label: "何も感じない、空虚な感じがする", memo: "何も感じなかったり、空虚な感じがしたりします。" },
+  { label: "自分を責めることがある", memo: "自分を責めることがあります。" },
+  { label: "人と話すのがおっくうに感じる", memo: "人と話すのがおっくうに感じます。" },
+]
 
-type ResultLevel = "low" | "mid" | "high" | null
+const AFRAID = "利用者や同僚と会うのが怖い"
+const LIMIT = "限界だと感じている"
 
-function getLevel(score: number): ResultLevel {
-  if (score === 0) return null
-  if (score <= 4) return "low"
-  if (score <= 8) return "mid"
-  return "high"
-}
+const WORK: Item[] = [
+  { label: "集中しにくく、いつもより時間がかかる", memo: "集中しにくく、いつもより時間がかかります。" },
+  { label: AFRAID, memo: "利用者や同僚と会うのが怖いです。" },
+  { label: "休みの日も、仕事のことが頭から離れない", memo: "休みの日も、仕事のことが頭から離れません。" },
+  { label: "仕事の量や勤務の組み方によって、十分に休めていない", memo: "仕事の量や勤務の組み方によって、十分に休めていません。" },
+  { label: LIMIT, memo: "限界だと感じています。" },
+]
 
-const resultConfig = {
-  low: {
-    label: "比較的安定している状態です",
-    color: "result-low",
-    message: "現時点で抑うつ症状が強い状態ではない可能性があります。ただし、支援職の消耗は気づかないうちに進むことが特徴です。気になる項目があれば、早めに整理しておくことをおすすめします。",
-    nextLabel: "予防のために読みたい記事",
-    links: [
-      { href: "/articles/helper-empathy-check", text: "共感疲労チェック(20項目)" },
-      { href: "/articles/helper-burnout-check",  text: "バーンアウトチェック" },
-      { href: "/articles/helper-rest-types",     text: "休息に必要な7つの要素" },
-    ],
-    cvBlock: {
-      heading: whenOpen("余裕がある今の状態を、崩れる前に整える", PAUSED_COPY.light.heading),
-      body: whenOpen("今は大きな問題はない状態ですが、支援職の消耗は静かに進みます。崩れてから整えるより、余裕がある今のうちに言語化しておく方が、ずっと楽です。", PAUSED_COPY.light.body),
-      buttonText: ctaText(`今の状態を整理しておく${FREE_FIRST}`),
-      href: CONTACT_HREF,
-      sub: ctaSub("勧誘なし ／ 1回のみでもOK ／ 支援職専門"),
-    },
-  },
-  mid: {
-    label: "抑うつ傾向が出ている可能性があります",
-    color: "result-mid",
-    message: "抑うつ症状が出始めている可能性があります。「まだ大丈夫」と感じているかもしれませんが、この段階で気づけるかどうかが、その後の状態を大きく分けます。一人で抱え込まず、外から整理する場を持つことを検討してください。",
-    nextLabel: "この段階で読みたい記事",
-    links: [
-      { href: "/articles/helper-burnout-vs-depression", text: "バーンアウトとうつの違い" },
-      { href: "/articles/cannot-sleep-thinking-work",          text: "支援職が眠れない理由" },
-      { href: "/articles/helper-signs-to-rest",         text: "休むサイン" },
-    ],
-    cvBlock: {
-      heading: whenOpen("この段階で止められるかどうかが分かれ目です", PAUSED_COPY.mid.heading),
-      body: whenOpen("まだ日常は回せているかもしれませんが、抑うつ症状はここから一気に深くなることが多いです。この段階で整理しておくと、大きく崩れずに抜けられる可能性が高くなります。", PAUSED_COPY.mid.body),
-      buttonText: ctaText(`今の状態を整理しておく${FREE_FIRST}`),
-      href: CONTACT_HREF,
-      sub: ctaSub("勧誘なし ／ 1回のみでもOK ／ 送った後もキャンセル可"),
-    },
-  },
-  high: {
-    label: "抑うつ症状が強く出ている可能性があります",
-    color: "result-high",
-    message: "抑うつ症状が強く出ている可能性があります。一人で抱え続けるよりも、専門家のサポートを受けることを強く推奨します。心療内科・精神科の受診と並行して、カウンセリングで構造を整理していくことが、回復の現実的な経路になります。",
-    nextLabel: "今、最も大切な情報",
-    links: [
-      { href: "/articles/burnout-recovery-methods",       text: "バーンアウトからの回復" },
-      { href: "/articles/helper-counseling-when-quitting", text: "辞めるか迷うときのカウンセリング" },
-      { href: "/articles/why-self-care-doesnt-work",     text: "セルフケアが効かない理由" },
-    ],
-    cvBlock: {
-      heading: whenOpen("このまま抱え続けるより、外に出した方が早い段階です", PAUSED_COPY.high.heading),
-      body: whenOpen("今の状態は『自分の中で処理し続ける』よりも、外に出して整理した方が回復しやすい段階の可能性があります。心療内科の受診も視野に入れつつ、構造の整理についてはお手伝いできます。", PAUSED_COPY.high.body),
-      buttonText: ctaText(`今の状態をそのまま話してみる${FREE_FIRST}`),
-      href: CONTACT_HREF,
-      sub: ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK"),
-    },
-  },
-}
+const ALL = [...BODY, ...MOOD, ...WORK]
+
+const SINCE: Item[] = [
+  { label: "ここ数日", memo: "ここ数日のことです。" },
+  { label: "数週間前から", memo: "数週間前からです。" },
+  { label: "数か月以上前から", memo: "数か月以上前からです。" },
+  { label: "はっきりしない", memo: "いつからかは、はっきりしません。" },
+]
 
 const FAQ_ITEMS = [
   {
-    q: "このチェックでうつ病と診断できますか?",
-    a: "できません。このチェックは医学的な診断ではなく、自分の状態に気づくための目安です。うつ病の診断には医師による問診・検査が必要です。気になる項目が多い場合は、心療内科・精神科への受診を検討してください。",
+    q: "いくつ選んだら、受診したほうがよいですか？",
+    a: "数の目安はありません。一つでも、つらさが強いときや、生活や仕事に支障が出ているときは、相談してください。",
   },
   {
-    q: "支援職のうつは普通のうつと違いますか?",
-    a: "症状自体は共通しますが、背景の構造が異なることが多いです。支援職のうつは、感情労働・共感疲労・役割同一化・自己機能低下といった職業特有の構造が背景にあります。そのため、薬物療法だけでなく、職業構造の整理・カウンセリングが回復の重要な要素になります。",
+    q: "このシートで、うつ病かどうか分かりますか？",
+    a: "分かりません。うつ病の診断は、医師が症状や経過を確かめて行います。まとめた文は、受診のときのメモとして使えます。",
   },
   {
-    q: "うつとバーンアウトの違いは?",
-    a: "バーンアウトは「仕事に関連した消耗」が中心で、仕事を離れると少し改善します。うつは生活全般に症状が及び、休んでも改善が遅いことが多いです。両者は重なる部分も多く、バーンアウトが長期化するとうつに移行することがあります。",
-  },
-  {
-    q: "「うつかもしれない」と思ったらまず何をすべき?",
-    a: "①一人で抱え込まないこと、②心療内科・精神科への受診を検討すること、③可能なら職場に状況を伝えること、です。「もう少し頑張ってから」と先延ばしにすると、回復に必要な時間が長くなります。早めに動くことが、結果的に早い回復につながります。",
-  },
-  {
-    q: "心療内科に行くべきかどうかの目安は?",
-    a: "①2週間以上、抑うつ症状が続いている、②日常生活(食事・睡眠・仕事)に支障が出ている、③「消えてしまいたい」「いなくなりたい」感覚がある、のいずれかに当てはまる場合は受診を検討してください。「受診するほどではないかも」と思っている段階で受診することが、悪化を防ぎます。",
-  },
-  {
-    q: "支援職をやめれば治りますか?",
-    a: "状況によります。職場環境・労働条件が原因なら改善することが多いですが、「自己機能の低下」「自責ループ」「他人軸」など内側の構造が原因の場合は、職場を変えても同じ状態が再発することがあります。まず構造を整理することが、根本的な回復への近道です。",
+    q: "選んだ内容を、誰かに見られることはありますか？",
+    a: "このシートで選んだ項目や期間は、いしずえのサーバーやアクセス解析には送信されません。ページを開いている間だけ表示されます。共用のスマホやパソコンで使ったときは、「すべて消す」を押してから閉じてください。コピーした文は、クリップボードや端末の履歴に残ることがあります。必要に応じて確認してください。",
   },
 ]
 
-export default function HelperDepressionCheck() {
-  const [checked, setChecked] = useBackState<boolean[]>("checked", new Array(15).fill(false))
+const LINK = "underline underline-offset-2 text-stone-600 hover:text-stone-900"
+const NOTE = "text-xs text-stone-700 leading-relaxed p-3.5 rounded-lg bg-stone-50 border border-stone-200"
+const BUTTON = "min-h-[44px] px-5 rounded-full text-sm font-medium border"
 
-  const toggle = (i: number) => {
-    setChecked((prev) => {
-      const next = [...prev]
-      next[i] = !next[i]
-      return next
-    })
+/** 選ぶボタン。role は checkbox(複数選べる)か radio(一つだけ) */
+function Choice({ label, on, onClick, role = "checkbox" }: {
+  label: string; on: boolean; onClick: () => void; role?: "checkbox" | "radio"; key?: string
+}) {
+  return (
+    <button
+      type="button"
+      role={role}
+      aria-checked={on}
+      onClick={onClick}
+      className={`check-item w-full text-left${on ? " checked" : ""}`}
+    >
+      <span className="checkbox" aria-hidden="true"><span className="checkmark" /></span>
+      <span className="item-text">{label}</span>
+    </button>
+  )
+}
+
+export default function HelperDepressionCheck() {
+  const [picked, setPicked] = useState<string[]>([])
+  const [since, setSince] = useState<string | null>(null)
+  const [copyState, setCopyState] = useState<"" | "ok" | "ng">("")
+  const memoRef = useRef<HTMLParagraphElement>(null)
+
+  const clear = () => {
+    setPicked([])
+    setSince(null)
+    setCopyState("")
   }
 
-  const score  = checked.filter(Boolean).length
-  const showCrisis = checked[CRISIS_ITEM]
-  const level  = showCrisis ? null : getLevel(score)
-  const result = level ? resultConfig[level] : null
-  // ▼ GA4: 結果が2秒表示されたら完了を1回送る/結果が出たあとのLINEクリックを数える
-  const resultRef = useCheckCompleteOnView(CHECK_NAME, score, level, 15)
-  useLineClickFromCheck(CHECK_NAME, level)
-  const barPct = Math.round((score / 15) * 100)
+  /* ほかのサイトから「戻る」で開いたとき、ブラウザが前の画面をそのまま出すことがある。そのときも選択を残さない */
+  useEffect(() => {
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted) clear() }
+    window.addEventListener("pageshow", onShow)
+    return () => window.removeEventListener("pageshow", onShow)
+  }, [])
+
+  const toggle = (label: string) => {
+    setCopyState("")
+    setPicked((prev) => prev.includes(label) ? prev.filter((x) => x !== label) : [...prev, label])
+  }
+  const chooseSince = (label: string) => {
+    setCopyState("")
+    setSince((prev) => prev === label ? null : label)
+  }
+
+  const memo = picked.length === 0 ? "" :
+    ALL.filter((x) => picked.includes(x.label)).map((x) => x.memo).join("") +
+    (SINCE.find((x) => x.label === since)?.memo ?? "")
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(memo)
+      setCopyState("ok")
+    } catch {
+      /* コピーが使えないブラウザでは、文を選んだ状態にして、自分でコピーできるようにする */
+      const range = document.createRange()
+      if (memoRef.current) {
+        range.selectNodeContents(memoRef.current)
+        const sel = window.getSelection()
+        sel?.removeAllRanges()
+        sel?.addRange(range)
+      }
+      setCopyState("ng")
+    }
+  }
+
+  const showSafety = () => {
+    document.getElementById("tsurasa")?.scrollIntoView({ block: "start" })
+  }
+
+  const row = (x: Item) => (
+    <Choice key={x.label} label={x.label} on={picked.includes(x.label)} onClick={() => toggle(x.label)} />
+  )
 
   return (
     <ArticleLayout
-      title="支援職うつチェック15項目｜抑うつ症状を3分で確認【公認心理師監修】"
-      description="支援職に多い抑うつ症状を15項目・3分で無料セルフチェック。看護師・介護士・福祉職・心理職などの方が、自分の状態を確認し、必要なケアの方向を整理できます。公認心理師監修。"
+      title="支援職のこころと体の振り返りシート｜困っていることを選んで、相談で伝える"
+      description="眠り、体、気分、仕事のことで、困っていることを選ぶと、相談で伝えるための文にまとまります。点数や診断は出ません。看護師、介護士、福祉職、心理職など、支援の仕事をする方の振り返りシートです。"
       url="https://www.ishizue-counseling.jp/articles/helper-depression-check"
       date="2026-05-18"
       tags={["check", "burnout", "self-function"]}
       faq={FAQ_ITEMS}
     >
       <p className="text-stone-600 text-sm leading-relaxed mb-2 pl-4 border-l-2 border-stone-200">
-        「自分はうつかもしれない」と感じている方へ。15項目で今の状態を確認できます。
+        困っていることを選ぶと、相談で伝えるための文にまとまるシートです。
       </p>
-
-      <div className="my-4 p-4 rounded-2xl border border-stone-200 bg-white">
-        <div className="flex items-start gap-3">
-          <div className="flex-shrink-0 w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center">
-            <span className="text-[10px] text-stone-500 tracking-wider">監修</span>
-          </div>
-          <div className="flex-1">
-            <p className="text-sm font-medium text-stone-800 mb-0.5">公認心理師による解説</p>
-            <p className="text-[11px] text-stone-500 leading-relaxed">
-              障害福祉15年・カウンセリング累計300名以上の臨床経験／こころの相談室いしずえ運営
-            </p>
-          </div>
-        </div>
-      </div>
-
       <p>
-        「最近、仕事に行くのがつらい」「気分が落ち込み続けている」「以前は楽しめたことが楽しくない」——
-        こうした状態が続いているなら、抑うつ症状が出ている可能性があります。
+        「何がつらいのか、うまく言えない」「相談に行っても、何を話せばいいか分からない」。そんなときに使えます。
+      </p>
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        ※「消えてしまいたい」気持ちがあるときは、このシートを使う前に、下の<a href="#tsurasa" className={LINK}>「つらさが強いとき」</a>の案内を確認してください。
       </p>
 
+      <h2>このシートでできること</h2>
+      <ul>
+        <li>眠り、体、気分、仕事のことで、困っていることを選ぶ</li>
+        <li>選んだ内容を、相談で伝えるための文にまとめる</li>
+        <li>まとめた文をコピーして、メモとして使う</li>
+      </ul>
       <p>
-        このチェックは、<strong>支援職に多い抑うつ症状を15項目で確認できる無料セルフチェック</strong>です。
-        医学的な診断ではありませんが、自分の状態に気づき、次のステップを考えるための目安として活用できます。
+        このシートは、いしずえが独自に作ったものです。研究で確かめられた検査ではありません。病気の診断や、つらさの重さの判定はしません。点数も出ません。
       </p>
-
-      <p className="text-xs text-stone-500 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200">
-        ※ 「消えてしまいたい」「いなくなりたい」という感覚が続いている方は、チェックの結果に関わらず、心療内科・精神科への受診をご検討ください。<HotlineInline id="yorisoi" />も利用できます。
+      <p>
+        このシートで選んだ項目や期間は、いしずえのサーバーやアクセス解析には送信されません。ページを開いている間だけ表示され、開き直すと消えます。コピーした場合は、コピー先の端末に文章が残ることがあります。
       </p>
+      <p>使わなくても、相談はできます。</p>
 
-      <h2>支援職うつチェック(15項目・無料)</h2>
-
-      <div className="score-header" aria-hidden={showCrisis} style={showCrisis ? { visibility: "hidden" } : undefined}>
-        <span className="score-label">選択した項目</span>
-        <span className="score-number">
-          {score}
-          <span className="score-total"> / 15</span>
-        </span>
-      </div>
-      <div className="bar-bg" aria-hidden={showCrisis} style={showCrisis ? { visibility: "hidden" } : undefined}>
-        <div
-          className={`bar-fill ${score <= 4 ? "bar-low" : score <= 8 ? "bar-mid" : "bar-high"}`}
-          style={{ width: `${barPct}%` }}
-        />
+      <h2 id="tsurasa">つらさが強いとき</h2>
+      <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+        <p className="font-medium text-stone-800 mb-1">命の危険が差し迫っているとき</p>
+        <p className="mb-3"><EmergencyText />近くに頼れる人がいれば、そばにいてもらってください。</p>
+        <p className="mb-3">「消えてしまいたい」気持ちがあるときは、心療内科・精神科への受診を優先してください。</p>
+        <p className="font-medium text-stone-800 mb-1">つらい気持ちを話したいとき</p>
+        <p className="mb-1">以下の電話相談は、気持ちを聞いてもらう窓口です。</p>
+        <HotlineList ids={["yorisoi", "inochiFree", "inochiNavi"]}>
+          <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
+        </HotlineList>
       </div>
 
-      <div className="checklist">
-        {checkItems.map((text, i) => [
-          <div
-            key={i}
-            className={`check-item${checked[i] ? " checked" : ""}`}
-            onClick={() => toggle(i)}
-            role="checkbox"
-            aria-checked={checked[i]}
-            tabIndex={0}
-            onKeyDown={(e) => e.key === " " && toggle(i)}
-          >
-            <div className="checkbox">
-              <div className="checkmark" />
+      <h2>困っていることを選ぶ</h2>
+      <p>当てはまるものだけ選んでください。いくつ選んでも、選ばなくてもかまいません。</p>
+      <p>
+        「消えてしまいたい」気持ちがあるときは、選ばずに、上の案内を先に確認してください。相談では、その気持ちも伝えてください。
+      </p>
+
+      <h3 id="sheet-body">体と眠り</h3>
+      <div className="checklist" role="group" aria-labelledby="sheet-body" style={{ margin: "0.75rem 0 0.75rem" }}>
+        {BODY.map(row)}
+      </div>
+      <p className={NOTE}>
+        体の病気や飲んでいる薬が関わっていることもあります。薬は自分の判断でやめず、主治医に相談してください。
+      </p>
+
+      <h3 id="sheet-mood">気分</h3>
+      <div className="checklist" role="group" aria-labelledby="sheet-mood" style={{ margin: "0.75rem 0 0.75rem" }}>
+        {MOOD.map(row)}
+      </div>
+
+      <h3 id="sheet-work">仕事と休み</h3>
+      <div className="checklist" role="group" aria-labelledby="sheet-work" style={{ margin: "0.75rem 0 0.75rem" }}>
+        {WORK.map((x) => [
+          row(x),
+          x.label === AFRAID && (
+            <div key="afraid" className={NOTE}>
+              <p className="mb-2">
+                暴力やハラスメントがあるときは、一人で我慢せず、安全な場所に移ってください。職場に話しにくいときは、外部の相談窓口も利用できます。
+              </p>
+              <p className="mb-2">
+                民間の職場で働く方は、<a href="https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html" target="_blank" rel="noopener noreferrer" className={LINK}>総合労働相談コーナー</a>に、無料、予約なしで相談できます。受付の曜日や時間は場所によって違うので、先にリンク先で確かめてください。
+              </p>
+              <p>
+                公務員の方は、職種や勤務先によって相談先が異なります。一般職の国家公務員は、人事院または所属府省の人事担当部局等に相談できます。地方公務員は、勤務先の人事担当部局や、人事委員会・公平委員会等に確認してください。公立学校の教員は、教育委員会が相談先となる場合があります。詳しくは、厚生労働省「あかるい職場応援団」の<a href="https://www.no-harassment.mhlw.go.jp/inquiry-counter" target="_blank" rel="noopener noreferrer" className={LINK}>相談窓口の案内</a>で確認してください。
+              </p>
             </div>
-            <p className="item-text">{text}</p>
-          </div>,
-          i === CRISIS_ITEM && showCrisis && (
-            <div key="crisis" role="status" className="text-xs text-stone-700 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
-              {/* 119番の条件は 2026-12-26 松本代表（公認心理師）による確認。別の専門職による確認は未実施 */}
-              <p className="font-medium text-stone-800 mb-1">つらいときの相談窓口</p>
-              <p className="leading-relaxed mb-1">点数にかかわらず、相談できます。今にも自分を傷つけてしまいそうなときは、119番（救急）に連絡してください。</p>
-              <HotlineList ids={["yorisoi", "inochiNavi"]}>
-                <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
-                <li>・心療内科・精神科</li>
-              </HotlineList>
+          ),
+          x.label === LIMIT && picked.includes(LIMIT) && (
+            <div key="limit" role="status" className="text-xs text-stone-700 leading-relaxed p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+              一人で抱えず、早めに相談してください。命の危険が差し迫っているときや、「消えてしまいたい」気持ちがあるときは、上の<button type="button" onClick={showSafety} className={LINK}>「つらさが強いとき」</button>の案内を先に確認してください。
             </div>
           ),
         ])}
       </div>
 
-      {!result && !showCrisis && (
-        <div className="my-4 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-600 leading-[1.8]">
-          <p className="font-medium text-stone-700 mb-1">採点の目安</p>
-          <p>・1〜4項目:比較的安定 ／ ・5〜8項目:抑うつ傾向が出ている可能性 ／ ・9項目以上:抑うつ症状が強い可能性</p>
+      <h3 id="sheet-since">いつごろから（選ばなくてもかまいません）</h3>
+      <div className="checklist" role="radiogroup" aria-labelledby="sheet-since" style={{ margin: "0.75rem 0 0.75rem" }}>
+        {SINCE.map((x) => (
+          <Choice key={x.label} role="radio" label={x.label} on={since === x.label} onClick={() => chooseSince(x.label)} />
+        ))}
+      </div>
+
+      <h2>相談で伝える文</h2>
+      <div className="p-4 rounded-xl bg-white border border-stone-300" aria-live="polite">
+        {memo
+          ? <p ref={memoRef} id="sheet-memo" className="text-stone-800 leading-[1.9]" style={{ margin: 0 }}>{memo}</p>
+          : <p className="text-sm text-stone-600 leading-[1.9]" style={{ margin: 0 }}>選んだ内容が、ここに文になって出ます。選ばなくても、つらいときは相談してかまいません。</p>}
+      </div>
+      {(memo || since) && (
+        <div className="flex flex-wrap gap-3 mt-3">
+          {memo && (
+            <button type="button" onClick={copy} className={BUTTON} style={{ background: "#2C1F14", borderColor: "#2C1F14", color: "#fff" }}>コピーする</button>
+          )}
+          <button type="button" onClick={clear} className={`${BUTTON} bg-white border-stone-300 text-stone-700`}>すべて消す</button>
         </div>
       )}
-
-      {result && (
-        <div ref={resultRef}>
-          <div className={`result-box ${result.color}`}>
-            <p className="result-score-label">{score}項目 / 15項目</p>
-            <p className="result-title">{result.label}</p>
-            <p className="result-message">{result.message}</p>
-          </div>
-
-          {/* 専門窓口情報 - 高スコア時に目立たせる */}
-          {level === "high" && (
-            <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
-              <p className="font-medium text-stone-800 mb-1">専門の窓口に相談できます</p>
-              <HotlineList ids={["yorisoi", "inochiNavi"]}>
-                <li>・お住まいの地域の<strong>精神保健福祉センター</strong>でも相談できます</li>
-                <li>・心療内科・精神科の受診も選択肢です</li>
-              </HotlineList>
-            </div>
-          )}
-
-          {result.cvBlock && (
-            <div style={{ background: "linear-gradient(135deg, #F5F7F5 0%, #ffffff 50%, #EFF4F1 100%)", border: "1.5px solid rgba(143,175,159,0.35)", borderRadius: "14px", padding: "1.5rem", marginBottom: "1.25rem", textAlign: "center" }}>
-              <p style={{ fontWeight: 600, fontSize: "1rem", color: "#222", marginBottom: "0.6rem" }}>
-                {result.cvBlock.heading}
-              </p>
-              <p style={{ fontSize: "0.875rem", color: "#666", lineHeight: 1.75, marginBottom: "1.25rem" }}>
-                {result.cvBlock.body}
-              </p>
-              <a href={result.cvBlock.href} {...CONTACT_LINK_PROPS}
-                style={{ display: "inline-block", background: "#2C1F14", color: "#fff", borderRadius: "99px", padding: "13px 24px", fontSize: "0.875rem", fontWeight: 600, textDecoration: "none", marginBottom: "0.6rem" }}>
-                {result.cvBlock.buttonText}
-              </a>
-              <p style={{ fontSize: "0.75rem", color: "#aaa", margin: 0 }}>
-                {result.cvBlock.sub}
-              </p>
-            </div>
-          )}
-
-          <p className="next-section-label">{result.nextLabel}</p>
-          {result.links.map((link) => (
-            <a key={link.href} href={link.href} className="next-link">
-              {link.text}
-              <span className="next-link-arrow">→</span>
-            </a>
-          ))}
-        </div>
-      )}
-
-      <h2>支援職のうつは「単なる気分の落ち込み」ではない</h2>
+      <p role="status" className="text-xs text-stone-600" style={{ margin: "0.5rem 0 1rem" }}>
+        {copyState === "ok" && "コピーしました。"}
+        {copyState === "ng" && "コピーできませんでした。上の文を長押しして、コピーしてください。"}
+      </p>
       <p>
-        支援職のうつ症状は、一般的な気分の落ち込みとは異なる構造を持つことがあります。
+        この文は、選んだ内容を並べただけのものです。病気かどうかや、つらさの重さは分かりません。メモに貼って、書き足したり、消したりして使ってください。
       </p>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">背景にある4つの構造</p>
-        <ul className="space-y-2 text-sm text-stone-600 leading-[1.9] mt-2">
-          <li>① <Link to="/articles/emotional-labor-what-pillar" className="underline underline-offset-2 text-stone-600">感情労働</Link>の蓄積——感情を抑制し続けることで起きる消耗</li>
-          <li>② <Link to="/articles/compassion-fatigue-complete" className="underline underline-offset-2 text-stone-600">共感疲労</Link>——利用者の苦痛を共有することで蓄積する負荷</li>
-          <li>③ 役割同一化——「支援者としての自分」だけが中心になる</li>
-          <li>④ <Link to="/articles/self-function-decline" className="underline underline-offset-2 text-stone-600">自己機能低下</Link>——感じる・望む・選ぶ機能の縮小</li>
-        </ul>
-      </div>
-
-      <h2>うつ・バーンアウト・共感疲労の違い</h2>
       <p>
-        症状は似ていますが、それぞれ異なる概念です。
-      </p>
-      <div className="card space-y-3 text-sm">
-        <div>
-          <p className="font-medium text-stone-700 mb-1">うつ</p>
-          <p className="text-stone-600 leading-[1.9]">生活全般に症状が及び、休んでも改善が遅い。強い悲しみ・絶望・自責が中心。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">バーンアウト</p>
-          <p className="text-stone-600 leading-[1.9]">仕事に関連した消耗が中心。情緒的消耗感・脱人格化・達成感低下が3要素。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">共感疲労</p>
-          <p className="text-stone-600 leading-[1.9]">他者の苦痛への共感によって生じる消耗。侵入症状・回避・過覚醒が特徴。</p>
-        </div>
-      </div>
-      <p className="text-sm text-stone-500 leading-relaxed">
-        詳しくは<Link to="/articles/helper-burnout-vs-depression" className="underline underline-offset-2 text-stone-600">バーンアウトとうつの違い</Link>もご覧ください。
+        <strong>つらさが強いときや、生活や仕事に支障が出ているときは、期間にかかわらず、待たずに相談してください。</strong>
       </p>
 
-      <h2>うつかもしれないと思ったら</h2>
-      <div className="card space-y-3 text-sm">
-        <div>
-          <p className="font-medium text-stone-700 mb-1">① 一人で抱え込まない</p>
-          <p className="text-stone-600 leading-[1.9]">うつは一人で乗り越えるものではありません。誰かに状況を共有することが回復の第一歩です。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">② 心療内科・精神科の受診を検討</p>
-          <p className="text-stone-600 leading-[1.9]">「受診するほどではないかも」と思っている段階での受診が、悪化を防ぎます。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">③ 職場に状況を伝える</p>
-          <p className="text-stone-600 leading-[1.9]">可能な範囲で、上司や産業医・産業保健スタッフに伝えることを検討してください。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">④ 構造の整理(カウンセリング)</p>
-          <p className="text-stone-600 leading-[1.9]">薬物療法と並行して、「なぜこの状態になったのか」を整理することが再発予防につながります。</p>
-        </div>
-      </div>
+      <h2>相談や受診の目安</h2>
+      <p>次のようなときは、心療内科・精神科や、かかりつけの医療機関に相談してください。</p>
+      <ul>
+        <li>眠れない、食べられない</li>
+        <li>気分の落ち込みや、楽しめない感じが続いている</li>
+        <li>何も感じない、空虚な感じが続いている</li>
+        <li>生活や仕事に支障が出ている</li>
+      </ul>
+      <p>
+        「受診するほどではないかも」と迷う段階でも、早めに相談してください。このシートで選んだ数が少なくても、相談してかまいません。
+      </p>
+      <p>職場のことは、上司のほか、産業医や保健師、職場の相談窓口にも話せます。</p>
 
       <h2>よくある質問</h2>
       <div className="space-y-4">
@@ -352,8 +293,19 @@ export default function HelperDepressionCheck() {
         ))}
       </div>
 
-      <p className="check-disclaimer">
-        このチェックは医学的・心理学的な診断ではなく、今の状態に気づくための目安です。気になる項目がある場合は、心療内科・精神科への受診をおすすめします。
+      <h2>合わせて読む</h2>
+      <ul>
+        <li><Link to="/articles/compassion-fatigue-vs-depression" className={LINK}>共感疲労とうつの違い（見分けられないときの考え方と相談の目安）</Link></li>
+        <li><Link to="/articles/helper-burnout-vs-depression" className={LINK}>バーンアウトとうつの違い（仕事の燃え尽きとうつで迷うとき）</Link></li>
+        <li><Link to="/articles/burnout-which-clinic" className={LINK}>燃え尽き症候群は何科に行くべき？</Link></li>
+      </ul>
+
+      <p className="text-xs text-stone-500 leading-relaxed mt-6">
+        参考文献：<br />
+        World Health Organization（2026）Depressive disorder (depression)（ファクトシート）. <a href="https://www.who.int/en/news-room/fact-sheets/detail/Depression" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 break-all">https://www.who.int/en/news-room/fact-sheets/detail/Depression</a> <br />
+        厚生労働省「こころの耳」うつ病. <a href="https://kokoro.mhlw.go.jp/depression" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 break-all">https://kokoro.mhlw.go.jp/depression</a> <br />
+        厚生労働省「総合労働相談コーナーのご案内」. <a href="https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 break-all">https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html</a> <br />
+        厚生労働省「あかるい職場応援団」相談窓口のご案内. <a href="https://www.no-harassment.mhlw.go.jp/inquiry-counter" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 break-all">https://www.no-harassment.mhlw.go.jp/inquiry-counter</a>
       </p>
     </ArticleLayout>
   )

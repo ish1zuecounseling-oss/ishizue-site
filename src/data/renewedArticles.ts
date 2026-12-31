@@ -49,4 +49,5 @@ export const RENEWED_ARTICLES: RenewedArticle[] = [
   { path: "/articles/quit-job-no-next", renewedAt: "2026-12-30" },
   { path: "/articles/compassion-fatigue-vs-burnout", renewedAt: "2026-12-31" },
   { path: "/articles/compassion-fatigue-vs-depression", renewedAt: "2026-12-31" },
+  { path: "/articles/helper-depression-check", renewedAt: "2026-12-31" },
 ]

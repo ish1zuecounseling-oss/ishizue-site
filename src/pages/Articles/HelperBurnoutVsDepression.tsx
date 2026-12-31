@@ -91,7 +91,7 @@ export default function HelperBurnoutVsDepression() {
       <p>何週間も続いている、だんだん重くなっている、休んでも戻らない（<Link to="/articles/burnout-not-recovering" className={LINK}>休んでも治らないとき</Link>）。よく聞く「2週間」を待つ必要はありません。つらさが強いときは、期間にかかわらず相談してください。</p>
       <h3>■ 3. 安全に関わるサインがあるか</h3>
       <p>消えたい、死にたい、自分を傷つけたいと考えることがあるときは、バーンアウトかうつかに関係なく、できるだけ早く医療機関や下の電話相談につながってください。今にも自分を傷つけてしまいそうなとき、すでに傷つけてしまったときは、119番（救急）に連絡し、近くの人にそばにいてもらってください。</p>
-      <p className="text-sm text-stone-600 leading-relaxed">状態を振り返る材料として、<Link to="/articles/helper-depression-check" className={LINK}>うつチェック</Link>や<Link to="/articles/helper-burnout-check" className={LINK}>燃え尽きチェック</Link>もあります。どちらも診断ではありません。</p>
+      <p className="text-sm text-stone-600 leading-relaxed">状態を振り返る材料として、<Link to="/articles/helper-depression-check" className={LINK}>支援職のこころと体の振り返りシート</Link>や<Link to="/articles/helper-burnout-check" className={LINK}>燃え尽きチェック</Link>もあります。どちらも診断ではありません。</p>
 
       <h2>職場で起きていることにも目を向ける</h2>
       <p>消耗は、個人の弱さだけで起きるものではありません。次のような点も見直したいところです。</p>

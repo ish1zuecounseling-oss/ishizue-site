@@ -555,7 +555,7 @@ export default function PsychosomaticCheck() {
         <ul className="space-y-1.5 text-stone-600">
           <li>・<Link to="/articles/psychosomatic-what" className={linkCls}>心身症とは——ストレスが体に出るしくみ</Link></li>
           <li>・<Link to="/articles/helper-brain-fatigue-check" className={linkCls}>脳疲労セルフチェック(20項目)</Link></li>
-          <li>・<Link to="/articles/helper-depression-check" className={linkCls}>支援職うつチェック(15項目)</Link></li>
+          <li>・<Link to="/articles/helper-depression-check" className={linkCls}>支援職のこころと体の振り返りシート</Link></li>
         </ul>
       </div>
 

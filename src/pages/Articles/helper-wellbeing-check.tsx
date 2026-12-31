@@ -371,8 +371,8 @@ export default function HelperWellbeingCheck() {
               <p className="text-sm font-medium text-stone-700 mb-2">全体に当てはまる項目が少ないとき</p>
               <p className="text-sm text-stone-600 leading-[1.9]">
                 充実を感じにくいことの背景に、疲れの蓄積があることがあります。
-                <Link to="/articles/helper-burnout-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">バーンアウト診断</Link>や
-                <Link to="/articles/helper-depression-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">うつ状態のセルフチェック</Link>で、いまの重さも確かめてみてください。
+                <Link to="/articles/helper-burnout-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">バーンアウトチェック</Link>は、仕事の消耗を振り返る目安になります。相談で伝えたいことは、
+                <Link to="/articles/helper-depression-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職のこころと体の振り返りシート</Link>でまとめられます。
                 気分の落ち込みや、睡眠・食欲の変化などが続いている場合や、日常生活に支障が出ている場合は、期間にかかわらず医療機関に相談してください。
               </p>
             </div>

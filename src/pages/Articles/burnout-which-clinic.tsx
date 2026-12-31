@@ -361,7 +361,7 @@ export default function BurnoutWhichClinic() {
         <ul className="space-y-1.5 text-stone-600">
           <li>・<Link to="/articles/helper-burnout-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">バーンアウトチェック(20項目)</Link></li>
           <li>・<Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック(20項目)</Link></li>
-          <li>・<Link to="/articles/helper-depression-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職うつチェック(15項目)</Link></li>
+          <li>・<Link to="/articles/helper-depression-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職のこころと体の振り返りシート</Link></li>
         </ul>
         <p className="font-medium text-stone-700 mb-2 mt-4">休職・回復について</p>
         <ul className="space-y-1.5 text-stone-600">

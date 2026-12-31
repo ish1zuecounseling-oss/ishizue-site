@@ -181,6 +181,7 @@ function scrollToContact(navigate: ReturnType<typeof useNavigate>) {
    心理尺度ではないものは、各記事で個別に説明しているので除外する */
 const SELF_CHECK_EXCLUDE = new Set([
   "counseling-matching-check",    // カウンセリングとの相性確認で、心理尺度ではない
+  "helper-depression-check",      // 点数も判定も出さない振り返りシート。独自に作ったことと診断ではないことは、本文の初めに書いている
 ]);
 function isOriginalSelfCheck(url: string): boolean {
   const slug = url.split("/articles/")[1]?.replace(/\/$/, "") ?? "";

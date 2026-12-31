@@ -131,7 +131,7 @@ export default function AutonomicDysfunction() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           だるさや不眠はうつ病でもよく表れ、動悸や息苦しさは不安症やパニック症でも起こります。
           気分の落ち込み、楽しめない感覚、強い不安が続いている場合は、心療内科・精神科に相談してください
-          (<Link to="/articles/helper-depression-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職うつチェック</Link>で目安を確認できます)。
+          (<Link to="/articles/helper-depression-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職のこころと体の振り返りシート</Link>で、相談で伝える文をまとめられます)。
         </p>
       </div>
 
@@ -231,7 +231,7 @@ export default function AutonomicDysfunction() {
         <p className="font-medium text-stone-700 mb-2 mt-4">受診・チェック</p>
         <ul className="space-y-1.5 text-stone-600">
           <li>・<Link to="/articles/burnout-which-clinic" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">何科に相談すればいいか</Link></li>
-          <li>・<Link to="/articles/helper-depression-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職うつチェック(15項目)</Link></li>
+          <li>・<Link to="/articles/helper-depression-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職のこころと体の振り返りシート</Link></li>
         </ul>
       </div>
 

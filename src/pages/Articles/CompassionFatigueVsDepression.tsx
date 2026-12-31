@@ -202,7 +202,7 @@ export default function CompassionFatigueVsDepression() {
         <li><Link to="/articles/compassion-fatigue-complete" className={LINK}>共感疲労とは（症状・原因・相談先の全体像）</Link></li>
         <li><Link to="/articles/compassion-fatigue-vs-burnout" className={LINK}>共感疲労とバーンアウトの違い（二つの重なりや、仕事の負担を振り返る）</Link></li>
         <li><Link to="/articles/helper-burnout-vs-depression" className={LINK}>バーンアウトとうつの違い（仕事の燃え尽きとうつで迷うとき）</Link></li>
-        <li>点数で振り返りたいとき：<Link to="/articles/helper-depression-check" className={LINK}>うつチェック</Link>（診断ではありません）</li>
+        <li>困っていることを選んで、相談で伝えたいとき：<Link to="/articles/helper-depression-check" className={LINK}>支援職のこころと体の振り返りシート</Link>（診断ではありません）</li>
       </ul>
 
       <p className="text-xs text-stone-500 leading-relaxed mt-6">
