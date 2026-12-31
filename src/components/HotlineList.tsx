@@ -9,6 +9,7 @@ import { HOTLINES, type HotlineId } from "../data/hotlines"
  *   文字列   … hotlineText("yorisoi")(よくある質問など)
  *
  * どの窓口を載せるかは、記事ごとに ids で選ぶ。
+ * 番号は押すと電話がかかる。記事の中では、窓口ごとに1枚のカードにする(見た目は index.css の .art-v2 .hot-item)。
  * 119番・110番は、命の危険が差し迫っているときの連絡先なので、相談窓口と混ざらないようここには入れない(EmergencyText.tsx)。
  */
 const LINK = "underline underline-offset-2"
@@ -28,11 +29,11 @@ function renderItem(id: HotlineId) {
   const basic = [h.hours, h.fee].filter(Boolean).join("・")
   const detail = noBreakTel([h.use, basic, h.ip].filter(Boolean).join("。"))
   return (
-    <li key={id}>
-      ・<strong>{h.name}</strong>：<span className="whitespace-nowrap">{h.tel}</span>
+    <li key={id} className="hot-item">
+      <span className="hot-mark">・</span><strong>{h.name}</strong><span className="hot-mark">：</span><a href={`tel:${h.tel.replace(/-/g, "")}`} className="hot-tel whitespace-nowrap" aria-label={`${h.name} ${h.tel} に電話`}>{h.tel}</a>
       {h.hoursOnOfficial && h.url
-        ? <>（{detail}。受付時間は、<Official url={h.url}>{h.hoursOnOfficial}</Official>で最新情報をご確認ください）</>
-        : <>{(h.use || basic || h.ip) && <>（{detail}）</>}{h.url && <>{" "}<Official url={h.url}><span className="whitespace-nowrap">公式ページ</span></Official></>}</>}
+        ? <span className="hot-detail">（{detail}。受付時間は、<Official url={h.url}>{h.hoursOnOfficial}</Official>で最新情報をご確認ください）</span>
+        : <>{(h.use || basic || h.ip) && <span className="hot-detail">（{detail}）</span>}{h.url && <span className="hot-official">{" "}<Official url={h.url}><span className="whitespace-nowrap">公式ページ</span></Official></span>}</>}
     </li>
   )
 }
