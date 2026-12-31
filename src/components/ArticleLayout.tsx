@@ -4,7 +4,7 @@
  * アクセントカラー #8FAF9F に統一 / Layout.tsx・Home.tsx と整合
  */
 
-import { Children, Fragment, cloneElement, isValidElement, useCallback, useRef, type ReactNode } from "react";
+import { Children, Fragment, cloneElement, isValidElement, useCallback, useRef, type ReactElement, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -19,6 +19,7 @@ import ArticleToc from "./article/ArticleToc";
 import ReadingProgress from "./article/ReadingProgress";
 import BackToTop from "./article/BackToTop";
 import ArticleTextSize from "./article/ArticleTextSize";
+import { useEvenLines } from "./article/useEvenLines";
 import { pillarMap } from "../lib/pillarMap";
 import { articles } from "../data/articles";
 import { BookOpen } from "lucide-react";
@@ -147,6 +148,106 @@ function foldFaq(items: ReactNode[]): ReactNode[] {
   });
 }
 
+/**
+ * 本文の見た目を整える(2026-12-31)。記事ファイルと文は変えない。
+ * ・長い段落(90字より長いもの)を、文の切れ目で区切って間をあける。前の文を受ける文(「これは」「そのため」など)の前では、なるべく区切らない
+ *   並べて挙げている文の途中や、「もう一つは〜です。」のような短い前置きの直後でも、区切らない
+ * ・左右の端をそろえる。長い英単語がある段落は、字の間が広がるので、そろえない
+ * ・段落の最後の行が1文字だけにならないようにする
+ * ・安全案内と相談窓口の段落、小さな文字、もともと改行がある段落は、何もしない
+ */
+const PARA_LONG = 90, PARA_MIN = 40, PARA_REST = 30, PARA_MAX = 140;
+const PARA_KEEP = /消えてしまい|消えたい|いなくなりたい|死にたい|自殺|自傷|傷つけ|いのち|命|119|110|0120|0570|救急|ホットライン|受診/;
+const PARA_JOIN = /^(これ|それ|この|その|こう|そう|ここ|そこ|つまり|だから|なので|すると|たとえば|例えば|なぜなら|というのも|同じ|もう|どちらも|どれも|いずれも|あるいは|または)/;
+const PARA_NEAR = /^.{0,12}(この(?!記事|ページ|チェック|相談室)|その|これ|それ|こうした|そうした|前者|後者)/;
+/** 並べて挙げている文(「〜している。〜がある。」など)が続いているか。途中で切ると、別の話に見えるので区切らない */
+function isListing(before: string, after: string): boolean {
+  const polite = /(です|ます|ません|ました|でした|ましょう|でしょう|ください|ますか|ですか)[。」』）)]*$/;
+  if (!polite.test(before) && !polite.test(after)) return before.length <= 100 && after.length <= 100;
+  if (before.length > 60 || after.length > 60) return false;
+  if (!polite.test(before) || !polite.test(after)) return before.length <= 45 && after.length <= 45;
+  if (/^[「『]/.test(before) && /^[「『]/.test(after)) return true;   // 「…」は〜。「…」は〜。の対
+  const tail = (t: string) => t.replace(/[。」』）)\s]+$/, "").slice(-5);
+  return tail(before) === tail(after);
+}
+const TAIL = /[ぁ-んァ-ヶ一-龠ー]{2}[。、！？」』）)]{0,2}\s*$/;
+function plainText(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(plainText).join("");
+  if (isValidElement(node)) return plainText((node.props as { children?: ReactNode }).children);
+  return "";
+}
+function tidyText(el: ReactElement, wide: boolean): ReactNode {
+  const props = el.props as { className?: string; children?: ReactNode };
+  if (/\btext-(xs|center|right|\[1[01]px\])|\b(flex|grid)\b/.test(props.className ?? "")) return el;
+  const kids = Children.toArray(props.children);
+  const inline = (k: ReactNode) => !isValidElement(k)
+    || (typeof k.type === "string" ? /^(strong|b|em|a|span|sup)$/.test(k.type) : !!(k.props as { to?: string }).to);
+  if (!kids.every(inline)) return el;
+  const text = plainText(kids);
+  if (text.length < 20 || PARA_KEEP.test(text)) return el;
+
+  const out: ReactNode[] = [];
+  let n = 0;
+  // 「…ます。」の最後の2文字と句点を、ひとまとまりにする
+  const put = (t: string, end: boolean) => {
+    const at = end ? t.search(TAIL) : -1;
+    if (at > 0) out.push(t.slice(0, at), <span key={`t${n++}`} className="art-tail">{t.slice(at)}</span>);
+    else if (t) out.push(t);
+  };
+  let done = 0, run = 0, depth = 0, ready = false;
+  const long = el.type === "p" && text.length > PARA_LONG;
+  const walk = (t: string, onBreak?: (at: number) => void) => {
+    for (let i = 0; i < t.length; i++) {
+      const ch = t[i];
+      if (ready && !/[\s」』）)]/.test(ch)) {
+        const rest = text.slice(done);
+        const stop = rest.indexOf("。");
+        const next = stop < 0 ? rest.length : stop + 1;
+        const before = text.slice(0, done).trimEnd();
+        const last = before.slice(before.lastIndexOf("。", before.length - 2) + 1).trim();
+        const joined = PARA_JOIN.test(rest) || PARA_NEAR.test(rest.slice(0, next));
+        if (onBreak && last.length > 14 && !isListing(last, rest.slice(0, next).trim()) && (!joined || run + next > PARA_MAX)) { onBreak(i); run = 0; }
+        ready = false;
+      }
+      if (/[「『（(]/.test(ch)) depth++;
+      if (/[」』）)]/.test(ch)) depth = Math.max(0, depth - 1);
+      done++; run++;
+      if (ch === "。") ready = long && depth === 0 && run >= PARA_MIN && text.length - done >= PARA_REST;
+    }
+  };
+  kids.forEach((k, x) => {
+    if (typeof k === "string") {
+      let from = 0;
+      walk(k, (at) => { put(k.slice(from, at), true); out.push(<span key={`g${n++}`} className="art-gap" />); from = at; });
+      put(k.slice(from), x === kids.length - 1);
+    } else {
+      ready = false;
+      walk(plainText(k));
+      ready = false;
+      out.push(k);
+    }
+  });
+  const even = wide && !/[A-Za-z]{4,}/.test(text);
+  return cloneElement(el, even ? { className: `${props.className ?? ""} art-even`.trim() } as Record<string, unknown> : {}, ...out);
+}
+function tidy(node: ReactNode, wide = true): ReactNode {
+  if (!isValidElement(node) || typeof node.type !== "string") return node;
+  if (node.type === "p") return tidyText(node, wide);
+  if (node.type === "li") {
+    const t = tidyText(node, wide);
+    if (t !== node) return t;
+  }
+  if (!/^(div|section|details|blockquote|ul|ol|li|aside)$/.test(node.type)) return node;
+  const { children: kids, className = "", style } = node.props as { children?: ReactNode; className?: string; style?: Record<string, unknown> };
+  if (kids == null || typeof kids === "string") return node;
+  const list = Children.toArray(kids);
+  // 横に並ぶせまい枠の中は、字の間が広がりすぎるので、端をそろえない
+  const inWide = wide && !/\b(grid|flex|inline-flex|columns-\d)\b/.test(className) && !/grid|flex/.test(String(style?.display ?? ""));
+  const next = list.map((x) => tidy(x, inWide));
+  return next.every((x, i) => x === list[i]) ? node : cloneElement(node, {}, ...next);
+}
+
 type Props = {
   title:       string;
   description: string;
@@ -230,6 +331,7 @@ export default function ArticleLayout({
   const articleRef = useRef<HTMLElement | null>(null);
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
+  useEvenLines(rootRef, bodyRef);
   useRecImpression(articleRef, { sourceId, structure: isPilot ? "new_3layer" : "legacy", locationKey: location.key });
   usePostRecEngagement(location.key);
   /* 旧構造の推薦リンクのクリック(legacy_pillar / legacy_prev_next / legacy_random) */
@@ -425,7 +527,7 @@ export default function ArticleLayout({
               {audio && <AudioPlayer src={audio} />}
 
               {/* リード文 — Home.tsx の BlockQuote と同一スタイル */}
-              <p className="art-lead" itemProp="description">
+              <p className={/[A-Za-z]{4,}/.test(description) || PARA_KEEP.test(description) ? "art-lead" : "art-lead art-even"} itemProp="description">
                 {description}
               </p>
               {isOriginalSelfCheck(url) && (
@@ -457,7 +559,7 @@ export default function ArticleLayout({
                         <Fragment key={i}>
                           <section className={g.head ? "art-sec" : "art-sec art-sec-intro"}>
                             {g.head}
-                            {wrapReferences(foldFaq(g.items))}
+                            {wrapReferences(foldFaq(g.items)).map((x) => tidy(x))}
                           </section>
                           {i === 0 && tocAfterFirst && <ArticleToc bodyRef={bodyRef} />}
                         </Fragment>

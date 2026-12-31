@@ -898,3 +898,16 @@
   /* 開閉(<details>)は、どのページでも中身が上から見えてくる */
   details[open] > :not(summary) { animation: ish-reveal .28s ease-out; }
 }
+
+/* 本文の左右をそろえる・長い段落に間をあける（2026-12-31）。文は変えない */
+/* そろえるかどうかは、段落ごとに行の空きを測って決める（useEvenLines.ts）。細い画面と「特大」の文字では、そろえない */
+.art-v2 .art-even { text-wrap: wrap; }
+@media (min-width: 360px) {
+  .art-v2:not([data-size="xl"]):not([data-measuring]) .art-even[data-even] { text-align: justify; text-justify: inter-character; }
+}
+.art-v2 .art-gap { display: block; height: .8em; }
+.art-v2 .art-tail { white-space: nowrap; }
+@media (max-width: 639px) {
+  .art-v2 .art-title { text-align: center; }
+  .art-v2 .art-band .flex-wrap { justify-content: center; }
+}
