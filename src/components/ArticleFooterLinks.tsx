@@ -35,7 +35,7 @@ type LinkItem = { href: string; text: string }
 
 const FIRST_READ: LinkItem = {
   href: "/articles/helper-empathy-check",
-  text: "共感疲労チェック（20項目・3分）——まずここから",
+  text: "共感疲労チェック——まずここから",
 }
 
 /* -------------------------------------------------------------------------- */

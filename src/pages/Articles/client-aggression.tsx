@@ -228,7 +228,7 @@ export default function ClientAggression() {
       <p className="text-sm text-stone-600">
         クレームによる傷つきは<Link to="/articles/helper-complaint-damage" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">利用者・保護者クレームの心理的ダメージ</Link>で、
         曝露による傷つきは<Link to="/articles/care-worker-secondary-trauma" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">介護職の二次的外傷</Link>で詳しく解説しています。
-        今の消耗度は<Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック（20項目）</Link>で確認できます。
+        今の状態は<Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック</Link>で振り返れます。
       </p>
 
       <h2>よくある質問</h2>

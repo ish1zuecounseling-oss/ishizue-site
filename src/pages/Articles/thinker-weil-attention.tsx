@@ -148,7 +148,7 @@ export default function ThinkerWeilAttention() {
 
       <div className="my-4 p-4 rounded-xl" style={{ background: "rgba(143,175,159,0.06)", border: "1px solid rgba(143,175,159,0.35)" }}>
         <p className="text-sm text-stone-700 leading-[1.9] mb-1.5">相手の話が入ってこない日が増えているなら、消耗の度合いを確かめてみてください。</p>
-        <Link to="/articles/helper-empathy-check" className="inline-block text-sm font-medium underline underline-offset-2 text-stone-700 hover:text-stone-900">→ 共感疲労チェック20項目</Link>
+        <Link to="/articles/helper-empathy-check" className="inline-block text-sm font-medium underline underline-offset-2 text-stone-700 hover:text-stone-900">→ 共感疲労チェック</Link>
       </div>
 
       <LineCtaCompassion />
@@ -214,7 +214,7 @@ export default function ThinkerWeilAttention() {
         <p className="font-medium text-stone-700 mb-2">この記事とつながるテーマ</p>
         <ul className="space-y-1.5 text-stone-600">
           <li>・<Link to="/articles/compassion-fatigue-complete" className={linkCls}>共感疲労(コンパッション・ファティーグ)の全体像</Link></li>
-          <li>・<Link to="/articles/helper-empathy-check" className={linkCls}>共感疲労チェック20項目</Link></li>
+          <li>・<Link to="/articles/helper-empathy-check" className={linkCls}>共感疲労チェック</Link></li>
           <li>・<Link to="/articles/compassion-fatigue-coping" className={linkCls}>共感疲労の対処法と回復方法</Link></li>
           <li>・<Link to="/articles/thinker-socrates-midwife" className={linkCls}>答えを与えるより、問いで引き出す(ソクラテスから読む)</Link></li>
           <li>・<Link to="/articles/thinker-dostoevsky-active-love" className={linkCls}>人類を愛するほど、隣の人を愛せない(ドストエフスキーから読む)</Link></li>

@@ -195,7 +195,7 @@ export default function BrainFatigueMechanism() {
             → 脳疲労チェック（詳細版）
           </Link>
           <Link to="/articles/helper-empathy-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">
-            → 共感疲労チェック（20項目・3分）
+            → 共感疲労チェック
           </Link>
           <Link to="/articles/compassion-fatigue-coping" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">
             → 共感疲労からの回復方法

@@ -277,7 +277,7 @@ export default function HelperEmotionalLaborCheck() {
       <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 mt-6">
         <p className="text-xs font-medium text-stone-600 mb-3">診断クラスター——あわせて確認する</p>
         <div className="flex flex-col gap-2">
-          <Link to="/articles/helper-empathy-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 共感疲労チェック（20項目）</Link>
+          <Link to="/articles/helper-empathy-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 共感疲労チェック</Link>
           <Link to="/articles/helper-burnout-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ バーンアウトチェック（20項目）</Link>
           <Link to="/articles/secondary-trauma-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 二次受傷チェック（15項目）</Link>
           <Link to="/articles/helper-emotional-numbness-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 感情麻痺チェック（15項目）</Link>

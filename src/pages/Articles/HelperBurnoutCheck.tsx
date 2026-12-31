@@ -140,7 +140,7 @@ export default function HelperBurnoutCheck() {
       <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 mt-6">
         <p className="text-xs font-medium text-stone-600 mb-3">あわせて振り返る</p>
         <div className="flex flex-col gap-2">
-          <Link to="/articles/helper-empathy-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 共感疲労チェック(20項目・3分)</Link>
+          <Link to="/articles/helper-empathy-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 共感疲労チェック</Link>
           <Link to="/articles/secondary-trauma-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 二次受傷チェック(15項目)</Link>
           <Link to="/articles/helper-emotional-numbness-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 感情麻痺チェック(15項目)</Link>
           <Link to="/articles/compassion-fatigue-complete" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 共感疲労とは——症状・原因・診断・対処法・回復を総合解説</Link>

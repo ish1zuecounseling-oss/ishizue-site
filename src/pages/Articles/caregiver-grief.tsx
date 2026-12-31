@@ -190,7 +190,7 @@ export default function CaregiverGrief() {
         ))}
       </div>
       <p>亡くなった方がふと頭に浮かぶのは、悲嘆として自然に起きることがあります。つらい場面の記憶が、望まないのに繰り返しよみがえるなら、二次受傷として理解したほうがよいこともあります。</p>
-      <p className="text-sm text-stone-600">消耗のサインもあるなら、<Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック（20項目）</Link>や<Link to="/articles/secondary-trauma-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">二次受傷チェック</Link>で、今の状態を確認できます。</p>
+      <p className="text-sm text-stone-600">消耗のサインもあるなら、<Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック</Link>や<Link to="/articles/secondary-trauma-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">二次受傷チェック</Link>で、今の状態を確認できます。</p>
 
       <h2>よくある質問</h2>
       <div className="space-y-4">

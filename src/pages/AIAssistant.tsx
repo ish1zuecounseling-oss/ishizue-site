@@ -141,7 +141,7 @@ const TYPE_RESULTS: Record<StateType, TypeResult> = {
     current: "今は「休んでも回復しない」「利用者のことが頭から離れない」「感情が麻痺してきた」など、ケアの疲れがたまっているサインが出ている状態かもしれません。この段階で気づけたことは、消耗をこれ以上深めないための大きな分岐点になります。",
     nextStep: "まず、「自分はもう十分にやっている」と認める時間を作ってください。次に、利用者の感情と自分の感情を意識的に分ける練習を始めます。①一日の終わりに「今日引き受けすぎた感情は何か」を書き出す、②「これは私の感情／これは相手の感情」と区別する習慣をつける、③休日に仕事の話を一切しない時間を確保する、の3つから始めるのが現実的です。",
     relatedArticles: [
-      { path: "/articles/helper-empathy-check", label: "共感疲労チェック(20項目)で今の状態を確認" },
+      { path: "/articles/helper-empathy-check", label: "共感疲労チェックで今の状態を確認" },
       { path: "/articles/compassion-fatigue-complete", label: "共感疲労とは｜なぜ優しい人ほど消耗するのか" },
       { path: "/articles/why-self-care-doesnt-work", label: "セルフケアが効かない理由｜休んでも回復しない構造" },
     ],

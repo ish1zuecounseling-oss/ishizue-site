@@ -231,7 +231,7 @@ export default function ThinkerDostoevskyActiveLove() {
 
       <div className="my-4 p-4 rounded-xl" style={{ background: "rgba(143,175,159,0.06)", border: "1px solid rgba(143,175,159,0.35)" }}>
         <p className="text-sm text-stone-700 leading-[1.9] mb-1.5">苛立ちや嫌悪が増えているときは、消耗が進んでいるサインのことがあります。</p>
-        <Link to="/articles/helper-empathy-check" className="inline-block text-sm font-medium underline underline-offset-2 text-stone-700 hover:text-stone-900">→ 共感疲労チェック(20項目・3分)</Link>
+        <Link to="/articles/helper-empathy-check" className="inline-block text-sm font-medium underline underline-offset-2 text-stone-700 hover:text-stone-900">→ 共感疲労チェック</Link>
         <br />
         <Link to="/articles/messiah-complex-check" className="inline-block text-sm font-medium underline underline-offset-2 text-stone-700 hover:text-stone-900 mt-1">→ メサイアコンプレックス診断(20項目・3分)</Link>
       </div>

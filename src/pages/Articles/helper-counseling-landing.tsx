@@ -210,7 +210,7 @@ export default function HelperCounselingLanding() {
             → 疲れのタイプ診断（10問）
           </Link>
           <Link to="/articles/helper-empathy-check" className="text-xs text-stone-600 hover:text-stone-900 underline underline-offset-2">
-            → 共感疲労チェック（20問）
+            → 共感疲労チェック
           </Link>
           <Link to="/articles/helper-self-blame-landing" className="text-xs text-stone-600 hover:text-stone-900 underline underline-offset-2">
             → 自分を責めてしまう方へ

@@ -456,7 +456,7 @@ export default function CareWorkerSecondaryTrauma() {
         <p className="font-medium text-stone-700 mb-2 mt-4">セルフチェック</p>
         <ul className="space-y-1.5 text-stone-600">
           <li>・<Link to="/articles/secondary-trauma-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">二次受傷チェック(15項目)</Link></li>
-          <li>・<Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック(20項目)</Link></li>
+          <li>・<Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック</Link></li>
           <li>・<Link to="/articles/helper-burnout-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">バーンアウトチェック(20項目)</Link></li>
         </ul>
         <p className="font-medium text-stone-700 mb-2 mt-4">回復・対処について</p>

@@ -73,7 +73,7 @@ export default function HelperIrritatedAtClient() {
       </div>
 
       <p className="text-sm text-stone-500">
-        今の状態を振り返る→ <Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック（20項目・3分）</Link>
+        今の状態を振り返る→ <Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック</Link>
       </p>
 
       <LineCtaSmall />
@@ -146,7 +146,7 @@ export default function HelperIrritatedAtClient() {
       <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">
         <p className="text-xs font-medium text-stone-600 mb-3">あわせて読む</p>
         <div className="flex flex-col gap-2">
-          <Link to="/articles/helper-empathy-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 共感疲労チェック（20項目・3分）</Link>
+          <Link to="/articles/helper-empathy-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 共感疲労チェック</Link>
           <Link to="/articles/helper-emotional-numbness" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 感情が麻痺している——支援職の感情麻痺と回復</Link>
           <Link to="/articles/compassion-fatigue-coping" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 共感疲労の対処法7つ</Link>
           <Link to="/articles/helper-aptitude-doubt" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">→ 支援職に向いていないと感じる——適性か消耗かを整理する</Link>

@@ -8,7 +8,7 @@ import { Children, Fragment, cloneElement, isValidElement, useCallback, useRef, 
 import { motion } from "motion/react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { ArrowRight, Clock, Calendar, User, MessageCircle } from "lucide-react";
+import { ArrowRight, Calendar, User, MessageCircle } from "lucide-react";
 import Breadcrumbs from "./Breadcrumbs";
 import AudioPlayer from "./AudioPlayer";
 import ArticleSchema from "./ArticleSchema";
@@ -18,6 +18,7 @@ import ArticleIllustration from "./article/ArticleIllustration";
 import ArticleToc from "./article/ArticleToc";
 import ReadingProgress from "./article/ReadingProgress";
 import BackToTop from "./article/BackToTop";
+import ArticleTextSize from "./article/ArticleTextSize";
 import { pillarMap } from "../lib/pillarMap";
 import { articles } from "../data/articles";
 import { BookOpen } from "lucide-react";
@@ -115,6 +116,37 @@ function wrapReferences(items: ReactNode[]): ReactNode[] {
   });
 }
 
+/**
+ * 「よくある質問」を、質問を押すと答えが開く形にする(2026-12-31)。記事ファイルは変えない。
+ * 「Q. …」「A. …」の2つの段落だけでできたカードが対象。形が違うものは、そのまま出す。
+ * 答えは閉じていても HTML に残るので、検索エンジンからは今までどおり読める。
+ */
+function foldFaq(items: ReactNode[]): ReactNode[] {
+  return items.map((c, i) => {
+    if (!isValidElement(c) || c.type !== "div") return c;
+    const cards = Children.toArray((c.props as { children?: ReactNode }).children);
+    const qa = cards.map((card) => {
+      if (!isValidElement(card)) return null;
+      const ps = Children.toArray((card.props as { children?: ReactNode }).children);
+      if (ps.length !== 2 || !ps.every((p) => isValidElement(p) && p.type === "p")) return null;
+      const [q, a] = ps.map((p) => Children.toArray((p as unknown as { props: { children?: ReactNode } }).props.children));
+      if (q[0] !== "Q. " || a[0] !== "A. ") return null;
+      return { q: q.slice(1), a: a.slice(1) };
+    });
+    if (qa.length === 0 || qa.some((x) => !x)) return c;
+    return (
+      <div key={`faq-${i}`} className="art-faq">
+        {qa.map((x, k) => (
+          <details key={k}>
+            <summary><span className="art-faq-q">Q. </span><span className="art-faq-text">{x!.q}</span></summary>
+            <p><span className="art-faq-a">A. </span>{x!.a}</p>
+          </details>
+        ))}
+      </div>
+    );
+  });
+}
+
 type Props = {
   title:       string;
   description: string;
@@ -139,12 +171,6 @@ function extractText(node: React.ReactNode): string {
     return extractText((node as React.ReactElement).props?.children);
   }
   return "";
-}
-
-function estimateReadingTime(node: React.ReactNode): number {
-  const text = extractText(node);
-  const chars = text.replace(/\s/g, "").length;
-  return Math.max(1, Math.ceil(chars / 400)); // 日本語: 400字/分
 }
 
 function formatDate(dateStr: string): string {
@@ -181,6 +207,7 @@ function scrollToContact(navigate: ReturnType<typeof useNavigate>) {
    心理尺度ではないものは、各記事で個別に説明しているので除外する */
 const SELF_CHECK_EXCLUDE = new Set([
   "counseling-matching-check",    // カウンセリングとの相性確認で、心理尺度ではない
+  "helper-empathy-check",         // 同じ理由。相談で伝える文にまとめるチェック
   "helper-depression-check",      // 点数も判定も出さない振り返りシート。独自に作ったことと診断ではないことは、本文の初めに書いている
 ]);
 function isOriginalSelfCheck(url: string): boolean {
@@ -192,7 +219,6 @@ export default function ArticleLayout({
   title, description, url, date, audio, tags = [], faq = [], children,
 }: Props) {
   const path = url.replace(/.*\/articles/, "");
-  const readingTime = estimateReadingTime(children);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -203,6 +229,7 @@ export default function ArticleLayout({
   const sourceId = recEntry?.id ?? recPath;
   const articleRef = useRef<HTMLElement | null>(null);
   const bodyRef = useRef<HTMLDivElement | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
   useRecImpression(articleRef, { sourceId, structure: isPilot ? "new_3layer" : "legacy", locationKey: location.key });
   usePostRecEngagement(location.key);
   /* 旧構造の推薦リンクのクリック(legacy_pillar / legacy_prev_next / legacy_random) */
@@ -323,8 +350,8 @@ export default function ArticleLayout({
 
       <ReadingProgress bodyRef={bodyRef} />
       <BackToTop />
-      <div className="min-h-screen art-v2">
-        <div className="max-w-[880px] mx-auto px-4 sm:px-8 pt-8 sm:pt-16 pb-20 text-stone-700 leading-loose">
+      <div className="min-h-screen art-v2" ref={rootRef}>
+        <div className="art-page max-w-[880px] mx-auto px-4 sm:px-8 pt-8 sm:pt-16 pb-20 text-stone-700 leading-loose">
           <motion.article
             ref={articleRef}
             initial={{ opacity: 0, y: 16 }}
@@ -354,10 +381,13 @@ export default function ArticleLayout({
               {/* パンくず */}
               <Breadcrumbs title={title} />
 
-              <div className="mt-5 flex flex-col-reverse sm:flex-row sm:items-center gap-5 sm:gap-8">
+              <div className="mt-5 sm:flex sm:items-center sm:gap-8">
                 <div className="flex-1 min-w-0">
-                  {/* カテゴリ */}
-                  <p className="art-label mb-3">COLUMN　<span>心理コラム</span></p>
+                  {/* カテゴリ(スマホでは、小さなイラストを右に並べる。題名と本文を早く出すため) */}
+                  <div className="flex items-center justify-between gap-4 mb-3">
+                    <p className="art-label">COLUMN　<span>心理コラム</span></p>
+                    <ArticleIllustration seed={url} className="w-20 flex-shrink-0 sm:hidden" />
+                  </div>
 
                   {/* タイトル */}
                   <h1 className="art-title mb-5 max-sm:text-balance" itemProp="name">
@@ -365,7 +395,7 @@ export default function ArticleLayout({
                   </h1>
                 </div>
                 {/* オリジナルのイラスト(記事ごとに1点) */}
-                <ArticleIllustration seed={url} className="w-40 sm:w-52 flex-shrink-0 self-start sm:self-center" />
+                <ArticleIllustration seed={url} className="hidden sm:block sm:w-52 flex-shrink-0 self-center" />
               </div>
 
               {/* メタ情報バー */}
@@ -387,14 +417,9 @@ export default function ArticleLayout({
                   <Calendar className="w-3.5 h-3.5 text-stone-300" aria-hidden="true" />
                   <time dateTime={date}>{formatDate(date)}</time>
                 </div>
-
-                <span className="text-stone-200" aria-hidden="true">·</span>
-
-                <div className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-stone-300" aria-hidden="true" />
-                  <span>約 {readingTime} 分で読めます</span>
-                </div>
               </div>
+
+              <ArticleTextSize rootRef={rootRef} />
 
               {/* 音声プレイヤー */}
               {audio && <AudioPlayer src={audio} />}
@@ -432,7 +457,7 @@ export default function ArticleLayout({
                         <Fragment key={i}>
                           <section className={g.head ? "art-sec" : "art-sec art-sec-intro"}>
                             {g.head}
-                            {wrapReferences(g.items)}
+                            {wrapReferences(foldFaq(g.items))}
                           </section>
                           {i === 0 && tocAfterFirst && <ArticleToc bodyRef={bodyRef} />}
                         </Fragment>

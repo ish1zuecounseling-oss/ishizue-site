@@ -207,7 +207,7 @@ export default function HelperFamilySupport() {
           段差を下げてください。
           まず<strong>記事を共有する</strong>（「これ、あなたのことかと思って」）。
           次に<strong>セルフチェックを勧める</strong>——
-          <Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック（20項目・3分）</Link>は、本人が自分の状態を客観視する入口になります。
+          <Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック</Link>は、本人が自分の状態を客観視する入口になります。
           数字で見えると、人は動きやすくなります。
           その先は、本人の決定権に委ねる——選択肢を見えるところに置くまでが、家族の役割です。
         </p>
@@ -240,7 +240,7 @@ export default function HelperFamilySupport() {
       <div className="card space-y-2 text-sm">
         <p className="font-medium text-stone-700 mb-2">「これ、あなたのことかと思って」と送れるもの</p>
         <ul className="space-y-1.5 text-stone-600">
-          <li>・<Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック（20項目・3分）——まずはここから</Link></li>
+          <li>・<Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック——まずはここから</Link></li>
           <li>・<Link to="/articles/helper-cannot-rest-on-days-off" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">休みの日も休まらない——仕事が頭から離れない原因</Link></li>
           <li>・<Link to="/articles/helper-empathy-overload" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感情に飲まれやすい支援者へ</Link></li>
           <li>・<Link to="/articles/burnout-early-signs" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽きの初期サイン</Link></li>

@@ -52,7 +52,7 @@ const resultConfig = {
     links: [
       { href: "/articles/helper-brain-fatigue", text: "脳疲労とは？原因・症状・回復方法" },
       { href: "/articles/helper-self-care-ability", text: "セルフケア能力とは？「無理をしない」ための視点" },
-      { href: "/articles/helper-empathy-check", text: "共感疲労チェック（3分）" },
+      { href: "/articles/helper-empathy-check", text: "共感疲労チェック" },
     ],
   },
   mid: {

@@ -433,7 +433,7 @@ export default function SecondaryTraumaCheck() {
         </ul>
         <p className="font-medium text-stone-700 mb-2 mt-4">あわせてチェック</p>
         <ul className="space-y-1.5 text-stone-600">
-          <li>・<Link to="/articles/helper-empathy-check" className={linkCls}>共感疲労チェック(20項目)</Link></li>
+          <li>・<Link to="/articles/helper-empathy-check" className={linkCls}>共感疲労チェック</Link></li>
           <li>・<Link to="/articles/psychosomatic-check" className={linkCls}>ストレスによる体の症状チェック(20項目)</Link></li>
         </ul>
       </div>

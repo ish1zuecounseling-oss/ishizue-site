@@ -45,7 +45,7 @@ export default function CompassionFatigueCoping() {
       </ul>
       <p>→ 2つ以上当てはまる場合、気づかないまま消耗が進んでいる可能性があります。</p>
       <p className="text-sm text-stone-500">
-        まず状態を確認したい方は→ <Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック（20項目・3分）</Link>
+        まず状態を確認したい方は→ <Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック</Link>
       </p>
       <p className="text-sm text-stone-600 leading-relaxed">
         まず状態を把握することが、適切な対処の第一歩になります。
@@ -295,7 +295,7 @@ export default function CompassionFatigueCoping() {
         <p className="text-xs font-medium text-stone-600 mb-3">共感疲労クラスター——あわせて読む</p>
         <div className="flex flex-col gap-2">
           <Link to="/articles/helper-empathy-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">
-            ① 共感疲労チェック（20項目・3分）——まず今の状態を確認する
+            ① 共感疲労チェック——まず今の状態を確認する
           </Link>
           <Link to="/articles/compassion-fatigue-complete" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">
             ② 共感疲労とは——症状と7つの原因

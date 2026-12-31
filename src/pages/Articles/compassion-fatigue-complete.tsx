@@ -107,7 +107,7 @@ export default function CompassionFatiguePillar() {
           </ul>
         </div>
       </div>
-      <p className="text-sm text-stone-600">今の状態をもう少し詳しく振り返りたいときは、<Link to="/articles/helper-empathy-check" className={LINK}>共感疲労チェック（20項目）</Link>が使えます。チェックは診断ではなく、自分の状態を整理するための目安です。</p>
+      <p className="text-sm text-stone-600">今の状態をもう少し詳しく振り返りたいときは、<Link to="/articles/helper-empathy-check" className={LINK}>共感疲労チェック</Link>が使えます。チェックは診断ではなく、自分の状態を整理するための目安です。</p>
 
       <h2 id="causes">性格ではなく、仕事の構造から起きる</h2>
       <p className="text-xs text-stone-500">【筆者の整理と、研究で挙げられていること】</p>
@@ -230,7 +230,7 @@ export default function CompassionFatiguePillar() {
         <p className="text-xs font-medium text-stone-600 mb-3">共感疲労について、テーマ別に読む</p>
         <div className="flex flex-col gap-2">
           <Link to="/articles/helper-empathy-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">
-            → 共感疲労チェック（20項目）
+            → 共感疲労チェック
           </Link>
           <Link to="/articles/compassion-fatigue-coping" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">
             → 共感疲労の対処法と回復方法

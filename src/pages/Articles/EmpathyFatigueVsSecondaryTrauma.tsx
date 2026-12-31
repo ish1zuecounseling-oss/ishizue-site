@@ -40,7 +40,7 @@ export default function EmpathyFatigueVsSecondaryTrauma() {
       <p>→ 2つ以上当てはまる場合、二次受傷または共感疲労のサインである可能性があります。</p>
       <p className="text-sm text-stone-500">
         詳しく確認→ <Link to="/articles/secondary-trauma-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">二次受傷チェック（15項目・3分）</Link>
-        ／ <Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック（20項目）</Link>
+        ／ <Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労チェック</Link>
       </p>
 
       <h2>二次受傷と共感疲労の違い</h2>
@@ -246,7 +246,7 @@ export default function EmpathyFatigueVsSecondaryTrauma() {
             → 共感疲労とは｜症状・原因・診断・対処法・回復を総合解説（ピラー記事）
           </Link>
           <Link to="/articles/helper-empathy-check" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">
-            → 共感疲労チェック（20項目・3分）
+            → 共感疲労チェック
           </Link>
           <Link to="/articles/compassion-fatigue-coping" className="text-sm text-stone-600 hover:text-stone-900 underline underline-offset-2">
             → 共感疲労の対処法7つ

@@ -232,7 +232,7 @@ const WORRY_CATEGORIES: WorryCategory[] = [
     id: "check", phase: "フェーズ1", label: "まず自分の状態を知りたい",
     desc: "共感疲労チェックやバーンアウトチェックで、今の状態を振り返る",
     keywords: ["empathy", "check", "burnout", "fatigue", "compassion", "diagnosis", "brain"],
-    exitPath: "/articles/helper-empathy-check", exitLabel: "共感疲労チェック(20項目・3分)",
+    exitPath: "/articles/helper-empathy-check", exitLabel: "共感疲労チェック",
   },
   {
     id: "fatigue", phase: "フェーズ1", label: "疲れ・消耗をどうにかしたい",
@@ -354,7 +354,7 @@ const TOOLS = [
   { path: "/articles/impostor-check-20",           title: "「自分の頑張りを認められない」インポスター症候群チェック",                            desc: "「いつかバレる」「運が良かっただけ」——できているのに自信が持てない状態を20項目・5軸で確認。",                      tag: "5軸・20問",        color: "#c084fc" },
   { path: "/articles/helper-attachment-check",     title: "「人との距離感」現在地チェック",                                                      desc: "見捨てられ不安・自己犠牲・回避・境界線の曖昧さ——支援職に多い愛着スタイルの8パターンを24項目でチェック。",          tag: "愛着スタイル",     color: "#f472b6" },
   { path: "/articles/helper-self-compassion-check",title: "セルフ・コンパッション反応チェック｜8場面で「自分への思いやり」を確認する",           desc: "つらい場面で自分をどう扱うか——支援職の8つの場面で、いちばん近い反応を1つずつ選んで確認。Neff(2003)の3要素を参考に独自作成。", tag: "8場面・選択式",    color: "#8FAF9F" },
-  { path: "/articles/helper-empathy-check",        title: "共感疲労チェック｜支援職のための20項目診断",                                          desc: "利用者のことが頭から離れない、仕事後も気持ちが切り替わらない——20項目から共感疲労の消耗度を3分で確認。",                tag: "20問・3分",        color: "#8FAF9F" },
+  { path: "/articles/helper-empathy-check",        title: "共感疲労チェック｜利用者と関わる中でのつらさを、相談で伝える",                                          desc: "利用者と関わる中でのつらさを選ぶと、相談で伝える文にまとまります。点数や判定は出ません。",                tag: "相談メモ",        color: "#8FAF9F" },
   { path: "/articles/helper-brain-fatigue-check",  title: "脳疲労セルフチェック｜支援職のための20項目診断",                                      desc: "「頭が回らない」「休んでも疲れが抜けない」——脳疲労の症状20項目から今の状態を3分で確認できます。",                      tag: "20問・3分",        color: "#7EB8A4" },
   { path: "/articles/helper-wellbeing-check",   title: "支援職の心の充実度チェック｜5つの軸で「いま少なめなところ」を振り返る",               desc: "気持ち・夢中・つながり・意味・できた感の5つの軸で、いま当てはまりが少なめなところを20項目で振り返ります。",   tag: "5軸・20問",       color: "#c084fc" },
   { path: "/articles/emptiness-check",           title: "空虚感チェック｜心が空っぽな感じはどこから？",                                      desc: "「心が空っぽ」「何も感じない」——感情・意味・身体・自分の4つの側面を16項目で確認。",                     tag: "4側面・16問",     color: "#a78bfa" },

@@ -341,7 +341,7 @@ export default function EmpathyFatigue() {
                 to="/articles/helper-empathy-check"
                 className="inline-flex items-center gap-1.5 text-sm underline underline-offset-2 transition-colors text-stone-500 hover:text-stone-800"
               >
-                共感疲労セルフチェック（20項目）
+                共感疲労セルフチェック
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </motion.div>

@@ -64,7 +64,7 @@ export default function QuitJobCounseling() {
             to="/articles/helper-empathy-check"
             className="flex-1 text-center py-2 px-3 rounded-xl text-xs font-medium bg-white border border-stone-200 text-stone-700 hover:bg-stone-100 no-underline"
           >
-            共感疲労チェック（20項目）→
+            共感疲労チェック→
           </Link>
           <Link
             to="/articles/helper-burnout-check"
