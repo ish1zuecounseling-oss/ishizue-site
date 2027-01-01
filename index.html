@@ -28,6 +28,17 @@
     </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-BSTXP0BZC2"></script>
 
+    <!-- 記事の画面の色:読み込みの途中で明るい画面が一瞬出ないように、先に決める(選ぶ部品は src/components/article/ArticleTone.tsx。初めの色の決まりは、両方を必ず同じにする) -->
+    <script>
+      (function () {
+        if (!/^\/articles\/[^/]/.test(location.pathname)) return;
+        var v = null, base = 'auto';
+        try { v = localStorage.getItem('ishizue_tone'); } catch (e) {}
+        if (v !== 'dark' && v !== 'light') v = base === 'auto' ? (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : base;
+        if (v === 'dark') document.documentElement.setAttribute('data-tone', 'dark');
+      })();
+    </script>
+
     <!-- =====================================================
          Favicon
     ===================================================== -->

@@ -19,6 +19,7 @@ import ArticleToc from "./article/ArticleToc";
 import ReadingProgress from "./article/ReadingProgress";
 import BackToTop from "./article/BackToTop";
 import ArticleTextSize from "./article/ArticleTextSize";
+import ArticleTone from "./article/ArticleTone";
 import { useEvenLines } from "./article/useEvenLines";
 import { pillarMap } from "../lib/pillarMap";
 import { articles } from "../data/articles";
@@ -179,13 +180,18 @@ function plainText(node: ReactNode): string {
 }
 function tidyText(el: ReactElement, wide: boolean): ReactNode {
   const props = el.props as { className?: string; children?: ReactNode };
+  // 枠のある「※ 消えてしまいたい…」の注意書きには、暗い画面で面の色を付けるための印(art-care)だけを付ける
+  if (/\bborder\b/.test(props.className ?? "") && /消えてしまい|いなくなりたい|死にたい|希死念慮|助けを求めて/.test(plainText(props.children))) {
+    return cloneElement(el, { className: `${props.className} art-care` } as Record<string, unknown>);
+  }
   if (/\btext-(xs|center|right|\[1[01]px\])|\b(flex|grid)\b/.test(props.className ?? "")) return el;
   const kids = Children.toArray(props.children);
   const inline = (k: ReactNode) => !isValidElement(k)
     || (typeof k.type === "string" ? /^(strong|b|em|a|span|sup)$/.test(k.type) : !!(k.props as { to?: string }).to);
   if (!kids.every(inline)) return el;
   const text = plainText(kids);
-  if (text.length < 20 || PARA_KEEP.test(text)) return el;
+  if (PARA_KEEP.test(text)) return el;
+  if (text.length < 20) return el;
 
   const out: ReactNode[] = [];
   let n = 0;
@@ -522,6 +528,7 @@ export default function ArticleLayout({
               </div>
 
               <ArticleTextSize rootRef={rootRef} />
+              <ArticleTone />
 
               {/* 音声プレイヤー */}
               {audio && <AudioPlayer src={audio} />}

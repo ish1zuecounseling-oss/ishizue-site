@@ -652,6 +652,7 @@
 
 /* 文字の大きさ */
 .art-v2 .art-size { display: flex; align-items: center; gap: 8px; margin: 0 0 20px; font-family: var(--art-sans); }
+.art-v2 .art-size + .art-size { margin-top: -10px; }
 .art-v2 .art-size-label { font-size: 13px; color: var(--art-sub); font-weight: 600; margin-right: auto; }
 .art-v2 .art-size button {
   min-width: 56px; min-height: 44px; padding: 8px 10px; border-radius: 12px;
@@ -911,3 +912,81 @@
   .art-v2 .art-title { text-align: center; }
   .art-v2 .art-band .flex-wrap { justify-content: center; }
 }
+
+
+/* =========================
+   記事ページの暗い配色（2027-01-01）：ダークブラウン一色の地に、生成りの文字と緑。
+   html[data-tone="dark"] のときだけ効く。色の面・影・丸い印をやめて、余白と細い線で区切る。
+   色の置きかえは scripts/darkTone.js が自動で作る。ここでは形だけを決める。
+========================= */
+html[data-tone="dark"] { color-scheme: dark; --hair: #3d2e1f; --sage: #93b3a1; --paper: #f2e9d8; --sub: #b3a184; --serif: "Noto Serif JP", "Hiragino Mincho ProN", Georgia, serif; }
+html[data-tone="dark"] body { background: #1b120b; }
+html[data-tone="dark"] img[src*="logo"] { filter: invert(1) sepia(.35) brightness(.92); }
+html[data-tone="dark"] main img { filter: brightness(.88); }
+html[data-tone="dark"] .art-v2 :is(.art-band, .article-body, .art-author, .art-related) { box-shadow: none; border-radius: 0; }
+
+/* 余白 */
+html[data-tone="dark"] .art-v2 .article-body p, html[data-tone="dark"] .art-v2 .article-body li { line-height: 2.05; letter-spacing: .03em; }
+html[data-tone="dark"] .art-v2 .article-body p { margin-bottom: 1.45em; }
+@media (max-width: 639px) {
+  html[data-tone="dark"] .art-v2 .art-page { padding: 8px 0 56px; }
+  html[data-tone="dark"] .art-v2 .art-band { padding: 28px 26px 8px; }
+  html[data-tone="dark"] .art-v2 .art-sec { padding: 0 26px; }
+  html[data-tone="dark"] .art-v2 .article-body > div { margin-left: 26px; margin-right: 26px; }
+  html[data-tone="dark"] .art-v2 .art-toc { margin-left: 26px; margin-right: 26px; }
+}
+
+/* 題名のまわり */
+html[data-tone="dark"] .art-v2 .art-label { font-size: 12px; letter-spacing: .24em; }
+html[data-tone="dark"] .art-v2 .art-label span { font-weight: 500; }
+html[data-tone="dark"] .art-v2 .art-title { font-family: var(--serif); font-weight: 500; font-size: calc(var(--fs) * 1.5); line-height: 1.75; letter-spacing: .04em; }
+html[data-tone="dark"] .art-band svg [fill="#FAFCFA"] { fill: transparent; }
+html[data-tone="dark"] .art-band svg [fill="#2C1F14"] { fill: var(--sub); }
+html[data-tone="dark"] .art-band svg [stroke="#2C1F14"] { stroke: var(--sub); }
+html[data-tone="dark"] .art-v2 .art-lead { padding: 26px 0; border-radius: 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); line-height: 2.05; }
+html[data-tone="dark"] .art-v2 .art-size button { border-width: 1px; border-color: #6e5b45; border-radius: 4px; }
+html[data-tone="dark"] .art-v2 .art-size button[aria-pressed="true"] { border-color: #21473a; font-weight: 500; }
+
+/* 章の見出し */
+html[data-tone="dark"] .art-v2 .article-body h2 { font-family: var(--serif); font-weight: 500; font-size: calc(var(--fs) * 1.32); line-height: 1.75; letter-spacing: .04em; margin: 92px 0 36px; }
+html[data-tone="dark"] .art-v2 .article-body h2::before { font-size: 13px; font-weight: 500; letter-spacing: .22em; margin-bottom: 14px; }
+html[data-tone="dark"] .art-v2 .article-body h2::after { width: 28px; height: 1px; background: var(--sage); opacity: .7; margin-top: 24px; }
+html[data-tone="dark"] .art-v2 .article-body h3 { font-family: var(--serif); font-weight: 500; letter-spacing: .04em; border-bottom: 0; padding-bottom: 0; }
+
+/* 目次・質問：丸い印をやめて、線だけにする */
+html[data-tone="dark"] .art-v2 .art-toc { border-width: 1px 0; border-radius: 0; padding-left: 0; padding-right: 0; }
+html[data-tone="dark"] .art-v2 .art-toc > summary { padding-left: 0; padding-right: 0; }
+html[data-tone="dark"] .art-v2 .art-toc-title { font-weight: 500; }
+html[data-tone="dark"] .art-v2 .art-toc-plus, html[data-tone="dark"] .art-v2 .art-faq summary::after { border: 0; background: none; color: var(--sage); font-weight: 400; }
+html[data-tone="dark"] .art-v2 .art-toc-num { background: none; width: 24px; font-family: var(--serif); font-weight: 500; color: var(--sub); }
+html[data-tone="dark"] .art-v2 .art-toc a.is-now { background: none; font-weight: 500; }
+html[data-tone="dark"] .art-v2 .art-toc a.is-now .art-toc-num { background: none; color: var(--sage); }
+html[data-tone="dark"] .art-v2 .art-toc-now { background: none; color: var(--sage); font-weight: 500; letter-spacing: .12em; padding: 0; }
+html[data-tone="dark"] .art-v2 .art-faq summary { font-weight: 500; }
+html[data-tone="dark"] .art-v2 :is(.art-faq-q, .art-faq-a) { color: var(--sage); font-weight: 500; font-family: var(--serif); }
+
+/* 囲み：面をやめて、上下の細い線にする */
+html[data-tone="dark"] .art-v2 .article-body .card { border: 0; border-top: 1px solid var(--hair); border-radius: 0; box-shadow: none; padding: 26px 0 6px; }
+html[data-tone="dark"] .art-v2 .article-body .card .card { padding-top: 18px; }
+html[data-tone="dark"] .art-v2 .article-body [class*="rounded-"]:not([class*="rounded-full"]) { border-radius: 4px; }
+
+/* 押す欄は、枠が見えるようにする */
+html[data-tone="dark"] .art-v2 .article-body :is(.check-item, button.border, button[class*="border "]) { border-color: #7d6850; }
+
+html[data-tone="dark"] .art-v2 .article-body :is(.check-item.checked, button[aria-pressed="true"]) { border-color: var(--sage); background: #20281f; }
+/* 濃い茶色で塗ったボタンは、地に沈むので、深い緑で塗る */
+html[data-tone="dark"] :is(a, button)[style*="background:#2C1F14" i],
+html[data-tone="dark"] :is(a, button)[style*="background: rgb(44, 31, 20)"] { background-color: #21473a !important; border-color: #21473a !important; color: #f4efe4 !important; }
+
+/* 安全案内と相談窓口：ここだけは、枠と面の色を残して、目に入るようにする */
+html[data-tone="dark"] .art-v2 .article-body .art-care,
+html[data-tone="dark"] .art-v2 .article-body p.border:has(> a[href="#tsurasa"]),
+html[data-tone="dark"] .art-v2 .article-body div[style*="border"]:has(.hot-item) { background: #3a2611 !important; border-color: #a67f4a !important; }
+html[data-tone="dark"] .art-v2 .article-body .hot-item { background: #1b120b; border-color: #6e5b45; border-radius: 6px; }
+html[data-tone="dark"] .art-v2 .article-body .hot-item .hot-tel { border-radius: 4px; }
+html[data-tone="dark"] .art-v2 .article-body p:has(> .em-tel) { line-height: 2.5; }
+html[data-tone="dark"] .art-v2 .article-body .em-tel { color: #f0c9a4 !important; text-decoration-color: rgba(240, 201, 164, .6); }
+
+/* 上の帯・上へ戻る */
+html[data-tone="dark"] header { box-shadow: none !important; }
+html[data-tone="dark"] .ish-totop { background: #1b120b; border-color: #6e5b45; box-shadow: none; border-radius: 6px; }
