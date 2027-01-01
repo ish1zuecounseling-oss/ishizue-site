@@ -17,7 +17,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "心療内科に行くべきタイミングはいつですか?",
-    a: "①出勤前の涙・動悸・吐き気が1週間以上続いている、②休日に回復しない、③『消えてしまいたい』感覚がある、のいずれかに当てはまる場合は受診を検討してください。「受診するほどじゃないかも」と思っている段階での受診が、最も悪化を防ぎます。「もっとひどくなってから」と思って先延ばしにすると、回復に必要な期間が長くなります。",
+    a: "出勤前の涙や眠れない状態が続いている、休日も気持ちが休まらない、『消えてしまいたい』感覚がある、といったときは受診してください。体の症状があるときは、まず内科などで体の病気がないかを確かめてください。「受診するほどじゃないかも」と思っている段階での受診が、最も悪化を防ぎます。「もっとひどくなってから」と思って先延ばしにすると、回復に必要な期間が長くなります。",
   },
   {
     q: "休職するのが怖いです",
@@ -32,6 +32,8 @@ const FAQ_ITEMS = [
     a: "これは内側の葛藤(『行きたくない自分』と『行かなければならない自分』)が同時に作動している状態です。どちらか一方を抑え込もうとするほど、葛藤が強まります。まず両方の声を否定せずに聞くこと——「行きたくないと感じている自分」「行かなければと思っている自分」の両方を認めることから、整理が始まります。",
   },
 ]
+
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
 
 export default function CannotGoToWorkTears() {
   return (
@@ -64,13 +66,26 @@ export default function CannotGoToWorkTears() {
       <p>
         朝、目が覚めた瞬間に「行きたくない」が頭をめぐる。
         出勤の準備をしているのに、涙が出てくる。
-        胃が痛い・吐き気がする・動悸がする・足が動かない——
+        胃が痛い・吐き気がする・足が動かない——
       </p>
 
       <p>
         こうした状態は、性格や気合いの問題ではなく、<strong>心と身体が限界を伝えているサイン</strong>です。
         この記事では、なぜそうなるのか・どう対処すべきか・受診や休職の判断について整理します。
       </p>
+
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>体の症状があるときは、先に確かめてください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に息が苦しくなった、胸が強く痛む、動悸と一緒に気を失った。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+        </p>
+        <p style={{ margin: 0 }}>
+          そのほかの体の症状も、気持ちの問題と決めずに、まず内科など、症状に合った診療科で、体の病気がないかを確かめてください。
+        </p>
+      </div>
 
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
         ※ 「消えてしまいたい」「いなくなりたい」という感覚が続いている場合は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
@@ -98,7 +113,7 @@ export default function CannotGoToWorkTears() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           通常、朝は交感神経が活性化して『活動モード』に入ります。
           しかし慢性的なストレス状態では、副交感神経との切り替えがうまくいかず、身体は『戦闘・逃走反応』に入ります。
-          動悸・吐き気・震え・涙はその表れです。
+          吐き気や震え、涙が出ることがあります。ただし、体の症状は、体の病気で起こることもあります。
         </p>
       </div>
 
@@ -154,16 +169,16 @@ export default function CannotGoToWorkTears() {
               <span className="text-[11px] text-stone-600">身体症状が出始める段階</span>
             </div>
             <p className="text-sm font-medium text-stone-900 mt-0.5" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-              出勤前に動悸・吐き気・涙が出る
+              出勤前に吐き気や涙が出る
             </p>
           </div>
           <div className="p-4 text-xs text-stone-700 leading-relaxed space-y-1.5 bg-stone-50/40">
             <p>・朝、涙が出ることがある</p>
-            <p>・出勤前に動悸・吐き気・腹痛がある</p>
+            <p>・出勤前に吐き気や腹痛がある</p>
             <p>・職場が近づくと足が止まる</p>
             <p>・「行きたくない」が日常的になっている</p>
             <p className="pt-2 mt-2 border-t border-stone-200 text-stone-800">
-              <strong className="text-stone-900">この段階で必要なこと:</strong>専門家(心療内科・カウンセラー)への相談を強くおすすめします。「気合い」では乗り切れる段階を超えています。
+              <strong className="text-stone-900">この段階で必要なこと:</strong>専門家(心療内科・カウンセラー)への相談を強くおすすめします。「気合い」では乗り切れる段階を超えています。体の症状は、まず内科などで確かめてください。
             </p>
           </div>
         </div>
@@ -213,7 +228,7 @@ export default function CannotGoToWorkTears() {
         <p className="text-sm font-medium text-stone-700 mb-2">③ 役割同一化による過剰適応</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           「支援者としての自分」が中心になりすぎて、「個人としての自分」の声(行きたくない・つらい)を聞かなくなります。
-          身体の反応(涙・動悸)は、抑え込まれた『個人としての自分』が無理やり出てきている状態です。
+          涙は、抑え込まれた『個人としての自分』の気持ちが出てきたもの、と考えることもできます。
         </p>
       </div>
 
@@ -255,12 +270,16 @@ export default function CannotGoToWorkTears() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">心療内科・精神科の受診を検討するタイミング</p>
         <ul className="space-y-1.5 text-sm text-stone-600 leading-[1.9] mt-2">
-          <li>・朝の身体症状(涙・動悸・吐き気)が1週間以上続いている</li>
+          <li>・朝の涙や、眠れない状態が続いている</li>
           <li>・休日でも体調が回復しない</li>
           <li>・睡眠・食欲に明らかな変化が出ている</li>
           <li>・「消えてしまいたい」「いなくなりたい」感覚がある</li>
         </ul>
       </div>
+
+      <p>
+        吐き気、腹痛、だるさなど、体の症状があるときは、まず内科など、症状に合った診療科で、体の病気がないかを確かめてください。つらいときや、悪くなっているときは、続くのを待たずに受診してください。
+      </p>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">休職を検討するタイミング</p>
@@ -296,6 +315,7 @@ export default function CannotGoToWorkTears() {
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700 mb-1">④ 受診の予約だけでも取る</p>
           <p className="text-stone-600 leading-[1.9]">「行くかどうかは別として、予約だけ取る」ことから始められます。予約があるだけで、自分の中に『逃げ道』が用意され、心が少し楽になることがあります。</p>
+          <p className="text-stone-600 leading-[1.9]">予約の日までに悪くなったときは、待たずに、医療機関に電話で相談してください。急な息苦しさ、強い胸の痛み、気を失うなど、急ぐ症状があるときは、予約の日を待たず、すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700 mb-1">⑤ 「無理しないと決める」を許可する</p>

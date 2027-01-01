@@ -38,6 +38,8 @@ const FAQ_ITEMS = [
   },
 ]
 
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
+
 export default function TeacherBurnout() {
   return (
     <ArticleLayout
@@ -92,8 +94,21 @@ export default function TeacherBurnout() {
         職業構造としての消耗を理解することで、回復への道筋が見えてきます。
       </p>
 
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>体の症状があるときは、先に確かめてください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に息が苦しくなった、胸が強く痛む、動悸と一緒に気を失った。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+        </p>
+        <p style={{ margin: 0 }}>
+          そのほかの体の症状も、燃え尽きのせいと決めずに、まず内科など、症状に合った診療科で、体の病気がないかを確かめてください。
+        </p>
+      </div>
+
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 「消えてしまいたい」「いなくなりたい」感覚が続いている方、出勤できないほどの身体症状がある方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
+        ※ 「消えてしまいたい」「いなくなりたい」感覚が続いている方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。出勤できないほどの体の症状があるときは、先に内科などを受診してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
       </p>
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
@@ -229,7 +244,7 @@ export default function TeacherBurnout() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">保護者対応への過剰な恐怖</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          保護者からの連絡が来ると胃が痛くなる・電話の着信音で動悸がする・保護者対応の日は朝から憂鬱——
+          保護者からの連絡が来ると胃が痛くなる・保護者対応の日は朝から憂鬱——
           これらは過去のクレーム体験のフラッシュバック反応や、長期的な対人援助の消耗から起きていることが多いです。
           「モンスターペアレント」という言葉が一般化したことで、保護者対応への過剰な警戒が常態化しやすく、二次受傷的な側面もあります。
         </p>
@@ -258,8 +273,8 @@ export default function TeacherBurnout() {
         <p className="text-sm font-medium text-stone-700 mb-2">日曜の夜・長期休暇明けの恐怖</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           「サザエさん症候群」とも呼ばれますが、教員ではこれが極端に強くなることがあります。
-          日曜夜・夏休み明け・冬休み明けに動悸・吐き気・涙が出る——
-          これは「学校という場」自体が条件反射的にストレス反応を引き起こしている状態であり、深刻なサインです。
+          日曜夜・夏休み明け・冬休み明けに吐き気や涙が出る——
+          「学校という場」が、強いストレスになっていることがあります。つらいときは、受診してください。
         </p>
       </div>
 
@@ -366,7 +381,7 @@ export default function TeacherBurnout() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">② 受診・休職を選択肢に入れる</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          身体症状(不眠・動悸・頭痛など)が続いている場合、心療内科・精神科への受診を検討してください。
+          眠れない、気分の落ち込みが続いているときは、心療内科・精神科を受診してください。頭痛など、体の症状があるときは、まず内科などで体の病気がないかを確かめてください。
           教員には「<strong>病気休暇</strong>」「<strong>病気休職</strong>」の制度があり、診断書があれば取得できます。
           「迷惑をかける」と思うかもしれませんが、倒れてから休む方が周囲への影響は大きくなります。
           早めの休養が、最も効率的な対処です。詳しくは<Link to="/articles/burnout-which-clinic" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群は何科に行くべき?</Link>を参照してください。
@@ -419,7 +434,7 @@ export default function TeacherBurnout() {
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700">④ 心療内科・精神科</p>
-          <p className="text-stone-600 leading-[1.9]">身体症状が強い場合、出勤が困難な場合は医療機関へ。診断書があれば病気休暇・病気休職を取得できます。</p>
+          <p className="text-stone-600 leading-[1.9]">眠れない、気分の落ち込みがつらい、出勤が難しいときに。体の症状は、まず内科などへ。診断書があれば病気休暇・病気休職を取得できます。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700">⑤ 職場外のカウンセラー</p>
@@ -429,7 +444,7 @@ export default function TeacherBurnout() {
 
       <h2>こんな状態なら早めの整理を</h2>
       <div className="card space-y-1.5 text-sm text-stone-600">
-        <p>・日曜の夜・出勤前に動悸・吐き気・涙が出る</p>
+        <p>・日曜の夜・出勤前に吐き気や涙が出る</p>
         <p>・「子どもが可愛く思えない」自分を責めている</p>
         <p>・保護者対応への過剰な恐怖がある</p>
         <p>・「教員を続けられない」が口癖になっている</p>
