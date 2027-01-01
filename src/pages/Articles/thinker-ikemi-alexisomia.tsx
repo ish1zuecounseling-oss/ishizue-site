@@ -118,7 +118,7 @@ export default function ThinkerIkemiAlexisomia() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           忙しい現場では、疲れや痛みに気づいても「今はそれどころではない」と打ち消すことがくり返されます。
           打ち消すことが習慣になると、やがてサインそのものに気づかなくなっていきます。
-          (<Link to="/articles/helper-self-neglect" className={linkCls}>支援職のセルフネグレクト</Link>で扱っている状態です)
+          (体の不調に気づいていても受診まで進めないときのことは、<Link to="/articles/helper-self-neglect" className={linkCls}>「病院、そのうち行こう」と思ったまま｜支援職が受診まで進めないとき</Link>で扱っています)
         </p>
       </div>
       <div className="card">
@@ -192,7 +192,7 @@ export default function ThinkerIkemiAlexisomia() {
         <ul className="space-y-1.5 text-stone-600">
           <li>・<Link to="/articles/psychosomatic-what" className={linkCls}>心身症とは</Link></li>
           <li>・<Link to="/articles/psychosomatic-check" className={linkCls}>ストレスによる体の症状チェック20項目</Link></li>
-          <li>・<Link to="/articles/helper-self-neglect" className={linkCls}>支援職のセルフネグレクト</Link></li>
+          <li>・<Link to="/articles/helper-self-neglect" className={linkCls}>「病院、そのうち行こう」と思ったまま</Link></li>
           <li>・<Link to="/articles/body-stays-tense" className={linkCls}>なぜ休んでも緊張が抜けないのか</Link></li>
           <li>・<Link to="/articles/thinker-nishida-pure-experience" className={linkCls}>考える前の、ありのままの経験(西田幾多郎から読む)</Link></li>
           <li>・<Link to="/articles/thinker-merleau-ponty-body" className={linkCls}>体は、頭より先に知っている(メルロ＝ポンティから読む)</Link></li>

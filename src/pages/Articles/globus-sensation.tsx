@@ -213,7 +213,7 @@ export default function GlobusSensation() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           「食べられているから大丈夫」「仕事に支障はないから」と、受診も休養も後回しにしてしまう。
           不調が体に出るまで、自分の限界に気づけないことがあります
-          (<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職のセルフネグレクト</Link>)。
+          (<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">「病院、そのうち行こう」と思ったまま</Link>)。
         </p>
       </div>
 
@@ -280,7 +280,7 @@ export default function GlobusSensation() {
         <ul className="space-y-1.5 text-stone-600">
           <li>・<Link to="/articles/emotional-labor-what-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">仕事で感情を抑え続ける心理</Link></li>
           <li>・<Link to="/articles/emotion-unknown" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自分の感情がわからない</Link></li>
-          <li>・<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職のセルフネグレクト</Link></li>
+          <li>・<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">「病院、そのうち行こう」と思ったまま</Link></li>
         </ul>
       </div>
 

@@ -189,7 +189,7 @@ export default function IbsStress() {
         そのうえ支援職は、「利用者に迷惑をかけられない」「自分の不調で穴を空けられない」と、
         症状を誰にも言わずに抱え込みやすい傾向があります。
         不調を後回しにする習慣は、受診を遅らせ、悪循環を長引かせます
-        (<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職のセルフネグレクト</Link>)。
+        (<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">「病院、そのうち行こう」と思ったまま</Link>)。
       </p>
 
       <h2>心理面からできること</h2>
@@ -258,7 +258,7 @@ export default function IbsStress() {
           <li>・<Link to="/articles/tension-headache" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">緊張型頭痛とストレス</Link></li>
           <li>・<Link to="/articles/globus-sensation" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">咽喉頭異常感症とストレス</Link></li>
           <li>・<Link to="/articles/body-stays-tense" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">なぜ休んでも緊張が抜けないのか</Link></li>
-          <li>・<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職のセルフネグレクト</Link></li>
+          <li>・<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">「病院、そのうち行こう」と思ったまま</Link></li>
         </ul>
         <p className="font-medium text-stone-700 mb-2 mt-4">不安を理解する</p>
         <ul className="space-y-1.5 text-stone-600">

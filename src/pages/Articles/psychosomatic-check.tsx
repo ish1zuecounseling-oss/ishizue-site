@@ -105,7 +105,7 @@ const AREAS: Area[] = [
       "不調があっても、受診や休養を後回しにしている",
     ],
     advice: "体の症状が、ストレスや働き方と連動して動いている可能性が高い状態です。そして、不調を後回しにする習慣そのものが、症状を長引かせているかもしれません。体の治療と並行して、心と体のつながりを整理することが助けになります。",
-    link: { href: "/articles/helper-self-neglect", text: "支援職のセルフネグレクト——不調を後回しにし続ける心理" },
+    link: { href: "/articles/helper-self-neglect", text: "「病院、そのうち行こう」と思ったまま——支援職が受診まで進めないとき" },
   },
 ]
 
@@ -523,7 +523,7 @@ export default function PsychosomaticCheck() {
       <div className="card space-y-1.5 text-sm text-stone-600">
         <p>・常に周囲に注意を向けていて、自分の体に注意が向かない(<Link to="/articles/always-tense" className={linkCls}>いつも気が張っている状態</Link>)</p>
         <p>・感情を抑えて働くうちに、体の感覚もわかりにくくなる(<Link to="/articles/body-sensation-unknown" className={linkCls}>体の感覚がわからない</Link>)</p>
-        <p>・「利用者に迷惑をかけられない」と、受診や休養を後回しにする(<Link to="/articles/helper-self-neglect" className={linkCls}>支援職のセルフネグレクト</Link>)</p>
+        <p>・「利用者に迷惑をかけられない」と、受診や休養を後回しにする(<Link to="/articles/helper-self-neglect" className={linkCls}>「病院、そのうち行こう」と思ったまま</Link>)</p>
       </div>
       <p>
         体のサインは、心が言葉にできなかったことを代わりに伝えていることがあります。

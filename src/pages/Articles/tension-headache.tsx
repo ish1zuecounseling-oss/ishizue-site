@@ -227,7 +227,7 @@ export default function TensionHeadache() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           緊張型頭痛は、仕事を続けられてしまう程度の痛みであることが多いぶん、我慢が続きやすい頭痛です。
           受診を後回しにし、薬でしのぎ続けるうちに、慢性化していくことがあります
-          (<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職のセルフネグレクト</Link>)。
+          (<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">「病院、そのうち行こう」と思ったまま</Link>)。
         </p>
       </div>
 
@@ -295,7 +295,7 @@ export default function TensionHeadache() {
         <p className="font-medium text-stone-700 mb-2 mt-4">気を張り続ける働き方</p>
         <ul className="space-y-1.5 text-stone-600">
           <li>・<Link to="/articles/always-tense" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">いつも気が張っている状態</Link></li>
-          <li>・<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職のセルフネグレクト</Link></li>
+          <li>・<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">「病院、そのうち行こう」と思ったまま</Link></li>
           <li>・<Link to="/articles/burnout-which-clinic" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">何科に相談すればいいか</Link></li>
         </ul>
       </div>

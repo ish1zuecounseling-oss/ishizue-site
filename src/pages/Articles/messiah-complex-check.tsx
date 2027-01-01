@@ -472,7 +472,7 @@ export default function MessiahComplexCheck() {
           <li>・<Link to="/articles/messiah-complex" className={linkCls}>救世主症候群(メサイアコンプレックス)とは</Link></li>
           <li>・<Link to="/articles/value-from-being-useful" className={linkCls}>「役に立たないと価値がない」と感じる支援職へ</Link></li>
           <li>・<Link to="/articles/helper-responsibility-burnout" className={linkCls}>支援職の責任感が強すぎる</Link></li>
-          <li>・<Link to="/articles/helper-self-neglect" className={linkCls}>支援職のセルフネグレクト</Link></li>
+          <li>・<Link to="/articles/helper-self-neglect" className={linkCls}>「病院、そのうち行こう」と思ったまま</Link></li>
         </ul>
         <p className="font-medium text-stone-700 mb-2 mt-4">あわせてチェック</p>
         <ul className="space-y-1.5 text-stone-600">

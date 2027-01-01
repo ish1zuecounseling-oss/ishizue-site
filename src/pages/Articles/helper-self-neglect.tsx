@@ -1,224 +1,210 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import EmergencyText from "../../components/EmergencyText"
 import HotlineList from "../../components/HotlineList"
+import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
-import { LineCtaFatigue } from "../../components/LineCta"
-import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 
 const FAQ_ITEMS = [
   {
-    q: "セルフネグレクトとは何ですか?",
-    a: "セルフネグレクト(自己放任)は、本来は高齢者福祉などの領域で使われる言葉で、生活の中で本来行うべきことを行わない、または行えないために、自分の心身の安全や健康が脅かされる状態を指します。法的な定義はありません。この記事では、支援職が他者のケアを優先するあまり、自分の体調管理・休息・受診を後回しにし続ける状態を、同じ言葉で捉えています。",
+    q: "忙しくて行けないのは、自分の管理が足りないからですか。",
+    a: "それだけで決めることはできません。診療時間に抜けられない、代わりがいないといった、本人だけでは変えられない事情もあります。",
   },
   {
-    q: "支援職のセルフネグレクトは、ただの「頑張りすぎ」とどう違いますか?",
-    a: "頑張りすぎは一時的な状態でも起こりますが、セルフネグレクトは「自分の不調に気づいても、手当てをしないことが当たり前になっている」状態です。目安は、体調が悪いのに受診を何度も先延ばしにしている、休むことに強い罪悪感がある、食事や睡眠を削ることが習慣になっている、といったことが長く続いているかどうかです。",
+    q: "受診して、たいしたことがなかったら迷惑になりませんか。",
+    a: "受診する前に、たいしたことがないかどうかを自分で見分けるのは難しいものです。気になる不調があるときは、受診してください。",
   },
   {
-    q: "セルフネグレクトは体の症状として出ることがありますか?",
-    a: "あります。休息や受診が後回しになると、ストレスによる負荷が体に積み重なり、喉の違和感やつかえ感、胃腸の不調、頭痛、不眠などとして表れることがあります。発症や経過にストレスが深く関わる体の病気は「心身症」と呼ばれます。ただし、体の症状がある場合は、まず医療機関で体の病気がないかを確かめることが先です。",
-  },
-  {
-    q: "自分を後回しにしてしまうのは、性格の問題ですか?",
-    a: "性格の問題ではありません。支援の仕事は相手の必要を優先することが中心にあり、その習慣が自分の生活にまで広がりやすい構造があります。さらに「役に立っているときだけ価値がある」という条件付き自己価値が強いと、休むことや自分のケアに時間を使うことが「価値を失うこと」のように感じられ、後回しが止まりにくくなります。",
-  },
-  {
-    q: "どうすれば抜け出せますか?",
-    a: "「もっと自分を大切にしよう」と意識だけで変えようとしても、多くの場合は続きません。まず不調を事実として記録して気づく力を取り戻すこと、受診や休息を仕事の予定と同じように先に予定に入れてしまうこと、そして一人で抱えずに誰かに状態を話すことが、現実的な出発点になります。",
-  },
-  {
-    q: "受診するならどこに行けばいいですか?",
-    a: "体の症状がある場合は、まずその症状に合った診療科(喉の症状なら耳鼻咽喉科、胃腸なら内科・消化器内科など)で体の病気がないかを確認してください。検査で異常が見つからず、ストレスとの関係が疑われる場合は、心療内科への相談が選択肢になります。気分の落ち込みや意欲の低下が続いている場合は、心療内科・精神科を受診してください。",
+    q: "市販薬で様子を見ていてもいいですか。",
+    a: "市販薬を使っても良くならないとき、くり返し必要になるときは、医師か薬剤師に相談してください。薬で楽になっても、原因が分かったわけではありません。",
   },
 ]
+
+const LINK = "underline underline-offset-2 text-stone-600 hover:text-stone-900"
+
+/** 長い説明を、押すと開く形にする。閉じていても中身はHTMLに残る */
+function Fold({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="art-faq">
+      <details>
+        <summary><span className="art-faq-text">{label}</span></summary>
+        <div style={{ paddingBottom: 18 }}>{children}</div>
+      </details>
+    </div>
+  )
+}
+
+/** うすい色の面。明るい画面でも暗い画面でも、まわりの文と見分けがつく */
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 14px" }
 
 export default function HelperSelfNeglect() {
   return (
     <ArticleLayout
-      title="支援職のセルフネグレクト｜自分の不調を後回しにし続ける心理と、体に出るサイン【公認心理師】"
-      description="利用者の体調には気づけるのに、自分の不調は後回し——それは支援職に起きやすい「セルフネグレクト」かもしれません。自分のケアを後回しにし続ける構造(条件付き自己価値・気づく力の低下)と、喉の違和感や胃腸の不調など体に出るサイン、抜け出す方向を公認心理師が解説します。"
+      title="「病院、そのうち行こう」と思ったまま｜支援職が受診まで進めないとき"
+      description="具合が悪いことには気づいている。でも、勤務の都合や、受診をためらう気持ちがあり、気づけば次の月になっている。体の不調があるのに受診まで進めない事情を、仕事の条件と本人の気持ちに分けて整理します。急いで受診したほうがよいときの案内もあります。"
       url="https://www.ishizue-counseling.jp/articles/helper-self-neglect"
       date="2026-10-09"
       tags={["burnout", "self-function", "compassion"]}
       faq={FAQ_ITEMS}
     >
-      <p className="text-stone-600 text-sm leading-relaxed mb-2 pl-4 border-l-2 border-stone-200">
-        利用者の小さな体調の変化には気づけるのに、自分の不調はいつも後回し。
-        それは、支援の現場で見てきた「セルフネグレクト」を、あなた自身がしているのかもしれません。
+      <p>
+        来月の勤務表が出た。平日の休みは、二日。片方は家の用事で、もう片方は会議が入っている。
+      </p>
+      <p>
+        「病院、そのうち行こう」。そう思って、勤務表を閉じる。先月も、同じことを思っていた。
+      </p>
+      <p>
+        これは、説明のために作った場面です。体の不調に気づいていても、受診まで進まないまま、日が過ぎることがあります。
+      </p>
+      <p>
+        この記事では、そこにある事情を、仕事の条件と本人の気持ちの両方から整理します。診断や治療の代わりになるものではありません。
       </p>
 
-      {/* ▼ 監修者ボックス */}
-      <div className="my-4 p-4 rounded-2xl border border-stone-200 bg-white">
-        <div className="flex items-start gap-3">
-          <div className="flex-shrink-0 w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center">
-            <span className="text-[10px] text-stone-500 tracking-wider">監修</span>
-          </div>
-          <div className="flex-1">
-            <p className="text-sm font-medium text-stone-800 mb-0.5">公認心理師による解説</p>
-            <p className="text-[11px] text-stone-500 leading-relaxed">
-              障害福祉15年・カウンセリング累計300名以上の臨床経験／こころの相談室いしずえ運営
-            </p>
-          </div>
+      <h2>急いで受診するとき</h2>
+      <div style={{ ...PANEL, marginBottom: 24 }}>
+        <p>
+          <strong>次のようなときは、仕事の途中でも、すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <ul>
+          <li>急に息が切れる、息が苦しい</li>
+          <li>胸や背中が、急に激しく痛む</li>
+          <li>胸の真ん中が、締めつけられる、押されるように痛み、2〜3分続いている</li>
+          <li>動悸と一緒に、胸の痛みや息切れがある、気を失った</li>
+          <li>意識がもうろうとしている</li>
+          <li>急に、支えなしでは立てないくらいふらつく</li>
+        </ul>
+        <p>
+          ここに書いていなくても、いつもと明らかに様子が違うときは、ためらわないでください。
+        </p>
+        <p>
+          動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、胸の痛みや息切れがなくても、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+        </p>
+        <p>
+          救急車を呼ぶか迷うときは、<strong>#7119</strong>に電話で相談できます（使えない地域があります）。119番の症状があるときは、#7119に相談せず、すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。
+        </p>
+      </div>
+
+      <h2>受診まで進まない事情</h2>
+      <p>
+        「忙しいから」の一言の中に、いくつかの事情が重なっていることがあります。三つに分けてみます。筆者が整理のために分けたもので、研究で決まった分類ではありません。
+      </p>
+      <div style={{ marginBottom: 24 }}>
+        <div style={PANEL}>
+          <p style={{ margin: 0 }}><strong>仕事のこと</strong></p>
+          <p style={{ margin: 0 }}>病院が開いている時間は、勤務中。途中で抜けると、代わりに入る人がいない。</p>
+        </div>
+        <div style={PANEL}>
+          <p style={{ margin: 0 }}><strong>職場のこと</strong></p>
+          <p style={{ margin: 0 }}>休みたいと言い出しにくい。受診のために抜けたいとき、誰に言えばよいのか決まっていない。</p>
+        </div>
+        <div style={PANEL}>
+          <p style={{ margin: 0 }}><strong>本人のこと</strong></p>
+          <p style={{ margin: 0 }}>たいしたことはないと思う。悪い病気が見つかるのが怖い。お金や、待ち時間が気になる。</p>
         </div>
       </div>
-
       <p>
-        体調が悪いのに、受診を何度も先延ばしにしている。
-        食事を抜くことや、睡眠を削ることが当たり前になっている。
-        休みの日に休むことに、なぜか罪悪感がある——。
+        どれか一つとは限りません。「たいしたことはない」と思っているうちに、行ける日がなくなることもあります。
       </p>
       <p>
-        もし思い当たるなら、それは<strong>意志の弱さでも、頑張りが足りないことでもありません</strong>。
-        支援職には、相手のケアを優先する習慣が自分の生活にまで広がり、
-        <strong>自分のケアだけが置き去りになる構造</strong>があります。
-        この記事では、その状態を「支援職のセルフネグレクト」として整理し、体に出るサインと抜け出す方向を解説します。
+        そう思うのは、健康への意識が足りないからだ、と決めることはできません。
       </p>
 
-      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 体の症状がある方は、まず医療機関で体の病気がないかを確かめてください。この記事は心理的な側面の解説であり、診断や治療に代わるものではありません。
+      <h2>仕事の条件と、気持ちを分けてみる</h2>
+      <p>
+        同じ「行けていない」でも、必要なことは違います。
+      </p>
+      <p>
+        たとえば、勤務を抜けられない人に「気持ちを切り替えて」と言っても、抜ける時間は生まれません。検査の結果が怖い人は、休みが取れても、予約の電話の前で止まるかもしれません。
+      </p>
+      <p style={{ ...PANEL, marginBottom: 24 }}>
+        抜ける時間がないことは、本人の気持ちだけでは変えられません。怖さがあることも、責められることではありません。
+      </p>
+      <p>
+        二つは重なることもあります。きれいに分けられなくても、かまいません。
       </p>
 
-      <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
-        <p className="font-medium text-stone-500 mb-2">この記事でわかること</p>
-        <ul className="space-y-1 text-stone-600 list-none pl-0">
-          <li>・セルフネグレクトの本来の意味と、支援職に起きる形</li>
-          <li>・支援職が自分を後回しにし続ける<strong>4つの構造</strong></li>
-          <li>・喉の違和感・胃腸の不調など、<strong>体に出るサイン</strong>(心身症との関係)</li>
-          <li>・抜け出すための<strong>現実的な4つの方向</strong></li>
+      <h2>研究で分かっていること、分からないこと</h2>
+      <p>
+        受診しなかった理由を聞いた調査では、忙しさも、「たいしたことない」という見方も出てきます。
+      </p>
+      <p>
+        ただ、調査によって、聞いた相手も場面も違います。今回確認した範囲では、日本の介護・福祉の職員を対象に、受診の先延ばしと人手不足の関係を直接調べた研究は、確認できていません。
+      </p>
+      <Fold label="受診しなかった理由を調べた研究">
+        <p style={{ margin: "0 0 4px" }}><strong>日本の18歳以上の人への調査</strong></p>
+        <p>
+          2017年の全国調査では、受診や治療が必要だと思ったのに、しなかったことがある人に、理由を聞いています。最も多かったのは「仕事など多忙で時間がなかったから」でした。受診しなかったことがある人のうち、6割あまりがこの理由を挙げています。調査に答えた人全体の6割ではありません（国立社会保障・人口問題研究所）。職業ごとの結果ではありません。
+        </p>
+        <p style={{ margin: "0 0 4px" }}><strong>製造業で働く人への調査</strong></p>
+        <p>
+          健康診断で再検査などが必要とされた人を対象にした調査では、受診しない理由として「たいしたことない」が最も多く挙がりました。残業の長さと受診には、はっきりした関連が見られていません（鈴木ほか, 2019）。大企業3社の結果で、健診のあとの受診についての調査です。
+        </p>
+        <p>
+          二つは、どちらかが間違いということではありません。相手も、受診の場面も違います。
+        </p>
+        <p style={{ margin: "0 0 4px" }}><strong>スイスの開業医への調査</strong></p>
+        <p>
+          過去1年に自分の受診を見送った医師の多くが、仕事量の多さを理由に挙げていました（Cohidon et al., 2022）。国も働き方も違うので、日本の支援職にそのまま当てはめることはできません。
+        </p>
+      </Fold>
+
+      <h2>受診を考えるとき</h2>
+      <p>
+        急ぐときに当てはまらなくても、不調が続いている、くり返す、だんだん悪くなる、生活や仕事に支障が出ているときは、医療機関を受診してください。
+      </p>
+      <p>
+        「たいしたことがないかもしれない」という段階で、受診してかまいません。
+      </p>
+      <p>
+        どの科に行けばよいか迷うときは、かかりつけの医療機関か、行こうとしている医療機関に、電話で聞いてみてください。
+      </p>
+      <p>
+        気分の落ち込みや不安が続いているときは、心療内科や精神科も相談先になります。体の症状もある場合の受診先の考え方は、<Link to="/articles/burnout-which-clinic" className={LINK}>燃え尽き症候群は何科に行くべき?</Link> で扱っています。
+      </p>
+
+      <h2>受診に向けて、調整できそうなこと</h2>
+      <p>
+        全部をする必要はありません。できそうなものがあれば、という例です。
+      </p>
+      <div style={{ ...PANEL, marginBottom: 24 }}>
+        <ul>
+          <li>勤務や生活の予定を見て、受診できそうな日があれば、候補にしておく</li>
+          <li>勤務を調整できる人に、受診したいことを伝える</li>
         </ul>
-      </nav>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">こんな状態はありませんか</p>
-        <ul className="text-sm text-stone-600 space-y-1 leading-[1.9]">
-          <li>・体調が悪くても「まだ大丈夫」と受診を先延ばしにしている</li>
-          <li>・利用者や同僚の体調には気づくのに、自分の不調には気づきにくい</li>
-          <li>・食事を抜く、睡眠を削ることが習慣になっている</li>
-          <li>・休むこと、自分のために時間を使うことに罪悪感がある</li>
-          <li>・喉や胃、頭など、体のどこかの不調が長く続いている</li>
-          <li>・「自分のことは後でいい」が口ぐせになっている</li>
-        </ul>
-      </div>
-
-      <h2>セルフネグレクトとは——支援の現場で見てきた言葉</h2>
-      <p>
-        セルフネグレクト(自己放任)は、本来は高齢者福祉などの領域で使われてきた言葉です。
-        生活の中で本来行うべきことを行わない、または行えないために、
-        <strong>自分の心身の安全や健康が脅かされる状態</strong>を指します。法的な定義はありませんが、
-        支援の現場では「見過ごしてはいけない状態」として扱われてきました。
-      </p>
-      <p>
-        支援職の多くは、この状態にある人に気づき、手を差し伸べる側にいます。
-        ところが、同じ支援職が、自分自身については受診を先延ばしにし、休息を削り、不調を見ないふりをしている——
-        そんなことが珍しくありません。
-        この記事では、支援職が<strong>自分のケアを後回しにし続ける状態</strong>を、この言葉を借りて捉えます。
-      </p>
-
-      <h2>支援職が自分を後回しにし続ける4つの構造</h2>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 「相手が先」が、生活全体に広がる</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          支援の仕事は、相手の必要を自分の必要より先に置くことが中心にあります。
-          仕事の中では大切なこの姿勢が、勤務時間の外にまで広がると、
-          「自分のことは後でいい」が生活全体の基本になっていきます。
-          本当の感情を抑えて相手に合わせる<Link to="/articles/emotional-labor-what-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感情労働</Link>が長く続くほど、この傾向は強まります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 休むことが「価値を失うこと」に感じられる</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「役に立っているときだけ、自分には価値がある」——この<strong>条件付き自己価値</strong>が強いと、
-          休むこと、受診のために仕事を抜けることが、自分の価値を手放すことのように感じられます。
-          だから不調に気づいても、手当てより仕事が優先されてしまいます。
-          この構造は<Link to="/articles/self-value-unknown" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">「自分の価値がわからない(条件付き自己価値)」</Link>でくわしく解説しています。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 自分の不調に「気づく力」が弱っている</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          他者の状態を読み取ることに神経を使い続けると、自分の状態をモニターする働きが使われないまま弱っていきます。
-          その結果、限界を超えてから初めて「疲れていた」と気づく、ということが起きます。
-          この働きは自己機能の一つで、<Link to="/articles/self-function-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己機能チェック</Link>で今の状態を確かめられます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 「支援する側は、助けを求めない」という思い込み</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          人を支える立場にいると、自分が支えられる側になることに強い抵抗が生まれます。
-          「この程度で相談するのは大げさ」「自分で何とかすべき」と感じ、
-          不調を誰にも話さないまま抱え込みます(<Link to="/articles/why-support-workers-cannot-ask-for-help" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職が助けを求められない理由</Link>)。
-        </p>
-      </div>
-
-      <LineCtaFatigue />
-
-      <h2>体に出るサイン——後回しにされた負荷は、体が引き受ける</h2>
-      <p>
-        自分のケアが後回しになっても、負荷そのものは消えません。
-        休息や手当てで解消されなかった負荷は、しばしば<strong>体の症状</strong>として表れます。
-      </p>
-      <div className="card space-y-1.5 text-sm text-stone-600">
-        <p>・喉の違和感、何かが詰まっているようなつかえ感</p>
-        <p>・胃の痛み、胃もたれ、下痢や便秘を繰り返す</p>
-        <p>・頭痛、肩や首のこわばり</p>
-        <p>・寝つけない、夜中に目が覚める</p>
-        <p>・動悸や息苦しさ</p>
+        <p style={{ margin: "0 0 4px" }}><strong>使える言い方の例</strong></p>
+        <p style={{ margin: "0 0 6px" }}>「受診したいので、◯日の午後を外していただけますか」</p>
+        <p style={{ margin: "0 0 6px" }}>「通院で抜けたいときは、どなたに言えばよいですか」</p>
       </div>
       <p>
-        体の病気のうち、発症や経過にストレスなどの心理社会的な要因が深く関わるものは<strong><Link to="/articles/psychosomatic-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">心身症</Link></strong>と呼ばれます。
-        心身症は「気のせい」ではなく、実際に体に起きている不調です。
-        同時に、これらの症状は体の病気が原因で起きることもあるため、
-        <strong>まず医療機関で体の病気がないかを確かめる</strong>ことが出発点になります。
+        伝えても、調整してもらえないことがあります。それは、伝え方のせいではありません。人に言い出すこと自体が難しいときは、<Link to="/articles/why-support-workers-cannot-ask-for-help" className={LINK}>支援職がなぜ相談できないのか</Link> で、相談しにくさの背景を扱っています。
       </p>
       <p>
-        筆者自身も、仕事を優先して自分の不調を後回しにし続けた結果、体に症状が出た経験があります。
-        体のサインは、「もう後回しにはできない」という、自分からの最後の通知なのかもしれません。
-      </p>
-      <p className="text-sm text-stone-500">
-        体の緊張が抜けない仕組みは→ <Link to="/articles/body-stays-tense" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">なぜ休んでも緊張が抜けないのか</Link>
+        症状がつらいときや、悪くなっているときは、勤務の調整がつくのを待たずに受診してください。
       </p>
 
-      <h2>抜け出すための4つの方向</h2>
+      <h2>職場ができること</h2>
       <p>
-        「もっと自分を大切にしよう」と意識だけで変えようとしても、多くの場合は続きません。
-        後回しが<strong>習慣と構造</strong>で起きている以上、変えるのも習慣と構造の側からです。
+        「具合が悪いなら、病院に行ってね」と声をかけても、抜けられる体制がなければ、受診はできません。本人の外側で、変えられることがあります。
       </p>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 不調を「事実」として書き留める</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「喉の違和感が3日続いている」「今週は2回、夜中に目が覚めた」——評価を交えず、事実だけを記録します。
-          気づく力が弱っているときほど、記録が「見ないふり」を防いでくれます。
+      <ul>
+        <li>受診で抜けるときに、誰が代わるかを先に決めておく</li>
+        <li>受診したいときに、誰に言えばよいかを決めて、知らせておく</li>
+        <li>病名を細かく聞かなくても、受診に必要な時間を調整できるようにする</li>
+        <li>一日休まなくても受診できるように、時間単位の休みを検討する</li>
+      </ul>
+      <Fold label="休みの制度と、職場が使える相談先">
+        <p style={{ margin: "0 0 4px" }}><strong>病気休暇</strong></p>
+        <p>
+          法律で決められた休みではなく、職場が独自に作る制度です。あるかどうか、給料が出るかどうかは、職場によって違います。就業規則で確認してください。
         </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 受診と休息を、先に予定に入れる</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「時間ができたら行く」は、たいてい来ません。受診や休息を、仕事の予定と同じように先に予定表に入れてしまいます。
-          気持ちが追いつくのを待たずに、仕組みで守る方法です。
+        <p style={{ margin: "0 0 4px" }}><strong>時間単位の年次有給休暇</strong></p>
+        <p>
+          職場で労使協定が結ばれている場合に、年5日分までを時間単位で使える制度です。どの職場でも使えるわけではありません（厚生労働省）。
         </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 休む理由を、役割に求めない</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「良い支援を続けるために休む」と考えるのは、最初の一歩としては助けになります。
-          ただ、その先で目指したいのは、<strong>役に立つためでなくても、自分の体を手当てしていい</strong>という感覚です。
-          あなたの体は、仕事の道具である前に、あなた自身のものです。
+        <p style={{ margin: "0 0 4px" }}><strong>地域産業保健センター</strong></p>
+        <p>
+          働く人が50人未満の事業場と、そこで働く人を対象に、健康診断の結果についての相談などを、無料で行っています。事前の申し込みが必要です。申し込み方や、誰が申し込めるかは、地域のセンターに確認してください（厚生労働省「こころの耳」）。
         </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 一人で抱えない</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          自分を後回しにする習慣は長い時間をかけて身についたものなので、一人で気づき、一人で変えるのは難しいものです。
-          家族、信頼できる同僚、医療やカウンセリングなど、「自分の状態を話せる場所」を一つ持つことが、何よりの土台になります。
-        </p>
-      </div>
+      </Fold>
 
       <h2>よくある質問</h2>
       <div className="space-y-4">
@@ -230,52 +216,45 @@ export default function HelperSelfNeglect() {
         ))}
       </div>
 
-      <h2>関連する記事</h2>
-      <div className="card space-y-2 text-sm">
-        <p className="font-medium text-stone-700 mb-2">構造を理解する</p>
-        <ul className="space-y-1.5 text-stone-600">
-          <li>・<Link to="/articles/psychosomatic-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">心身症とは——ストレスが体に出るしくみ</Link></li>
-          <li>・<Link to="/articles/self-value-unknown" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自分の価値がわからない(条件付き自己価値・根っこ)</Link></li>
-          <li>・<Link to="/articles/why-support-workers-cannot-ask-for-help" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職が助けを求められない理由</Link></li>
-          <li>・<Link to="/articles/body-stays-tense" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">なぜ休んでも緊張が抜けないのか</Link></li>
-          <li>・<Link to="/articles/why-self-care-doesnt-work" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">セルフケアが効かない理由</Link></li>
-        </ul>
-        <p className="font-medium text-stone-700 mb-2 mt-4">セルフチェック</p>
-        <ul className="space-y-1.5 text-stone-600">
-          <li>・<Link to="/articles/self-function-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己機能チェック(20項目)</Link></li>
-          <li>・<Link to="/articles/self-value-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">条件付き自己価値チェック(24問)</Link></li>
-        </ul>
-      </div>
-
-      {/* マッチング誘導ブロック */}
-      <div className="p-4 rounded-xl mb-3 mt-6" style={{ background: "rgba(245, 158, 11, 0.04)", border: "1px solid rgba(245, 158, 11, 0.2)" }}>
-        <p className="text-[10px] font-medium mb-1.5 tracking-wider" style={{ color: "#c4904a" }}>カウンセリングを検討する前に</p>
-        <p className="text-sm text-stone-700 leading-[1.9] mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-          いしずえカウンセリングが、あなたに合うかどうか
-        </p>
-        <p className="text-xs text-stone-600 leading-relaxed mb-2.5">
-          自分を後回しにする習慣は、支える側だった人ほど一人では気づきにくいものです。
-          10項目で相性を確認できます(合わないと出たら別の選択肢も案内しています)。
-        </p>
-        <Link to="/articles/counseling-matching-check"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium text-stone-700 border border-stone-300 hover:border-stone-400 hover:bg-stone-50 transition-all bg-white">
-          合う人・合わない人チェック(10項目)を見る →
-        </Link>
-      </div>
-
+      <h2>おわりに</h2>
+      <p>
+        「そのうち行こう」と思ったまま過ぎた日があっても、それだけで、自分を大事にしていない人だとは言えません。
+      </p>
+      <p>
+        行けなかった日に何があったのか。そこには、本人だけでなく、職場が考えることも含まれていると、筆者は思います。
+      </p>
+      <h3 id="tsurasa" style={{ scrollMarginTop: 88 }}>つらさが強いとき</h3>
       <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
-        <p className="font-medium text-stone-800 mb-1">つらいときの相談窓口</p>
-        <HotlineList ids={["yorisoi", "inochiNavi"]}>
+        <p className="font-medium text-stone-800 mb-1">命の危険が差し迫っているとき</p>
+        <p className="mb-3"><EmergencyText />近くに頼れる人がいれば、そばにいてもらってください。</p>
+        <p className="mb-3">「消えてしまいたい」気持ちがあるときは、心療内科・精神科への受診を優先してください。</p>
+        <p className="font-medium text-stone-800 mb-1">つらい気持ちを話したいとき</p>
+        <p className="mb-1">以下の電話相談は、気持ちを聞いてもらう窓口です。</p>
+        <HotlineList ids={["yorisoi", "inochiFree", "inochiNavi"]}>
           <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
-          <li>・心療内科・精神科</li>
         </HotlineList>
       </div>
 
-      <ArticleFooterLinks type="self-function" exclude={["/articles/helper-self-neglect"]} />
-
-      <div className="text-[11px] text-stone-400 mt-6 pt-4 border-t border-stone-100">
-        本記事は支援職支援の臨床経験(公認心理師・障害福祉15年・累計300名以上)をもとに作成しています。医学的な診断ではありません。
+      <div className="card mt-6">
+        <p className="text-sm font-medium text-stone-700 mb-2">あわせて読みたい記事</p>
+        <ul>
+          <li>相談を言い出しにくいときの背景を知りたい方へ：<Link to="/articles/why-support-workers-cannot-ask-for-help" className={LINK}>支援職がなぜ相談できないのか</Link></li>
+          <li>休むのに理由が要ると感じる方へ：<Link to="/articles/helper-self-care-reason" className={LINK}>「いい支援のために、自分を大切に」が苦しくなるとき</Link></li>
+        </ul>
       </div>
+
+      <p className="text-xs text-stone-500 leading-relaxed mt-6">
+        参考文献・資料：<br />
+        国立社会保障・人口問題研究所（2019）2017年 社会保障・人口問題基本調査 生活と支え合いに関する調査 報告書 <br />
+        鈴木真美子・酒井博子・福田吉治（2019）健診結果に基づく事業場労働者の医療機関受診につながる要因. 産業衛生学雑誌, 61(6), 247-255. doi:10.1539/sangyoeisei.2018-042-B <br />
+        Cohidon C, et al.（2022）International Journal of Public Health. doi:10.3389/ijph.2021.1604442 <br />
+        総務省「救急車利用マニュアル」 <br />
+        厚生労働省「上手な医療のかかり方」 <br />
+        総務省消防庁「救急安心センター事業（#7119）」 <br />
+        MSDマニュアル家庭版「動悸」（2024年8月） <br />
+        厚生労働省「病気療養のための休暇」 <br />
+        厚生労働省「こころの耳」地域産業保健センター
+      </p>
     </ArticleLayout>
   )
 }

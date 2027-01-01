@@ -245,7 +245,7 @@ export default function HelperSelfCareReason() {
         <p className="text-sm font-medium text-stone-700 mb-2">あわせて読みたい記事</p>
         <ul className={LI}>
           <li>→ 休みの日の過ごし方が気になる方へ：<Link to="/articles/thinker-pieper-leisure" className={LINK}>休みの日も「役に立つ自分」をやめられない</Link></li>
-          <li>→ 体の不調を後回しにしている方へ：<Link to="/articles/helper-self-neglect" className={LINK}>支援職のセルフネグレクト</Link></li>
+          <li>→ 体の不調を後回しにしている方へ：<Link to="/articles/helper-self-neglect" className={LINK}>「病院、そのうち行こう」と思ったまま</Link></li>
         </ul>
       </div>
 

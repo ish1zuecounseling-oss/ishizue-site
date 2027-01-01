@@ -138,7 +138,7 @@ export default function ThinkerMerleauPontyBody() {
           疲れても動かす、痛くても後回しにする。
           けれど体は、使い捨ての道具ではなく、世界とかかわる土台そのものです。
           土台がすり減ると、仕事だけでなく、休日の楽しみや人とのかかわり方まで変わっていきます。
-          (<Link to="/articles/helper-self-neglect" className={linkCls}>支援職のセルフネグレクト</Link>もあわせてどうぞ)
+          (<Link to="/articles/helper-self-neglect" className={linkCls}>「病院、そのうち行こう」と思ったまま</Link>もあわせてどうぞ)
         </p>
       </div>
       <div className="card">

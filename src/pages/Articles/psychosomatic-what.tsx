@@ -173,7 +173,7 @@ export default function PsychosomaticWhat() {
           小さな不調のうちに休んだり受診したりできれば、負荷はそこで軽くなります。
           ところが「自分のことは後でいい」が習慣になっていると、手当てされないまま負荷が積み重なり、
           体の症状として表に出てきます
-          (<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職のセルフネグレクト</Link>)。
+          (<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">「病院、そのうち行こう」と思ったまま</Link>)。
         </p>
       </div>
 
@@ -245,7 +245,7 @@ export default function PsychosomaticWhat() {
           <li>・<Link to="/articles/ibs-stress" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">過敏性腸症候群とストレス</Link></li>
           <li>・<Link to="/articles/tension-headache" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">緊張型頭痛とストレス</Link></li>
           <li>・<Link to="/articles/globus-sensation" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">咽喉頭異常感症(ヒステリー球)とストレス</Link></li>
-          <li>・<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職のセルフネグレクト——自分の不調を後回しにし続ける心理</Link></li>
+          <li>・<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">「病院、そのうち行こう」と思ったまま——支援職が受診まで進めないとき</Link></li>
           <li>・<Link to="/articles/body-stays-tense" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">なぜ休んでも緊張が抜けないのか</Link></li>
           <li>・<Link to="/articles/always-tense" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">常に気が張っている</Link></li>
           <li>・<Link to="/articles/body-sensation-unknown" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">身体感覚がわからない</Link></li>
