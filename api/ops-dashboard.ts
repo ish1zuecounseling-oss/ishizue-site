@@ -33,6 +33,17 @@ const ALLOWED_DAYS = [7, 28, 90]
 const STEP_CAMPAIGN = "welcome_7day_2026_11"
 const STEP_START = "2026-10-29"
 
+/** LINEのリッチメニュー。リンクに付けた印は utm_source=line・utm_medium=richmenu、ボタンは utm_content(articles / check / request) */
+const MENU_START = "2027-01-01"
+const MENU_FILTER = {
+  andGroup: {
+    expressions: [
+      { filter: { fieldName: "sessionSource", stringFilter: { matchType: "EXACT", value: "line" } } },
+      { filter: { fieldName: "sessionMedium", stringFilter: { matchType: "EXACT", value: "richmenu" } } },
+    ],
+  },
+}
+
 /**
  * タイトルや本文を変えた記事。since = 変更の翌日(この日から集計する)。
  * kind: "title" = タイトル・説明文の変更、"rewrite" = 本文の改稿(タイトルを変えた場合を含む)。
@@ -1019,6 +1030,44 @@ export default async function handler(req: Req, res: Res) {
       lineStep = { ok: false, message: e instanceof Error ? e.message : "unknown" }
     }
 
+    /* LINEのリッチメニューから来た訪問。直近の期間と、始めてからの合計。ボタンごとの人数は重なるので、全体の人数は別に数える */
+    type MenuCount = { sessions: number; users: number; engagedSessions: number }
+    let lineMenu: { ok: boolean; message?: string; since?: string; recent?: { total: MenuCount; buttons: Record<string, MenuCount> }; all?: { total: MenuCount; buttons: Record<string, MenuCount> }; pages?: { path: string; views: number }[] }
+    try {
+      const from = jstDate(days - 1)
+      const recentRange = { startDate: from > MENU_START ? from : MENU_START, endDate: "today" }
+      const allRange = { startDate: MENU_START, endDate: "today" }
+      const metrics = [{ name: "sessions" }, { name: "totalUsers" }, { name: "engagedSessions" }]
+      const count = (r?: Ga4Row): MenuCount => ({ sessions: num(r?.metricValues[0].value), users: num(r?.metricValues[1].value), engagedSessions: num(r?.metricValues[2].value) })
+      const menu = async (range: { startDate: string; endDate: string }) => {
+        const [total, buttons] = await Promise.all([
+          ga4(token, GA4_PROPERTY_ID, { dateRanges: [range], metrics, dimensionFilter: MENU_FILTER }),
+          ga4(token, GA4_PROPERTY_ID, { dateRanges: [range], dimensions: [{ name: "sessionManualAdContent" }], metrics, dimensionFilter: MENU_FILTER, limit: 20 }),
+        ])
+        return { total: count(total[0]), buttons: Object.fromEntries(buttons.map((r) => [r.dimensionValues[0].value, count(r)])) }
+      }
+      const [recent, all, pages] = await Promise.all([
+        menu(recentRange),
+        menu(allRange),
+        ga4(token, GA4_PROPERTY_ID, {
+          dateRanges: [allRange],
+          dimensions: [{ name: "pagePath" }],
+          metrics: [{ name: "screenPageViews" }],
+          dimensionFilter: MENU_FILTER,
+          orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
+          limit: 30,
+        }),
+      ])
+      const views = new Map<string, number>()
+      for (const r of pages) {
+        const path = normPath(r.dimensionValues[0].value)
+        if (path.startsWith("/articles/")) views.set(path, (views.get(path) ?? 0) + num(r.metricValues[0].value))
+      }
+      lineMenu = { ok: true, since: MENU_START, recent, all, pages: [...views].map(([path, v]) => ({ path, views: v })).sort((a, b) => b.views - a.views).slice(0, 5) }
+    } catch (e) {
+      lineMenu = { ok: false, message: e instanceof Error ? e.message : "unknown" }
+    }
+
     /* タイトルを変えた記事の、変更後の検索の数字(変更の翌日から、確定している日まで) */
     let titleTests: { ok: boolean; message?: string; rows?: { path: string; since: string; kind: "title" | "rewrite"; until: string; days: number; clicks: number; impressions: number; position: number; before?: { clicks: number; impressions: number; position: number; days: number } }[] }
     try {
@@ -1133,6 +1182,7 @@ export default async function handler(req: Req, res: Res) {
       checkLevels,
       matchingItems,
       lineStep,
+      lineMenu,
       titleTests,
       aiAssistant,
     })

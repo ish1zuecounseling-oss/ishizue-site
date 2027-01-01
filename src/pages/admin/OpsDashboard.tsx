@@ -117,6 +117,8 @@ type ApiResult = {
   matchingItems?: { ok: boolean; message?: string; rows?: { item: number; users: number }[] }
   monthlyRecord?: Record<string, { users: number; lineClicks: number; reach: number | null; followers: number | null }>
   lineStep?: { ok: boolean; message?: string; since?: string; rows?: { day: string; sessions: number; users: number; engagedSessions: number }[] }
+  /** LINEのリッチメニューから来た人(ボタンは articles / check / request) */
+  lineMenu?: { ok: boolean; message?: string; since?: string; recent?: MenuCounts; all?: MenuCounts; pages?: { path: string; views: number }[] }
   aiAssistant?: { ok: boolean; message?: string; pageViews?: number; pageUsers?: number; events?: Record<string, { count: number; users: number }> }
   titleTests?: { ok: boolean; message?: string; rows?: { path: string; since: string; kind?: "title" | "rewrite"; until: string; days: number; clicks: number; impressions: number; position: number; before?: { clicks: number; impressions: number; position: number; days: number } }[] }
 }
@@ -148,7 +150,7 @@ const CHANNEL_INFO: Record<string, [string, string]> = {
   "Email": ["メール", "メールマガジンなどのリンクから"],
   "Organic Video": ["動画サイト", "YouTubeなどの動画サービスから"],
   "AI Assistant": ["AI(ChatGPTなど)", "ChatGPT・Gemini・Perplexityなど、AIの回答に表示されたリンクから"],
-  "Unassigned": ["分類できず", "GA4がどこにも分類できなかったもの(計測用の印の付け方が不完全なリンクなど)"],
+  "Unassigned": ["分類できず", "GA4がどこにも分類できなかったもの(計測用の印の付け方が不完全なリンクなど)。LINEのリッチメニューから来た人も、ここに入ります"],
   "Cross-network": ["Google広告(複数面)", "検索・YouTubeなどに横断して出る広告から"],
   "Affiliates": ["アフィリエイト", "成果報酬型の紹介リンクから"],
   "Organic Shopping": ["ショッピング", "ショッピングサイトから"],
@@ -1185,6 +1187,9 @@ function UsersPanel({ adminKey, chip }: { adminKey: string; chip: (active: boole
 /* ------------------------------ サイトに加えた変更 ------------------------------ */
 /** 数字が動いたときに、どの変更が効いたかを読み違えないための記録(新しいものが上) */
 const CHANGE_LOG: { date: string; text: string }[] = [
+  { date: "2027-01-01", text: "計測:LINEのリッチメニューから来た人の欄を追加(「心理学の記事」「セルフチェック」「記事リクエスト」)。リンクに印を付けた日からの数字。流入元の表では、「分類できず」に入る見込み" },
+  { date: "2026-12-31", text: "計測:閲覧の記録を広告に使わせない指定を追加(広告用の同意を「しない」に設定)。ページの閲覧と操作の計測は続けている。同じ日に、確認のため共感疲労チェックを1回開いた分が、閲覧数に入っている" },
+  { date: "2026-12-31", text: "記事の見た目を変更(文字と行間、目次、質問の開閉、長い段落の区切り、左右の整列)。記事を読む時間や「しっかり見た」の割合が動いたときは、この影響も考える" },
   { date: "2026-12-31", text: "計測の条件が変わった日:共感疲労・バーンアウト・感情麻痺のチェックと振り返りシート(旧うつチェック)は、完了数と結果からのLINEクリックを数えなくなった。基準3「チェック結果→LINE」は、これ以降は残りのチェックだけの数字で、前の月とは比べない" },
   { date: "2026-12-29", text: "スマホのトップと記事に、LINE登録者限定「こころノート」のお知らせカードを追加(1人あわせて2回まで。登録している人と、緊急の連絡先を載せた記事には出さない)。「ユーザー」タブで、出た回数と押された割合が見られる" },
   { date: "2026-12-25", text: "シリーズ5本を記事一覧の「心理学から」のテーマ別に登録し、記事ID A279〜A283 を付与。怒りの記事に関連記事へのリンク4本を追加" },
@@ -1350,6 +1355,81 @@ function LineStepTable({ data }: { data: ApiResult }) {
           </table>
           {other > 0 && <p className="text-[10px] text-[#B9A998] px-3 pb-2">日目がわからない訪問 {fmt(other)}回</p>}
         </div>
+      )}
+    </div>
+  )
+}
+
+/* ------------------------------ リッチメニュー ------------------------------ */
+type MenuCount = { sessions: number; users: number; engagedSessions: number }
+type MenuCounts = { total: MenuCount; buttons: Record<string, MenuCount> }
+const MENU_BUTTONS = [
+  { key: "articles", label: "心理学の記事" },
+  { key: "check", label: "セルフチェック" },
+  { key: "request", label: "記事リクエスト" },
+]
+
+function LineMenuTable({ data }: { data: ApiResult }) {
+  const menu = data.lineMenu
+  if (!menu) return null
+  const { recent, all, pages = [] } = menu
+  const since = (menu.since ?? "2027-01-01").replace(/-0?/g, "/")
+  const Row = ({ label, r, a, strong }: { key?: string; label: string; r?: MenuCount; a?: MenuCount; strong?: boolean }) => (
+    <tr className={`border-b border-[#3A2D22] last:border-0 ${strong ? "font-medium" : ""}`}>
+      <td className="px-3 py-2">{label}</td>
+      <td className="text-right px-2">{fmt(r?.users ?? 0)}</td>
+      <td className="text-right px-2">{fmt(r?.sessions ?? 0)}</td>
+      <td className="text-right px-2 border-l border-[#3A2D22]">{fmt(a?.users ?? 0)}</td>
+      <td className="text-right pl-2 pr-3">{fmt(a?.sessions ?? 0)}</td>
+    </tr>
+  )
+  return (
+    <div>
+      <p className="text-xs font-medium text-[#CBBDAC] mb-1">LINEのリッチメニューから来た人</p>
+      <p className="text-[10px] text-[#B9A998] mb-2 leading-relaxed">
+        リンクに印を付けたボタンから、サイトに来た数です。印を付ける前の分は入りません。数字が入るまで、1日ほどかかることがあります。
+      </p>
+      {!menu.ok || !recent || !all ? (
+        <p className="text-[12px] text-[#B9A998]">取得できませんでした{menu.message ? `(${menu.message})` : ""}</p>
+      ) : (
+        <>
+          {all.total.sessions === 0 ? (
+            <p className="text-[12px] text-[#B9A998]">まだ記録がありません</p>
+          ) : (
+            <div className="bg-[#2C221A] rounded-xl border border-[#4C3D30]">
+              <table className="w-full text-[12px] text-[#DACDBE]">
+                <thead>
+                  <tr className="text-[10px] text-[#B9A998]">
+                    <th></th>
+                    <th colSpan={2} className="text-center font-normal px-2 pt-2">直近{data.days}日</th>
+                    <th colSpan={2} className="text-center font-normal px-2 pt-2 border-l border-[#3A2D22]">{since}から</th>
+                  </tr>
+                  <tr className="text-[10px] text-[#B9A998] border-b border-[#3A2D22]">
+                    <th className="text-left font-normal px-3 pb-2">ボタン</th>
+                    <th className="text-right font-normal px-2 pb-2">人</th>
+                    <th className="text-right font-normal px-2 pb-2">訪問</th>
+                    <th className="text-right font-normal px-2 pb-2 border-l border-[#3A2D22]">人</th>
+                    <th className="text-right font-normal pl-2 pr-3 pb-2">訪問</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {MENU_BUTTONS.map((b) => <Row key={b.key} label={b.label} r={recent.buttons[b.key]} a={all.buttons[b.key]} />)}
+                  <Row label="全体" r={recent.total} a={all.total} strong />
+                </tbody>
+              </table>
+            </div>
+          )}
+          {all.total.sessions > 0 && <p className="mt-2 text-[11px] text-[#CBBDAC]">しっかり見た割合(全体):{pct(all.total.engagedSessions / all.total.sessions)}</p>}
+          {pages.length > 0 && (
+            <div className="mt-2 text-[11px] text-[#CBBDAC] leading-relaxed">
+              <p className="text-[10px] text-[#B9A998]">よく読まれた記事({since}から)</p>
+              {pages.map((x) => <p key={x.path}><a href={x.path} target="_blank" rel="noopener noreferrer" className="hover:underline">{pageTitle(x.path)}</a> {fmt(x.views)}回</p>)}
+            </div>
+          )}
+          <p className="text-[10px] text-[#B9A998] mt-2 leading-relaxed">
+            2つのボタンを使った人は、両方に数えます。そのため、ボタンごとの人数を足した数は、全体より多くなることがあります。こころノートのボタンは、ここには出ません。LINE公式アカウントの「分析」→「リッチメニュー」で見てください(期間中に押した人が20人未満のときは、数字が出ません)。
+          </p>
+        </>
       )}
     </div>
   )
@@ -2808,6 +2888,8 @@ export default function OpsDashboard() {
             <LineAddTable data={data} months={months} />
 
             <LineStepTable data={data} />
+
+            <LineMenuTable data={data} />
 
             {/* 流入元 */}
             <div>
