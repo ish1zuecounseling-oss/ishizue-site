@@ -102,7 +102,7 @@ export default function ThinkerVanderbiltBeginners() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           経験を積んだ支援職ほど、職場で頼られ、失敗が許されにくくなります。
           常に評価される立場にいることは、気づかないうちに大きな緊張を生みます。
-          (<Link to="/articles/helper-perfectionism" className={linkCls}>完璧主義が支援職を追い詰める理由</Link>もあわせてどうぞ)
+          (<Link to="/articles/helper-perfectionism" className={linkCls}>「これで大丈夫かな」が頭に残るとき</Link>もあわせてどうぞ)
         </p>
       </div>
       <div className="card">
@@ -179,7 +179,7 @@ export default function ThinkerVanderbiltBeginners() {
         <p className="font-medium text-stone-700 mb-2">この記事とつながるテーマ</p>
         <ul className="space-y-1.5 text-stone-600">
           <li>・<Link to="/articles/self-complexity" className={linkCls}>自己複雑性とは</Link></li>
-          <li>・<Link to="/articles/helper-perfectionism" className={linkCls}>完璧主義が支援職を追い詰める理由</Link></li>
+          <li>・<Link to="/articles/helper-perfectionism" className={linkCls}>「これで大丈夫かな」が頭に残るとき</Link></li>
           <li>・<Link to="/articles/thinker-csikszentmihalyi-flow" className={linkCls}>仕事が退屈か、不安か(チクセントミハイから読む)</Link></li>
           <li>・<Link to="/articles/thinker-diogenes-currency" className={linkCls}>「日陰になるからどいてくれ」(ディオゲネスから読む)</Link></li>
           <li>・<Link to="/articles/thinker-holmes-time" className={linkCls}>いつも時間が足りない支援職へ(キャシー・ホームズから読む)</Link></li>

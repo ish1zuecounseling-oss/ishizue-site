@@ -145,7 +145,7 @@ export default function ThinkerWinnicottFalseSelf() {
         利用者のすべての要求に完璧に応える支援者より、<strong>ほどよく応え、ときに応えきれない支援者</strong>のほうが、
         利用者自身の力を育てる余地を残します。
         完璧を目指す必要はありません。<strong>「ほどよい支援者」で十分</strong>なのです。
-        (<Link to="/articles/helper-perfectionism" className={linkCls}>完璧主義が支援職を追い詰める理由</Link>もあわせてどうぞ)
+        (<Link to="/articles/helper-perfectionism" className={linkCls}>「これで大丈夫かな」が頭に残るとき</Link>もあわせてどうぞ)
       </p>
 
       <h2>この考え方の限界</h2>
@@ -204,7 +204,7 @@ export default function ThinkerWinnicottFalseSelf() {
         <ul className="space-y-1.5 text-stone-600">
           <li>・<Link to="/articles/always-adjusting-to-others" className={linkCls}>人に合わせすぎてしんどいのはなぜ?</Link></li>
           <li>・<Link to="/articles/acting-fatigue" className={linkCls}>仕事で演技して疲れるのはなぜ?</Link></li>
-          <li>・<Link to="/articles/helper-perfectionism" className={linkCls}>完璧主義が支援職を追い詰める理由</Link></li>
+          <li>・<Link to="/articles/helper-perfectionism" className={linkCls}>「これで大丈夫かな」が頭に残るとき</Link></li>
           <li>・<Link to="/articles/thinker-rogers-conditions-of-worth" className={linkCls}>「役に立つ自分」にしか価値を感じられない理由(ロジャーズから読む)</Link></li>
           <li>・<Link to="/articles/thinker-kierkegaard-despair" className={linkCls}>「平気です」の奥にある絶望(キルケゴールから読む)</Link></li>
         </ul>

@@ -208,7 +208,7 @@ export default function ThinkerHorneyShoulds() {
         <p className="font-medium text-stone-700 mb-2">この記事とつながるテーマ</p>
         <ul className="space-y-1.5 text-stone-600">
           <li>・<Link to="/articles/exhausted-by-being-nice" className={linkCls}>優しい人ほど壊れる理由</Link></li>
-          <li>・<Link to="/articles/helper-perfectionism" className={linkCls}>完璧主義が支援職を追い詰める理由</Link></li>
+          <li>・<Link to="/articles/helper-perfectionism" className={linkCls}>「これで大丈夫かな」が頭に残るとき</Link></li>
           <li>・<Link to="/articles/thinker-james-self-esteem" className={linkCls}>頑張っても自分に満足できない理由(ジェイムズから読む)</Link></li>
           <li>・<Link to="/articles/thinker-adler-inferiority" className={linkCls}>「役に立てない自分」が怖い理由(アドラーから読む)</Link></li>
         </ul>

@@ -195,7 +195,7 @@ export default function ThinkerPepinFailure() {
         <p className="font-medium text-stone-700 mb-2">この記事とつながるテーマ</p>
         <ul className="space-y-1.5 text-stone-600">
           <li>・<Link to="/articles/impostor-syndrome" className={linkCls}>インポスター症候群とは</Link></li>
-          <li>・<Link to="/articles/helper-perfectionism" className={linkCls}>完璧主義が支援職を追い詰める理由</Link></li>
+          <li>・<Link to="/articles/helper-perfectionism" className={linkCls}>「これで大丈夫かな」が頭に残るとき</Link></li>
           <li>・<Link to="/articles/thinker-james-self-esteem" className={linkCls}>頑張っても自分に満足できない理由(ジェイムズから読む)</Link></li>
           <li>・<Link to="/articles/thinker-vanderbilt-beginners" className={linkCls}>「下手でいていい」時間が心を回復させる(ヴァンダービルトから読む)</Link></li>
         </ul>

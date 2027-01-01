@@ -119,7 +119,7 @@ export default function ThinkerJamesSelfEsteem() {
       <p>
         これだけ分母が大きいと、どれだけ分子を積み上げても、分数はなかなか大きくなりません。
         周りから見れば十分な成果でも、本人の中では「まだ足りない」になってしまいます。
-        (<Link to="/articles/helper-perfectionism" className={linkCls}>完璧主義が支援職を追い詰める理由</Link>もあわせてどうぞ)
+        (<Link to="/articles/helper-perfectionism" className={linkCls}>「これで大丈夫かな」が頭に残るとき</Link>もあわせてどうぞ)
       </p>
       <p>
         しかも支援の仕事には、終わりがありません。
@@ -233,7 +233,7 @@ export default function ThinkerJamesSelfEsteem() {
         <p className="font-medium text-stone-700 mb-2">この記事とつながるテーマ</p>
         <ul className="space-y-1.5 text-stone-600">
           <li>・<Link to="/articles/self-value-unknown" className={linkCls}>自分の価値がわからない(条件つき自己価値)</Link></li>
-          <li>・<Link to="/articles/helper-perfectionism" className={linkCls}>完璧主義が支援職を追い詰める理由</Link></li>
+          <li>・<Link to="/articles/helper-perfectionism" className={linkCls}>「これで大丈夫かな」が頭に残るとき</Link></li>
           <li>・<Link to="/articles/self-complexity" className={linkCls}>自己複雑性とは</Link></li>
           <li>・<Link to="/articles/thinker-rogers-conditions-of-worth" className={linkCls}>「役に立つ自分」にしか価値を感じられない理由(ロジャーズから読む)</Link></li>
         </ul>
