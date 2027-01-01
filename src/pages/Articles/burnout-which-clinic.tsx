@@ -1,6 +1,7 @@
 import ArticleLayout from "../../components/ArticleLayout"
 import { AfterHoursText } from "../../components/EmergencyText"
 import HotlineList, { HotlineInline } from "../../components/HotlineList"
+import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -9,15 +10,15 @@ import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../dat
 const FAQ_ITEMS = [
   {
     q: "燃え尽き症候群は何科に行けばいいですか?",
-    a: "基本は「心療内科」または「精神科」が適切です。身体症状(不眠・頭痛・動悸・胃痛など)が中心の場合は心療内科、強い気分の落ち込みや希死念慮がある場合は精神科が向いています。どちらか迷う場合は、まず心療内科を訪れて相談するのが現実的です。多くの場合、両方を扱える医療機関もあります。",
+    a: "気分の落ち込みや、眠れないことで相談したいときは、心療内科や精神科が相談先です。頭痛、胃の痛みなど、体の症状があるときは、まず内科などで体の病気がないかを確かめてください。動悸、胸の痛み、息苦しさがあるときは、この記事の初めの案内を先に見てください。",
   },
   {
     q: "心療内科と精神科の違いは何ですか?",
-    a: "心療内科は「ストレスからくる身体症状」を主に扱い、精神科は「心の症状」を主に扱います。ただし日本では両者の境界は曖昧で、同じ医療機関が両方を看板に掲げていることも多いです。「身体症状もあるが、気持ちの問題」というケースは、どちらでも対応可能です。",
+    a: "心療内科は「ストレスからくる身体症状」を主に扱い、精神科は「心の症状」を主に扱います。ただし日本では両者の境界は曖昧で、同じ医療機関が両方を看板に掲げていることも多いです。体の症状があるときは、先に内科などで体の病気がないかを確かめてください。",
   },
   {
     q: "「受診するほどでもないかも」と思っていますが、受診すべきですか?",
-    a: "「受診するほどでもないかも」と思える段階での受診が、最も悪化を防ぎます。心身の症状が2週間以上続いている場合や、日常生活への支障を感じる場合は、早めの受診をおすすめします。受診=重症ではなく、早めの相談が重症化を防ぐ手段です。",
+    a: "「受診するほどでもないかも」と思える段階での受診が、最も悪化を防ぎます。症状が続いている場合や、日常生活への支障を感じる場合は、早めに受診してください。受診=重症ではなく、早めの相談が重症化を防ぐ手段です。",
   },
   {
     q: "受診したら「うつ病」と診断されますか?",
@@ -29,13 +30,25 @@ const FAQ_ITEMS = [
   },
   {
     q: "予約はすぐ取れますか?",
-    a: "心療内科・精神科の初診予約は、一般的に1〜4週間先になることが多いです。人気のクリニックでは1〜3ヶ月待ちのことも珍しくありません。「受診するか迷う」段階でも、まず予約だけ取っておくことをおすすめします。予約日までに状態が変わったら、キャンセルすることもできます。",
+    a: "心療内科・精神科の初診予約は、一般的に1〜4週間先になることが多いです。人気のクリニックでは1〜3ヶ月待ちのことも珍しくありません。「受診するか迷う」段階でも、まず予約だけ取っておくことをおすすめします。予約日までに状態が変わったら、キャンセルすることもできます。予約の日までに悪くなったときは、待たずに、医療機関に電話で相談してください。急な息苦しさ、強い胸の痛み、気を失うなど、急ぐ症状があるときは、予約の日を待たず、すぐに119番に電話してください。",
   },
   {
     q: "受診とカウンセリングは何が違いますか?",
     a: "受診(医療機関)は医学的な診断・服薬・診断書発行が主な役割で、健康保険が使えます。カウンセリングは心理的な対話・整理が主で、医療行為ではなく自費が一般的です。両者は対立するものではなく、併用することで効果が高まることが多いです。「医療的ケア」と「心理的整理」の両方が回復には重要です。",
   },
 ]
+
+/** 長い説明を、押すと開く形にする。閉じていても中身はHTMLに残る。並べるときは全体を art-faq で囲む */
+function FoldItem({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <details>
+      <summary><span className="art-faq-text">{label}</span></summary>
+      <div style={{ paddingBottom: 18 }}>{children}</div>
+    </details>
+  )
+}
+
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
 
 export default function BurnoutWhichClinic() {
   return (
@@ -76,9 +89,22 @@ export default function BurnoutWhichClinic() {
         この記事では、燃え尽き症候群(バーンアウト)で受診を検討している方に向けて、実用的な情報を整理します。
       </p>
 
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>体の症状があるときは、先に確かめてください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に息が苦しくなった、胸が強く痛む、動悸と一緒に気を失った。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+        </p>
+        <p style={{ margin: 0 }}>
+          そのほかの体の症状も、燃え尽きのせいと決めずに、まず内科など、症状に合った診療科で、体の病気がないかを確かめてください。
+        </p>
+      </div>
+
       <p>
         <strong>結論からお伝えすると、心療内科または精神科が適切です。</strong>
-        どちらか迷う場合は、まず心療内科を訪れることをおすすめします。
+        心療内科と精神科で迷う場合は、予約が取れるほうに相談してください。体の症状があるときは、先に内科などで確かめてください。
         以下で詳しく解説します。
       </p>
 
@@ -107,11 +133,13 @@ export default function BurnoutWhichClinic() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-3">こんなときはこの科</p>
         <ul className="space-y-2 text-sm text-stone-600 leading-[1.9]">
-          <li>・<strong>身体症状が中心</strong>(不眠・頭痛・動悸・胃痛・吐き気など) → 心療内科</li>
+          <li>・<strong>体の症状が中心</strong>(頭痛・胃痛・吐き気など) → まず内科など。体の病気が見つからず、ストレスとの関わりが考えられるときは心療内科</li>
+          <li>・<strong>眠れない状態が続いている</strong> → 心療内科・精神科</li>
           <li>・<strong>気分の落ち込みが強い</strong>(抑うつ・意欲低下・希死念慮) → 精神科</li>
-          <li>・<strong>身体症状も気分の問題もある</strong> → どちらでも可(まず心療内科がおすすめ)</li>
-          <li>・<strong>パニック発作・強い不安</strong> → 精神科</li>
-          <li>・<strong>どちらか迷う</strong> → まず心療内科</li>
+          <li>・<strong>体の症状も、気分のつらさもある</strong> → 体の症状は内科などで確かめる。気分のつらさは心療内科・精神科</li>
+          <li>・<strong>強い不安が続いている</strong> → 心療内科・精神科</li>
+          <li>・<strong>急な動悸や息苦しさがある</strong> → 上の囲みを先に見る</li>
+          <li>・<strong>心療内科と精神科で迷う</strong> → 予約が取れるほうへ</li>
         </ul>
       </div>
 
@@ -125,30 +153,26 @@ export default function BurnoutWhichClinic() {
         本来、心療内科と精神科には明確な専門分野の違いがあります。
       </p>
 
-      <div className="card space-y-3 text-sm">
-        <div>
-          <p className="font-medium text-stone-700 mb-1">心療内科</p>
+      <div className="art-faq">
+        <FoldItem label="心療内科">
           <p className="text-stone-600 leading-[1.9]">
-            <strong>「ストレスからくる身体症状」</strong>を主に扱う科です。胃潰瘍・過敏性腸症候群・緊張型頭痛・<Link to="/articles/autonomic-dysfunction" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自律神経失調症</Link>・<Link to="/articles/psychosomatic-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">心身症</Link>など、ストレスが身体に出ている状態を治療します。「心」よりも「体の症状」が前面に出ている方に向いています。
+            <strong>「ストレスからくる身体症状」</strong>を主に扱う科です。胃潰瘍・過敏性腸症候群・緊張型頭痛・<Link to="/articles/autonomic-dysfunction" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自律神経失調症</Link>・<Link to="/articles/psychosomatic-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">心身症</Link>など、ストレスが身体に出ている状態を治療します。内科などで体の病気がないかを確かめたうえで、ストレスとの関わりが考えられるときの相談先です。
           </p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">精神科</p>
+        </FoldItem>
+        <FoldItem label="精神科">
           <p className="text-stone-600 leading-[1.9]">
             <strong>「心の症状」</strong>を主に扱う科です。うつ病・適応障害・不安障害・パニック障害・統合失調症・睡眠障害など、心理的な症状全般を治療します。気分の落ち込み・希死念慮・強い不安が前面に出ている方に向いています。
           </p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">実際の使い分け(日本での実情)</p>
+        </FoldItem>
+        <FoldItem label="実際の使い分け(日本での実情)">
           <p className="text-stone-600 leading-[1.9]">
             ただし日本では、両者の境界は曖昧です。<strong>「心療内科・精神科」と両方を看板に掲げているクリニック</strong>が多く、扱う症状も重なります。「精神科」と聞くと敷居が高く感じる方も多いため、心療内科を入口にする方が現実的なケースが多いです。
           </p>
-        </div>
+        </FoldItem>
       </div>
 
       <p>
-        燃え尽き症候群は、<strong>身体症状と心の症状の両方が出る</strong>ことが多いです。
-        そのため、どちらでも対応可能なケースが大半です。
+        気分の落ち込みや、眠れないつらさは、<strong>心療内科と精神科のどちらでも相談できる</strong>ことが多いです。
         近所のクリニックや、予約が取りやすいクリニックから選ぶのが現実的です。
       </p>
 
@@ -158,32 +182,27 @@ export default function BurnoutWhichClinic() {
         「受診するほどでもないかも」と思える段階での受診が、最も悪化を防ぎます。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 身体症状が2週間以上続いている</p>
+      <div className="art-faq">
+        <FoldItem label="① 体の症状や、眠れない状態が続いている">
         <p className="text-sm text-stone-600 leading-[1.9]">
-          不眠・頭痛・動悸・胃痛・吐き気・倦怠感などの身体症状が2週間以上続いている場合、医療的な評価が必要な段階です。「気のせい」「疲れているだけ」と放置せず、まず受診を。
+          眠れない、頭痛、胃の痛み、吐き気、だるさなどが続いているときは、受診してください。体の症状は、まず内科などで確かめてください。つらいときや、悪くなっているときは、続くのを待たなくてかまいません。
         </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 朝の起床がつらく、出勤が困難</p>
+        </FoldItem>
+        <FoldItem label="② 朝の起床がつらく、出勤が困難">
         <p className="text-sm text-stone-600 leading-[1.9]">
-          朝、起き上がれない・着替えるのもつらい・出勤前に動悸や吐き気が出る——これらは燃え尽きが進行しているサインです。「気合いで何とかしよう」とせず、受診を検討してください。
+          朝、起き上がれない・着替えるのもつらい・出勤前に吐き気が出る。こうした状態があるときは、「気合いで何とかしよう」とせず、受診してください。
         </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 休日でも体調が回復しない</p>
+        </FoldItem>
+        <FoldItem label="③ 休日でも体調が回復しない">
         <p className="text-sm text-stone-600 leading-[1.9]">
-          休日にしっかり休んだはずなのに、月曜日には疲れが残っている状態が続いている場合、通常の休養では回復できない段階に来ている可能性があります。
+          休日にしっかり休んだはずなのに、月曜日には疲れが残っている状態が続いている場合は、受診を考えてください。だるさが続く原因は、体の病気のこともあります。まず内科などで相談できます。
         </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 睡眠・食欲に明らかな変化</p>
+        </FoldItem>
+        <FoldItem label="④ 睡眠・食欲に明らかな変化">
         <p className="text-sm text-stone-600 leading-[1.9]">
           「眠れない」「途中で目が覚める」「過眠」「食欲がない」「過食」など、睡眠と食欲は心身の状態を反映しやすい指標です。明らかな変化があれば、医療的な評価が役立ちます。
         </p>
+        </FoldItem>
       </div>
 
       <div className="card">
@@ -201,8 +220,8 @@ export default function BurnoutWhichClinic() {
         以下を事前に整理しておくと、伝え漏れを防げます。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">伝えるべきこと(7項目)</p>
+      <div className="art-faq">
+        <FoldItem label="伝えるべきこと(7項目)">
         <ul className="space-y-1.5 text-sm text-stone-600 leading-[1.9]">
           <li>① <strong>主な症状</strong>(身体症状・心理症状)</li>
           <li>② <strong>症状が始まった時期</strong>(いつから・きっかけ)</li>
@@ -212,6 +231,7 @@ export default function BurnoutWhichClinic() {
           <li>⑥ <strong>既往歴・服薬中の薬</strong>(あれば)</li>
           <li>⑦ <strong>何を望んでいるか</strong>(休職・服薬・診断書・カウンセリング紹介など)</li>
         </ul>
+        </FoldItem>
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
@@ -224,27 +244,22 @@ export default function BurnoutWhichClinic() {
         診断書の取り扱いには、いくつかの実用的なポイントがあります。
       </p>
 
-      <div className="card space-y-3 text-sm">
-        <div>
-          <p className="font-medium text-stone-700">診断書には何が書かれるか</p>
+      <div className="art-faq">
+        <FoldItem label="診断書には何が書かれるか">
           <p className="text-stone-600 leading-[1.9]">基本的に、診断名・休職の必要性・休職期間(目安)・症状の概要が記載されます。詳細な症状や個人的な事情は記載されません。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">診断名は何になることが多いか</p>
+        </FoldItem>
+        <FoldItem label="診断名は何になることが多いか">
           <p className="text-stone-600 leading-[1.9]">「バーンアウト」は日本では正式な診断名ではないため、症状に応じて<strong>適応障害・抑うつ状態・自律神経失調症</strong>などの診断名がつくことが多いです。これは「うつ病」とは異なります。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">休職期間はどのくらいで書かれるか</p>
+        </FoldItem>
+        <FoldItem label="休職期間はどのくらいで書かれるか">
           <p className="text-stone-600 leading-[1.9]">初回は1〜3ヶ月で書かれることが多く、状態に応じて延長されます。「短すぎる」と感じても、まず1ヶ月で出し、再診で延長する流れが一般的です。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">診断書を会社に出すと何が起きるか</p>
+        </FoldItem>
+        <FoldItem label="診断書を会社に出すと何が起きるか">
           <p className="text-stone-600 leading-[1.9]">休職制度の利用・傷病手当金の申請が可能になります。ただし会社に診断名が知られることになるため、心配な場合は医師に「書き方を工夫してほしい」と伝えれば対応してもらえます。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">費用</p>
+        </FoldItem>
+        <FoldItem label="費用">
           <p className="text-stone-600 leading-[1.9]">診断書は健康保険対象外で、1通あたり3,000〜5,000円程度が一般的です。受診時に「診断書がほしい」と伝えてください。</p>
-        </div>
+        </FoldItem>
       </div>
 
       <h2>受診とカウンセリングの違い・併用</h2>
@@ -253,29 +268,26 @@ export default function BurnoutWhichClinic() {
         両者の違いと併用の考え方を整理します。
       </p>
 
-      <div className="card space-y-3 text-sm">
-        <div>
-          <p className="font-medium text-stone-700">医療機関(心療内科・精神科)</p>
+      <div className="art-faq">
+        <FoldItem label="医療機関(心療内科・精神科)">
           <p className="text-stone-600 leading-[1.9]">
-            <strong>得意分野</strong>:診断・服薬調整・診断書発行・身体症状の医学的評価<br />
-            <strong>適している場合</strong>:身体症状が強い／休職が必要／診断書が要る／服薬が必要<br />
+            <strong>得意分野</strong>:診断・服薬調整・診断書発行<br />
+            <strong>適している場合</strong>:気分の落ち込みや不眠がつらい／休職が必要／診断書が要る／服薬が必要<br />
             <strong>費用</strong>:健康保険適用(3割負担)
           </p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">カウンセリング</p>
+        </FoldItem>
+        <FoldItem label="カウンセリング">
           <p className="text-stone-600 leading-[1.9]">
             <strong>得意分野</strong>:対話による構造の整理・心理的サポート・対処パターンの見直し<br />
             <strong>適している場合</strong>:状態の整理がしたい／構造を理解したい／回復後の再発予防<br />
             <strong>費用</strong>:自費が一般的(1回5,000〜15,000円程度)
           </p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">併用の考え方</p>
+        </FoldItem>
+        <FoldItem label="併用の考え方">
           <p className="text-stone-600 leading-[1.9]">
             「医療的ケア(医療機関)」と「心理的整理(カウンセリング)」は、両方あった方が回復が早いことが多いです。医療機関で診断・服薬を受けつつ、カウンセリングで構造の整理を進めるのが、複雑なケースでは有効です。
           </p>
-        </div>
+        </FoldItem>
       </div>
 
       <h2>受診をためらう理由とその対処</h2>
@@ -284,39 +296,32 @@ export default function BurnoutWhichClinic() {
         多くの方が抱える「ためらい」とその対処を整理します。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">「受診するほどでもないかも」</p>
+      <div className="art-faq">
+        <FoldItem label="「受診するほどでもないかも」">
         <p className="text-sm text-stone-600 leading-[1.9]">
           むしろ、その段階での受診が最も効果的です。重症化してからの受診より、軽症のうちに受診した方が回復が早く、休職期間も短くなる傾向があります。「念のため」で十分な動機です。
         </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">「会社や周りに知られたくない」</p>
+        </FoldItem>
+        <FoldItem label="「会社や周りに知られたくない」">
         <p className="text-sm text-stone-600 leading-[1.9]">
           医師には守秘義務があり、本人の同意なしに情報が外部に伝わることはありません。受診したこと自体は誰にも知られません。診断書を会社に出すかどうかは、本人の選択です。
         </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">「薬を出されるのが怖い」</p>
+        </FoldItem>
+        <FoldItem label="「薬を出されるのが怖い」">
         <p className="text-sm text-stone-600 leading-[1.9]">
           初診で必ず薬が処方されるわけではありません。症状の評価のみで終わるケースも多いです。「薬は飲みたくない」と医師に伝えれば、対応してもらえます。服薬を強制されることはありません。
         </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">「予約が取れない・待ち時間が長い」</p>
+        </FoldItem>
+        <FoldItem label="「予約が取れない・待ち時間が長い」">
         <p className="text-sm text-stone-600 leading-[1.9]">
           多くのクリニックで初診は1〜4週間先、人気のところでは1〜3ヶ月先のことも珍しくありません。「迷う」段階でも、まず予約だけ取っておくのが現実的です。状態が変われば、キャンセル可能です。
         </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">「医師と相性が悪かったらどうしよう」</p>
+        </FoldItem>
+        <FoldItem label="「医師と相性が悪かったらどうしよう」">
         <p className="text-sm text-stone-600 leading-[1.9]">
           1回受診して合わないと感じれば、転院は自由です。「最初の医師がすべて」ではありません。複数のクリニックを試して、自分に合う医師を見つけることは普通のことです。
         </p>
+        </FoldItem>
       </div>
 
       <h2>「予約だけ取る」という選択肢</h2>
@@ -324,8 +329,8 @@ export default function BurnoutWhichClinic() {
         受診を決断できない方におすすめなのが、<strong>「予約だけ取っておく」</strong>という選択です。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">「予約だけ取る」の効果</p>
+      <div className="art-faq">
+        <FoldItem label="「予約だけ取る」の効果">
         <ul className="space-y-1.5 text-sm text-stone-600 leading-[1.9]">
           <li>・「相談先がある」という<strong>心の余裕</strong>が生まれる</li>
           <li>・予約日まで時間があるため、<strong>準備ができる</strong></li>
@@ -333,11 +338,16 @@ export default function BurnoutWhichClinic() {
           <li>・「受診する」という<strong>第一歩を踏み出した</strong>感覚が得られる</li>
           <li>・予約取得自体に<strong>料金はかからない</strong></li>
         </ul>
+        </FoldItem>
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
         「行くか行かないかは、予約日に決める」というスタンスでも構いません。
         まず予約を取ることで、選択肢が広がります。
+      </p>
+
+      <p>
+        予約の日までに悪くなったときは、待たずに、医療機関に電話で相談してください。急な息苦しさ、強い胸の痛み、気を失うなど、急ぐ症状があるときは、予約の日を待たず、すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。
       </p>
 
       <h2>よくある質問</h2>
