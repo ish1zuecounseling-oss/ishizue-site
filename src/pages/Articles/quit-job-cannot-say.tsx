@@ -11,7 +11,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "辞めたいと言えないのは甘えですか？",
-    a: "甘えではありません。「言えない」状態には他人軸・境界線の消耗・見捨てられ不安という構造的な理由があります。意志の問題ではなく、消耗による状態の問題です。",
+    a: "甘えではありません。「言えない」状態には、他人軸・境界線の消耗・見捨てられ不安などが関わることがあります。",
   },
   {
     q: "迷惑をかけてしまうのが怖くて言えません",
@@ -27,20 +27,20 @@ export default function QuitJobCannotSay() {
   return (
     <ArticleLayout
       title="仕事を辞めたいのに言えない・引き止めが怖い｜言えない理由の構造と、安全に抜けるための考え方【公認心理師】"
-      description="「辞めたいのに言えない」「迷惑をかけるのが怖い」「引き止められそうで怖い」——言えない状態は意志の弱さではなく他人軸・境界線・見捨てられ不安という構造から起きています。"
+      description="「辞めたいのに言えない」「迷惑をかけるのが怖い」「引き止められそうで怖い」——言えないのは、意志が弱いからではありません。他人軸・境界線・見捨てられ不安などが関わることがあります。"
       url="https://www.ishizue-counseling.jp/articles/quit-job-cannot-say"
       date="2026-05-09"
       tags={["burnout", "compassion", "boundary"]}
       faq={FAQ_ITEMS}
     >
       <p className="text-stone-600 text-sm leading-relaxed mb-2 pl-4 border-l-2 border-stone-200">
-        「言えない」のは、あなたが弱いからではありません。構造として「言えなくなる状態」があります。
+        「言えない」のは、あなたが弱いからではありません。いくつかのことが重なって、言えなくなることがあります。
       </p>
 
       <p>
         「もう限界なのに辞めたいと言えない」「迷惑をかける気がして動けない」「引き止められるのが怖い」——
         こうした状態は、性格の問題ではなく
-        <strong>構造として「言えなくなる」状態に入っている</strong>ことが多いです。
+        <strong>いくつかのことが重なって「言えなくなる」</strong>ことがあります。
       </p>
 
       <div className="card">
@@ -71,7 +71,7 @@ export default function QuitJobCannotSay() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           <Link to="/articles/boundary-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">境界線</Link>が薄くなっていると、
           「断る」「離れる」という行動自体が心理的に危険に感じられます。
-          「引き止められたら断れない」という感覚はここから来ています。
+          「引き止められたら断れない」という感覚には、境界線の薄さが関わることがあります。
         </p>
       </div>
 
@@ -95,10 +95,10 @@ export default function QuitJobCannotSay() {
 
       <h2>「言えないまま続ける」とどうなるか</h2>
       <div className="card space-y-1.5 text-sm text-stone-600">
-        <p>→ <Link to="/articles/helper-brain-fatigue" className="underline underline-offset-2">脳疲労</Link>が蓄積し判断力がさらに落ちる</p>
-        <p>→ <Link to="/articles/self-function-decline" className="underline underline-offset-2">自己機能が低下</Link>し「何がしたいかわからない」状態になる</p>
-        <p>→ <Link to="/articles/quit-job-no-next" className="underline underline-offset-2">辞めたいけど動けない</Link>状態が深まる</p>
-        <p>→ <Link to="/articles/helper-burnout-check" className="underline underline-offset-2">バーンアウト</Link>へ移行する</p>
+        <p>次のようなことが起きる場合があります。起きるかどうかや、順番は、人によって違います。</p>
+        <p>・疲れがたまり、考えがまとまりにくくなる（<Link to="/articles/helper-brain-fatigue" className="underline underline-offset-2">脳疲労</Link>）</p>
+        <p>・自分がどうしたいのか、わかりにくくなる（<Link to="/articles/self-function-decline" className="underline underline-offset-2">自己機能の低下</Link>、<Link to="/articles/quit-job-no-next" className="underline underline-offset-2">辞めたいけど動けない</Link>）</p>
+        <p>・眠れない、休んでも疲れが取れない（<Link to="/articles/helper-burnout-check" className="underline underline-offset-2">バーンアウトチェック</Link>）</p>
       </div>
 
       <p className="text-sm text-stone-500">
@@ -124,9 +124,16 @@ export default function QuitJobCannotSay() {
         <p className="text-sm font-medium text-stone-700 mb-2">それでも動けないときは</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           「気合で言う」は消耗が深い状態では機能しません。
-          まずは<Link to="/articles/safe-base" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">安全に整理できる場所</Link>を持つことが先決です。
-          <Link to="/articles/recovering-feeling" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感覚・感情を取り戻す</Link>プロセスを通して、
-          判断力そのものを回復させることが現実的なアプローチです。
+          話せる相手がいるときは、ひとりで決めきろうとせず、今の状況を話してみることもできます。
+        </p>
+        <p className="text-sm text-stone-600 leading-[1.9] mt-2">
+          退職や働き方のことは、労働局や労働基準監督署の「<a href="https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">総合労働相談コーナー</a>」にも相談できます（公務員の方などは、別の窓口になる場合があります）。
+        </p>
+        <p className="text-sm text-stone-600 leading-[1.9] mt-2">
+          眠れない、仕事や生活に支障が出ているときは、期間にかかわらず、医療機関に相談してください。いしずえの新しいご相談は、今は休止しています。
+        </p>
+        <p className="text-sm text-stone-600 leading-[1.9] mt-2">
+          <Link to="/articles/safe-base" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">安全基地</Link>や、<Link to="/articles/recovering-feeling" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感覚・感情を取り戻す</Link>の記事も参考になります。
         </p>
       </div>
 

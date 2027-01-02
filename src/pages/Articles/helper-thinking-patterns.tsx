@@ -118,6 +118,10 @@ export default function HelperThinkingPatterns() {
         カウンセリングは、その「理解と対処」を一緒に整理する場として活用できます。
       </p>
 
+      <p>
+        眠れない、気分が落ち込む、仕事や生活に支障が出ているときは、医療機関に相談してください。
+      </p>
+
       <div className="card">
         <p className="text-sm text-stone-600 leading-[1.9]">
           今の消耗の状態を確認したい方はこちら：

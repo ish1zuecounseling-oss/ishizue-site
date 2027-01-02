@@ -3,6 +3,8 @@ import { Link } from "react-router-dom"
 import { LineCtaSmall } from "../../components/LineCta"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
 
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
+
 export default function SchoolCounselorCompassionFatigue() {
   return (
     <ArticleLayout
@@ -43,7 +45,7 @@ export default function SchoolCounselorCompassionFatigue() {
           </div>
           <div className="border-t border-stone-100 pt-3">
             <p className="font-medium text-stone-700">② 学校組織の中での孤立</p>
-            <p className="leading-[1.9]">守秘義務があるため相談内容を職員室で話せません。「みんなは普通に過ごしているのに、自分だけ重い話を聞いている」という孤立感が消耗を深めます。</p>
+            <p className="leading-[1.9]">守秘義務があるため、相談内容を職員室で自由に話すことはできません。ただし、子どもの安全に関わることは、管理職や校内のチームに伝えて、一緒に対応します。「みんなは普通に過ごしているのに、自分だけ重い話を聞いている」という孤立感が消耗を深めます。</p>
           </div>
           <div className="border-t border-stone-100 pt-3">
             <p className="font-medium text-stone-700">③ 非常勤・短時間勤務の構造的問題</p>
@@ -58,6 +60,28 @@ export default function SchoolCounselorCompassionFatigue() {
             <p className="leading-[1.9]">子どもの状況が改善しないとき、「自分の力不足」と感じやすい。成果が見えにくい仕事の性質が、消耗と無力感を深めます。</p>
           </div>
         </div>
+      </div>
+
+      <p>
+        子どもの安全を守るためにも、あなた自身が一人で抱え込まないためにも、つなぐ先を先に確かめておいてください。
+      </p>
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>子どもの安全が心配なときは、一人で抱えないでください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          守秘義務は、「誰にも相談してはいけない」という意味ではありません。
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          <strong>虐待が疑われるとき</strong>：すぐに管理職に報告し、学校として市町村や児童相談所などの関係機関につなぎます。通告は、守秘義務違反になりません。児童相談所には、<a href="tel:189" className="whitespace-nowrap underline underline-offset-2" style={{ padding: "6px 2px" }}>189</a>でつながります（通話料無料）。
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          <strong>自傷や、「死にたい」という言葉があるとき</strong>：管理職や校内のチームに伝えて、対応を一緒に決めてください。
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          <strong>緊急の危険があるとき</strong>：<a href="tel:119" className="em-tel">119番（救急）</a>や<a href="tel:110" className="em-tel">110番（警察）</a>への連絡を優先し、並行して管理職にも報告してください。けがや体の危険は119番、暴力や事件の危険は110番です。
+        </p>
+        <p style={{ margin: 0 }}>
+          伝えるのは、対応に必要な人に、必要なことだけで大丈夫です。迷うときは、スーパーバイザーや教育委員会にも相談できます。共有のしかたは、<Link to="/articles/helper-case-overload" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">ケースを一人で抱えてしまうとき</Link>の記事でも整理しています。
+        </p>
       </div>
 
       <h2>スクールカウンセラーに多い共感疲労・二次受傷の症状</h2>
@@ -87,6 +111,13 @@ export default function SchoolCounselorCompassionFatigue() {
             <li>・休日でも「あの子は大丈夫かな」と気になってしまう</li>
           </ul>
         </div>
+      </div>
+
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>あなた自身の受診も、後回しにしないでください</strong></p>
+        <p style={{ margin: 0 }}>
+          相談の場面が、今起きているようによみがえる、眠れない、仕事や生活に支障が出ている。こうしたときは、期間にかかわらず、心療内科や精神科などの医療機関に相談してください。子どもへの対応が続いている間でも、相談してかまいません。
+        </p>
       </div>
 
       <p className="text-sm text-stone-500">

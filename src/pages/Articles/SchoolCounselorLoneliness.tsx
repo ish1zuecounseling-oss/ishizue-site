@@ -1,4 +1,7 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import { Link } from "react-router-dom"
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
+
 export default function SchoolCounselorLoneliness() {
   return (
     <ArticleLayout
@@ -59,8 +62,8 @@ export default function SchoolCounselorLoneliness() {
       </p>
       <h3>■ ケースを一人で抱え続ける重さ</h3>
       <p>
-        深刻な相談ケース・虐待の疑い・自傷行為・家族の問題など、重いケースを守秘義務の中で
-        一人で持ち続けることは、大きな心理的負荷です。「誰かに話したい」という気持ちがあっても、
+        深刻な相談ケース・虐待の疑い・自傷行為・家族の問題など、重いケースを、
+        一人で持ち続けているように感じることは、大きな心理的負荷です。「誰かに話したい」という気持ちがあっても、
         話せる相手が限られる構造の中で、孤立した重さが蓄積します。
       </p>
       <h3>■ 「成果が見えない」という虚無感</h3>
@@ -91,6 +94,24 @@ export default function SchoolCounselorLoneliness() {
         教員は授業・学級経営の実践を同僚と共有できますが、スクールカウンセラーは
         相談の内容を共有できないため、実践の質を高めるための対話が限られます。
       </p>
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>子どもの安全が心配なときは、一人で抱えないでください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          守秘義務は、「誰にも相談してはいけない」という意味ではありません。
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          <strong>虐待が疑われるとき</strong>：すぐに管理職に報告し、学校として市町村や児童相談所などの関係機関につなぎます。通告は、守秘義務違反になりません。児童相談所には、<a href="tel:189" className="whitespace-nowrap underline underline-offset-2" style={{ padding: "6px 2px" }}>189</a>でつながります（通話料無料）。
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          <strong>自傷や、「死にたい」という言葉があるとき</strong>：管理職や校内のチームに伝えて、対応を一緒に決めてください。
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          <strong>緊急の危険があるとき</strong>：<a href="tel:119" className="em-tel">119番（救急）</a>や<a href="tel:110" className="em-tel">110番（警察）</a>への連絡を優先し、並行して管理職にも報告してください。けがや体の危険は119番、暴力や事件の危険は110番です。
+        </p>
+        <p style={{ margin: 0 }}>
+          伝えるのは、対応に必要な人に、必要なことだけで大丈夫です。迷うときは、スーパーバイザーや教育委員会にも相談できます。共有のしかたは、<Link to="/articles/helper-case-overload" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">ケースを一人で抱えてしまうとき</Link>の記事でも整理しています。
+        </p>
+      </div>
       <h3>■ 役割の曖昧さとロールコンフリクト</h3>
       <p>
         「問題行動のある生徒を何とかしてほしい」「保護者対応を手伝ってほしい」

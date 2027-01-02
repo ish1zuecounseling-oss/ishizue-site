@@ -100,7 +100,7 @@ export default function HelperRumination() {
 
 
       <h2>仕事のことが頭から離れない状態が続くとどうなるか</h2>
-      <p>放置すると、消耗が段階的に深まります。</p>
+      <p>この状態が続くと、次のようなことが重なる場合があります。起きるかどうかや、順番は、人によって違います。</p>
       <div className="card space-y-1.5 text-sm text-stone-600">
         <p>・<a href="/articles/cannot-sleep-thinking-work" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">睡眠障害</a>——夜中に目が覚める・夢に仕事が出る・眠れない</p>
         <p>・<a href="/articles/helper-brain-fatigue" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">脳疲労の慢性化</a>——休んでも回復しない・判断力の低下</p>
@@ -109,8 +109,7 @@ export default function HelperRumination() {
         <p>・<a href="/articles/helper-burnout-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">バーンアウト</a>——やりがいの喪失・燃え尽き</p>
       </div>
       <p>
-        「頭から離れない」という状態は、放置するほど消耗が深まります。
-        早めに気づいて対処するほど、回復に必要な時間が短くなります。
+        眠れない、仕事や生活に支障が出ているときは、考え方の工夫だけで何とかしようとせず、期間にかかわらず、医療機関に相談してください。
       </p>
 
       <h2>「ぼんやりする」と「考え続ける」は別のもの</h2>

@@ -147,6 +147,9 @@ export default function HelperFatigueDiagnosis() {
 
       {/* チェック */}
       <h2>疲れのチェック（10問）</h2>
+      <p>
+        だるさが続く原因は、体の病気のこともあります。まず内科などで相談できます。
+      </p>
       <p className="text-sm text-stone-600 mb-4">当てはまるものをすべて選んでください。</p>
 
       {/* スコアバー */}
@@ -197,6 +200,9 @@ export default function HelperFatigueDiagnosis() {
             </p>
             <p className="text-sm text-stone-700 leading-relaxed mb-3">
               {result.description}
+            </p>
+            <p className="text-sm text-stone-700 leading-relaxed mb-3">
+              休んでも疲れが取れないときは、体の病気のこともあります。まず内科などで相談できます。つらいときは、続くのを待たずに受診してください。
             </p>
             <ul className="space-y-1">
               {result.detail.map(d => (
@@ -307,6 +313,10 @@ export default function HelperFatigueDiagnosis() {
           → <Link to="/articles/helper-want-to-quit-landing" className="underline underline-offset-2">辞めるべきか迷っている方へ</Link>
         </p>
       </div>
+
+      <p>
+        この3つは、疲れをふり返るための分け方です。病気があるかどうかは、このチェックではわかりません。
+      </p>
 
       <p className="check-disclaimer text-xs text-stone-400 mt-4">
         このチェックは医学的な診断ではありません。今の状態に気づくための目安として活用してください。
