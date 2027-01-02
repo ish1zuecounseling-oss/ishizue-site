@@ -2,6 +2,7 @@ import ArticleLayout from "../../components/ArticleLayout"
 import { AfterHoursText } from "../../components/EmergencyText"
 import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
+import { FoldGroup, FoldItem } from "../../components/ArticleParts"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
@@ -127,53 +128,46 @@ export default function BurnoutCauses() {
         どれか1つだけが原因になることは稀で、複数が同時に作動しているのが普通です。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 職場環境の構造</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          <strong>人手不足</strong>・<strong>過重労働</strong>・<strong>評価制度の歪み</strong>・<strong>「弱音を吐けない」職場文化</strong>・<strong>上司や同僚との関係性</strong>など、職場の構造的問題が燃え尽きを引き起こします。
-          特に対人援助職(看護・介護・福祉・教育)では、人手不足と過重負荷が慢性化していることが多く、個人の努力ではどうしようもない状況があります。
-          <strong>「職場の問題」を「自分の問題」として抱え込む</strong>と、消耗が深まります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 役割と自己の同一化(自己複雑性の低下)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「<strong>支援者としての自分</strong>」「<strong>頑張っている自分</strong>」が「自分」全体と一体化している状態。
-          仕事の役割が「自分の全部」になっていると、役割でつまずいた時に「自分全部の否定」と感じてしまいます。
-          <strong>趣味・関係性・身体感覚など、役割以外の自分の側面</strong>(<Link to="/articles/self-complexity" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己複雑性</Link>)が乏しいと、燃え尽きやすくなります。
-          「いつ自分らしいか?」と問われて、仕事のことしか思い浮かばない方は要注意です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 条件付き自己価値(成果と自己価値の紐付け)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「<strong>役に立てている時だけ価値がある</strong>」「<strong>成果を出している時だけOK</strong>」のように、成果・役割と自己価値が紐づいている状態。
-          条件が満たされている時は強い充実感を感じられますが、満たされない時(休んでいる時・体調を崩した時・失敗した時)に<strong>自己価値が一気に消失</strong>します。
-          このスイッチの不安定さが、慢性的な不安と消耗を生みます。
-          詳しくは<Link to="/articles/self-value-unknown" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自分の価値がわからない(条件付き自己価値)</Link>を参照してください。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 他人軸・境界線の薄さ</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          自己の判断基準が「<strong>他者にどう見られるか</strong>」「<strong>他者の期待</strong>」に偏っている状態(<Link to="/articles/other-axis-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">他人軸</Link>)と、「<strong>どこまでが自分の責任か</strong>」が曖昧な状態(<Link to="/articles/boundary-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">境界線の薄さ</Link>)。
-          他者の感情・問題を「自分のもの」として引き受けてしまい、断ることに強い罪悪感を感じます。
-          常に「<strong>他者の状態</strong>」を読み取って合わせ続けるため、自分のニーズに気づきにくく、エネルギーが慢性的に流出します。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">⑤ 感情労働の慢性的蓄積</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          本来感じている感情を抑えて、相手に合わせた感情を表現し続ける<Link to="/articles/emotional-labor-what-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感情労働</Link>が、日常的に蓄積していく状態。
-          疲れていても笑顔を作る、嫌でも穏やかに対応する、興味がなくても興味があるふりをする——これらが業務だけでなく、日常生活でも止まらなくなります。
-          特に対人援助職では、業務時間外でも感情労働モードが抜けず、休日も消耗が続きます。
-          詳しくは<Link to="/articles/emotional-labor-unaware" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自分は感情労働していない(気づかない構造)</Link>を参照してください。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="① 職場環境の構造">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            <strong>人手不足</strong>・<strong>過重労働</strong>・<strong>評価制度の歪み</strong>・<strong>「弱音を吐けない」職場文化</strong>・<strong>上司や同僚との関係性</strong>など、職場の構造的問題が燃え尽きを引き起こします。
+            特に対人援助職(看護・介護・福祉・教育)では、人手不足と過重負荷が慢性化していることが多く、個人の努力ではどうしようもない状況があります。
+            <strong>「職場の問題」を「自分の問題」として抱え込む</strong>と、消耗が深まります。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 役割と自己の同一化(自己複雑性の低下)">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「<strong>支援者としての自分</strong>」「<strong>頑張っている自分</strong>」が「自分」全体と一体化している状態。
+            仕事の役割が「自分の全部」になっていると、役割でつまずいた時に「自分全部の否定」と感じてしまいます。
+            <strong>趣味・関係性・身体感覚など、役割以外の自分の側面</strong>(<Link to="/articles/self-complexity" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己複雑性</Link>)が乏しいと、燃え尽きやすくなります。
+            「いつ自分らしいか?」と問われて、仕事のことしか思い浮かばない方は要注意です。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 条件付き自己価値(成果と自己価値の紐付け)">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「<strong>役に立てている時だけ価値がある</strong>」「<strong>成果を出している時だけOK</strong>」のように、成果・役割と自己価値が紐づいている状態。
+            条件が満たされている時は強い充実感を感じられますが、満たされない時(休んでいる時・体調を崩した時・失敗した時)に<strong>自己価値が一気に消失</strong>します。
+            このスイッチの不安定さが、慢性的な不安と消耗を生みます。
+            詳しくは<Link to="/articles/self-value-unknown" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自分の価値がわからない(条件付き自己価値)</Link>を参照してください。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ 他人軸・境界線の薄さ">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            自己の判断基準が「<strong>他者にどう見られるか</strong>」「<strong>他者の期待</strong>」に偏っている状態(<Link to="/articles/other-axis-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">他人軸</Link>)と、「<strong>どこまでが自分の責任か</strong>」が曖昧な状態(<Link to="/articles/boundary-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">境界線の薄さ</Link>)。
+            他者の感情・問題を「自分のもの」として引き受けてしまい、断ることに強い罪悪感を感じます。
+            常に「<strong>他者の状態</strong>」を読み取って合わせ続けるため、自分のニーズに気づきにくく、エネルギーが慢性的に流出します。
+          </p>
+        </FoldItem>
+        <FoldItem label="⑤ 感情労働の慢性的蓄積">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            本来感じている感情を抑えて、相手に合わせた感情を表現し続ける<Link to="/articles/emotional-labor-what-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感情労働</Link>が、日常的に蓄積していく状態。
+            疲れていても笑顔を作る、嫌でも穏やかに対応する、興味がなくても興味があるふりをする——これらが業務だけでなく、日常生活でも止まらなくなります。
+            特に対人援助職では、業務時間外でも感情労働モードが抜けず、休日も消耗が続きます。
+            詳しくは<Link to="/articles/emotional-labor-unaware" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自分は感情労働していない(気づかない構造)</Link>を参照してください。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <p className="text-sm text-stone-600 leading-relaxed">
         これら5つの構造は、互いに強化し合います。
@@ -188,43 +182,38 @@ export default function BurnoutCauses() {
         構造の問題なのに、多くの方が「自分の弱さ」と捉えてしまう。それには理由があります。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 周りで同じ環境にいる人が燃え尽きていないから</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          同じ職場で同じ仕事をしている同僚が問題なく働いていると、「自分だけ弱いんだ」と感じます。
-          しかし実際は、人によって「<strong>個人要因の組み合わせ</strong>」が違うため、燃え尽きるタイミングや形が違うだけです。
-          表面上元気そうに見える同僚も、別の形で消耗していることが多いです。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 「努力で乗り越えられるはず」という前提</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「もっと頑張れば」「もう少し気合いを入れれば」乗り越えられる、と感じてしまいます。
-          しかし燃え尽きは「努力不足」が原因ではなく「努力過多の結果」です。
-          ここで「もっと努力」を加えると、消耗が深まるだけです。
-          「努力で何でも解決できる」という前提自体が、燃え尽きを生む構造の一部です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 「メンタルの強さ」という幻想</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「メンタルが弱いから燃え尽きる」というイメージが広がっていますが、これは事実と逆です。
-          燃え尽きるのは、<strong>長年メンタル的に頑張り続けてきた人</strong>です。
-          弱い人なら、もっと早く限界に達して、燃え尽きるレベルまで頑張れません。
-          燃え尽きた時点で「強さ」の証明をしています。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 自己否定が「考えやすい」から</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「構造の問題」より「自分の弱さ」の方が、考えやすく感じます。
-          「自分が変われば解決する」というシンプルな図式は、希望を持たせてくれるからです。
-          しかし「自分のせい」と思い続けることが、自己否定を深め、回復をさらに遠ざける悪循環を生みます。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="① 周りで同じ環境にいる人が燃え尽きていないから">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            同じ職場で同じ仕事をしている同僚が問題なく働いていると、「自分だけ弱いんだ」と感じます。
+            しかし実際は、人によって「<strong>個人要因の組み合わせ</strong>」が違うため、燃え尽きるタイミングや形が違うだけです。
+            表面上元気そうに見える同僚も、別の形で消耗していることが多いです。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 「努力で乗り越えられるはず」という前提">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「もっと頑張れば」「もう少し気合いを入れれば」乗り越えられる、と感じてしまいます。
+            しかし燃え尽きは「努力不足」が原因ではなく「努力過多の結果」です。
+            ここで「もっと努力」を加えると、消耗が深まるだけです。
+            「努力で何でも解決できる」という前提自体が、燃え尽きを生む構造の一部です。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 「メンタルの強さ」という幻想">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「メンタルが弱いから燃え尽きる」というイメージが広がっていますが、これは事実と逆です。
+            燃え尽きるのは、<strong>長年メンタル的に頑張り続けてきた人</strong>です。
+            弱い人なら、もっと早く限界に達して、燃え尽きるレベルまで頑張れません。
+            燃え尽きた時点で「強さ」の証明をしています。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ 自己否定が「考えやすい」から">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「構造の問題」より「自分の弱さ」の方が、考えやすく感じます。
+            「自分が変われば解決する」というシンプルな図式は、希望を持たせてくれるからです。
+            しかし「自分のせい」と思い続けることが、自己否定を深め、回復をさらに遠ざける悪循環を生みます。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>「真面目で頑張り屋」ほど燃え尽きやすい構造</h2>
       <p>
@@ -259,29 +248,28 @@ export default function BurnoutCauses() {
         燃え尽きの原因が「環境」と「個人」のどちらに偏っているかを見分けることで、適切な対処が見えてきます。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">環境要因が強いサイン</p>
-        <ul className="space-y-1 text-sm text-stone-600 leading-[1.9]">
-          <li>・どんなに頑張っても業務量が減らない</li>
-          <li>・人手不足が慢性化している</li>
-          <li>・上司・経営層に問題がある</li>
-          <li>・「弱音を吐けない」職場文化</li>
-          <li>・評価制度が成果偏重</li>
-          <li>・部署異動・転職した同僚は元気になっている</li>
-        </ul>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">個人要因が強いサイン</p>
-        <ul className="space-y-1 text-sm text-stone-600 leading-[1.9]">
-          <li>・職場を変えても同じパターンを繰り返す</li>
-          <li>・他の人より自分が消耗しやすい</li>
-          <li>・休みになっても気持ちが切り替わらない</li>
-          <li>・「いい人」「気が利く」とよく言われる</li>
-          <li>・断ることに強い罪悪感を感じる</li>
-          <li>・趣味や好きなことを聞かれても答えに詰まる</li>
-        </ul>
-      </div>
+      <FoldGroup>
+        <FoldItem label="環境要因が強いサイン">
+          <ul className="space-y-1 text-sm text-stone-600 leading-[1.9]">
+            <li>・どんなに頑張っても業務量が減らない</li>
+            <li>・人手不足が慢性化している</li>
+            <li>・上司・経営層に問題がある</li>
+            <li>・「弱音を吐けない」職場文化</li>
+            <li>・評価制度が成果偏重</li>
+            <li>・部署異動・転職した同僚は元気になっている</li>
+          </ul>
+        </FoldItem>
+        <FoldItem label="個人要因が強いサイン">
+          <ul className="space-y-1 text-sm text-stone-600 leading-[1.9]">
+            <li>・職場を変えても同じパターンを繰り返す</li>
+            <li>・他の人より自分が消耗しやすい</li>
+            <li>・休みになっても気持ちが切り替わらない</li>
+            <li>・「いい人」「気が利く」とよく言われる</li>
+            <li>・断ることに強い罪悪感を感じる</li>
+            <li>・趣味や好きなことを聞かれても答えに詰まる</li>
+          </ul>
+        </FoldItem>
+      </FoldGroup>
 
       <p className="text-sm text-stone-600 leading-relaxed">
         多くの場合、<strong>環境要因と個人要因が複合的に作動</strong>しています。
@@ -322,41 +310,34 @@ export default function BurnoutCauses() {
         5つの構造的原因に対して、それぞれの対処アプローチがあります。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 職場環境への対処</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          産業医面談・上司との対話・配置変更の相談・休職検討・転職など、<strong>環境的な選択肢</strong>を視野に入れます。
-          「環境を変えずに自分だけ頑張る」は限界があります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 自己複雑性の回復</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「<strong>役割以外の自分</strong>」を意識的に育てます。趣味・関係性・身体感覚・好きなこと——「仕事以外で自分らしい時間」を持つことが、燃え尽きへの最大の予防策です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 条件付き自己価値の整理</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「<strong>役に立たない自分</strong>」「<strong>何もしていない自分</strong>」にも価値があると認める練習をします。これは頭で理解するより、体験を通じて少しずつ育つものです。安全な関係の中で「弱さを出しても受け入れられる」体験が、回復を支えます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 他人軸と境界線の整理</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「<strong>自分は何を感じているか</strong>」に意識的に接続する時間を持ちます。「断る」「手を抜く」を小さな場面から練習。「どこまでが自分の責任か」を明確にして、相手の問題を引き受けすぎないようにします。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">⑤ 感情労働の意識化</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「<strong>今、感情労働してるな</strong>」と気づける場面を増やします。気づくこと自体が、消耗を制御する第一歩。全部やめる必要はなく、「<strong>意識的に選ぶ</strong>」状態を作ることが目標です。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="① 職場環境への対処">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            産業医面談・上司との対話・配置変更の相談・休職検討・転職など、<strong>環境的な選択肢</strong>を視野に入れます。
+            「環境を変えずに自分だけ頑張る」は限界があります。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 自己複雑性の回復">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「<strong>役割以外の自分</strong>」を意識的に育てます。趣味・関係性・身体感覚・好きなこと——「仕事以外で自分らしい時間」を持つことが、燃え尽きへの最大の予防策です。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 条件付き自己価値の整理">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「<strong>役に立たない自分</strong>」「<strong>何もしていない自分</strong>」にも価値があると認める練習をします。これは頭で理解するより、体験を通じて少しずつ育つものです。安全な関係の中で「弱さを出しても受け入れられる」体験が、回復を支えます。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ 他人軸と境界線の整理">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「<strong>自分は何を感じているか</strong>」に意識的に接続する時間を持ちます。「断る」「手を抜く」を小さな場面から練習。「どこまでが自分の責任か」を明確にして、相手の問題を引き受けすぎないようにします。
+          </p>
+        </FoldItem>
+        <FoldItem label="⑤ 感情労働の意識化">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「<strong>今、感情労働してるな</strong>」と気づける場面を増やします。気づくこと自体が、消耗を制御する第一歩。全部やめる必要はなく、「<strong>意識的に選ぶ</strong>」状態を作ることが目標です。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <p className="text-sm text-stone-600 leading-relaxed">
         これらは一人で進めるのが難しい場合があります。特に「<strong>条件付き自己価値</strong>」「<strong>他人軸</strong>」「<strong>感情労働の自動化</strong>」は、長年の構造のため、第三者と整理する方が現実的です。

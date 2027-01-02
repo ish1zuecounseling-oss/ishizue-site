@@ -2,6 +2,7 @@ import ArticleLayout from "../../components/ArticleLayout"
 import { AfterHoursText } from "../../components/EmergencyText"
 import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
+import { FoldGroup, FoldItem } from "../../components/ArticleParts"
 import { LineCtaSmall } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen, ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus"
@@ -166,43 +167,38 @@ export default function SelfValueUnknown() {
 
       <h2>「自分の価値がわからない」を生む4つの構造</h2>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 条件付き自己価値の形成</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          幼少期から「<strong>○○できる時だけ褒められる</strong>」「<strong>○○を達成した時だけ認められる</strong>」という体験が繰り返されると、「条件を満たすこと」と「自分の価値」が紐づいて記憶されます。
-          大人になってもこのパターンが続き、「条件のない自分」「達成していない自分」の価値を感じる感覚が育ちにくくなります。
-          これは<Link to="/articles/working-model" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">ワーキングモデル(内的作業モデル)</Link>の「自己モデル」と深く関連します。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 役割依存——役割なしの自分が空虚</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「支援者としての自分」「頑張っている自分」「人の役に立っている自分」だけが自己概念を占めていると、
-          役割から降りたとき「<strong>何もない自分</strong>」が残ります。
-          これは<Link to="/articles/afraid-to-leave-role" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">役割を降りるのが怖い</Link>状態であり、<Link to="/articles/self-complexity" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己複雑性の低下</Link>と深く関連します。
-          特に対人援助職の方は、「役に立てる自分」という役割への依存が起きやすいです。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 自己機能の消耗——自己感覚へのアクセス低下</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          <Link to="/articles/self-function-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己機能</Link>が消耗すると、「自分はどうか」という<strong>内側への問いへのアクセス</strong>が薄れます。
-          「自分の価値がわからない」状態は、自己感覚そのものが消耗した状態のサインでもあります。
-          長年他者軸で生きてきた方は、自己機能が低下していることが多いです。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ <Link to="/articles/other-axis-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">他人軸</Link>——外側の評価だけが頼り</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          内側の自己評価が薄れると、外側の評価・反応だけが自己価値の手がかりになります。
-          褒められると価値を感じ、批判されると無価値に感じる——
-          この<strong>不安定さ</strong>が「自分の価値がわからない」という感覚を生みます。
-          自己価値が他人の反応次第になっているため、常に不安定で、慢性的な疲弊につながります。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem open label="① 条件付き自己価値の形成">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            幼少期から「<strong>○○できる時だけ褒められる</strong>」「<strong>○○を達成した時だけ認められる</strong>」という体験が繰り返されると、「条件を満たすこと」と「自分の価値」が紐づいて記憶されます。
+            大人になってもこのパターンが続き、「条件のない自分」「達成していない自分」の価値を感じる感覚が育ちにくくなります。
+            これは<Link to="/articles/working-model" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">ワーキングモデル(内的作業モデル)</Link>の「自己モデル」と深く関連します。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 役割依存——役割なしの自分が空虚">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「支援者としての自分」「頑張っている自分」「人の役に立っている自分」だけが自己概念を占めていると、
+            役割から降りたとき「<strong>何もない自分</strong>」が残ります。
+            これは<Link to="/articles/afraid-to-leave-role" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">役割を降りるのが怖い</Link>状態であり、<Link to="/articles/self-complexity" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己複雑性の低下</Link>と深く関連します。
+            特に対人援助職の方は、「役に立てる自分」という役割への依存が起きやすいです。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 自己機能の消耗——自己感覚へのアクセス低下">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            <Link to="/articles/self-function-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己機能</Link>が消耗すると、「自分はどうか」という<strong>内側への問いへのアクセス</strong>が薄れます。
+            「自分の価値がわからない」状態は、自己感覚そのものが消耗した状態のサインでもあります。
+            長年他者軸で生きてきた方は、自己機能が低下していることが多いです。
+          </p>
+        </FoldItem>
+        <FoldItem label={<>④ <Link to="/articles/other-axis-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">他人軸</Link>——外側の評価だけが頼り</>}>
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            内側の自己評価が薄れると、外側の評価・反応だけが自己価値の手がかりになります。
+            褒められると価値を感じ、批判されると無価値に感じる——
+            この<strong>不安定さ</strong>が「自分の価値がわからない」という感覚を生みます。
+            自己価値が他人の反応次第になっているため、常に不安定で、慢性的な疲弊につながります。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <p className="text-sm text-stone-500">
         自己機能の状態 → <Link to="/articles/self-function-decline" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己機能が低下するとどうなるか</Link>
@@ -225,46 +221,39 @@ export default function SelfValueUnknown() {
         </Link>
       </div>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 褒められても受け取れない</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「本当はそんなにすごくない」「次もできないと意味がない」「本当の自分を知ったら失望される」——
-          褒められた瞬間に「条件を満たしていない自分」「いつまで続けられるかわからない自分」が浮かびます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 休むことに強い罪悪感</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「役に立てていない時間=価値がない時間」と感じるため、休むこと自体に罪悪感を覚えます。
-          休んでもリラックスできず、休みながら「もっと何かすべき」と焦り続けます。
-          これが続くと、受診や休息そのものを後回しにする状態(<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">「病院、そのうち行こう」と思ったまま</Link>)につながります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 「条件を満たしていない自分」を見せられない</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          疲れている・できない・失敗した・体調が悪い——こうした「条件を満たしていない自分」を他人に見せることに強い抵抗感があります。
-          「本当の自分」を隠し続けることで、孤立感が深まります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 達成しても満たされない</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          条件を満たしても、束の間の充実感の後、すぐに「次の条件」が浮かびます。
-          「達成したから価値がある」という回路は、達成のたびに条件のハードルが上がっていくため、永遠に満たされません。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">⑤ 「自分が誰なのか」がよくわからない</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          条件で自己価値を測ってきたため、「条件のない自分はどんな人か」が見えなくなっています。
-          「好きなこと」「やりたいこと」「自分の感覚」を問われても、明確に答えられない状態が続きます。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="① 褒められても受け取れない">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「本当はそんなにすごくない」「次もできないと意味がない」「本当の自分を知ったら失望される」——
+            褒められた瞬間に「条件を満たしていない自分」「いつまで続けられるかわからない自分」が浮かびます。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 休むことに強い罪悪感">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「役に立てていない時間=価値がない時間」と感じるため、休むこと自体に罪悪感を覚えます。
+            休んでもリラックスできず、休みながら「もっと何かすべき」と焦り続けます。
+            これが続くと、受診や休息そのものを後回しにする状態(<Link to="/articles/helper-self-neglect" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">「病院、そのうち行こう」と思ったまま</Link>)につながります。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 「条件を満たしていない自分」を見せられない">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            疲れている・できない・失敗した・体調が悪い——こうした「条件を満たしていない自分」を他人に見せることに強い抵抗感があります。
+            「本当の自分」を隠し続けることで、孤立感が深まります。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ 達成しても満たされない">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            条件を満たしても、束の間の充実感の後、すぐに「次の条件」が浮かびます。
+            「達成したから価値がある」という回路は、達成のたびに条件のハードルが上がっていくため、永遠に満たされません。
+          </p>
+        </FoldItem>
+        <FoldItem label="⑤ 「自分が誰なのか」がよくわからない">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            条件で自己価値を測ってきたため、「条件のない自分はどんな人か」が見えなくなっています。
+            「好きなこと」「やりたいこと」「自分の感覚」を問われても、明確に答えられない状態が続きます。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <LineCtaSmall />
 
@@ -274,26 +263,25 @@ export default function SelfValueUnknown() {
         以下のような体験の蓄積が、条件付きを強める要因になります。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">幼少期の体験</p>
-        <ul className="space-y-1 text-sm text-stone-600 leading-[1.9]">
-          <li>・「いい子の時だけ」褒められる体験</li>
-          <li>・成績・成果が出た時だけ注目される体験</li>
-          <li>・親の期待に応えないと愛されない感覚</li>
-          <li>・「あなたが○○だったら良かったのに」という条件付きの言葉</li>
-          <li>・きょうだいとの比較・序列化</li>
-        </ul>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">大人になってからの強化</p>
-        <ul className="space-y-1 text-sm text-stone-600 leading-[1.9]">
-          <li>・職場での評価・成果主義文化</li>
-          <li>・「役に立つ自分」を求められる対人援助の役割</li>
-          <li>・SNSでの「キラキラした自分」を見せ続ける文化</li>
-          <li>・「弱さを見せると評価が下がる」職場文化</li>
-        </ul>
-      </div>
+      <FoldGroup>
+        <FoldItem label="幼少期の体験">
+          <ul className="space-y-1 text-sm text-stone-600 leading-[1.9]">
+            <li>・「いい子の時だけ」褒められる体験</li>
+            <li>・成績・成果が出た時だけ注目される体験</li>
+            <li>・親の期待に応えないと愛されない感覚</li>
+            <li>・「あなたが○○だったら良かったのに」という条件付きの言葉</li>
+            <li>・きょうだいとの比較・序列化</li>
+          </ul>
+        </FoldItem>
+        <FoldItem label="大人になってからの強化">
+          <ul className="space-y-1 text-sm text-stone-600 leading-[1.9]">
+            <li>・職場での評価・成果主義文化</li>
+            <li>・「役に立つ自分」を求められる対人援助の役割</li>
+            <li>・SNSでの「キラキラした自分」を見せ続ける文化</li>
+            <li>・「弱さを見せると評価が下がる」職場文化</li>
+          </ul>
+        </FoldItem>
+      </FoldGroup>
 
       <p className="text-sm text-stone-600 leading-relaxed">
         これらは「自分が悪いから条件付きになった」のではなく、<strong>環境的な要因</strong>が大きく関わっています。
@@ -306,42 +294,37 @@ export default function SelfValueUnknown() {
         ただしこれは頭で理解するより、<strong>体験を通じて少しずつ育つ</strong>ものです。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">ステップ① 構造に気づく</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          まず、自分の自己価値が「条件付き」で動いていることに気づきます。
-          「達成すれば価値があるはず」「役に立てれば認められるはず」という前提が、無意識に作動していることを見える化します。
-          「<strong>あ、今これ条件付きで考えてる</strong>」と気づける場面を増やすこと自体が、回復の第一歩です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">ステップ② 「何もしていない自分」と一緒にいる練習</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          役割・成果・頑張りのない時間に、「<strong>今ここにいる自分</strong>」を感じる時間が自己価値の感覚を育てます。
-          最初は不安・空虚感・「何かしなければ」という焦りが出ます。それ自体が「条件付き自己価値」のサインです。
-          短時間でも「ただ存在しているだけの時間」を意識的に持つことで、無条件の自己感覚が少しずつ育っていきます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">ステップ③ 身体感覚・感情から「自分」を感じる</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「自分の価値を考える」より「<strong>自分の感覚を感じる</strong>」方が、自己感覚の回復を助けます。
-          頭で「自分には価値がある/ない」と判断するのではなく、身体の感覚・今ある感情を観察します。
-          <Link to="/articles/overthinking-needs-sensation" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">考えすぎる人に必要なのは感覚</Link>——身体感覚から入ることが先決です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">ステップ④ 「弱さを出しても受け入れてもらえる」体験</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          条件付き自己価値の更新には<strong>「条件なしに受け入れてもらえる」体験</strong>が必要です。
-          安全な関係の中で、弱さ・失敗・本音・「価値を感じられない自分」を出し、それでも関係が続く体験を積み重ねること。
-          これが、無条件の自己価値の感覚を少しずつ育てます。
-          一人で頭の中で考えるのではなく、<strong>他者との関係性の中</strong>で育つテーマです。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="ステップ① 構造に気づく">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            まず、自分の自己価値が「条件付き」で動いていることに気づきます。
+            「達成すれば価値があるはず」「役に立てれば認められるはず」という前提が、無意識に作動していることを見える化します。
+            「<strong>あ、今これ条件付きで考えてる</strong>」と気づける場面を増やすこと自体が、回復の第一歩です。
+          </p>
+        </FoldItem>
+        <FoldItem label="ステップ② 「何もしていない自分」と一緒にいる練習">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            役割・成果・頑張りのない時間に、「<strong>今ここにいる自分</strong>」を感じる時間が自己価値の感覚を育てます。
+            最初は不安・空虚感・「何かしなければ」という焦りが出ます。それ自体が「条件付き自己価値」のサインです。
+            短時間でも「ただ存在しているだけの時間」を意識的に持つことで、無条件の自己感覚が少しずつ育っていきます。
+          </p>
+        </FoldItem>
+        <FoldItem label="ステップ③ 身体感覚・感情から「自分」を感じる">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「自分の価値を考える」より「<strong>自分の感覚を感じる</strong>」方が、自己感覚の回復を助けます。
+            頭で「自分には価値がある/ない」と判断するのではなく、身体の感覚・今ある感情を観察します。
+            <Link to="/articles/overthinking-needs-sensation" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">考えすぎる人に必要なのは感覚</Link>——身体感覚から入ることが先決です。
+          </p>
+        </FoldItem>
+        <FoldItem label="ステップ④ 「弱さを出しても受け入れてもらえる」体験">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            条件付き自己価値の更新には<strong>「条件なしに受け入れてもらえる」体験</strong>が必要です。
+            安全な関係の中で、弱さ・失敗・本音・「価値を感じられない自分」を出し、それでも関係が続く体験を積み重ねること。
+            これが、無条件の自己価値の感覚を少しずつ育てます。
+            一人で頭の中で考えるのではなく、<strong>他者との関係性の中</strong>で育つテーマです。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>専門家サポートが効果的な理由</h2>
       <p>

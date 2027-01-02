@@ -1,5 +1,6 @@
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
+import { FoldGroup, FoldItem } from "../../components/ArticleParts"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
@@ -109,86 +110,76 @@ export default function EmotionalLaborUnaware() {
         感情労働に気づきにくい背景には、<strong>3つの構造</strong>があります。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 自動化されているから</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          長年繰り返してきた感情調整は、意識せずに行えるようになります。
-          「気を遣おう」と考えなくても、瞬時に表情・声色・態度を調整できる状態。
-          これは「<strong>自然にできるから感情労働ではない</strong>」のではなく、「<strong>感情労働が自動化された結果</strong>」です。
-          自動化されているから消耗のサインも見えにくくなります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 「性格」として解釈しているから</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「気配りができる」「優しい」「人当たりが良い」——これらは性格の特徴として解釈されがちです。
-          しかし<strong>「いつでも・誰に対しても」気配りができる状態</strong>は、性格というより、<strong>感情労働の自動化</strong>と言えます。
-          性格なら相手や状況によって出入りがあるはずですが、自動化された感情労働は止まりません。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 「みんなやっている」と思っているから</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「これは社会人として当たり前」「みんな同じくらいやっている」と捉えていると、自分の負荷に気づきにくくなります。
-          実際には、感情労働の量・質には<strong>大きな個人差</strong>があります。
-          「みんなやっている」と思っている量が、自分の許容量を超えていることに気づけません。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="① 自動化されているから">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            長年繰り返してきた感情調整は、意識せずに行えるようになります。
+            「気を遣おう」と考えなくても、瞬時に表情・声色・態度を調整できる状態。
+            これは「<strong>自然にできるから感情労働ではない</strong>」のではなく、「<strong>感情労働が自動化された結果</strong>」です。
+            自動化されているから消耗のサインも見えにくくなります。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 「性格」として解釈しているから">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「気配りができる」「優しい」「人当たりが良い」——これらは性格の特徴として解釈されがちです。
+            しかし<strong>「いつでも・誰に対しても」気配りができる状態</strong>は、性格というより、<strong>感情労働の自動化</strong>と言えます。
+            性格なら相手や状況によって出入りがあるはずですが、自動化された感情労働は止まりません。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 「みんなやっている」と思っているから">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「これは社会人として当たり前」「みんな同じくらいやっている」と捉えていると、自分の負荷に気づきにくくなります。
+            実際には、感情労働の量・質には<strong>大きな個人差</strong>があります。
+            「みんなやっている」と思っている量が、自分の許容量を超えていることに気づけません。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>自覚しにくい感情労働——5つの典型パターン</h2>
       <p>
         以下のパターンに当てはまる場合、自覚なく感情労働をしている可能性があります。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 「これは当たり前のこと」と思っている</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「<strong>相手に合わせるのは当然</strong>」「<strong>場の空気を読むのは常識</strong>」「<strong>笑顔で対応するのが大人</strong>」——
-          こうした「当たり前」が無条件に内面化されていると、自分が労力を使っていることに気づけません。
-          「当たり前」と思っているうちは、消耗のサインが「自分の体力不足」と誤解されます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 「自分の性格だから」と解釈している</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「私は気配りができる性格」「優しい性格」「人当たりが良い性格」——
-          これらは事実かもしれませんが、その<strong>「性格」を支えるために、毎日大量の心理的エネルギーを使っている</strong>ことが見えていない場合があります。
-          性格として固定化していると、「<strong>変えなくていいもの</strong>」と捉えてしまい、消耗源を放置することになります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 「みんなやっている」と思っている</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「自分だけ大変なわけじゃない」「みんなも同じくらい疲れている」「これくらい普通」——
-          これは事実の場合もあれば、思い込みの場合もあります。
-          実際には、感情労働の量には人によって大きな差があり、「<strong>みんなと同じくらい</strong>」と思っているうちに、自分だけ過剰負荷を抱えている状態が起きやすいです。
-          周囲との比較は、自分の状態を測る基準にならないことが多いです。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 仕事ではなく日常で起きている</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「<strong>感情労働=仕事の話</strong>」と思っていると、日常生活での感情労働が見えなくなります。
-          家族との会話で「いい娘・いい息子・いい親」を演じる、友人との場で「明るく楽しい人」でいる、近所付き合いで「感じの良い人」を保つ——
-          これらすべてが感情労働です。
-          むしろ「<strong>仕事ではないから気を抜いていい</strong>」と思っている場面で、知らず知らず感情を調整し続けていることが多いです。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">⑤ 「演じている」感覚がない</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「演じる」と聞くと、意識的に役を作ることをイメージしがちですが、自覚なし感情労働では「<strong>演じている感覚すらない</strong>」のが特徴です。
-          自然に笑顔が出る、自然に気を遣える、自然に場を整える——
-          これらが「自然にできる」のは、長年の自動化の結果です。
-          「演じていない=感情労働していない」ではありません。むしろ「自然」だからこそ、止まらず、消耗が深まります。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="① 「これは当たり前のこと」と思っている">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「<strong>相手に合わせるのは当然</strong>」「<strong>場の空気を読むのは常識</strong>」「<strong>笑顔で対応するのが大人</strong>」——
+            こうした「当たり前」が無条件に内面化されていると、自分が労力を使っていることに気づけません。
+            「当たり前」と思っているうちは、消耗のサインが「自分の体力不足」と誤解されます。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 「自分の性格だから」と解釈している">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「私は気配りができる性格」「優しい性格」「人当たりが良い性格」——
+            これらは事実かもしれませんが、その<strong>「性格」を支えるために、毎日大量の心理的エネルギーを使っている</strong>ことが見えていない場合があります。
+            性格として固定化していると、「<strong>変えなくていいもの</strong>」と捉えてしまい、消耗源を放置することになります。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 「みんなやっている」と思っている">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「自分だけ大変なわけじゃない」「みんなも同じくらい疲れている」「これくらい普通」——
+            これは事実の場合もあれば、思い込みの場合もあります。
+            実際には、感情労働の量には人によって大きな差があり、「<strong>みんなと同じくらい</strong>」と思っているうちに、自分だけ過剰負荷を抱えている状態が起きやすいです。
+            周囲との比較は、自分の状態を測る基準にならないことが多いです。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ 仕事ではなく日常で起きている">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「<strong>感情労働=仕事の話</strong>」と思っていると、日常生活での感情労働が見えなくなります。
+            家族との会話で「いい娘・いい息子・いい親」を演じる、友人との場で「明るく楽しい人」でいる、近所付き合いで「感じの良い人」を保つ——
+            これらすべてが感情労働です。
+            むしろ「<strong>仕事ではないから気を抜いていい</strong>」と思っている場面で、知らず知らず感情を調整し続けていることが多いです。
+          </p>
+        </FoldItem>
+        <FoldItem label="⑤ 「演じている」感覚がない">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「演じる」と聞くと、意識的に役を作ることをイメージしがちですが、自覚なし感情労働では「<strong>演じている感覚すらない</strong>」のが特徴です。
+            自然に笑顔が出る、自然に気を遣える、自然に場を整える——
+            これらが「自然にできる」のは、長年の自動化の結果です。
+            「演じていない=感情労働していない」ではありません。むしろ「自然」だからこそ、止まらず、消耗が深まります。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <LineCtaCompassion />
 
@@ -229,39 +220,34 @@ export default function EmotionalLaborUnaware() {
         自覚なく続けている方が、最も深く消耗する理由は、以下のとおりです。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 止めるタイミングがわからない</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          自覚があれば「<strong>今日はもう無理だ</strong>」「<strong>この場は撤退しよう</strong>」と判断できます。
-          自覚がないと、限界が近づいていても自動的に続けてしまい、突然の体調不良・心の不調として表面化します。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 周囲も気づかない</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          自覚なし感情労働は、外から見ると「気が利く」「優しい」と評価されます。
-          結果として周囲もあなたが消耗していることに気づかず、「<strong>もっとお願いしよう</strong>」「<strong>頼りになる</strong>」と感情労働を強化する力が働きます。
-          自分も周りも気づかない=止まらない、という構造です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 消耗の原因がわからない</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「なぜか疲れる」「理由がわからないけど消耗している」状態が続きます。
-          原因不明なため、対処の方向も見えず、「<strong>体力が落ちた</strong>」「<strong>歳のせい</strong>」「<strong>気の持ちようの問題</strong>」と誤解されます。
-          実際は感情労働の蓄積なのに、それと気づかないまま消耗が深まります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 自己肯定感の低下を招く</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「みんなと同じことをしているのに、自分だけ疲れる」と感じると、「<strong>自分は弱い</strong>」「<strong>能力が低い</strong>」と自己評価が下がっていきます。
-          本当の原因(自覚なし感情労働)が見えないため、自己否定だけが深まる悪循環に陥ります。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="① 止めるタイミングがわからない">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            自覚があれば「<strong>今日はもう無理だ</strong>」「<strong>この場は撤退しよう</strong>」と判断できます。
+            自覚がないと、限界が近づいていても自動的に続けてしまい、突然の体調不良・心の不調として表面化します。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 周囲も気づかない">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            自覚なし感情労働は、外から見ると「気が利く」「優しい」と評価されます。
+            結果として周囲もあなたが消耗していることに気づかず、「<strong>もっとお願いしよう</strong>」「<strong>頼りになる</strong>」と感情労働を強化する力が働きます。
+            自分も周りも気づかない=止まらない、という構造です。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 消耗の原因がわからない">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「なぜか疲れる」「理由がわからないけど消耗している」状態が続きます。
+            原因不明なため、対処の方向も見えず、「<strong>体力が落ちた</strong>」「<strong>歳のせい</strong>」「<strong>気の持ちようの問題</strong>」と誤解されます。
+            実際は感情労働の蓄積なのに、それと気づかないまま消耗が深まります。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ 自己肯定感の低下を招く">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「みんなと同じことをしているのに、自分だけ疲れる」と感じると、「<strong>自分は弱い</strong>」「<strong>能力が低い</strong>」と自己評価が下がっていきます。
+            本当の原因(自覚なし感情労働)が見えないため、自己否定だけが深まる悪循環に陥ります。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>自覚するとどう変わるか</h2>
       <p>
@@ -306,33 +292,30 @@ export default function EmotionalLaborUnaware() {
         いきなり「全部の感情労働に気づく」のは難しいです。以下の3段階で進めるのが現実的です。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">ステップ1: 観察する</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          まず、自分が「<strong>気を遣った場面</strong>」を日常で観察します。判断や評価をせず、ただ「気を遣ったな」と認識するだけでOK。
-          1日の終わりに「今日気を遣った場面を3つ思い出す」程度で十分です。
-          観察すること自体が、自動化された感情労働を「<strong>意識化</strong>」する作業です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">ステップ2: 感情を見る</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          観察できる場面が増えてきたら、その時の<strong>本当の感情</strong>を見ていきます。
-          「あの時、本当は何を感じていたか」「表現した感情と、本当の感情はズレていたか」を振り返ります。
-          「<strong>本当はイライラしていた</strong>」「<strong>本当は疲れていた</strong>」「<strong>本当はその場にいたくなかった</strong>」——
-          こうした気づきが増えていきます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">ステップ3: 選ぶ</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          観察と感情の認識ができるようになると、次は<strong>意識的に選ぶ</strong>段階です。
-          「この場面では今まで通り感情労働をしよう」「この場面では手を抜こう」「この場面では本音を出してみよう」と、状況に応じて選べるようになります。
-          全部を変える必要はありません。<strong>選べる状態になること</strong>自体が、回復の本質です。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="ステップ1: 観察する">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            まず、自分が「<strong>気を遣った場面</strong>」を日常で観察します。判断や評価をせず、ただ「気を遣ったな」と認識するだけでOK。
+            1日の終わりに「今日気を遣った場面を3つ思い出す」程度で十分です。
+            観察すること自体が、自動化された感情労働を「<strong>意識化</strong>」する作業です。
+          </p>
+        </FoldItem>
+        <FoldItem label="ステップ2: 感情を見る">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            観察できる場面が増えてきたら、その時の<strong>本当の感情</strong>を見ていきます。
+            「あの時、本当は何を感じていたか」「表現した感情と、本当の感情はズレていたか」を振り返ります。
+            「<strong>本当はイライラしていた</strong>」「<strong>本当は疲れていた</strong>」「<strong>本当はその場にいたくなかった</strong>」——
+            こうした気づきが増えていきます。
+          </p>
+        </FoldItem>
+        <FoldItem label="ステップ3: 選ぶ">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            観察と感情の認識ができるようになると、次は<strong>意識的に選ぶ</strong>段階です。
+            「この場面では今まで通り感情労働をしよう」「この場面では手を抜こう」「この場面では本音を出してみよう」と、状況に応じて選べるようになります。
+            全部を変える必要はありません。<strong>選べる状態になること</strong>自体が、回復の本質です。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>「自覚」の後にやるべきこと・避けたいこと</h2>
       <p>

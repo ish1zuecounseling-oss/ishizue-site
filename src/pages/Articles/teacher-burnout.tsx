@@ -2,6 +2,7 @@ import ArticleLayout from "../../components/ArticleLayout"
 import { AfterHoursText } from "../../components/EmergencyText"
 import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
+import { FoldGroup, FoldItem } from "../../components/ArticleParts"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
@@ -175,53 +176,48 @@ export default function TeacherBurnout() {
 
       <h2>教員にバーンアウトが起きやすい4つの構造</h2>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 「教育者たるもの」という規範の重さ</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「教員は熱意があるべき」「子どものために自分を犠牲にできるのが教員」「弱音を吐く教員は失格」——
-          こうした規範が、明文化されないまま教員文化の中に存在します。
-          結果として、限界を超えても「**自分が頑張ればいい**」と内面化し、サインに気づくことが遅れます。
-          この規範は、個人を超えた使命感として作動するため、自分で「辞める」「休む」と決めることへの強い罪悪感を生みます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 多方向からの圧力</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          教員は<strong>5方向からの期待・要求</strong>を同時に受けます。
-        </p>
-        <ul className="space-y-1 text-sm text-stone-600 leading-[1.9] mt-2">
-          <li>・<strong>子ども</strong>:学習支援・生活指導・心のケア</li>
-          <li>・<strong>保護者</strong>:成績向上・トラブル対応・連絡応答</li>
-          <li>・<strong>同僚</strong>:学年協力・行事運営・空気を読む</li>
-          <li>・<strong>管理職</strong>:報告・書類・成果</li>
-          <li>・<strong>社会</strong>:メディアの教員批判・社会からの過大な期待</li>
-        </ul>
-        <p className="text-sm text-stone-600 leading-[1.9] mt-2">
-          これら全てに応えようとすると、心身が破綻します。
-          看護師や介護士よりも「対応すべき関係者の数」が多く、これが特徴的な負荷を生みます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 長時間労働の常態化</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          授業準備・採点・部活動・行事準備・保護者対応・書類仕事・会議——
-          これらが定時内に収まることはほぼなく、「<strong>持ち帰り仕事が当たり前</strong>」になっている学校が多いです。
-          「<strong>給特法</strong>」により残業代が出ない構造も、長時間労働を常態化させる要因です。
-          休めない・回復できない状態が長期化することで、バーンアウトに陥りやすくなります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 「成果が見えにくい」教育の本質</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          教育の成果は、<strong>短期的には見えにくい</strong>という本質的な特徴があります。
-          「今やったことが10年後の子どもの人生にどう影響するか」は、リアルタイムでは見えません。
-          結果、努力しても「これでよかったのか」という不確実性が常に残り、達成感を感じにくい構造があります。
-          「<strong>自分の仕事に意味があるのか</strong>」が見えなくなりやすく、達成感低下に直結します。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem open label="① 「教育者たるもの」という規範の重さ">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「教員は熱意があるべき」「子どものために自分を犠牲にできるのが教員」「弱音を吐く教員は失格」——
+            こうした規範が、明文化されないまま教員文化の中に存在します。
+            結果として、限界を超えても「**自分が頑張ればいい**」と内面化し、サインに気づくことが遅れます。
+            この規範は、個人を超えた使命感として作動するため、自分で「辞める」「休む」と決めることへの強い罪悪感を生みます。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 多方向からの圧力">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            教員は<strong>5方向からの期待・要求</strong>を同時に受けます。
+          </p>
+          <ul className="space-y-1 text-sm text-stone-600 leading-[1.9] mt-2">
+            <li>・<strong>子ども</strong>:学習支援・生活指導・心のケア</li>
+            <li>・<strong>保護者</strong>:成績向上・トラブル対応・連絡応答</li>
+            <li>・<strong>同僚</strong>:学年協力・行事運営・空気を読む</li>
+            <li>・<strong>管理職</strong>:報告・書類・成果</li>
+            <li>・<strong>社会</strong>:メディアの教員批判・社会からの過大な期待</li>
+          </ul>
+          <p className="text-sm text-stone-600 leading-[1.9] mt-2">
+            これら全てに応えようとすると、心身が破綻します。
+            看護師や介護士よりも「対応すべき関係者の数」が多く、これが特徴的な負荷を生みます。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 長時間労働の常態化">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            授業準備・採点・部活動・行事準備・保護者対応・書類仕事・会議——
+            これらが定時内に収まることはほぼなく、「<strong>持ち帰り仕事が当たり前</strong>」になっている学校が多いです。
+            「<strong>給特法</strong>」により残業代が出ない構造も、長時間労働を常態化させる要因です。
+            休めない・回復できない状態が長期化することで、バーンアウトに陥りやすくなります。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ 「成果が見えにくい」教育の本質">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            教育の成果は、<strong>短期的には見えにくい</strong>という本質的な特徴があります。
+            「今やったことが10年後の子どもの人生にどう影響するか」は、リアルタイムでは見えません。
+            結果、努力しても「これでよかったのか」という不確実性が常に残り、達成感を感じにくい構造があります。
+            「<strong>自分の仕事に意味があるのか</strong>」が見えなくなりやすく、達成感低下に直結します。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <LineCtaCompassion />
 
@@ -230,46 +226,40 @@ export default function TeacherBurnout() {
         教員のバーンアウトは、以下のような独特の症状パターンを示すことがあります。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">「子どもが可愛く思えない」自責</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          以前は可愛いと思えた子どもに対して、感情が動かなくなる・「面倒だ」と感じてしまう——
-          これは脱人格化症状であり、<strong>正常な防衛反応</strong>です。
-          長期的な感情労働の結果として、心が「これ以上感じないようにする」と消耗を防ごうとしている状態です。
-          しかし教員自身は「教員失格だ」「子どもに申し訳ない」という強い自責に陥り、さらに消耗を深めます。
-          この自責こそが、回復を遅らせる最大の要因です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">保護者対応への過剰な恐怖</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          保護者からの連絡が来ると胃が痛くなる・保護者対応の日は朝から憂鬱——
-          これらは過去のクレーム体験のフラッシュバック反応や、長期的な対人援助の消耗から起きていることが多いです。
-          「モンスターペアレント」という言葉が一般化したことで、保護者対応への過剰な警戒が常態化しやすく、二次受傷的な側面もあります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">学級経営への自信喪失</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「以前は上手く回せていた学級が、今年はどうしても上手くいかない」「子どもたちが言うことを聞かない」と感じる——
-          これは学級経営スキルの問題ではなく、教員自身のエネルギー枯渇のサインです。
-          バーンアウトが進むと、「子どもとの関係を作る」エネルギーが出にくくなり、結果として学級が荒れやすくなる悪循環が生まれます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">「教員に向いていない」という確信</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          バーンアウトが深まると、「自分は教員に向いていない」「他の仕事を選ぶべきだった」という確信めいた思考が現れます。
-          しかしこれは<strong>客観的な事実ではなく、消耗による思考の歪み</strong>であることが多いです。
-          回復してからこの思考を再評価すると、「あの時はそう思っていたが、今は違う」となるケースが大半です。
-          消耗状態での「向いていない」という判断は信頼しすぎないでください。
-        </p>
-      </div>
-
-      <div className="card">
+      <FoldGroup>
+        <FoldItem label="「子どもが可愛く思えない」自責">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            以前は可愛いと思えた子どもに対して、感情が動かなくなる・「面倒だ」と感じてしまう——
+            これは脱人格化症状であり、<strong>正常な防衛反応</strong>です。
+            長期的な感情労働の結果として、心が「これ以上感じないようにする」と消耗を防ごうとしている状態です。
+            しかし教員自身は「教員失格だ」「子どもに申し訳ない」という強い自責に陥り、さらに消耗を深めます。
+            この自責こそが、回復を遅らせる最大の要因です。
+          </p>
+        </FoldItem>
+        <FoldItem label="保護者対応への過剰な恐怖">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            保護者からの連絡が来ると胃が痛くなる・保護者対応の日は朝から憂鬱——
+            これらは過去のクレーム体験のフラッシュバック反応や、長期的な対人援助の消耗から起きていることが多いです。
+            「モンスターペアレント」という言葉が一般化したことで、保護者対応への過剰な警戒が常態化しやすく、二次受傷的な側面もあります。
+          </p>
+        </FoldItem>
+        <FoldItem label="学級経営への自信喪失">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「以前は上手く回せていた学級が、今年はどうしても上手くいかない」「子どもたちが言うことを聞かない」と感じる——
+            これは学級経営スキルの問題ではなく、教員自身のエネルギー枯渇のサインです。
+            バーンアウトが進むと、「子どもとの関係を作る」エネルギーが出にくくなり、結果として学級が荒れやすくなる悪循環が生まれます。
+          </p>
+        </FoldItem>
+        <FoldItem label="「教員に向いていない」という確信">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            バーンアウトが深まると、「自分は教員に向いていない」「他の仕事を選ぶべきだった」という確信めいた思考が現れます。
+            しかしこれは<strong>客観的な事実ではなく、消耗による思考の歪み</strong>であることが多いです。
+            回復してからこの思考を再評価すると、「あの時はそう思っていたが、今は違う」となるケースが大半です。
+            消耗状態での「向いていない」という判断は信頼しすぎないでください。
+          </p>
+        </FoldItem>
+      </FoldGroup>
+      <div style={PANEL}>
         <p className="text-sm font-medium text-stone-700 mb-2">日曜の夜・長期休暇明けの恐怖</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           「サザエさん症候群」とも呼ばれますが、教員ではこれが極端に強くなることがあります。
@@ -284,52 +274,45 @@ export default function TeacherBurnout() {
         あなたの環境に合わせて読んでください。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">小学校</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          <strong>学級担任の負担</strong>が中心。一日中同じ子どもたちと過ごし、教科指導・生活指導・給食・掃除・休み時間まで全て関わります。
-          発達課題のある児童・不登校児童・家庭環境の困難な児童など、多様なニーズに一人で対応する負担が大きいです。
-          「<strong>逃げ場がない</strong>」のが小学校担任の特徴で、保護者対応も含めて休まる時間がない構造があります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">中学校</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          <strong>部活動指導の負担と思春期対応</strong>が中心。土日も部活動でつぶれることが多く、長時間労働が常態化しやすい校種です。
-          思春期の子どもへの対応は感情的にも難しく、いじめ・不登校・問題行動への対応が複雑化します。
-          高校受験のプレッシャーもあり、進路指導の責任が重くのしかかります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">高校</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          <strong>進学・受験プレッシャー</strong>と<strong>多様化する生徒対応</strong>。
-          進学校では受験結果という明確な「評価」がつきまとい、教員自身も評価される構造があります。
-          多様化した高校(困難校・通信制など)では、生徒の家庭環境・経済問題・メンタルヘルス課題への対応が中心になり、別種の消耗が起きます。
-          専門科目の指導と人格教育の両方を求められる構造的な難しさがあります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">特別支援学校</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          <strong>身体的・精神的負担の両方</strong>が大きい校種。重度の障害のある子どもへの身体介助・行動障害への対応・医療的ケアなど、教員の役割が広いです。
-          一人ひとりへの対応が深く、関係性も長期化するため、介護士に近い消耗パターンを示すこともあります。
-          保護者(障害のあるお子さんを育てている家族)との関係性も深く、家族の状況に近接することで二次受傷的な影響を受けることもあります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">養護教諭・スクールカウンセラー</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          <strong>「最後のセーフティネット」</strong>としての孤立。
-          学校で唯一(または少数)の専門職として、いじめ・自傷・虐待・希死念慮など、最も重い相談を引き受けます。
-          職場内に同職種がいないため孤立しやすく、スーパービジョンも不足しがちです。
-          二次受傷のリスクが高く、慢性的な消耗に陥りやすい立場です。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="小学校">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            <strong>学級担任の負担</strong>が中心。一日中同じ子どもたちと過ごし、教科指導・生活指導・給食・掃除・休み時間まで全て関わります。
+            発達課題のある児童・不登校児童・家庭環境の困難な児童など、多様なニーズに一人で対応する負担が大きいです。
+            「<strong>逃げ場がない</strong>」のが小学校担任の特徴で、保護者対応も含めて休まる時間がない構造があります。
+          </p>
+        </FoldItem>
+        <FoldItem label="中学校">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            <strong>部活動指導の負担と思春期対応</strong>が中心。土日も部活動でつぶれることが多く、長時間労働が常態化しやすい校種です。
+            思春期の子どもへの対応は感情的にも難しく、いじめ・不登校・問題行動への対応が複雑化します。
+            高校受験のプレッシャーもあり、進路指導の責任が重くのしかかります。
+          </p>
+        </FoldItem>
+        <FoldItem label="高校">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            <strong>進学・受験プレッシャー</strong>と<strong>多様化する生徒対応</strong>。
+            進学校では受験結果という明確な「評価」がつきまとい、教員自身も評価される構造があります。
+            多様化した高校(困難校・通信制など)では、生徒の家庭環境・経済問題・メンタルヘルス課題への対応が中心になり、別種の消耗が起きます。
+            専門科目の指導と人格教育の両方を求められる構造的な難しさがあります。
+          </p>
+        </FoldItem>
+        <FoldItem label="特別支援学校">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            <strong>身体的・精神的負担の両方</strong>が大きい校種。重度の障害のある子どもへの身体介助・行動障害への対応・医療的ケアなど、教員の役割が広いです。
+            一人ひとりへの対応が深く、関係性も長期化するため、介護士に近い消耗パターンを示すこともあります。
+            保護者(障害のあるお子さんを育てている家族)との関係性も深く、家族の状況に近接することで二次受傷的な影響を受けることもあります。
+          </p>
+        </FoldItem>
+        <FoldItem label="養護教諭・スクールカウンセラー">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            <strong>「最後のセーフティネット」</strong>としての孤立。
+            学校で唯一(または少数)の専門職として、いじめ・自傷・虐待・希死念慮など、最も重い相談を引き受けます。
+            職場内に同職種がいないため孤立しやすく、スーパービジョンも不足しがちです。
+            二次受傷のリスクが高く、慢性的な消耗に陥りやすい立場です。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>「辞めたい」と「辞められない」の間</h2>
       <p>
@@ -337,28 +320,27 @@ export default function TeacherBurnout() {
         この揺れ自体が、消耗をさらに深めます。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">「辞めたい」と感じる理由</p>
-        <ul className="space-y-1 text-sm text-stone-600 leading-[1.9]">
-          <li>・もう限界を超えている感覚</li>
-          <li>・「自分が向いていない」という確信</li>
-          <li>・このまま続けたら倒れる予感</li>
-          <li>・子どもへの罪悪感(こんな状態で関わってよいのか)</li>
-          <li>・他の仕事への憧れ</li>
-        </ul>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">「辞められない」と感じる理由</p>
-        <ul className="space-y-1 text-sm text-stone-600 leading-[1.9]">
-          <li>・「教育者としての使命」を放棄する罪悪感</li>
-          <li>・教員以外のスキルがないという不安</li>
-          <li>・経済的な不安(再就職への懸念)</li>
-          <li>・「途中で投げ出した」という評価への恐れ</li>
-          <li>・子どもたちへの責任感</li>
-          <li>・公務員という安定への執着</li>
-        </ul>
-      </div>
+      <FoldGroup>
+        <FoldItem label="「辞めたい」と感じる理由">
+          <ul className="space-y-1 text-sm text-stone-600 leading-[1.9]">
+            <li>・もう限界を超えている感覚</li>
+            <li>・「自分が向いていない」という確信</li>
+            <li>・このまま続けたら倒れる予感</li>
+            <li>・子どもへの罪悪感(こんな状態で関わってよいのか)</li>
+            <li>・他の仕事への憧れ</li>
+          </ul>
+        </FoldItem>
+        <FoldItem label="「辞められない」と感じる理由">
+          <ul className="space-y-1 text-sm text-stone-600 leading-[1.9]">
+            <li>・「教育者としての使命」を放棄する罪悪感</li>
+            <li>・教員以外のスキルがないという不安</li>
+            <li>・経済的な不安(再就職への懸念)</li>
+            <li>・「途中で投げ出した」という評価への恐れ</li>
+            <li>・子どもたちへの責任感</li>
+            <li>・公務員という安定への執着</li>
+          </ul>
+        </FoldItem>
+      </FoldGroup>
 
       <p className="text-sm text-stone-600 leading-relaxed">
         どちらの気持ちも、両方とも事実です。「<strong>辞める/続ける</strong>」の二択で考えると消耗が深まります。
@@ -368,17 +350,17 @@ export default function TeacherBurnout() {
 
       <h2>回復への道筋——教員特有のアプローチ</h2>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 「教育者規範」を一旦手放す</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「教員は子どものために頑張るべき」という規範を一旦手放すことが、回復の入口です。
-          あなたは「教員」である前に「一人の人間」です。
-          自分を犠牲にして子どものために尽くす——これは美徳のように見えて、長期的には子どもにとっても良くない結果を生みます。
-          消耗した教員より、安定した教員の方が、子どもにとって良い影響を与えます。
-        </p>
-      </div>
-
-      <div className="card">
+      <FoldGroup>
+        <FoldItem open label="① 「教育者規範」を一旦手放す">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「教員は子どものために頑張るべき」という規範を一旦手放すことが、回復の入口です。
+            あなたは「教員」である前に「一人の人間」です。
+            自分を犠牲にして子どものために尽くす——これは美徳のように見えて、長期的には子どもにとっても良くない結果を生みます。
+            消耗した教員より、安定した教員の方が、子どもにとって良い影響を与えます。
+          </p>
+        </FoldItem>
+      </FoldGroup>
+      <div style={PANEL}>
         <p className="text-sm font-medium text-stone-700 mb-2">② 受診・休職を選択肢に入れる</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           眠れない、気分の落ち込みが続いているときは、心療内科・精神科を受診してください。頭痛など、体の症状があるときは、まず内科などで体の病気がないかを確かめてください。
@@ -387,31 +369,27 @@ export default function TeacherBurnout() {
           早めの休養が、最も効率的な対処です。詳しくは<Link to="/articles/burnout-which-clinic" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群は何科に行くべき?</Link>を参照してください。
         </p>
       </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 「学校以外の自分」を取り戻す</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          教員の多くは、自分が「教員」という役割と一体化しています。
-          これが「<strong>役割同一化</strong>」と呼ばれる状態で、教員失格=自分の人生失格、と感じやすくなります。
-          回復のためには、「教員ではない自分」の側面(趣味・家族・友人・身体感覚など)を意識的に育てることが重要です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 「校種・配置を変える」選択肢を検討</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「教員を辞める」だけが選択肢ではありません。<strong>校種を変える</strong>(小学校から中学校へ等)、<strong>担当を変える</strong>(担任から専科へ等)、<strong>校務分掌を変える</strong>、<strong>異動を希望する</strong>、など複数の選択肢があります。
-          負荷を生んでいる構造を変えるだけで、回復するケースも多いです。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">⑤ 「教員の構造を理解した」専門家との対話</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          一般のカウンセラーに「教員で疲れている」と話しても、業界特有の構造(校種・部活・保護者・校務分掌・人事異動)が伝わらないことがあります。
-          教員・支援職の構造を理解した専門家を選ぶことで、整理の精度が変わります。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="③ 「学校以外の自分」を取り戻す">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            教員の多くは、自分が「教員」という役割と一体化しています。
+            これが「<strong>役割同一化</strong>」と呼ばれる状態で、教員失格=自分の人生失格、と感じやすくなります。
+            回復のためには、「教員ではない自分」の側面(趣味・家族・友人・身体感覚など)を意識的に育てることが重要です。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ 「校種・配置を変える」選択肢を検討">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「教員を辞める」だけが選択肢ではありません。<strong>校種を変える</strong>(小学校から中学校へ等)、<strong>担当を変える</strong>(担任から専科へ等)、<strong>校務分掌を変える</strong>、<strong>異動を希望する</strong>、など複数の選択肢があります。
+            負荷を生んでいる構造を変えるだけで、回復するケースも多いです。
+          </p>
+        </FoldItem>
+        <FoldItem label="⑤ 「教員の構造を理解した」専門家との対話">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            一般のカウンセラーに「教員で疲れている」と話しても、業界特有の構造(校種・部活・保護者・校務分掌・人事異動)が伝わらないことがあります。
+            教員・支援職の構造を理解した専門家を選ぶことで、整理の精度が変わります。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>一人で抱え込まないために</h2>
       <p>

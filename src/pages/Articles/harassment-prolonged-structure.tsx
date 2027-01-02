@@ -2,6 +2,7 @@ import ArticleLayout from "../../components/ArticleLayout"
 import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { hotlineText } from "../../data/hotlines"
 import { Link } from "react-router-dom"
+import { FoldGroup, FoldItem } from "../../components/ArticleParts"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
@@ -144,44 +145,39 @@ export default function HarassmentProlongedStructure() {
         どれか一つではなく、複数が複合的に作用しているのが通常です。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 被害体験そのものの深さ</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          ハラスメントは、多くの場合、<strong>信頼関係や権力関係の中で起きる</strong>のが特徴です。
-          単発の偶発的な被害とは異なり、「信頼していた人から」「逃げられない関係の中で」「繰り返し」起きることが多いです。
-          このタイプの被害は<strong>複雑性PTSD(C-PTSD)</strong>を引き起こしやすく、単発のトラウマよりも回復に時間がかかります。
-          「<strong>裏切られた</strong>」「<strong>世界が安全ではなくなった</strong>」という根源的な感覚の崩れが、回復を長期化させます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 二次加害——周囲の言動による追加被害</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          被害そのものとは別に、周囲の言動が<strong>追加の被害</strong>を生むことを「<strong>二次加害(secondary victimization)</strong>」と呼びます。
-          「あなたにも落ち度があったのでは」「もう忘れて前に進もう」「大ごとにしないで」「あの人にも事情がある」など、<strong>悪意がない場合も含めて</strong>、被害者を追加で傷つけます。
-          二次加害は、最初の被害よりも回復を妨げることがあります。被害者は「ハラスメントそのもの」と「周囲から受ける二次被害」の<strong>二重の傷</strong>を抱えることになります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 沈黙の共謀——「中立」が被害者を孤立させる構造</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          周囲が「どちらの肩も持たない」「自分には関係ない」「巻き込まれたくない」という態度を取ることで、被害者が孤立する構造が生まれます。
-          被害者と加害者の力関係が非対称な状況での「中立」は、結果として<strong>既存の力関係(=加害者有利)を維持する</strong>ことになります。
-          被害者の側からは「<strong>誰も助けてくれない</strong>」「<strong>自分が悪いと思われている</strong>」という孤立感として体験され、長期化の最大の要因となります。
-          この現象を、ホロコースト研究者デボラ・リップシュタットは「<strong>沈黙の共謀</strong>」と呼びました。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 「夢の場」が「痛みの場」に変わる現象</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          ハラスメントは、被害者が大切にしていた場所・夢・関係性の中で起きることが多いです。
-          職場・学校・趣味のコミュニティ・尊敬していた人との関係——「<strong>そこに居たかった場所</strong>」「<strong>追いかけていた夢</strong>」が、被害によって<strong>痛みの記憶の場</strong>に変わってしまいます。
-          これは単なる「場所への嫌悪」ではなく、<Link to="/articles/self-complexity" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己複雑性</Link>を構成していた重要な要素を失う体験です。
-          「あの場所での自分」「あの夢を追っていた自分」が消えることで、自己の感覚そのものが崩れます。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="① 被害体験そのものの深さ">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            ハラスメントは、多くの場合、<strong>信頼関係や権力関係の中で起きる</strong>のが特徴です。
+            単発の偶発的な被害とは異なり、「信頼していた人から」「逃げられない関係の中で」「繰り返し」起きることが多いです。
+            このタイプの被害は<strong>複雑性PTSD(C-PTSD)</strong>を引き起こしやすく、単発のトラウマよりも回復に時間がかかります。
+            「<strong>裏切られた</strong>」「<strong>世界が安全ではなくなった</strong>」という根源的な感覚の崩れが、回復を長期化させます。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 二次加害——周囲の言動による追加被害">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            被害そのものとは別に、周囲の言動が<strong>追加の被害</strong>を生むことを「<strong>二次加害(secondary victimization)</strong>」と呼びます。
+            「あなたにも落ち度があったのでは」「もう忘れて前に進もう」「大ごとにしないで」「あの人にも事情がある」など、<strong>悪意がない場合も含めて</strong>、被害者を追加で傷つけます。
+            二次加害は、最初の被害よりも回復を妨げることがあります。被害者は「ハラスメントそのもの」と「周囲から受ける二次被害」の<strong>二重の傷</strong>を抱えることになります。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 沈黙の共謀——「中立」が被害者を孤立させる構造">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            周囲が「どちらの肩も持たない」「自分には関係ない」「巻き込まれたくない」という態度を取ることで、被害者が孤立する構造が生まれます。
+            被害者と加害者の力関係が非対称な状況での「中立」は、結果として<strong>既存の力関係(=加害者有利)を維持する</strong>ことになります。
+            被害者の側からは「<strong>誰も助けてくれない</strong>」「<strong>自分が悪いと思われている</strong>」という孤立感として体験され、長期化の最大の要因となります。
+            この現象を、ホロコースト研究者デボラ・リップシュタットは「<strong>沈黙の共謀</strong>」と呼びました。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ 「夢の場」が「痛みの場」に変わる現象">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            ハラスメントは、被害者が大切にしていた場所・夢・関係性の中で起きることが多いです。
+            職場・学校・趣味のコミュニティ・尊敬していた人との関係——「<strong>そこに居たかった場所</strong>」「<strong>追いかけていた夢</strong>」が、被害によって<strong>痛みの記憶の場</strong>に変わってしまいます。
+            これは単なる「場所への嫌悪」ではなく、<Link to="/articles/self-complexity" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己複雑性</Link>を構成していた重要な要素を失う体験です。
+            「あの場所での自分」「あの夢を追っていた自分」が消えることで、自己の感覚そのものが崩れます。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <LineCtaCompassion />
 

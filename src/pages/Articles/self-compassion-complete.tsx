@@ -1,5 +1,6 @@
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
+import { FoldGroup, FoldItem } from "../../components/ArticleParts"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
@@ -102,29 +103,26 @@ export default function SelfCompassionComplete() {
         ネフはセルフコンパッションを以下の3要素から構成されると定義しています。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 自分への優しさ(Self-Kindness)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          困難な状況・失敗・苦しみに直面したとき、自分を批判・非難するのではなく、<strong>優しさ・理解・暖かさで自分自身を扱う</strong>こと。
-          「自分はダメだ」「もっと頑張れたはず」ではなく、「これは大変だったね」「よくやっているよ」と自分に語りかけるあり方。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 共通の人間性(Common Humanity)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          苦しみ・失敗・不完全さは、自分だけのものではなく、<strong>人間として誰もが経験するもの</strong>と認識すること。
-          「こんなのは自分だけだ」「自分は人とは違う」という孤立感ではなく、「人間とはそういうものだ」「誰にも起こりうることだ」と捉えるあり方。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ マインドフルネス(Mindfulness)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          自分の苦しみを過剰にも過小にも評価せず、<strong>ありのままに気づき、観察する</strong>あり方。
-          苦しみを否定したり、逆に過剰に同一化したりせず、「今、私はつらいと感じている」とそのまま観察する姿勢。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="① 自分への優しさ(Self-Kindness)">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            困難な状況・失敗・苦しみに直面したとき、自分を批判・非難するのではなく、<strong>優しさ・理解・暖かさで自分自身を扱う</strong>こと。
+            「自分はダメだ」「もっと頑張れたはず」ではなく、「これは大変だったね」「よくやっているよ」と自分に語りかけるあり方。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 共通の人間性(Common Humanity)">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            苦しみ・失敗・不完全さは、自分だけのものではなく、<strong>人間として誰もが経験するもの</strong>と認識すること。
+            「こんなのは自分だけだ」「自分は人とは違う」という孤立感ではなく、「人間とはそういうものだ」「誰にも起こりうることだ」と捉えるあり方。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ マインドフルネス(Mindfulness)">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            自分の苦しみを過剰にも過小にも評価せず、<strong>ありのままに気づき、観察する</strong>あり方。
+            苦しみを否定したり、逆に過剰に同一化したりせず、「今、私はつらいと感じている」とそのまま観察する姿勢。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <p className="text-sm text-stone-600 leading-relaxed">
         これら3つの要素が組み合わさったとき、セルフコンパッションが機能します。
@@ -133,61 +131,55 @@ export default function SelfCompassionComplete() {
 
       <h2>セルフコンパッションと混同されやすい概念の違い</h2>
 
-      <div className="card space-y-3 text-sm">
-        <div>
-          <p className="font-medium text-stone-700 mb-1">セルフコンパッション vs 自己肯定感(Self-Esteem)</p>
+      <FoldGroup>
+        <FoldItem open label="セルフコンパッション vs 自己肯定感(Self-Esteem)">
           <p className="text-stone-600 leading-[1.9]">
             自己肯定感は「自分への肯定的な評価」に基づきます。良い面・成功・達成があるときに高まり、失敗・批判で揺らぎます。
             セルフコンパッションは評価には依存せず、<strong>うまくいかないときの自分にも優しくいられる</strong>あり方です。
             研究では、自己肯定感より安定的な心理的健康をもたらすとされています。
           </p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">セルフコンパッション vs 自己甘さ・甘やかし</p>
+        </FoldItem>
+        <FoldItem label="セルフコンパッション vs 自己甘さ・甘やかし">
           <p className="text-stone-600 leading-[1.9]">
             セルフコンパッションは「責任を回避する甘さ」ではありません。
             研究では、セルフコンパッションの高い人は、自分の過ちを認め、改善する力がむしろ高いことが示されています。
             自分を責めずに、客観的に状況を見ることで、建設的な行動につながります。
           </p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">セルフコンパッション vs 自己中心性</p>
+        </FoldItem>
+        <FoldItem label="セルフコンパッション vs 自己中心性">
           <p className="text-stone-600 leading-[1.9]">
             自分を大切にすることは、自己中心的になることではありません。
             むしろ自分への思いやりが満たされている人は、他者にも余裕を持って優しくできることが研究で示されています。
             「自分を優先する」のではなく、「自分と他者を同じように大切にする」あり方です。
           </p>
-        </div>
-      </div>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>支援職にセルフコンパッションが必要な理由</h2>
       <p>
         支援職は職業として他者への思いやりを実践していますが、その思いやりを<strong>自分自身に向けることが極めて難しい</strong>職業構造の中にいます。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 「与える側」のアイデンティティ</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          支援職は「与える側」「ケアする側」というアイデンティティが強く、「自分がケアを受ける側になる」ことに抵抗があります。
-          自分への思いやりを向けることが、職業的アイデンティティと矛盾するように感じられます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 「自分に厳しい」が美徳とされる文化</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          医療・福祉・教育の職場には、「自分に厳しく、他者に優しく」が美徳とされる文化が残っていることがあります。
-          自分に優しくすることが「甘え」「プロ意識の欠如」と見なされる懸念から、自分への思いやりを抑制してしまいます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 共感疲労・燃え尽き予防の鍵</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          研究では、セルフコンパッションの高い支援職は、<Link to="/articles/compassion-fatigue-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労</Link>・燃え尽きのリスクが低いことが示されています。
-          自分への思いやりが、他者ケアの「燃料」になります。自分が枯渇していては、長期的に他者をケアし続けることはできません。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="① 「与える側」のアイデンティティ">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            支援職は「与える側」「ケアする側」というアイデンティティが強く、「自分がケアを受ける側になる」ことに抵抗があります。
+            自分への思いやりを向けることが、職業的アイデンティティと矛盾するように感じられます。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 「自分に厳しい」が美徳とされる文化">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            医療・福祉・教育の職場には、「自分に厳しく、他者に優しく」が美徳とされる文化が残っていることがあります。
+            自分に優しくすることが「甘え」「プロ意識の欠如」と見なされる懸念から、自分への思いやりを抑制してしまいます。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 共感疲労・燃え尽き予防の鍵">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            研究では、セルフコンパッションの高い支援職は、<Link to="/articles/compassion-fatigue-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労</Link>・燃え尽きのリスクが低いことが示されています。
+            自分への思いやりが、他者ケアの「燃料」になります。自分が枯渇していては、長期的に他者をケアし続けることはできません。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>国内の研究からわかること</h2>
       <p>
@@ -236,90 +228,76 @@ export default function SelfCompassionComplete() {
 
       <h2>関連する心理学概念</h2>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 共感疲労(Compassion Fatigue)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          他者への共感によって生じる消耗。セルフコンパッションは共感疲労の予防・回復の重要な要素として研究されています。
-          詳細は<Link to="/articles/compassion-fatigue-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労とは(総合解説)</Link>。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 自己機能(Self-Function)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「感じる」「望む」「選ぶ」という心理的働き。セルフコンパッションは自己機能を健全に保つための土台となります。
-          詳細は<Link to="/articles/self-function-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己機能とは</Link>。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 自己批判(Self-Criticism)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          セルフコンパッションの対極にある状態。自分を批判・非難する思考パターンで、抑うつ・不安と強く関連します。
-          <Link to="/articles/helper-self-blame" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自責感</Link>と密接に関連します。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ マインドフルネス(Mindfulness)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          セルフコンパッションの3要素の一つ。「今この瞬間に、判断せずに気づく」あり方。
-          自己批判のループから抜け出すための入り口になります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">⑤ ワーキングモデル(Working Model)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          幼少期の体験から作られる「自分・他者・関係」についての内側のパターン。
-          「自分には優しさを向けてはいけない」というワーキングモデルが定着している場合、セルフコンパッションへの強い抵抗が生まれます。
-          詳細は<Link to="/articles/working-model" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">ワーキングモデル</Link>。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem open label="① 共感疲労(Compassion Fatigue)">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            他者への共感によって生じる消耗。セルフコンパッションは共感疲労の予防・回復の重要な要素として研究されています。
+            詳細は<Link to="/articles/compassion-fatigue-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労とは(総合解説)</Link>。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 自己機能(Self-Function)">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「感じる」「望む」「選ぶ」という心理的働き。セルフコンパッションは自己機能を健全に保つための土台となります。
+            詳細は<Link to="/articles/self-function-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己機能とは</Link>。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 自己批判(Self-Criticism)">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            セルフコンパッションの対極にある状態。自分を批判・非難する思考パターンで、抑うつ・不安と強く関連します。
+            <Link to="/articles/helper-self-blame" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自責感</Link>と密接に関連します。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ マインドフルネス(Mindfulness)">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            セルフコンパッションの3要素の一つ。「今この瞬間に、判断せずに気づく」あり方。
+            自己批判のループから抜け出すための入り口になります。
+          </p>
+        </FoldItem>
+        <FoldItem label="⑤ ワーキングモデル(Working Model)">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            幼少期の体験から作られる「自分・他者・関係」についての内側のパターン。
+            「自分には優しさを向けてはいけない」というワーキングモデルが定着している場合、セルフコンパッションへの強い抵抗が生まれます。
+            詳細は<Link to="/articles/working-model" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">ワーキングモデル</Link>。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>セルフコンパッションを身につけるための方法</h2>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 「親友に語りかけるように」自分に語りかける</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          自分を責めている瞬間、「もしこれが親友だったら、自分は何と言うだろう?」と考えてみてください。
-          親友には「大変だったね」「あなたのせいじゃないよ」と言えるのに、自分にはそれが言えていないことに気づきます。
-          同じ言葉を、自分にかけてみる。これがセルフコンパッションの第一歩です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 「これも人間として普通」と捉える</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          失敗・落ち込み・恥ずかしさを感じたとき、「これは自分だけの問題」ではなく「人間として誰もが経験すること」と認識する。
-          孤立感が和らぎ、自分への厳しさが緩みます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 身体への優しさから始める</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「心への優しさ」が難しい場合、まず身体への優しさから始めます。
-          温かいお茶を飲む・お風呂にゆっくり浸かる・好きな音楽を聴く——身体が緩むことで、心の緊張も和らぎます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 自己批判を「対話」にする</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「ダメな自分」を責めるのではなく、「なぜ自分はそんなに厳しいんだろう?」と問いかける。
-          自己批判を「敵」ではなく「対話の相手」として扱うことで、批判のループから抜けやすくなります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">⑤ MSC(マインドフル・セルフコンパッション)プログラム</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          研究で効果が示されている8週間のプログラム。書籍やオンラインで学ぶこともできます。
-          ただし、もともと「自分への優しさに違和感を感じる」方は、いきなりプログラムに入ると抵抗感が強くなることもあります。
-          その場合は、まず抵抗感の正体を整理することから始めるのが効果的です。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem open label="① 「親友に語りかけるように」自分に語りかける">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            自分を責めている瞬間、「もしこれが親友だったら、自分は何と言うだろう?」と考えてみてください。
+            親友には「大変だったね」「あなたのせいじゃないよ」と言えるのに、自分にはそれが言えていないことに気づきます。
+            同じ言葉を、自分にかけてみる。これがセルフコンパッションの第一歩です。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 「これも人間として普通」と捉える">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            失敗・落ち込み・恥ずかしさを感じたとき、「これは自分だけの問題」ではなく「人間として誰もが経験すること」と認識する。
+            孤立感が和らぎ、自分への厳しさが緩みます。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 身体への優しさから始める">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「心への優しさ」が難しい場合、まず身体への優しさから始めます。
+            温かいお茶を飲む・お風呂にゆっくり浸かる・好きな音楽を聴く——身体が緩むことで、心の緊張も和らぎます。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ 自己批判を「対話」にする">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「ダメな自分」を責めるのではなく、「なぜ自分はそんなに厳しいんだろう?」と問いかける。
+            自己批判を「敵」ではなく「対話の相手」として扱うことで、批判のループから抜けやすくなります。
+          </p>
+        </FoldItem>
+        <FoldItem label="⑤ MSC(マインドフル・セルフコンパッション)プログラム">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            研究で効果が示されている8週間のプログラム。書籍やオンラインで学ぶこともできます。
+            ただし、もともと「自分への優しさに違和感を感じる」方は、いきなりプログラムに入ると抵抗感が強くなることもあります。
+            その場合は、まず抵抗感の正体を整理することから始めるのが効果的です。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>「自分に優しくする」ことへの抵抗</h2>
       <p>

@@ -2,6 +2,7 @@ import ArticleLayout from "../../components/ArticleLayout"
 import EmergencyText from "../../components/EmergencyText"
 import HotlineList from "../../components/HotlineList"
 import { Link } from "react-router-dom"
+import { Core, FoldGroup, FoldItem, Points } from "../../components/ArticleParts"
 
 const FAQ_ITEMS = [
   {
@@ -46,12 +47,12 @@ export default function QuitJobNoNext() {
       <p>
         近いものから読んでください。いくつか重なっていてもかまいません。
       </p>
-      <ul>
-        <li><strong>求人のこと</strong>：応募したい仕事がない。条件が下がりそう。</li>
-        <li><strong>お金と生活のこと</strong>：収入が止まるのが怖い。家族や家賃のことがある。</li>
-        <li><strong>心と体のこと</strong>：疲れていて、探す時間や力が残っていない。</li>
-        <li><strong>これからのこと</strong>：離れたいけれど、次に何をしたいのかわからない。</li>
-      </ul>
+      <Points items={[
+        <><strong>求人のこと</strong>：応募したい仕事がない。条件が下がりそう。</>,
+        <><strong>お金と生活のこと</strong>：収入が止まるのが怖い。家族や家賃のことがある。</>,
+        <><strong>心と体のこと</strong>：疲れていて、探す時間や力が残っていない。</>,
+        <><strong>これからのこと</strong>：離れたいけれど、次に何をしたいのかわからない。</>,
+      ]} />
 
       <h2>求人のことで動けないとき</h2>
       <p>
@@ -61,20 +62,20 @@ export default function QuitJobNoNext() {
         また、倍率が高くても、給与や勤務時間、職場の環境がよいとは限りません。自分の希望に合う求人があるかは、別の話です。介護や福祉の仕事をしている人なら、「求人はある。でも、同じ働き方には戻りたくない」ということもあるでしょう。
       </p>
       <p><strong>今の仕事を続けながらできること</strong></p>
-      <ul>
-        <li>ハローワークは、働いている人も登録できます。すぐに応募しなくても、求人の様子を聞いたり、書類の相談をしたりできます。費用はかかりません。</li>
-        <li>ゆずれない条件を、2つか3つに絞って書いてみます。「夜勤がない」「通勤が40分以内」「手取りがこの額以上」といった形です。</li>
-      </ul>
+      <Points items={[
+        <>ハローワークは、働いている人も登録できます。すぐに応募しなくても、求人の様子を聞いたり、書類の相談をしたりできます。費用はかかりません。</>,
+        <>ゆずれない条件を、2つか3つに絞って書いてみます。「夜勤がない」「通勤が40分以内」「手取りがこの額以上」といった形です。</>,
+      ]} />
 
       <h2>お金と生活のことで動けないとき</h2>
-      <p>
+      <Core>
         お金の心配は、気持ちの持ち方で消すものではありません。まず、数字にしてみます。
-      </p>
-      <ul>
-        <li>毎月、必ず出ていくお金</li>
-        <li>使ってもよい貯金の額と、それで暮らせる月数</li>
-        <li>家族と話しておくこと</li>
-      </ul>
+      </Core>
+      <Points items={[
+        <>毎月、必ず出ていくお金</>,
+        <>使ってもよい貯金の額と、それで暮らせる月数</>,
+        <>家族と話しておくこと</>,
+      ]} />
       <p>
         書き出すのがつらいときは、あとまわしでかまいません。お金のことは、市区町村の窓口でも相談できます。
       </p>
@@ -82,20 +83,23 @@ export default function QuitJobNoNext() {
         次に、退職したあとの制度です。<strong>手続きの期限が短いものや、退職日によって扱いが変わるものがあるため、退職日を決める前に確かめておくと安心です。</strong>
       </p>
 
-      <h3>失業給付（雇用保険の基本手当）</h3>
-      <p>
-        働く意思があり、いつでも働ける状態で、仕事を探している人のための給付です。原則として、辞める前の2年間に、雇用保険に入っていた期間が通算12か月以上必要です。雇用保険の加入期間は、離職日から1か月ごとに区切り、賃金支払いの基礎となった日数が11日以上ある月を1か月と数えます。11日以上ある月が12か月に満たない場合は、賃金支払いの基礎となった時間数が80時間以上ある月も1か月として数えます（<a href="https://www.hellowork.mhlw.go.jp/help/question05.html" target="_blank" rel="noopener noreferrer" className={LINK}>ハローワークの説明</a>）。
-      </p>
-      <p>
-        支給が始まるまでには、次の期間があります。
-      </p>
-      <ul>
-        <li><strong>待期</strong>：ハローワークで求職の申込みをし、受給資格の決定を受けた日から、通算7日間。辞めた理由にかかわらず、全員にあります。</li>
-        <li><strong>給付制限</strong>：正当な理由のない自己都合退職では、待期のあと、原則1か月は支給されません（2025年4月1日以降の離職）。離職日からさかのぼって5年間に、正当な理由のない自己都合退職で受給資格の決定を2回以上受けている場合は、3か月になります。</li>
-      </ul>
-      <p>
-        病気、家族の介護、長時間の残業、ハラスメントなどで辞めた場合は、給付制限や、必要な加入期間の条件が変わることがあります。「特定受給資格者」や「特定理由離職者」に当たるとハローワークが判断した場合に限り、加入期間は、辞める前の1年間に通算6か月以上でよいことになっています。診断書や勤務の記録などを残しておくと、相談しやすくなります。
-      </p>
+      <FoldGroup>
+        <FoldItem heading label="失業給付（雇用保険の基本手当）">
+          <p>
+            働く意思があり、いつでも働ける状態で、仕事を探している人のための給付です。原則として、辞める前の2年間に、雇用保険に入っていた期間が通算12か月以上必要です。雇用保険の加入期間は、離職日から1か月ごとに区切り、賃金支払いの基礎となった日数が11日以上ある月を1か月と数えます。11日以上ある月が12か月に満たない場合は、賃金支払いの基礎となった時間数が80時間以上ある月も1か月として数えます（<a href="https://www.hellowork.mhlw.go.jp/help/question05.html" target="_blank" rel="noopener noreferrer" className={LINK}>ハローワークの説明</a>）。
+          </p>
+          <p>
+            支給が始まるまでには、次の期間があります。
+          </p>
+          <ul>
+            <li><strong>待期</strong>：ハローワークで求職の申込みをし、受給資格の決定を受けた日から、通算7日間。辞めた理由にかかわらず、全員にあります。</li>
+            <li><strong>給付制限</strong>：正当な理由のない自己都合退職では、待期のあと、原則1か月は支給されません（2025年4月1日以降の離職）。離職日からさかのぼって5年間に、正当な理由のない自己都合退職で受給資格の決定を2回以上受けている場合は、3か月になります。</li>
+          </ul>
+          <p>
+            病気、家族の介護、長時間の残業、ハラスメントなどで辞めた場合は、給付制限や、必要な加入期間の条件が変わることがあります。「特定受給資格者」や「特定理由離職者」に当たるとハローワークが判断した場合に限り、加入期間は、辞める前の1年間に通算6か月以上でよいことになっています。診断書や勤務の記録などを残しておくと、相談しやすくなります。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h3>健康保険</h3>
       <p>
@@ -123,10 +127,13 @@ export default function QuitJobNoNext() {
         </li>
       </ul>
 
-      <h3>暮らしを支える、ほかの制度</h3>
-      <p>
-        無料の職業訓練を受けながら給付金を受けられる「求職者支援制度」や、家賃を補助する「住居確保給付金」があります。どちらも、収入や資産などの条件があり、誰でも使えるわけではありません。求職者支援制度はハローワーク、住居確保給付金は市区町村の相談窓口で確かめられます。
-      </p>
+      <FoldGroup>
+        <FoldItem heading label="暮らしを支える、ほかの制度">
+          <p>
+            無料の職業訓練を受けながら給付金を受けられる「求職者支援制度」や、家賃を補助する「住居確保給付金」があります。どちらも、収入や資産などの条件があり、誰でも使えるわけではありません。求職者支援制度はハローワーク、住居確保給付金は市区町村の相談窓口で確かめられます。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h3>退職日を決める前のチェック</h3>
       <div className="card space-y-2 text-sm text-stone-600">
@@ -185,9 +192,9 @@ export default function QuitJobNoNext() {
       </div>
 
       <h2>次に何をしたいのか、わからないとき</h2>
-      <p>
+      <Core>
         「離れたい理由」と「次に望むこと」は、別の問いです。次の希望が決まっていなくても、離れたい理由は書けます。
-      </p>
+      </Core>
       <p>
         たとえば、「急な呼び出しがつらい」なら、「休みの日に連絡が来ない職場」が条件になります。「記録に追われる」なら、「記録の時間が勤務に入っているか」を面接で聞けます。
       </p>
@@ -199,46 +206,43 @@ export default function QuitJobNoNext() {
       <p>
         支援の現場での経験をもとに、筆者が整理したものです。順番に意味はなく、どれかをすすめるものでもありません。お金、家族、体調、職場の事情に照らして、考える手がかりにしてください。途中で変えてもかまいません。
       </p>
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">働きながら探す</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          <strong>合いやすい状況</strong>：収入を止められない。今の仕事を、しばらくは続けられる<br />
-          <strong>確かめること</strong>：探す時間をどこでつくるか<br />
-          <strong>注意点</strong>：疲れが強いときは、負担が重なりやすい
-        </p>
-      </div>
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">今の職場で調整する</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          <strong>合いやすい状況</strong>：つらさの理由が、担当や勤務時間、特定の業務にある<br />
-          <strong>確かめること</strong>：配置転換や時短などの制度があるか。誰に相談できるか<br />
-          <strong>注意点</strong>：希望どおりになるとは限らない
-        </p>
-      </div>
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">休む（有給休暇・休職）</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          <strong>合いやすい状況</strong>：体調の変化があり、仕事を続けながらの調整が難しい<br />
-          <strong>確かめること</strong>：休職できるかは会社の決まりによる。主治医の意見、傷病手当金の条件<br />
-          <strong>注意点</strong>：休んでいる間の収入が減ることがある
-        </p>
-      </div>
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">次を決めてから退職する</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          <strong>合いやすい状況</strong>：収入や保険の切れ目をつくりたくない<br />
-          <strong>確かめること</strong>：新しい職場の条件を、書面で確かめる<br />
-          <strong>注意点</strong>：決まるまでの時間が読みにくい
-        </p>
-      </div>
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">次を決めずに退職する</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          <strong>どんな方法か</strong>：退職後の生活費や保険、体調面の見通しを確認したうえで、次の仕事を探す時間を確保する<br />
-          <strong>確かめること</strong>：「退職日を決める前のチェック」の項目<br />
-          <strong>注意点</strong>：次が決まるまでの長さは、人によって違う
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="働きながら探す">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            <strong>合いやすい状況</strong>：収入を止められない。今の仕事を、しばらくは続けられる<br />
+            <strong>確かめること</strong>：探す時間をどこでつくるか<br />
+            <strong>注意点</strong>：疲れが強いときは、負担が重なりやすい
+          </p>
+        </FoldItem>
+        <FoldItem label="今の職場で調整する">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            <strong>合いやすい状況</strong>：つらさの理由が、担当や勤務時間、特定の業務にある<br />
+            <strong>確かめること</strong>：配置転換や時短などの制度があるか。誰に相談できるか<br />
+            <strong>注意点</strong>：希望どおりになるとは限らない
+          </p>
+        </FoldItem>
+        <FoldItem label="休む（有給休暇・休職）">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            <strong>合いやすい状況</strong>：体調の変化があり、仕事を続けながらの調整が難しい<br />
+            <strong>確かめること</strong>：休職できるかは会社の決まりによる。主治医の意見、傷病手当金の条件<br />
+            <strong>注意点</strong>：休んでいる間の収入が減ることがある
+          </p>
+        </FoldItem>
+        <FoldItem label="次を決めてから退職する">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            <strong>合いやすい状況</strong>：収入や保険の切れ目をつくりたくない<br />
+            <strong>確かめること</strong>：新しい職場の条件を、書面で確かめる<br />
+            <strong>注意点</strong>：決まるまでの時間が読みにくい
+          </p>
+        </FoldItem>
+        <FoldItem label="次を決めずに退職する">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            <strong>どんな方法か</strong>：退職後の生活費や保険、体調面の見通しを確認したうえで、次の仕事を探す時間を確保する<br />
+            <strong>確かめること</strong>：「退職日を決める前のチェック」の項目<br />
+            <strong>注意点</strong>：次が決まるまでの長さは、人によって違う
+          </p>
+        </FoldItem>
+      </FoldGroup>
       <p>
         研究では、失業中の人に心の不調が多いことが報告されています。一方、スウェーデンの正規雇用の人を2年間調べた研究では、合わない職場にいて、ほかに仕事もないと感じ続けている人の健康状態がよくないと報告されています。
       </p>

@@ -1,6 +1,7 @@
 import ArticleLayout from "../../components/ArticleLayout"
 import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
+import { FoldGroup, FoldItem, PANEL } from "../../components/ArticleParts"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
@@ -132,54 +133,47 @@ export default function ParentingBurnout() {
 
       <h2>育児バーンアウトを生む5つの構造</h2>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 24時間365日のオンコール</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          看護師でも介護士でも、勤務時間が終われば「離れる」ことができます。
-          しかし育児は、特に乳幼児期は<strong>24時間365日のオンコール状態</strong>です。
-          夜中も泣き声で起きる、休日も気が抜けない、自分の時間がほぼない——
-          この「離れる時間がない」構造が、職業バーンアウトより深い消耗を生むことがあります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 成果が見えにくい</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          仕事なら「業務を完了した」「目標を達成した」という<strong>成果のサイクル</strong>が短期間で見えます。
-          育児は、毎日同じことの繰り返しに見え、成果が10年20年後の子どもの人生にしか現れません。
-          「<strong>自分のやっていることに意味があるのか</strong>」が見えにくく、達成感の低下に直結します。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 「母親/父親なら当たり前」の規範</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「母親/父親なら子どもを愛して当然」「母性/父性があるなら自然にできる」「育児が辛いと感じるのは親失格」——
-          これらの規範が、サインに気づくことを遅らせます。
-          特に「<strong>母性</strong>」「<strong>父性</strong>」は本能のように語られがちですが、これらは文化的に作られた概念であり、自然に湧き出るものではありません。
-          規範を内面化すると、「辛い」と感じる自分を責め続けることになります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 社会的孤立</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          育児中は、社会との接点が極端に減ることがあります。
-          仕事を辞めた・産休育休中・転居・パートナーが多忙——様々な理由で、大人との関わりが激減し、「<strong>孤育て</strong>」状態になります。
-          孤立は心理的消耗を最大化する要因です。
-          専業育児であれ、共働きであれ、育児中の親は孤立しやすい構造があります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">⑤ 「逃げ場がない」構造</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          仕事なら「辞める」「転職する」という選択肢があります。
-          育児には、原理的に「辞める」が存在しません。
-          「<strong>逃げ場がない</strong>」という感覚自体が、深い絶望感を生みます。
-          短期的に「離れる時間を作る」(預ける・休む)ことはできますが、長期的に「降りる」ことはできない構造です。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem open label="① 24時間365日のオンコール">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            看護師でも介護士でも、勤務時間が終われば「離れる」ことができます。
+            しかし育児は、特に乳幼児期は<strong>24時間365日のオンコール状態</strong>です。
+            夜中も泣き声で起きる、休日も気が抜けない、自分の時間がほぼない——
+            この「離れる時間がない」構造が、職業バーンアウトより深い消耗を生むことがあります。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 成果が見えにくい">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            仕事なら「業務を完了した」「目標を達成した」という<strong>成果のサイクル</strong>が短期間で見えます。
+            育児は、毎日同じことの繰り返しに見え、成果が10年20年後の子どもの人生にしか現れません。
+            「<strong>自分のやっていることに意味があるのか</strong>」が見えにくく、達成感の低下に直結します。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 「母親/父親なら当たり前」の規範">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「母親/父親なら子どもを愛して当然」「母性/父性があるなら自然にできる」「育児が辛いと感じるのは親失格」——
+            これらの規範が、サインに気づくことを遅らせます。
+            特に「<strong>母性</strong>」「<strong>父性</strong>」は本能のように語られがちですが、これらは文化的に作られた概念であり、自然に湧き出るものではありません。
+            規範を内面化すると、「辛い」と感じる自分を責め続けることになります。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ 社会的孤立">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            育児中は、社会との接点が極端に減ることがあります。
+            仕事を辞めた・産休育休中・転居・パートナーが多忙——様々な理由で、大人との関わりが激減し、「<strong>孤育て</strong>」状態になります。
+            孤立は心理的消耗を最大化する要因です。
+            専業育児であれ、共働きであれ、育児中の親は孤立しやすい構造があります。
+          </p>
+        </FoldItem>
+        <FoldItem label="⑤ 「逃げ場がない」構造">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            仕事なら「辞める」「転職する」という選択肢があります。
+            育児には、原理的に「辞める」が存在しません。
+            「<strong>逃げ場がない</strong>」という感覚自体が、深い絶望感を生みます。
+            短期的に「離れる時間を作る」(預ける・休む)ことはできますが、長期的に「降りる」ことはできない構造です。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <LineCtaCompassion />
 
@@ -188,45 +182,39 @@ export default function ParentingBurnout() {
         育児バーンアウトは、職業バーンアウトとは少し違う症状パターンを示します。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 「子どもが可愛く思えない」罪悪感</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          以前は可愛いと感じた子どもに対して、感情が動かなくなる・「面倒だ」と感じてしまう——
-          これは脱人格化症状であり、<strong>正常な防衛反応</strong>です。
-          しかし「親なら可愛いと思うべき」という規範のため、強い罪悪感に繋がり、自己否定が深まります。
-          この自責こそが、回復を遅らせる最大の要因です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 「いい親」を演じる消耗</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          家の中では子どもの前で「いい親」を演じ、外では他の親や周囲に「ちゃんとやっている親」を見せようとする——
-          24時間続く感情労働です。
-          疲れていても笑顔を作る、イライラを抑えて穏やかに対応する、SNSでは幸せな家族の姿を見せる——
-          これらが日常化することで、消耗が深まります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 子どもへのイライラと自己嫌悪</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          子どものちょっとした行動に過剰反応する・大きな声を出してしまう・後で「あんなことを言わなければよかった」と後悔する——
-          これは「親としての資質」ではなく、エネルギーが枯渇しているサインです。
-          イライラ→自己嫌悪→さらに消耗、という悪循環に陥りやすいです。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 「自分が誰なのかわからない」感覚</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          育児中は「○○ちゃんのお母さん/お父さん」という<strong>役割としての自分</strong>が前面に出て、それ以外の自分が見えなくなることがあります。
-          趣味・友人・以前の仕事・自分の感覚——「自分らしさ」が消えていく感覚は、<Link to="/articles/self-complexity" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己複雑性</Link>の低下が起きているサインです。
-          これは産後うつとは別の、構造的な消耗です。
-        </p>
-      </div>
-
-      <div className="card">
+      <FoldGroup>
+        <FoldItem label="① 「子どもが可愛く思えない」罪悪感">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            以前は可愛いと感じた子どもに対して、感情が動かなくなる・「面倒だ」と感じてしまう——
+            これは脱人格化症状であり、<strong>正常な防衛反応</strong>です。
+            しかし「親なら可愛いと思うべき」という規範のため、強い罪悪感に繋がり、自己否定が深まります。
+            この自責こそが、回復を遅らせる最大の要因です。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 「いい親」を演じる消耗">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            家の中では子どもの前で「いい親」を演じ、外では他の親や周囲に「ちゃんとやっている親」を見せようとする——
+            24時間続く感情労働です。
+            疲れていても笑顔を作る、イライラを抑えて穏やかに対応する、SNSでは幸せな家族の姿を見せる——
+            これらが日常化することで、消耗が深まります。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 子どもへのイライラと自己嫌悪">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            子どものちょっとした行動に過剰反応する・大きな声を出してしまう・後で「あんなことを言わなければよかった」と後悔する——
+            これは「親としての資質」ではなく、エネルギーが枯渇しているサインです。
+            イライラ→自己嫌悪→さらに消耗、という悪循環に陥りやすいです。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ 「自分が誰なのかわからない」感覚">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            育児中は「○○ちゃんのお母さん/お父さん」という<strong>役割としての自分</strong>が前面に出て、それ以外の自分が見えなくなることがあります。
+            趣味・友人・以前の仕事・自分の感覚——「自分らしさ」が消えていく感覚は、<Link to="/articles/self-complexity" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己複雑性</Link>の低下が起きているサインです。
+            これは産後うつとは別の、構造的な消耗です。
+          </p>
+        </FoldItem>
+      </FoldGroup>
+      <div style={PANEL}>
         <p className="text-sm font-medium text-stone-700 mb-2">⑤ 身体症状の長期化</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           慢性的な疲労感・頭痛・腰痛・不眠・胃腸の不調——
@@ -292,36 +280,32 @@ export default function ParentingBurnout() {
 
       <h2>回復への4ステップ</h2>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 「親規範」を一旦手放す</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「母親/父親なら〇〇すべき」という規範を一旦手放すことが、回復の入口です。
-          あなたは「親」である前に「一人の人間」です。
-          自分を犠牲にして子どものために尽くす——これは美徳のように見えて、長期的には子どもにとっても良くない結果を生みます。
-          消耗した親より、安定した親の方が、子どもにとって良い影響を与えます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 「離れる時間」を死守する</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          短時間でいいので、<strong>子どもから物理的に離れる時間</strong>を意識的に作ります。
-          パートナーに預ける・一時保育を使う・家族に頼る・有料の託児を使う——どんな手段でも構いません。
-          「離れたら罪悪感」が出るかもしれませんが、それは構造の問題ではなく、自己犠牲スキーマが反応しているだけです。
-          離れる時間を持つことが、結果として子どもにも良い関わりを取り戻す土台になります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 「親以外の自分」を取り戻す</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          育児中は「親としての自分」が前面に出て、それ以外の側面が見えなくなります。
-          趣味・友人関係・以前の仕事・身体感覚・好きなこと——「<strong>親以外の自分</strong>」を意識的に育てることが、自己複雑性の回復につながります。
-          1日10分でもいい。「親としてではない時間」を持つことが、長期的な持続性を支えます。
-        </p>
-      </div>
-
-      <div className="card">
+      <FoldGroup>
+        <FoldItem open label="① 「親規範」を一旦手放す">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「母親/父親なら〇〇すべき」という規範を一旦手放すことが、回復の入口です。
+            あなたは「親」である前に「一人の人間」です。
+            自分を犠牲にして子どものために尽くす——これは美徳のように見えて、長期的には子どもにとっても良くない結果を生みます。
+            消耗した親より、安定した親の方が、子どもにとって良い影響を与えます。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 「離れる時間」を死守する">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            短時間でいいので、<strong>子どもから物理的に離れる時間</strong>を意識的に作ります。
+            パートナーに預ける・一時保育を使う・家族に頼る・有料の託児を使う——どんな手段でも構いません。
+            「離れたら罪悪感」が出るかもしれませんが、それは構造の問題ではなく、自己犠牲スキーマが反応しているだけです。
+            離れる時間を持つことが、結果として子どもにも良い関わりを取り戻す土台になります。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 「親以外の自分」を取り戻す">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            育児中は「親としての自分」が前面に出て、それ以外の側面が見えなくなります。
+            趣味・友人関係・以前の仕事・身体感覚・好きなこと——「<strong>親以外の自分</strong>」を意識的に育てることが、自己複雑性の回復につながります。
+            1日10分でもいい。「親としてではない時間」を持つことが、長期的な持続性を支えます。
+          </p>
+        </FoldItem>
+      </FoldGroup>
+      <div style={PANEL}>
         <p className="text-sm font-medium text-stone-700 mb-2">④ 「構造を理解した専門家」と対話する</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           一人で構造を見ることは難しいです。
@@ -336,23 +320,22 @@ export default function ParentingBurnout() {
         育児バーンアウトからの回復には、パートナーや家族の協力が大きく影響します。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">パートナーへの伝え方</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          パートナーに状況を伝えるとき、「<strong>感情の説明</strong>」より「<strong>事実と必要なこと</strong>」を伝える方が伝わりやすいです。
-          例:「育児バーンアウトかもしれない。週に1回、3時間だけ一人の時間が必要」など、具体的に依頼します。
-          相手も状況を理解していないことが多いので、「察してほしい」ではなく「言葉にして伝える」ことが現実的です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">「協力してくれない」と感じる場合</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          パートナーが協力的でない・育児にコミットしていない場合、それ自体が大きなストレス源です。
-          一人で抱えるのではなく、夫婦のコミュニケーション自体を整理することも視野に入れてください。
-          家族カウンセリングなどの選択肢もあります。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="パートナーへの伝え方">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            パートナーに状況を伝えるとき、「<strong>感情の説明</strong>」より「<strong>事実と必要なこと</strong>」を伝える方が伝わりやすいです。
+            例:「育児バーンアウトかもしれない。週に1回、3時間だけ一人の時間が必要」など、具体的に依頼します。
+            相手も状況を理解していないことが多いので、「察してほしい」ではなく「言葉にして伝える」ことが現実的です。
+          </p>
+        </FoldItem>
+        <FoldItem label="「協力してくれない」と感じる場合">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            パートナーが協力的でない・育児にコミットしていない場合、それ自体が大きなストレス源です。
+            一人で抱えるのではなく、夫婦のコミュニケーション自体を整理することも視野に入れてください。
+            家族カウンセリングなどの選択肢もあります。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>こんな状態なら早めの整理を</h2>
       <div className="card space-y-1.5 text-sm text-stone-600">

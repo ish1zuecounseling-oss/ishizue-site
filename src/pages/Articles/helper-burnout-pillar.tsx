@@ -2,6 +2,7 @@ import ArticleLayout from "../../components/ArticleLayout"
 import { AfterHoursText } from "../../components/EmergencyText"
 import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
+import { Core, FoldGroup, FoldItem } from "../../components/ArticleParts"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
@@ -143,34 +144,31 @@ export default function HelperBurnoutPillar() {
         一般的なバーンアウト(オフィスワーカーや営業職など)と、支援職のバーンアウトには重要な違いがあります。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 感情労働の蓄積が背景にある</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          支援職は仕事中、利用者のために<strong>自分の感情を演じ続ける</strong>必要があります。
-          疲れていても穏やかに、悲しくても笑顔で、苛立っていても共感的に。
-          この<Link to="/articles/emotional-labor-what-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感情労働</Link>の蓄積が、バーンアウトの主要な要因です。
-          一般のバーンアウトと違い、「がんばればなんとかなる」では解決しない理由がここにあります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 共感疲労と複合する</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          支援職は利用者の苦しみに共感し続ける仕事です。
-          この<Link to="/articles/compassion-fatigue-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労</Link>が、バーンアウトと重なって進行することが多いです。
-          共感疲労だけでもつらいところに、バーンアウトが重なることがあります。
-          そのため、仕事の量だけでなく、共感による疲れにも目を向ける必要があります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 「弱音を吐けない」職場文化</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          支援職の職場には「自分が頑張るべき」「弱音は禁物」という文化が残っています。
-          結果、限界が来てもサインを無視し続け、<strong>身体が反応として表現するまで気づけない</strong>構造があります。
-          「自分が辛い」と認めること自体が難しい——そのために、休むことや相談することが遅れる場合があります。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="① 感情労働の蓄積が背景にある">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            支援職は仕事中、利用者のために<strong>自分の感情を演じ続ける</strong>必要があります。
+            疲れていても穏やかに、悲しくても笑顔で、苛立っていても共感的に。
+            この<Link to="/articles/emotional-labor-what-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感情労働</Link>の蓄積が、バーンアウトの主要な要因です。
+            一般のバーンアウトと違い、「がんばればなんとかなる」では解決しない理由がここにあります。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 共感疲労と複合する">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            支援職は利用者の苦しみに共感し続ける仕事です。
+            この<Link to="/articles/compassion-fatigue-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労</Link>が、バーンアウトと重なって進行することが多いです。
+            共感疲労だけでもつらいところに、バーンアウトが重なることがあります。
+            そのため、仕事の量だけでなく、共感による疲れにも目を向ける必要があります。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 「弱音を吐けない」職場文化">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            支援職の職場には「自分が頑張るべき」「弱音は禁物」という文化が残っています。
+            結果、限界が来てもサインを無視し続け、<strong>身体が反応として表現するまで気づけない</strong>構造があります。
+            「自分が辛い」と認めること自体が難しい——そのために、休むことや相談することが遅れる場合があります。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <p>
         もう一つ見落とされやすいのが<strong>役割との同一化</strong>です。
@@ -240,10 +238,10 @@ export default function HelperBurnoutPillar() {
       </p>
 
       <h2>バーンアウトの3段階——今、自分はどこにいるか</h2>
-      <p>
+      <Core>
         以下の3段階は、対処を考えるために<strong>筆者が整理した目安</strong>です。医学的な重症度の判定ではありません。
         実際の経過は、順番どおりに進むとは限りません。今の状態に近いものを、対処を考える手がかりにしてください。
-      </p>
+      </Core>
 
       {/* ▼ 段階表示ブロック */}
       <div className="my-5 space-y-3">
@@ -328,37 +326,32 @@ export default function HelperBurnoutPillar() {
         しかし、このやり方には、次のような見落としやすい点があります。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 限界サインを抑え込むほど、症状が深まる</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          身体は「限界です」とサインを出しています。それを意志で抑え込んでも、限界自体は消えません。
-          無理を続けるうちに、動けなくなるなど、より大きな不調につながることもあります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 「乗り越えた人」のサバイバーバイアス</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「皆乗り越えてきた」という言葉には、乗り越えられず辞めた・倒れた人の存在が含まれていません。
-          「乗り越えた人だけが残っている」結果論で語られているため、自分にも当てはまるとは限りません。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 働けていても、消耗していることがある</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          いつもどおりに働けていると、自分でも消耗に気づきにくいことがあります。
-          休んでも疲れが取れない、眠れない、気持ちが動きにくいといった変化がないかを、ときどき確かめてみてください。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 仕事に影響が出ることもある</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          疲れが強いときは、集中や判断がいつもどおりにいかなかったり、利用者に気持ちを向けにくくなったりすることがあります。
-          努力や思いやりが足りないからではありません。業務量や休息のとり方、人員や相談できる体制など、職場の側で整えることも合わせて考える必要があります。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="① 限界サインを抑え込むほど、症状が深まる">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            身体は「限界です」とサインを出しています。それを意志で抑え込んでも、限界自体は消えません。
+            無理を続けるうちに、動けなくなるなど、より大きな不調につながることもあります。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 「乗り越えた人」のサバイバーバイアス">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「皆乗り越えてきた」という言葉には、乗り越えられず辞めた・倒れた人の存在が含まれていません。
+            「乗り越えた人だけが残っている」結果論で語られているため、自分にも当てはまるとは限りません。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 働けていても、消耗していることがある">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            いつもどおりに働けていると、自分でも消耗に気づきにくいことがあります。
+            休んでも疲れが取れない、眠れない、気持ちが動きにくいといった変化がないかを、ときどき確かめてみてください。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ 仕事に影響が出ることもある">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            疲れが強いときは、集中や判断がいつもどおりにいかなかったり、利用者に気持ちを向けにくくなったりすることがあります。
+            努力や思いやりが足りないからではありません。業務量や休息のとり方、人員や相談できる体制など、職場の側で整えることも合わせて考える必要があります。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>受診の目安——心療内科・精神科に行くべきタイミング</h2>
       <p>
@@ -424,41 +417,36 @@ export default function HelperBurnoutPillar() {
         順番どおりに進むとは限らず、決まった期間もありません。回復期間の考え方は、<Link to="/articles/burnout-recovery-period" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群の回復期間の目安</Link>で整理しています。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">フェーズ1:休養・安定化</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          まずは身体と心を休めることが最優先。仕事のことを考えない時間を確保し、睡眠・食事・身体の整えを優先します。
-          この段階では「何かしなければ」という焦りが出ることがあります。強い消耗がある時期には、意図的に活動を減らし、休息を優先することが、回復を支える場合があります。
-          ただ、何もしないでいることがつらい人もいます。その場合は、無理に続けず、過ごし方を主治医などと相談してください。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">フェーズ2:振り返り・整理</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          体力が戻ってきたら、「なぜバーンアウトに至ったのか」を構造的に整理します。
-          職業構造・職場環境・個人の対処パターン・関係性——複数の視点から原因を見つめ直します。
-          この段階で専門家(カウンセラー・スーパーバイザー)との対話が特に有効です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">フェーズ3:再構築</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          振り返りで見えた構造を元に、新しい働き方・関わり方を再構築します。
-          <Link to="/articles/boundary-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">境界線</Link>の引き方・<Link to="/articles/self-function-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己機能</Link>の回復・<Link to="/articles/self-compassion-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">セルフコンパッション</Link>の練習など。
-          ここで「何が変わったか」を確かめておくと、続けられる働き方を考える手がかりになります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">フェーズ4:復職または転機(必要に応じて)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          回復したら、復職または転職・転機の判断をします。
-          「戻る・離れる」の二択ではなく、「同じ職場で働き方を変える」「同職種で別職場」「同領域で別職種」「全く別の道」など複数の選択肢があります。
-          判断は急がず、回復した状態で選ぶことが重要です。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="フェーズ1:休養・安定化">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            まずは身体と心を休めることが最優先。仕事のことを考えない時間を確保し、睡眠・食事・身体の整えを優先します。
+            この段階では「何かしなければ」という焦りが出ることがあります。強い消耗がある時期には、意図的に活動を減らし、休息を優先することが、回復を支える場合があります。
+            ただ、何もしないでいることがつらい人もいます。その場合は、無理に続けず、過ごし方を主治医などと相談してください。
+          </p>
+        </FoldItem>
+        <FoldItem label="フェーズ2:振り返り・整理">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            体力が戻ってきたら、「なぜバーンアウトに至ったのか」を構造的に整理します。
+            職業構造・職場環境・個人の対処パターン・関係性——複数の視点から原因を見つめ直します。
+            この段階で専門家(カウンセラー・スーパーバイザー)との対話が特に有効です。
+          </p>
+        </FoldItem>
+        <FoldItem label="フェーズ3:再構築">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            振り返りで見えた構造を元に、新しい働き方・関わり方を再構築します。
+            <Link to="/articles/boundary-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">境界線</Link>の引き方・<Link to="/articles/self-function-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己機能</Link>の回復・<Link to="/articles/self-compassion-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">セルフコンパッション</Link>の練習など。
+            ここで「何が変わったか」を確かめておくと、続けられる働き方を考える手がかりになります。
+          </p>
+        </FoldItem>
+        <FoldItem label="フェーズ4:復職または転機(必要に応じて)">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            回復したら、復職または転職・転機の判断をします。
+            「戻る・離れる」の二択ではなく、「同じ職場で働き方を変える」「同職種で別職場」「同領域で別職種」「全く別の道」など複数の選択肢があります。
+            判断は急がず、回復した状態で選ぶことが重要です。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <p className="text-sm text-stone-600 leading-relaxed">
         「早く復職しなければ」と焦るときほど、今の状態で何が必要かを、主治医などと確かめてみてください。

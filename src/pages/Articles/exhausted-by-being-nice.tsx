@@ -3,6 +3,7 @@ import { AfterHoursText } from "../../components/EmergencyText"
 import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import RefusalSafetyNote from "../../components/RefusalSafetyNote"
 import { Link } from "react-router-dom"
+import { Core, FoldGroup, FoldItem, PANEL } from "../../components/ArticleParts"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, LINE_STEP_ACTIVE } from "../../data/siteStatus"
 
@@ -136,10 +137,10 @@ export default function ExhaustedByBeingNice() {
       </div>
 
       <h2>「優しい人ほど壊れる」とはどういうことか</h2>
-      <p>
+      <Core>
         まず確認したいのは、「<strong>優しい=壊れやすい</strong>」のではない、ということです。
         優しさそのものは美徳であり、それ自体が悪いわけではありません。
-      </p>
+      </Core>
 
       <p>
         問題は、優しさを支えている<strong>心理構造</strong>にあります。
@@ -184,49 +185,44 @@ export default function ExhaustedByBeingNice() {
         以下の4つは、この流れを理解するための視点です。自分の経験に近いものがあるか、確かめながら読んでみてください。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 自己犠牲スキーマ</p>
-        <p className="text-xs text-stone-500 mb-1.5">こんなとき：「いいですよ」と答えたあとで、自分の予定を思い出す。</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          心理療法の一つであるスキーマ療法の用語で、自分の欲求を後回しにしてでも、他者の欲求に応えることを優先し続けるパターンを指します。優しい人すべてに当てはまるわけではありません。
-          スキーマ療法では、主に子どもの頃の経験の中で形づくられ、その後の経験で強められていくと考えます。頼られる立場が長く続くといった今の環境も、強める要因になりえます。
-          「<strong>断ると相手が困る</strong>」「<strong>自分を優先するのは悪いこと</strong>」という感覚が瞬時に作動し、断ることへの強い罪悪感を生みます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 他人軸</p>
-        <p className="text-xs text-stone-500 mb-1.5">こんなとき：「何が食べたい？」と聞かれて、自分の好みより先に、相手が何を食べたいかを考えている。</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          自分の判断基準が「<strong>自分はどう感じているか</strong>」ではなく「<strong>相手にどう思われるか</strong>」になっている状態を、このサイトでは「他人軸」と呼んでいます。
-          優しい人の多くは、相手の表情・声色・反応に敏感で、常に「相手の状態」を読み取ろうとします。
-          これは適応として身につけた高度な能力ですが、相手に注意を向け続けるほど自分の感覚への注意は減り、自分が消耗していることに気づきにくくなります。
-          詳しくは<Link to="/articles/other-axis-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">他人軸とは</Link>を参照してください。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 感情労働の蓄積</p>
-        <p className="text-xs text-stone-500 mb-1.5">こんなとき：疲れている日でも、相手の前ではいつもどおりの笑顔で話を聞いている。</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          疲れていても笑顔を作る、嫌でも穏やかに対応する、興味がなくても興味があるふりをする——。
-          社会学者ホックシールドは、仕事として求められるこうした感情の調整を<Link to="/articles/emotional-labor-what-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感情労働</Link>と名づけ、家族や友人との私生活の中で行う感情の調整（感情作業）と区別しました。
-          優しい人は、仕事でも私生活でも、本当の感情を抑えて相手に合わせることを続けやすく、その分の疲れが積み重なっていきます。
-          「<strong>気を遣う性格</strong>」と捉えられていることの中には、こうした調整が習慣になり、自動的に続いているものも含まれているかもしれません。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 境界線(バウンダリー)の薄さ</p>
-        <p className="text-xs text-stone-500 mb-1.5">こんなとき：相手が不機嫌だと、理由を聞く前に「自分が何かしたかな」と考えている。</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「どこまでが自分の責任で、どこからが相手の責任か」の区別が曖昧な状態。
-          優しい人は、相手の感情や問題まで「自分のもの」として引き受けやすく、結果として消耗が深まります。
-          相手の不機嫌を「自分のせい」と感じる、相手の問題を解決しなければと焦る、相手の感情を「自分が引き受ける」のが当然——
-          これらは境界線が薄い状態の特徴です。
-          詳しくは<Link to="/articles/boundary-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">境界線(バウンダリー)とは</Link>を参照してください。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="① 自己犠牲スキーマ">
+          <p className="text-xs text-stone-500 mb-1.5">こんなとき：「いいですよ」と答えたあとで、自分の予定を思い出す。</p>
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            心理療法の一つであるスキーマ療法の用語で、自分の欲求を後回しにしてでも、他者の欲求に応えることを優先し続けるパターンを指します。優しい人すべてに当てはまるわけではありません。
+            スキーマ療法では、主に子どもの頃の経験の中で形づくられ、その後の経験で強められていくと考えます。頼られる立場が長く続くといった今の環境も、強める要因になりえます。
+            「<strong>断ると相手が困る</strong>」「<strong>自分を優先するのは悪いこと</strong>」という感覚が瞬時に作動し、断ることへの強い罪悪感を生みます。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 他人軸">
+          <p className="text-xs text-stone-500 mb-1.5">こんなとき：「何が食べたい？」と聞かれて、自分の好みより先に、相手が何を食べたいかを考えている。</p>
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            自分の判断基準が「<strong>自分はどう感じているか</strong>」ではなく「<strong>相手にどう思われるか</strong>」になっている状態を、このサイトでは「他人軸」と呼んでいます。
+            優しい人の多くは、相手の表情・声色・反応に敏感で、常に「相手の状態」を読み取ろうとします。
+            これは適応として身につけた高度な能力ですが、相手に注意を向け続けるほど自分の感覚への注意は減り、自分が消耗していることに気づきにくくなります。
+            詳しくは<Link to="/articles/other-axis-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">他人軸とは</Link>を参照してください。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 感情労働の蓄積">
+          <p className="text-xs text-stone-500 mb-1.5">こんなとき：疲れている日でも、相手の前ではいつもどおりの笑顔で話を聞いている。</p>
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            疲れていても笑顔を作る、嫌でも穏やかに対応する、興味がなくても興味があるふりをする——。
+            社会学者ホックシールドは、仕事として求められるこうした感情の調整を<Link to="/articles/emotional-labor-what-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感情労働</Link>と名づけ、家族や友人との私生活の中で行う感情の調整（感情作業）と区別しました。
+            優しい人は、仕事でも私生活でも、本当の感情を抑えて相手に合わせることを続けやすく、その分の疲れが積み重なっていきます。
+            「<strong>気を遣う性格</strong>」と捉えられていることの中には、こうした調整が習慣になり、自動的に続いているものも含まれているかもしれません。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ 境界線(バウンダリー)の薄さ">
+          <p className="text-xs text-stone-500 mb-1.5">こんなとき：相手が不機嫌だと、理由を聞く前に「自分が何かしたかな」と考えている。</p>
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「どこまでが自分の責任で、どこからが相手の責任か」の区別が曖昧な状態。
+            優しい人は、相手の感情や問題まで「自分のもの」として引き受けやすく、結果として消耗が深まります。
+            相手の不機嫌を「自分のせい」と感じる、相手の問題を解決しなければと焦る、相手の感情を「自分が引き受ける」のが当然——
+            これらは境界線が薄い状態の特徴です。
+            詳しくは<Link to="/articles/boundary-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">境界線(バウンダリー)とは</Link>を参照してください。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <p className="text-sm text-stone-600 leading-relaxed">
         これら4つの背景を、もう少し長い時間軸で見る考え方もあります。
@@ -243,48 +239,43 @@ export default function ExhaustedByBeingNice() {
         以下のサインに気づいたら、すでに限界が近づいている可能性があります。
       </p>
 
-      <div className="card">
+      <div style={PANEL}>
         <p className="text-sm font-medium text-stone-700 mb-2">① 休んでも疲れが取れない</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           休んでも疲れが取れない状態が続くときは、心身の負担や生活リズム、体の病気など、背景を見直す必要があるかもしれません。「もっと寝れば治る」と、睡眠だけで乗り切ろうとし続けるのは避けたいところです。気になるときは医療機関でも相談してください。
         </p>
       </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 人と会う前に憂鬱になる</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          以前は楽しめた人間関係が、義務感や負担感に変わっている状態。優しさを支えるエネルギーが減ってきているサインかもしれません。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 以前なら気にならなかったことに苛立つ</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          小さなことに強く反応してしまう自分に気づいたら、心の余裕が少なくなっているサインかもしれません。「自分らしくない」と感じる場面が増えてきます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 「もう誰の役にも立てない」と感じる</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「役に立てる自分」に価値を感じやすい人ほど、この感覚は深い無価値感につながりやすくなります。
-          自分を支えているものが「役に立つ自分」だけに偏っていると、そこが揺らいだときに、自分全体の価値まで揺らいだように感じやすい——心理学では、これを<Link to="/articles/self-complexity" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己複雑性</Link>という考え方で説明することがあります。
-        </p>
-      </div>
-
-      <div className="card">
+      <FoldGroup>
+        <FoldItem label="② 人と会う前に憂鬱になる">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            以前は楽しめた人間関係が、義務感や負担感に変わっている状態。優しさを支えるエネルギーが減ってきているサインかもしれません。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 以前なら気にならなかったことに苛立つ">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            小さなことに強く反応してしまう自分に気づいたら、心の余裕が少なくなっているサインかもしれません。「自分らしくない」と感じる場面が増えてきます。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ 「もう誰の役にも立てない」と感じる">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「役に立てる自分」に価値を感じやすい人ほど、この感覚は深い無価値感につながりやすくなります。
+            自分を支えているものが「役に立つ自分」だけに偏っていると、そこが揺らいだときに、自分全体の価値まで揺らいだように感じやすい——心理学では、これを<Link to="/articles/self-complexity" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己複雑性</Link>という考え方で説明することがあります。
+          </p>
+        </FoldItem>
+      </FoldGroup>
+      <div style={PANEL}>
         <p className="text-sm font-medium text-stone-700 mb-2">⑤ 身体症状(不眠・頭痛・胃痛)が長期化</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           心理的な負荷が体に出ていることもあれば、体の病気や生活リズムなど、別の原因によることもあります。長引くときは「気のせい」と放置せず、医療機関で確かめてください。
         </p>
       </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">⑥ 楽しいはずの場で消耗を感じる</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          楽しいはずの場で消耗するときは、気づかないうちに相手に合わせて気持ちを調整し続けていることが、一因になっている場合があります。人の多さや会話そのものの負担、睡眠不足など、ほかの理由も考えられます。詳しくは<Link to="/articles/conversation-fatigue" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">会話が疲れる</Link>を参照してください。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="⑥ 楽しいはずの場で消耗を感じる">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            楽しいはずの場で消耗するときは、気づかないうちに相手に合わせて気持ちを調整し続けていることが、一因になっている場合があります。人の多さや会話そのものの負担、睡眠不足など、ほかの理由も考えられます。詳しくは<Link to="/articles/conversation-fatigue" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">会話が疲れる</Link>を参照してください。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <p className="text-sm text-stone-600 leading-relaxed">
         数はあくまで目安です。<strong>いくつも当てはまる</strong>、あるいは一つでも長く続いてつらいものがあるときは、
@@ -334,25 +325,24 @@ export default function ExhaustedByBeingNice() {
 
       <RefusalSafetyNote />
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">ステップ② 小さく断る練習</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          いきなり「全部断る」は不可能です。小さな場面から始めます。
-          「忙しい時に丁寧に断る」「興味のない誘いを丁寧に辞退する」「自分のペースを優先する」など、<strong>小さな自己優先</strong>を一つずつ試します。
-          断ったことで、相手の態度や関係の形が変わることもあります。大切なのは、関係が変わらないことを目指すより、相手の反応を受け止めながら、自分の希望も大切にできる関係なのかを確かめていくことです。
-          試したあとに、相手がどう反応し、自分がどう感じたかを振り返ってみてください。断ったあとに出てくる罪悪感の扱い方は、下の「関わり方」の⑤で取り上げます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">ステップ③ 「自分の感覚」に接続し直す</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          他人軸で生きてきた人は、自分の感覚への接続が薄くなっています。
-          「<strong>今、自分は何を感じているか</strong>」「<strong>本当はどうしたいか</strong>」を言葉にする習慣を作ります。
-          一日の終わりに数分でも、自分に問いかける時間を持つことで、徐々に自分軸が育っていきます。
-          詳しくは<Link to="/articles/body-sensation-unknown" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">身体感覚がわからない</Link>を参照してください。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="ステップ② 小さく断る練習">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            いきなり「全部断る」は不可能です。小さな場面から始めます。
+            「忙しい時に丁寧に断る」「興味のない誘いを丁寧に辞退する」「自分のペースを優先する」など、<strong>小さな自己優先</strong>を一つずつ試します。
+            断ったことで、相手の態度や関係の形が変わることもあります。大切なのは、関係が変わらないことを目指すより、相手の反応を受け止めながら、自分の希望も大切にできる関係なのかを確かめていくことです。
+            試したあとに、相手がどう反応し、自分がどう感じたかを振り返ってみてください。断ったあとに出てくる罪悪感の扱い方は、下の「関わり方」の⑤で取り上げます。
+          </p>
+        </FoldItem>
+        <FoldItem label="ステップ③ 「自分の感覚」に接続し直す">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            他人軸で生きてきた人は、自分の感覚への接続が薄くなっています。
+            「<strong>今、自分は何を感じているか</strong>」「<strong>本当はどうしたいか</strong>」を言葉にする習慣を作ります。
+            一日の終わりに数分でも、自分に問いかける時間を持つことで、徐々に自分軸が育っていきます。
+            詳しくは<Link to="/articles/body-sensation-unknown" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">身体感覚がわからない</Link>を参照してください。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <p className="text-sm text-stone-600 leading-relaxed">
         これら3つのステップは、一人で進めるのが難しい場合があります。
@@ -364,28 +354,23 @@ export default function ExhaustedByBeingNice() {
         3つのステップが「変化の進め方」だとすると、ここで挙げるのは、「優しい自分」でい続けるために日常で意識したい具体的な工夫です。
       </p>
 
-      <div className="card space-y-3 text-sm">
-        <div>
-          <p className="font-medium text-stone-700 mb-1">① 「100%応える」をやめる</p>
+      <FoldGroup>
+        <FoldItem label="① 「100%応える」をやめる">
           <p className="text-stone-600 leading-[1.9]">全ての場面で完璧に応えようとしないことです。たとえば「70%応える」くらいを目安にします。70%という数字に根拠があるわけではなく、「全部に全力で応えなくてもいい」という考え方のたとえです。手を抜く場面を意図的に作ることで、本当に応えるべき場面でしっかり関われます。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">② 自分の充電時間を死守する</p>
+        </FoldItem>
+        <FoldItem label="② 自分の充電時間を死守する">
           <p className="text-stone-600 leading-[1.9]">一人時間・休養時間を、誰かのために削らない。「自分のため」が、結果として優しさを持続させる土台になります。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">③ 「本当は…」を言える人を持つ</p>
+        </FoldItem>
+        <FoldItem label="③ 「本当は…」を言える人を持つ">
           <p className="text-stone-600 leading-[1.9]">一人でいい。「いい人」を演じなくていい相手を持つことが、優しさを持続させる鍵です。誰にも見せない自分の感情を表現できる場が必要です。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">④ 「役立てない自分」にも価値があると認める</p>
+        </FoldItem>
+        <FoldItem label="④ 「役立てない自分」にも価値があると認める">
           <p className="text-stone-600 leading-[1.9]">優しい人は「役に立てる自分」に価値を感じやすい。役に立たない時の自分にも価値があると認めることで、無理なく動けるようになります。</p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">⑤ 罪悪感を「事実」と切り分ける</p>
+        </FoldItem>
+        <FoldItem label="⑤ 罪悪感を「事実」と切り分ける">
           <p className="text-stone-600 leading-[1.9]">断ったあとに罪悪感が出てきたら、無視するのではなく、一度立ち止まって見分けてみます。それは、実際に相手を傷つけたことによるものでしょうか。それとも、自分を優先したことへの慣れない反応でしょうか。前者なら、謝ったり伝え方を見直したりする手がかりになります。後者なら、自己犠牲スキーマなど、これまでの対人パターンが影響していることもあります。</p>
-        </div>
-      </div>
+        </FoldItem>
+      </FoldGroup>
 
       <div className="card text-sm">
         <p className="font-medium text-stone-700 mb-1">身近な「優しい人」に伝えたいこと</p>

@@ -1,6 +1,7 @@
 import ArticleLayout from "../../components/ArticleLayout"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 import { Link } from "react-router-dom"
+import { Core, FoldGroup, FoldItem, PANEL } from "../../components/ArticleParts"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
@@ -106,10 +107,10 @@ export default function StructuralCounselingMethod() {
         </p>
       </div>
 
-      <p>
+      <Core>
         重要なのは、構造整理型は「答えを教える」のではなく「<strong>構造が見える状態にする</strong>」アプローチだという点です。
         構造が見えると、自分で選ぶ力が育ちます。
-      </p>
+      </Core>
 
       <h2>なぜ「構造を整理する」アプローチが必要なのか</h2>
       <p>
@@ -148,34 +149,31 @@ export default function StructuralCounselingMethod() {
         ②だけ、③だけ、というアプローチでは機能しません。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">ステップ① 共感——まず受け止める</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          いきなり構造分析に入ることはありません。
-          まず「いま感じていること」を、判断や評価なしに受け止めます。
-          安全な場が確保されないと、構造を見ることに耐えられないからです。
-          このステップを飛ばすカウンセリングは「冷たい分析」になり、効果が出にくくなります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">ステップ② 構造化——「なぜそうなるのか」を見える化する</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          受け止められたら、次は「<strong>なぜそうなるのか</strong>」を一緒に整理します。
-          認知・感情・関係性・行動・環境という複数の構造を、対話を通じて見える化していきます。
-          これは「<strong>あなたが悪いから</strong>」を見つけるためではなく、「<strong>構造として何が起きているか</strong>」を理解するためです。
-          ここがいしずえカウンセリングが最も力を入れる部分です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">ステップ③ 変化の方向——自分で選ぶ</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          構造が見えてくると、「ここから変えられそう」「これは今は変えなくていい」という<strong>変化の方向</strong>が自然に見えてきます。
-          カウンセラーが答えを与えるのではなく、<strong>あなた自身が選び取れる状態</strong>を作るのが、構造整理型の核心です。
-          選ぶ力がついていくこと自体が、回復の指標になります。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="ステップ① 共感——まず受け止める">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            いきなり構造分析に入ることはありません。
+            まず「いま感じていること」を、判断や評価なしに受け止めます。
+            安全な場が確保されないと、構造を見ることに耐えられないからです。
+            このステップを飛ばすカウンセリングは「冷たい分析」になり、効果が出にくくなります。
+          </p>
+        </FoldItem>
+        <FoldItem label="ステップ② 構造化——「なぜそうなるのか」を見える化する">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            受け止められたら、次は「<strong>なぜそうなるのか</strong>」を一緒に整理します。
+            認知・感情・関係性・行動・環境という複数の構造を、対話を通じて見える化していきます。
+            これは「<strong>あなたが悪いから</strong>」を見つけるためではなく、「<strong>構造として何が起きているか</strong>」を理解するためです。
+            ここがいしずえカウンセリングが最も力を入れる部分です。
+          </p>
+        </FoldItem>
+        <FoldItem label="ステップ③ 変化の方向——自分で選ぶ">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            構造が見えてくると、「ここから変えられそう」「これは今は変えなくていい」という<strong>変化の方向</strong>が自然に見えてきます。
+            カウンセラーが答えを与えるのではなく、<strong>あなた自身が選び取れる状態</strong>を作るのが、構造整理型の核心です。
+            選ぶ力がついていくこと自体が、回復の指標になります。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <p className="text-sm text-stone-600 leading-relaxed">
         ①→②→③の流れは1回のセッションでも、複数回のセッションを通じても展開されます。
@@ -190,51 +188,44 @@ export default function StructuralCounselingMethod() {
         どこに焦点を当てるかは、その方の状態によって変わります。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 認知の構造</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「自分はどう物事を捉えているか」のパターン。
-          例:「自分が頑張らないと回らない」「失敗は許されない」「断ると嫌われる」など、無意識に作動している前提を見える化します。
-          認知行動療法(CBT)の知見が活きる軸です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 感情の構造</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「どんな場面で・どんな感情が・どう作動するか」のパターン。
-          例:「断ろうとすると罪悪感」「人前で意見を求められると緊張」「相手の不機嫌を感じると不安」など、感情の発生パターンを整理します。
-          一見「性格」に見えるものが、実は構造の結果だとわかってきます。
-          その背景には「条件を満たさないと自分に価値がない」という<Link to="/articles/self-value-unknown" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">条件付き自己価値</Link>が関わっていることもあります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 関係性の構造</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「他者とどう関わっているか」のパターン。
-          例:「相手に合わせすぎる」「距離を取りすぎる」「依存と回避を繰り返す」など、対人関係のパターンを見ていきます。
-          <Link to="/articles/working-model" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">ワーキングモデル(内的作業モデル)</Link>や愛着理論の知見が活きる軸です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ 行動パターンの構造</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「どんな状況で・どんな行動を取るか」のパターン。
-          例:「ストレスを感じると過食」「不安が出ると先延ばし」「疲れると人を避ける」など、自動化された行動の連鎖を整理します。
-          行動の背景にある機能(なぜその行動が起きているか)を見ることで、変化の入口が見えてきます。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">⑤ 環境・職業構造</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「どんな環境にいるか」「職業構造はどうか」を見る軸。
-          例:「人手不足の職場」「『弱音を吐けない』文化」「家族からの期待」「経済的制約」など、個人を取り巻く構造を整理します。
-          これがいしずえカウンセリングの特徴で、特に<Link to="/articles/helper-burnout-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">対人援助職</Link>の方では、個人内の構造だけでなく職業構造まで含めて見ることで、初めて全体像が見えてきます。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="① 認知の構造">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「自分はどう物事を捉えているか」のパターン。
+            例:「自分が頑張らないと回らない」「失敗は許されない」「断ると嫌われる」など、無意識に作動している前提を見える化します。
+            認知行動療法(CBT)の知見が活きる軸です。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 感情の構造">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「どんな場面で・どんな感情が・どう作動するか」のパターン。
+            例:「断ろうとすると罪悪感」「人前で意見を求められると緊張」「相手の不機嫌を感じると不安」など、感情の発生パターンを整理します。
+            一見「性格」に見えるものが、実は構造の結果だとわかってきます。
+            その背景には「条件を満たさないと自分に価値がない」という<Link to="/articles/self-value-unknown" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">条件付き自己価値</Link>が関わっていることもあります。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 関係性の構造">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「他者とどう関わっているか」のパターン。
+            例:「相手に合わせすぎる」「距離を取りすぎる」「依存と回避を繰り返す」など、対人関係のパターンを見ていきます。
+            <Link to="/articles/working-model" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">ワーキングモデル(内的作業モデル)</Link>や愛着理論の知見が活きる軸です。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ 行動パターンの構造">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「どんな状況で・どんな行動を取るか」のパターン。
+            例:「ストレスを感じると過食」「不安が出ると先延ばし」「疲れると人を避ける」など、自動化された行動の連鎖を整理します。
+            行動の背景にある機能(なぜその行動が起きているか)を見ることで、変化の入口が見えてきます。
+          </p>
+        </FoldItem>
+        <FoldItem label="⑤ 環境・職業構造">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「どんな環境にいるか」「職業構造はどうか」を見る軸。
+            例:「人手不足の職場」「『弱音を吐けない』文化」「家族からの期待」「経済的制約」など、個人を取り巻く構造を整理します。
+            これがいしずえカウンセリングの特徴で、特に<Link to="/articles/helper-burnout-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">対人援助職</Link>の方では、個人内の構造だけでなく職業構造まで含めて見ることで、初めて全体像が見えてきます。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <p className="text-sm text-stone-600 leading-relaxed">
         この5軸を統合的に見ることで、「自分一人の問題」と捉えていた状態が、実は<strong>複数の構造が重なって起きている</strong>ことが見えてきます。
@@ -247,49 +238,42 @@ export default function StructuralCounselingMethod() {
         構造整理型カウンセリングは、特定の一つの心理療法ではなく、<strong>5つの代表的なアプローチを統合的に使う</strong>のが特徴です。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① 認知行動療法(CBT)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          認知(考え方)と行動のパターンを変えることで状態の改善を目指す代表的な心理療法です。
-          構造整理型では、CBTの「<strong>認知の構造を見える化する</strong>」技法を、特に①認知の構造の軸で活用します。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② アクセプタンス&コミットメント・セラピー(ACT)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「思考や感情を変える」のではなく「<strong>思考や感情との関わり方を変える</strong>」アプローチ。
-          「不安を消す」のではなく「不安があっても大事なことに動ける」状態を目指します。
-          構造整理型では、認知や感情を「変えるべきもの」ではなく「観察するもの」として扱う際に活用します。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 動機づけ面接(MI)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          変化への動機づけを、対話を通じて引き出すアプローチ。
-          「あなたはこうすべき」ではなく、「<strong>あなた自身がどうしたいか</strong>」を一緒に探ります。
-          構造整理型では、構造が見えてきた後の「ステップ③変化の方向」で核として活用します。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ BPSモデル(生物心理社会モデル)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          状態を「<strong>生物的(体・脳)</strong>」「<strong>心理的(認知・感情)</strong>」「<strong>社会的(関係性・職場・家族)</strong>」の3軸で統合的に理解する考え方です。
-          構造整理型では、5つの軸全体を統合する枠組みとして活用します。
-          「心の問題」だけでなく「身体の状態」「環境の影響」も含めて見ることで、より正確な構造把握が可能になります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">⑤ トラウマインフォームドアプローチ</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「トラウマがある可能性を前提として」関わるアプローチ。
-          支援職や対人援助職には、過去のトラウマ体験や二次受傷の蓄積がある方が少なくありません。
-          構造整理型では、再外傷化を避けながら安全に構造を扱う技法として、このアプローチを基本姿勢にしています。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="① 認知行動療法(CBT)">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            認知(考え方)と行動のパターンを変えることで状態の改善を目指す代表的な心理療法です。
+            構造整理型では、CBTの「<strong>認知の構造を見える化する</strong>」技法を、特に①認知の構造の軸で活用します。
+          </p>
+        </FoldItem>
+        <FoldItem label={<>② アクセプタンス&コミットメント・セラピー(ACT)</>}>
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「思考や感情を変える」のではなく「<strong>思考や感情との関わり方を変える</strong>」アプローチ。
+            「不安を消す」のではなく「不安があっても大事なことに動ける」状態を目指します。
+            構造整理型では、認知や感情を「変えるべきもの」ではなく「観察するもの」として扱う際に活用します。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 動機づけ面接(MI)">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            変化への動機づけを、対話を通じて引き出すアプローチ。
+            「あなたはこうすべき」ではなく、「<strong>あなた自身がどうしたいか</strong>」を一緒に探ります。
+            構造整理型では、構造が見えてきた後の「ステップ③変化の方向」で核として活用します。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ BPSモデル(生物心理社会モデル)">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            状態を「<strong>生物的(体・脳)</strong>」「<strong>心理的(認知・感情)</strong>」「<strong>社会的(関係性・職場・家族)</strong>」の3軸で統合的に理解する考え方です。
+            構造整理型では、5つの軸全体を統合する枠組みとして活用します。
+            「心の問題」だけでなく「身体の状態」「環境の影響」も含めて見ることで、より正確な構造把握が可能になります。
+          </p>
+        </FoldItem>
+        <FoldItem label="⑤ トラウマインフォームドアプローチ">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「トラウマがある可能性を前提として」関わるアプローチ。
+            支援職や対人援助職には、過去のトラウマ体験や二次受傷の蓄積がある方が少なくありません。
+            構造整理型では、再外傷化を避けながら安全に構造を扱う技法として、このアプローチを基本姿勢にしています。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <p className="text-sm text-stone-600 leading-relaxed">
         これら5つは、別々の流派として対立するものではなく、<strong>統合的に使うことで効果が最大化</strong>します。
@@ -301,62 +285,58 @@ export default function StructuralCounselingMethod() {
         構造整理型と、他の代表的なアプローチの違いを整理します。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">傾聴型カウンセリングとの違い</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          傾聴型は「受容と共感」が中心で、安全な場で気持ちを表現することを大切にします。
-          構造整理型は<strong>受容と共感を土台にした上で</strong>、「なぜそうなるのか」を一緒に整理する点が異なります。
-          深い悲しみや喪失の直後には傾聴型が必要なことが多く、状態が落ち着いてから構造整理型が役立つ場合もあります。
-          どちらが優れているわけではなく、<strong>必要なものが状態によって変わる</strong>と考えるのが現実的です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">純粋なCBTとの違い</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          CBTは「<strong>認知と行動のパターンを変える</strong>」ことに焦点を当てる代表的な心理療法です。
-          構造整理型はCBTを核の一つとしつつ、認知・行動だけでなく、関係性・感情・環境・職業構造まで広範に扱います。
-          CBTが「個人内の変化」に強いのに対し、構造整理型は「<strong>個人を取り巻く構造全体</strong>」を扱う点が違いです。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">精神分析的アプローチとの違い</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          精神分析的アプローチは、無意識・幼少期・夢などを深く扱うのが特徴で、長期間(数年単位)の対話を前提とすることが多いです。
-          構造整理型は<strong>短期〜中期(数回〜数ヶ月)</strong>で「構造が見える状態」を目指す点が異なります。
-          より実践的・実用的なアプローチです。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="傾聴型カウンセリングとの違い">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            傾聴型は「受容と共感」が中心で、安全な場で気持ちを表現することを大切にします。
+            構造整理型は<strong>受容と共感を土台にした上で</strong>、「なぜそうなるのか」を一緒に整理する点が異なります。
+            深い悲しみや喪失の直後には傾聴型が必要なことが多く、状態が落ち着いてから構造整理型が役立つ場合もあります。
+            どちらが優れているわけではなく、<strong>必要なものが状態によって変わる</strong>と考えるのが現実的です。
+          </p>
+        </FoldItem>
+        <FoldItem label="純粋なCBTとの違い">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            CBTは「<strong>認知と行動のパターンを変える</strong>」ことに焦点を当てる代表的な心理療法です。
+            構造整理型はCBTを核の一つとしつつ、認知・行動だけでなく、関係性・感情・環境・職業構造まで広範に扱います。
+            CBTが「個人内の変化」に強いのに対し、構造整理型は「<strong>個人を取り巻く構造全体</strong>」を扱う点が違いです。
+          </p>
+        </FoldItem>
+        <FoldItem label="精神分析的アプローチとの違い">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            精神分析的アプローチは、無意識・幼少期・夢などを深く扱うのが特徴で、長期間(数年単位)の対話を前提とすることが多いです。
+            構造整理型は<strong>短期〜中期(数回〜数ヶ月)</strong>で「構造が見える状態」を目指す点が異なります。
+            より実践的・実用的なアプローチです。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>どんな人に向いているか</h2>
       <p>
         構造整理型カウンセリングが特に効果を発揮しやすいのは、以下のような方です。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">向いている方の特徴</p>
-        <ul className="space-y-1.5 text-sm text-stone-600 leading-[1.9]">
-          <li>・「<strong>なぜそうなるのか</strong>」を理解したい気持ちが強い</li>
-          <li>・漠然とした不安を、構造として整理したい</li>
-          <li>・自分のパターンを客観視できるようになりたい</li>
-          <li>・共感だけでなく、現実的な変化を望んでいる</li>
-          <li>・厳しい指摘でも、構造のためなら受け取れる</li>
-          <li>・「自分で考える」プロセスを大事にしたい</li>
-          <li>・対人援助職(看護・介護・福祉・心理・教育)である</li>
-          <li>・<Link to="/articles/self-function-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己機能</Link>を回復させたい</li>
-        </ul>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">あまり向いていない方の特徴</p>
-        <ul className="space-y-1.5 text-sm text-stone-600 leading-[1.9]">
-          <li>・「とにかく話を聞いてほしい」だけ</li>
-          <li>・分析や整理ではなく、共感だけを求めている</li>
-          <li>・変化より、まず安心を最優先したい</li>
-          <li>・カウンセラーからの指摘・フィードバックを受けたくない</li>
-        </ul>
-      </div>
+      <FoldGroup>
+        <FoldItem label="向いている方の特徴">
+          <ul className="space-y-1.5 text-sm text-stone-600 leading-[1.9]">
+            <li>・「<strong>なぜそうなるのか</strong>」を理解したい気持ちが強い</li>
+            <li>・漠然とした不安を、構造として整理したい</li>
+            <li>・自分のパターンを客観視できるようになりたい</li>
+            <li>・共感だけでなく、現実的な変化を望んでいる</li>
+            <li>・厳しい指摘でも、構造のためなら受け取れる</li>
+            <li>・「自分で考える」プロセスを大事にしたい</li>
+            <li>・対人援助職(看護・介護・福祉・心理・教育)である</li>
+            <li>・<Link to="/articles/self-function-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">自己機能</Link>を回復させたい</li>
+          </ul>
+        </FoldItem>
+        <FoldItem label="あまり向いていない方の特徴">
+          <ul className="space-y-1.5 text-sm text-stone-600 leading-[1.9]">
+            <li>・「とにかく話を聞いてほしい」だけ</li>
+            <li>・分析や整理ではなく、共感だけを求めている</li>
+            <li>・変化より、まず安心を最優先したい</li>
+            <li>・カウンセラーからの指摘・フィードバックを受けたくない</li>
+          </ul>
+        </FoldItem>
+      </FoldGroup>
 
       <p className="text-sm text-stone-600 leading-relaxed">
         「向いていない」と書いた方も、状態が変われば構造整理型が合うようになります。
@@ -368,29 +348,26 @@ export default function StructuralCounselingMethod() {
         構造整理型カウンセリングを通じて、以下のような変化が起きやすいです。
       </p>
 
-      <div className="card space-y-3 text-sm">
-        <div>
-          <p className="font-medium text-stone-700 mb-1">短期(3〜5回)</p>
+      <FoldGroup>
+        <FoldItem label="短期(3〜5回)">
           <p className="text-stone-600 leading-[1.9]">
             「<strong>構造の見え方</strong>」が変わる。「自分一人の問題」と捉えていたことが、「複数の構造が重なって起きている」とわかってきます。
             これだけで消耗が和らぐ方が多いです。「<strong>自分が悪いんじゃなかった</strong>」という気づき。
           </p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">中期(2〜3ヶ月)</p>
+        </FoldItem>
+        <FoldItem label="中期(2〜3ヶ月)">
           <p className="text-stone-600 leading-[1.9]">
             日常での「<strong>気づきの瞬間</strong>」が増えてくる。「あ、今のは○○のパターンだ」と、自分のパターンを観察できるようになります。
             観察できると、自動的な反応に飲み込まれにくくなります。
           </p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">長期(半年以上)</p>
+        </FoldItem>
+        <FoldItem label="長期(半年以上)">
           <p className="text-stone-600 leading-[1.9]">
             「<strong>選ぶ力</strong>」がついてくる。同じパターンが出てきても、「<strong>どう関わるか</strong>」を意識的に選べるようになります。
             完全に消すのではなく「上手く付き合える」状態が、最も持続可能な変化です。
           </p>
-        </div>
-      </div>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>効果が出るまでの期間</h2>
       <p>
@@ -417,27 +394,25 @@ export default function StructuralCounselingMethod() {
         構造整理型カウンセリングは、他のサポートと併用することで効果が高まります。
       </p>
 
-      <div className="card space-y-3 text-sm">
-        <div>
-          <p className="font-medium text-stone-700">医療機関(心療内科・精神科)との併用</p>
-          <p className="text-stone-600 leading-[1.9]">
-            身体症状が強い場合・服薬が必要な場合は、医療機関での治療と並行することが現実的です。
-            医療は「医学的ケア(診断・服薬・診断書)」、カウンセリングは「構造の整理」と役割を分担できます。
-          </p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">職場のサポート(産業医・上司)との併用</p>
+      <div style={PANEL}>
+        <p className="font-medium text-stone-700 mb-1">医療機関(心療内科・精神科)との併用</p>
+        <p className="text-stone-600 leading-[1.9]">
+          身体症状が強い場合・服薬が必要な場合は、医療機関での治療と並行することが現実的です。
+          医療は「医学的ケア(診断・服薬・診断書)」、カウンセリングは「構造の整理」と役割を分担できます。
+        </p>
+      </div>
+      <FoldGroup>
+        <FoldItem label="職場のサポート(産業医・上司)との併用">
           <p className="text-stone-600 leading-[1.9]">
             職場環境の調整が必要な場合は、産業医や上司との対話と並行できます。カウンセリングで整理した内容を、産業医面談で具体的な配慮事項として伝えることが可能です。
           </p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">セルフケアとの併用</p>
+        </FoldItem>
+        <FoldItem label="セルフケアとの併用">
           <p className="text-stone-600 leading-[1.9]">
             <Link to="/articles/helper-rest-types" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">休息</Link>・身体ケア・運動・関係性の整理など、日常のセルフケアと併用することで、カウンセリングでの整理が定着しやすくなります。
           </p>
-        </div>
-      </div>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>よくある質問</h2>
       <div className="space-y-4">

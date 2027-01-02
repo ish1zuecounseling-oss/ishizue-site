@@ -2,6 +2,7 @@ import ArticleLayout from "../../components/ArticleLayout"
 import { AfterHoursText } from "../../components/EmergencyText"
 import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
+import { FoldGroup, FoldItem, PANEL } from "../../components/ArticleParts"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
@@ -129,41 +130,36 @@ export default function NurseSecondaryTrauma() {
         看護師は他の職種と比べて、二次受傷のリスクが高い構造を持っています。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① トラウマ的場面への日常的近接</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          看護師は、患者さんの死・激しい苦痛・暴力被害・虐待・自殺企図・重篤な疾患の告知など、
-          一般の人がほとんど触れない<strong>トラウマ的場面に日常的に近接</strong>します。
-          「慣れる」ことで対応できているように見えても、心身には影響が蓄積されています。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 共感的な関わりが業務の本質</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          看護は、患者さんの痛み・不安・絶望に<strong>共感的に関わる</strong>ことが業務の核心です。
-          距離を取って機械的に対応するのではなく、相手の気持ちを受け止めることが求められます。
-          この共感性こそが、二次受傷のリスクを高める要因にもなります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 「看護師たるもの」の規範</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「看護師は患者さんのために強くあるべき」「動じてはいけない」「弱音を吐いてはいけない」——
-          こうした規範が、サインに気づくことを遅らせます。
-          「自分が辛い」と認めること自体が難しい職場文化が、二次受傷を見えにくくしています。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">④ シフト勤務による回復不足</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          夜勤・三交代・変則勤務は、心身の回復を構造的に妨げます。
-          トラウマ的場面に遭遇しても、十分な睡眠・休息で処理する時間がないまま次の勤務が始まります。
-          結果として「処理されないトラウマ反応」が積み重なっていきます。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="① トラウマ的場面への日常的近接">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            看護師は、患者さんの死・激しい苦痛・暴力被害・虐待・自殺企図・重篤な疾患の告知など、
+            一般の人がほとんど触れない<strong>トラウマ的場面に日常的に近接</strong>します。
+            「慣れる」ことで対応できているように見えても、心身には影響が蓄積されています。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 共感的な関わりが業務の本質">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            看護は、患者さんの痛み・不安・絶望に<strong>共感的に関わる</strong>ことが業務の核心です。
+            距離を取って機械的に対応するのではなく、相手の気持ちを受け止めることが求められます。
+            この共感性こそが、二次受傷のリスクを高める要因にもなります。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 「看護師たるもの」の規範">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            「看護師は患者さんのために強くあるべき」「動じてはいけない」「弱音を吐いてはいけない」——
+            こうした規範が、サインに気づくことを遅らせます。
+            「自分が辛い」と認めること自体が難しい職場文化が、二次受傷を見えにくくしています。
+          </p>
+        </FoldItem>
+        <FoldItem label="④ シフト勤務による回復不足">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            夜勤・三交代・変則勤務は、心身の回復を構造的に妨げます。
+            トラウマ的場面に遭遇しても、十分な睡眠・休息で処理する時間がないまま次の勤務が始まります。
+            結果として「処理されないトラウマ反応」が積み重なっていきます。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <LineCtaCompassion />
 
@@ -173,59 +169,50 @@ export default function NurseSecondaryTrauma() {
         あなたの環境に合わせて読んでください。
       </p>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">救急・ICU</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          急性・突発的なトラウマ場面が多く、<strong>急性的な二次受傷</strong>が起きやすい環境です。
-          蘇生処置中の家族の悲鳴、若い患者の死、暴力被害者の対応など、強い場面が連続します。
-          「あの時もっとできたのでは」という思考の反芻が長期間続きやすく、過覚醒症状(警戒・不眠)が出やすいのが特徴です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">緩和ケア・終末期</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          看取りを繰り返すことで、<strong>慢性的な二次受傷</strong>が蓄積していきます。
-          一人ひとりの患者と関係を築いた後の死別が続くため、悲嘆反応も重なります。
-          「最後まで関われた」という達成感と、「もう感じないようにしたい」という麻痺が同時に起こりやすく、感情の処理が複雑です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">小児・NICU</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          子どもの苦痛・喪失は、特に二次受傷を引き起こしやすい場面です。
-          自分の子どもや家族と重ねてしまうことで、業務外でも侵入症状が出ることがあります。
-          NICUでは「救えたはず」という思考の反芻、虐待ケースでは強い怒り・憤りが残ることもあります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">精神科</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          自殺企図・自傷・虐待歴のある患者さんとの長期的な関わりで、二次受傷が蓄積します。
-          患者さんのトラウマ体験を詳細に聞くことが多く、語られた内容そのものが看護師の中に残ります。
-          時に暴言・暴力・操作的な言動を受けることもあり、慢性的な過覚醒に陥りやすい環境です。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">産科(特に死産・新生児死亡)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          通常は「生命の誕生」を扱う場でありながら、死産・新生児死亡・流産対応など、
-          <strong>祝福と喪失が同居する場面</strong>に立ち会います。
-          「おめでとう」と「ご愁傷さま」を同じ日に伝える経験を繰り返すことで、感情の処理が複雑化し、二次受傷が見えにくくなります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">在宅・訪問看護</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          利用者の生活・家族・住環境に深く入るため、トラウマの背景が見えやすい立場です。
-          一人で訪問することが多く、衝撃的な場面を一人で抱え込む構造があります。
-          「家族介護者の限界」「孤独死の発見」など、強い場面に単独で立ち会うリスクがあります。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="救急・ICU">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            急性・突発的なトラウマ場面が多く、<strong>急性的な二次受傷</strong>が起きやすい環境です。
+            蘇生処置中の家族の悲鳴、若い患者の死、暴力被害者の対応など、強い場面が連続します。
+            「あの時もっとできたのでは」という思考の反芻が長期間続きやすく、過覚醒症状(警戒・不眠)が出やすいのが特徴です。
+          </p>
+        </FoldItem>
+        <FoldItem label="緩和ケア・終末期">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            看取りを繰り返すことで、<strong>慢性的な二次受傷</strong>が蓄積していきます。
+            一人ひとりの患者と関係を築いた後の死別が続くため、悲嘆反応も重なります。
+            「最後まで関われた」という達成感と、「もう感じないようにしたい」という麻痺が同時に起こりやすく、感情の処理が複雑です。
+          </p>
+        </FoldItem>
+        <FoldItem label="小児・NICU">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            子どもの苦痛・喪失は、特に二次受傷を引き起こしやすい場面です。
+            自分の子どもや家族と重ねてしまうことで、業務外でも侵入症状が出ることがあります。
+            NICUでは「救えたはず」という思考の反芻、虐待ケースでは強い怒り・憤りが残ることもあります。
+          </p>
+        </FoldItem>
+        <FoldItem label="精神科">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            自殺企図・自傷・虐待歴のある患者さんとの長期的な関わりで、二次受傷が蓄積します。
+            患者さんのトラウマ体験を詳細に聞くことが多く、語られた内容そのものが看護師の中に残ります。
+            時に暴言・暴力・操作的な言動を受けることもあり、慢性的な過覚醒に陥りやすい環境です。
+          </p>
+        </FoldItem>
+        <FoldItem label="産科(特に死産・新生児死亡)">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            通常は「生命の誕生」を扱う場でありながら、死産・新生児死亡・流産対応など、
+            <strong>祝福と喪失が同居する場面</strong>に立ち会います。
+            「おめでとう」と「ご愁傷さま」を同じ日に伝える経験を繰り返すことで、感情の処理が複雑化し、二次受傷が見えにくくなります。
+          </p>
+        </FoldItem>
+        <FoldItem label="在宅・訪問看護">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            利用者の生活・家族・住環境に深く入るため、トラウマの背景が見えやすい立場です。
+            一人で訪問することが多く、衝撃的な場面を一人で抱え込む構造があります。
+            「家族介護者の限界」「孤独死の発見」など、強い場面に単独で立ち会うリスクがあります。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>二次受傷のサイン——気づきにくい3つの症状</h2>
       <p>
@@ -274,29 +261,26 @@ export default function NurseSecondaryTrauma() {
         看護師の心理的消耗を整理するには、似た概念の違いを把握することが役立ちます。
       </p>
 
-      <div className="card space-y-3 text-sm">
-        <div>
-          <p className="font-medium text-stone-700 mb-1">二次受傷(STS)</p>
+      <FoldGroup>
+        <FoldItem label="二次受傷(STS)">
           <p className="text-stone-600 leading-[1.9]">
             <strong>トラウマ的場面への近接</strong>が原因。<strong>侵入・回避・過覚醒</strong>のPTSD様症状が特徴。
             急性的に発症することもあれば、蓄積的に進行することもあります。
           </p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">共感疲労</p>
+        </FoldItem>
+        <FoldItem label="共感疲労">
           <p className="text-stone-600 leading-[1.9]">
             <strong>他者の苦痛への共感</strong>全般から起きる消耗。対象がより広範。
             使い方は研究者によって違い、二次受傷やバーンアウトと重なる部分もあります。
           </p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700 mb-1">バーンアウト(燃え尽き)</p>
+        </FoldItem>
+        <FoldItem label="バーンアウト(燃え尽き)">
           <p className="text-stone-600 leading-[1.9]">
             <strong>長期的な職業ストレス</strong>から起きる。情緒的消耗・脱人格化・達成感低下が3要素。
             二次受傷や共感疲労と重なることがあります。どちらかが先に起こり、次に移行するという決まった順番は確認されていません。
           </p>
-        </div>
-      </div>
+        </FoldItem>
+      </FoldGroup>
 
       <p className="text-sm text-stone-600 leading-relaxed">
         看護師では、<strong>これら3つが同時進行する</strong>ことが珍しくありません。
@@ -305,34 +289,30 @@ export default function NurseSecondaryTrauma() {
 
       <h2>回復への道筋——セルフケアと専門的サポート</h2>
 
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① まずは「これは正常な反応」と認める</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          二次受傷の症状を「自分の弱さ」と捉えると、悪化します。
-          「これは職業的なリスクから起きている正当な反応」と認識することが、回復の第一歩です。
-          看護師としての価値が下がるわけではありません。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 体への注意を最優先に</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          二次受傷は心理的現象ですが、身体への影響が大きいのも特徴です。
-          睡眠の質を上げる・規則的な食事・適度な運動など、<strong>身体の安定化</strong>が回復の土台になります。
-          特にシフト勤務の方は、睡眠リズムの安定化を優先してください。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 安全な場で言葉にする</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          頭の中で繰り返されるトラウマ的場面は、<strong>言葉にすることで処理</strong>されます。
-          ただし、誰にでも話せばいいわけではなく、「安全に受け止めてもらえる場」が必要です。
-          職場の同僚・産業保健スタッフ・スーパーバイザー・カウンセラーなど、適切な相手を選んでください。
-        </p>
-      </div>
-
-      <div className="card">
+      <FoldGroup>
+        <FoldItem open label="① まずは「これは正常な反応」と認める">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            二次受傷の症状を「自分の弱さ」と捉えると、悪化します。
+            「これは職業的なリスクから起きている正当な反応」と認識することが、回復の第一歩です。
+            看護師としての価値が下がるわけではありません。
+          </p>
+        </FoldItem>
+        <FoldItem label="② 体への注意を最優先に">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            二次受傷は心理的現象ですが、身体への影響が大きいのも特徴です。
+            睡眠の質を上げる・規則的な食事・適度な運動など、<strong>身体の安定化</strong>が回復の土台になります。
+            特にシフト勤務の方は、睡眠リズムの安定化を優先してください。
+          </p>
+        </FoldItem>
+        <FoldItem label="③ 安全な場で言葉にする">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            頭の中で繰り返されるトラウマ的場面は、<strong>言葉にすることで処理</strong>されます。
+            ただし、誰にでも話せばいいわけではなく、「安全に受け止めてもらえる場」が必要です。
+            職場の同僚・産業保健スタッフ・スーパーバイザー・カウンセラーなど、適切な相手を選んでください。
+          </p>
+        </FoldItem>
+      </FoldGroup>
+      <div style={PANEL}>
         <p className="text-sm font-medium text-stone-700 mb-2">④ 専門的な治療(必要な場合)</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           症状が強い場合や日常生活に支障が出ている場合は、トラウマ専門の治療が有効です。
@@ -340,14 +320,14 @@ export default function NurseSecondaryTrauma() {
           これらを実施している医療機関・心理職に相談することで、症状の根本的な改善が期待できます。
         </p>
       </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">⑤ 構造的な変化(中長期)</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          症状の改善だけでなく、<strong>「二次受傷を防ぐ働き方」</strong>に変えることが再発予防になります。
-          <Link to="/articles/boundary-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">境界線の引き方</Link>・<Link to="/articles/helper-rest-types" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">休息の質</Link>・部署異動・夜勤頻度の調整など、構造的な変化を検討してください。
-        </p>
-      </div>
+      <FoldGroup>
+        <FoldItem label="⑤ 構造的な変化(中長期)">
+          <p className="text-sm text-stone-600 leading-[1.9]">
+            症状の改善だけでなく、<strong>「二次受傷を防ぐ働き方」</strong>に変えることが再発予防になります。
+            <Link to="/articles/boundary-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">境界線の引き方</Link>・<Link to="/articles/helper-rest-types" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">休息の質</Link>・部署異動・夜勤頻度の調整など、構造的な変化を検討してください。
+          </p>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>一人で抱え込まないために</h2>
       <p>
@@ -355,43 +335,41 @@ export default function NurseSecondaryTrauma() {
         二次受傷を一人で抱え続けることは、結果的に看護師としての継続を難しくします。
       </p>
 
-      <div className="card space-y-3 text-sm">
-        <div>
-          <p className="font-medium text-stone-700">① 同僚・先輩看護師との共有</p>
+      <FoldGroup>
+        <FoldItem label="① 同僚・先輩看護師との共有">
           <p className="text-stone-600 leading-[1.9]">
             職場に話せる相手がいれば、状況を共有することが第一歩です。
             同じ場面を経験している看護師なら「あるある」を共有できることもあります。
           </p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">② 看護師長・主任への相談</p>
+        </FoldItem>
+        <FoldItem label="② 看護師長・主任への相談">
           <p className="text-stone-600 leading-[1.9]">
             業務調整・配属変更・受持ち患者の調整など、構造的な対応が可能な場合があります。
             「自分のため」だけでなく「患者さんの安全のため」という視点も伝えやすいです。
           </p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">③ 産業保健スタッフ・産業医</p>
+        </FoldItem>
+        <FoldItem label="③ 産業保健スタッフ・産業医">
           <p className="text-stone-600 leading-[1.9]">
             病院に産業保健師・産業医がいる場合、守秘義務があるため安心して相談できます。
             職場への伝達は本人の許可がない限り行われません。
           </p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">④ 心療内科・精神科の受診</p>
-          <p className="text-stone-600 leading-[1.9]">
-            症状が強い場合・日常生活に支障が出ている場合は、医療機関の受診を。
-            「看護師が患者になる」ことへの抵抗があるかもしれませんが、ケアを受けることは弱さではありません。
-          </p>
-        </div>
-        <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">⑤ 職場外のカウンセラー</p>
+        </FoldItem>
+      </FoldGroup>
+      <div style={PANEL}>
+        <p className="font-medium text-stone-700 mb-1">④ 心療内科・精神科の受診</p>
+        <p className="text-stone-600 leading-[1.9]">
+          症状が強い場合・日常生活に支障が出ている場合は、医療機関の受診を。
+          「看護師が患者になる」ことへの抵抗があるかもしれませんが、ケアを受けることは弱さではありません。
+        </p>
+      </div>
+      <FoldGroup>
+        <FoldItem label="⑤ 職場外のカウンセラー">
           <p className="text-stone-600 leading-[1.9]">
             職場内で話しづらい場合、職場外のカウンセラーに整理してもらう方法があります。
             「看護師の構造を理解した専門家」を選ぶことで、安心して話せます。
           </p>
-        </div>
-      </div>
+        </FoldItem>
+      </FoldGroup>
 
       <h2>よくある質問</h2>
       <div className="space-y-4">
