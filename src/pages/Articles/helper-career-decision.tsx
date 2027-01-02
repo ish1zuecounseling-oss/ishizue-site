@@ -116,6 +116,9 @@ export default function HelperCareerDecision() {
           まず消耗度を確認することが、正確な判断への近道です。<br /><br />
           <strong>確認の問い：</strong>「今の状態で、冷静に判断できると思いますか？」
         </p>
+        <p className="text-sm text-stone-600 leading-[1.9] mt-2">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
         <p className="text-xs text-stone-500 mt-2">
           → <Link to="/articles/helper-fatigue-diagnosis" className="underline underline-offset-2 text-stone-600">疲れのタイプ診断で今の消耗度を確認する</Link>
         </p>

@@ -132,6 +132,13 @@ export default function HelperSelfCare() {
         「今日は10分だけ散歩した」という小さな実践を積み重ねることが、長期的な回復につながります。
       </p>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、セルフケアだけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2>まとめ</h2>
       <ul className="space-y-2">
         <li>自己犠牲スキーマの問い直し：自分を後回しにすることが美徳という信念がセルフケアを妨げている</li>

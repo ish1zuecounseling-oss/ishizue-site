@@ -180,13 +180,20 @@ export default function EmpathyFatigueByJobType() {
         業務の調整について、職場で相談することも一つの方法です。
       </p>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <p className="text-xs text-stone-400 mt-6 leading-relaxed">
         参考文献：Figley, C. R.（Ed.）（1995）Compassion fatigue: Coping with secondary traumatic stress disorder in those who treat the traumatized. New York: Brunner/Mazel
       </p>
 
       <p className="check-disclaimer">
         このページは情報提供を目的としており、診断を目的とするものではありません。
-        気になる症状が続く場合は専門家へのご相談をお勧めします。
+        気になる症状があるときは、医療機関や専門家にご相談ください。
       </p>
     </ArticleLayout>
   )

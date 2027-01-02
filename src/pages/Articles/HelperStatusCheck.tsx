@@ -370,6 +370,7 @@ export default function HelperStatusCheck() {
       </div>
       <p className="check-disclaimer">
         このチェックは医学的・心理学的な診断ではありません。自分の状態に気づくための目安として活用してください。
+        選んだ数にかかわらず、眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>体の症状があるときは、<strong>まず内科などで確かめてください。</strong>
       </p>
     </ArticleLayout>
   )

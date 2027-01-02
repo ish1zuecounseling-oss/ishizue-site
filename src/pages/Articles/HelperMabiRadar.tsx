@@ -192,7 +192,7 @@ export default function HelperMabiRadar() {
           </div>
         ))}
       </div>
-      <p className="check-disclaimer">このツールは診断ではなく、自分の状態を振り返るための目安です。点数にかかわらず、眠れない、食事がとれない、気分の落ち込みが続くなど、日常生活に影響が出ているときは、医療機関に相談することもできます。</p>
+      <p className="check-disclaimer">このツールは診断ではなく、自分の状態を振り返るための目安です。点数にかかわらず、眠れない、食事がとれない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>体の症状があるときは、<strong>まず内科などで確かめてください。</strong></p>
     </ArticleLayout>
   )
 }

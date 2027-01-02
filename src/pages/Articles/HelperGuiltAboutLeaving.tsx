@@ -141,6 +141,13 @@ export default function HelperGuiltAboutLeaving() {
         自分の本当の気持ちへのアクセスが戻ってくることがあります。
       </p>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2>まとめ</h2>
       <ul className="space-y-2">
         <li>過剰責任感と自己犠牲スキーマ：自分のニーズより他者のニーズを常に優先することが内在化されている</li>

@@ -127,6 +127,13 @@ export default function HelperPulledByClient() {
         逆転移への気づきと処理を、専門家との対話の中で行うことが、根本的な変化を助けます。
       </p>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2>まとめ</h2>
       <ul className="space-y-2">
         <li>バウンダリーの揺らぎ：自他の境界が薄くなることで、相手の感情・問題が自分の中に流れ込みやすくなる</li>

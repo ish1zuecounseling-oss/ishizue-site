@@ -139,6 +139,14 @@ export default function HelperBossStress() {
         職場外に安心して話せる場所を持つことが、孤立した消耗を防ぐ大切な手段になります。
       </p>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong><br />
+          体の症状があるときは、<strong>まず内科などで確かめてください。</strong>
+        </p>
+      </div>
+
       <h2>まとめ</h2>
       <ul className="space-y-2">
         <li>権力の非対称性：評価・承認・罰という権限を持つ関係が、構造的な緊張を生む</li>

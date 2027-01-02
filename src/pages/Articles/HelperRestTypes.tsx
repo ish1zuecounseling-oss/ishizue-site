@@ -151,6 +151,14 @@ export default function HelperRestTypes() {
         </div>
       </div>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、休み方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong><br />
+          体の症状があるときは、<strong>まず内科などで確かめてください。</strong>
+        </p>
+      </div>
+
       <h2>まとめ</h2>
       <div className="card space-y-2">
         <p>休息は「身体を休めること」だけではなく、感情・思考・感覚など多層的な回復が必要</p>
