@@ -12,7 +12,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "思い出さないように、考えを止めたほうがいいですか？",
-    a: "考えを無理に止めようとすると、かえって浮かびやすくなることがあります。ただし、考えを抑えることの影響を調べた研究の結果は一貫していません（Abramowitz et al., 2001）。確かなのは、「止められない自分」を責めるほど負荷が増えやすいことです。止めようとするのではなく、「浮かんだ」と気づいて、そのまま流す方向が、実際には楽になりやすいと考えられています。",
+    a: "考えを無理に止めようとすると、かえって浮かびやすくなることがあります。ただし、考えを抑えることの影響を調べた研究の結果は一貫していません（Abramowitz et al., 2001）。「止められない自分」を責めると、つらさが増えることがあります。嫌な記憶が浮かんでも、無理に追い払おうとせず、「浮かんだ」と気づいて、そのまま過ぎるのを待つほうが楽な人もいます。",
   },
   {
     q: "フラッシュバックと侵入思考は、自分で見分けられますか？",
@@ -157,9 +157,12 @@ export default function SuddenBadMemoriesIntrusiveThoughts() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">③ 体を落ち着かせる</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
+          <strong>息苦しさや胸の痛みがあるときは、この方法で様子を見ず、先に、下の「受診を考えたほうがいい目安」を見てください。</strong>
+        </p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
           息をゆっくり長めに吐く、足の裏が床に触れている感覚を確かめる、目を開けて周囲を見る。
-          目を閉じるとかえってつらいときは、目を開けたままにします。
-          体の反応が強いときは、<Link to="/articles/fight-flight-freeze" className={LINK}>闘争・逃走・凍りつき反応</Link>の記事も参考になります。
+          目を閉じるとかえってつらいときは、目を開けたままにします。やっていて苦しくなったら、やめてください。
+          体が反応する仕組みは、<Link to="/articles/fight-flight-freeze" className={LINK}>闘争・逃走・凍りつき反応</Link>の記事で説明しています。
         </p>
       </div>
 
@@ -176,8 +179,8 @@ export default function SuddenBadMemoriesIntrusiveThoughts() {
       <div className="card space-y-1.5 text-sm text-stone-600 leading-[1.9]">
         <p>・<strong>休める時間と場所を確保する。</strong>疲れていると、よみがえりやすくなります。</p>
         <p>・<strong>負荷の大きい場面や相手との接触を、調整できないか考える。</strong>個人では難しいときは、上司や同僚に相談します。</p>
-        <p>・<strong>誰かに話す。</strong>話すことで、記憶の受け止め方が変わることがあります。<Link to="/articles/helper-retelling-memory" className={LINK}>嫌な記憶の語り直し</Link>の記事も参考になります。</p>
-        <p>・<strong>避け続けない。</strong>思い出す場面を、すべて避けると、かえって怖さが残りやすくなります。<Link to="/articles/avoidance-maintains-anxiety" className={LINK}>避けることが不安を続けさせる仕組み</Link>を参照してください。ただし、過去の場面が今起きているように感じるときや、強い恐怖があるときは、一人で無理に向き合う必要はありません。いったん中断し、必要に応じて医療機関や専門家と相談しながら、取り組むかどうかを考えてください。</p>
+        <p>・<strong>誰かに話す。</strong>話すことで、記憶の受け止め方が変わることがあります。話したくないときは、無理に話さなくてかまいません。話していてつらくなったら、途中でやめて大丈夫です。<Link to="/articles/helper-retelling-memory" className={LINK}>嫌な記憶の語り直し</Link>の記事も参考になります。</p>
+        <p>・<strong>避け続けない。</strong>思い出す場面を、すべて避けると、かえって怖さが残ることがあります。<Link to="/articles/avoidance-maintains-anxiety" className={LINK}>避けることが不安を続けさせる仕組み</Link>を参照してください。ただし、過去の場面が今起きているように感じるときや、強い恐怖があるときは、一人で無理に向き合う必要はありません。いったん中断し、必要に応じて医療機関や専門家と相談しながら、取り組むかどうかを考えてください。</p>
       </div>
 
       <h2>受診を考えたほうがいい目安</h2>
@@ -190,7 +193,7 @@ export default function SuddenBadMemoriesIntrusiveThoughts() {
       </div>
       <p>
         背景に、うつ状態や不安の病気、強いストレスの影響が隠れていることがあります。
-        その場合は、考え方の工夫だけでなく、治療が必要です。心療内科や精神科に相談してください。
+        考え方の工夫だけで何とかしようとせず、ひとりで抱えないでください。心療内科や精神科に相談してください。治療や支援が、助けになることがあります。
       </p>
       <p>
         動悸や息苦しさなどの体の症状を、不安のせいと決めないでください。
