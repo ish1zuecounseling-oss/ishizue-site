@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import { ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
 export default function HelperReceivingCounseling() {
@@ -114,6 +115,7 @@ export default function HelperReceivingCounseling() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
         </p>
+        <SafetyContact />
       </div>
 
       <h2>まとめ</h2>

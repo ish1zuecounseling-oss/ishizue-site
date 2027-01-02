@@ -1,3 +1,4 @@
+import SafetyCard from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
@@ -190,6 +191,8 @@ export default function QuitJobCounseling() {
       <p className="text-xs text-stone-500 leading-relaxed">
         ※段階は固定ではなく、状況や時期によって行き来します。「自分はLevel 3だ」と気づくこと自体が、回復の第一歩になります。
       </p>
+
+      <SafetyCard />
 
       <LineCtaQuit />
 

@@ -1,3 +1,4 @@
+import SafetyCard from "../../components/SafetyContact"
 import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { useCheckCompleteOnView } from "../../lib/useCheckCompleteOnView"
@@ -170,6 +171,8 @@ export default function HelperQuitTimingCheck() {
           )}
         </div>
       )}
+
+      <SafetyCard />
 
       <h2>「辞める」は逃げではない</h2>
       <div className="card">

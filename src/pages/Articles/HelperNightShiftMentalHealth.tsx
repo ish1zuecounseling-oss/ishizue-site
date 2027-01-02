@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 
@@ -118,6 +119,7 @@ export default function HelperNightShiftMentalHealth() {
         <li>休息をとっても回復しない状態が続いている</li>
       </ul>
       <p>同ガイドは、交替制勤務で寝起きの時刻がずれた結果として起こる睡眠の問題を「交替勤務障害」として紹介しています。ただ、夜勤だけが原因とは限らず、体の病気や、うつなどの心の不調が関わっていることもあります。相談先としては、かかりつけ医、睡眠の問題を診る医療機関、心療内科・精神科、職場の産業医や産業保健スタッフ（いる場合）があります。頭痛やめまいなど体の症状が気になるときは、<Link to="/articles/autonomic-dysfunction" className={LINK}>自律神経失調症とは</Link>も参考にしてください。</p>
+      <SafetyContact />
 
       <h2>よくある質問</h2>
       <div className="space-y-4">

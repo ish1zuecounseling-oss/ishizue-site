@@ -1,3 +1,4 @@
+import SafetyCard from "../../components/SafetyContact"
 import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
@@ -260,6 +261,8 @@ export default function HelperBrainFatigueCheck() {
           ))}
         </div>
       )}
+
+      <SafetyCard />
 
       {/* 脳疲労が起きる理由 */}
       <h2>脳疲労が支援職に起きやすい理由</h2>

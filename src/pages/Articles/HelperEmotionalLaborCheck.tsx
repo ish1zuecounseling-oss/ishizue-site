@@ -1,3 +1,4 @@
+import SafetyCard from "../../components/SafetyContact"
 import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
@@ -221,6 +222,8 @@ export default function HelperEmotionalLaborCheck() {
           ))}
         </div>
       )}
+
+      <SafetyCard />
 
       <LineCta />
 

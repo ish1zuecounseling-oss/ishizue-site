@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
@@ -161,6 +162,7 @@ export default function ActingFatigue() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
         </p>
+        <SafetyContact />
       </div>
 
       <h2>回復の方向——「やめる」ではなく「調整する」</h2>

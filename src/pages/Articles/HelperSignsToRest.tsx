@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 export default function HelperSignsToRest() {
@@ -91,6 +92,7 @@ export default function HelperSignsToRest() {
         楽しめない、眠れない、涙が止まらないなど、つらいときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
         頭痛や胃の不調などの体の症状は、消耗のせいと決めずに、まず内科などで確かめてください。
       </p>
+      <SafetyContact />
       <h3>③ 「今すぐ休む許可を自分に出す」練習をする</h3>
       <p>
         「今日だけは早く帰る」「この30分だけは何も考えない」という小さな許可から始めることが助けになります。

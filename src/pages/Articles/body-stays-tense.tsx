@@ -1,3 +1,4 @@
+import SafetyCard from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
@@ -231,6 +232,8 @@ export default function BodyStaysTense() {
         <Link to="/articles/psychosomatic-what" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">心身症とは</Link>
         で整理しています。
       </p>
+
+      <SafetyCard by="休み方" />
 
       <h2>まとめ</h2>
       <ul className="space-y-2">

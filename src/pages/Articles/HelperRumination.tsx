@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
@@ -113,6 +114,7 @@ export default function HelperRumination() {
       <p>
         眠れない、仕事や生活に支障が出ているときは、考え方の工夫だけで何とかしようとせず、期間にかかわらず、医療機関に相談してください。
       </p>
+      <SafetyContact />
 
       <h2>「ぼんやりする」と「考え続ける」は別のもの</h2>
       <p>

@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen } from "../../data/siteStatus"
@@ -196,6 +197,7 @@ export default function HelperStopSelfSacrifice() {
         </ul>
       </div>
       <p>職場の中で話しにくいときは、スーパービジョンや、職場の外の相談先を使う方法もあります。眠れない、食べられない、疲れが抜けない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong></p>
+      <SafetyContact />
       <p>相談しても変わらないときは、異動や働き方の変更、職場を離れることも含めて、選んでいい選択肢は残っています。去ることを考えたときの気持ちについては<Link to="/articles/helper-guilt-about-leaving" className={linkCls}>「支援職が感じる『辞めることへの罪悪感』とは」</Link>で扱っています。</p>
 
       <h2>よくある質問</h2>

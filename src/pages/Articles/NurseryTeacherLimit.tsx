@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 export default function NurseryTeacherLimit() {
@@ -133,6 +134,7 @@ export default function NurseryTeacherLimit() {
         <p className="text-sm font-medium text-stone-700 mb-2">今、行ける場所</p>
         <div className="text-sm text-stone-600 leading-[1.9] space-y-1.5">
           <p>・眠れない、朝に体が動かない、気分が落ち込む。こうしたときは、期間にかかわらず、医療機関に相談してください。体の症状があるときは、まず内科などで確かめてください。</p>
+          <SafetyContact className="" />
           <p>・働く条件や、職場のいじめ、ハラスメントのことは、労働局や労働基準監督署の「<a href="https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">総合労働相談コーナー</a>」に相談できます（公務員の方などは、別の窓口になる場合があります）。</p>
         </div>
       </div>

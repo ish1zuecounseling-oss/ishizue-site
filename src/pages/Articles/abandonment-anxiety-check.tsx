@@ -1,3 +1,4 @@
+import SafetyCard from "../../components/SafetyContact"
 import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
@@ -296,6 +297,8 @@ export default function AbandonmentAnxietyCheck() {
           )}
         </div>
       )}
+
+      <SafetyCard />
 
       <h2>見捨てられ不安とは——「去られる恐れ」の構造</h2>
       <p>

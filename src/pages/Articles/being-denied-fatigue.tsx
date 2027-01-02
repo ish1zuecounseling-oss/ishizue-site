@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
@@ -303,6 +304,7 @@ export default function BeingDeniedFatigue() {
       <p>
         眠れない、出勤前に吐き気がある、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
       </p>
+      <SafetyContact />
       <p>
         職場での否定が、人格を傷つける言葉や、くり返しの叱責のときは、ハラスメントのこともあります。一人で受け流そうとせず、職場の相談窓口や<a href="https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">総合労働相談コーナー</a>に相談できます。
       </p>

@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
@@ -255,6 +256,7 @@ export default function CompassionFatigueCoping() {
       <p>
         眠れない・食べられないときは、医療機関への相談を優先してください。期間にかかわらず、待たずに相談してください。
       </p>
+      <SafetyContact />
 
       <h2>まとめ</h2>
       <ul className="space-y-2">

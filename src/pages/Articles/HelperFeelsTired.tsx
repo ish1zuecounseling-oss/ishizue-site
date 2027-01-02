@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 export default function HelperFeelsTired() {
@@ -113,6 +114,7 @@ export default function HelperFeelsTired() {
         気分の落ち込みが強い、眠れない、食べられない、仕事や生活に支障が出ている。
         こうしたときは、期間にかかわらず、<strong>かかりつけ医や心療内科・精神科に相談してください。</strong>
       </p>
+      <SafetyContact />
 
       <h2>まとめ</h2>
       <ul className="space-y-2">
