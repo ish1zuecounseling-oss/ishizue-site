@@ -227,8 +227,8 @@ export default function ThinkerFranklExistentialVacuum() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">限界:空虚感のすべてが「意味」の問題ではない</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          何をしても楽しめない、眠れない・食べられない、仕事や生活に支障が出ている——そうした状態が続くときは、
-          意味の問題としてだけ考えず、医療機関や専門家に相談することも考えてください。
+          何をしても楽しめない、眠れない・食べられない、仕事や生活に支障が出ている。
+          そうした状態があるときは、気持ちや意味の問題だけと考えず、期間にかかわらず、<strong>医療機関に相談してください。</strong>
           仕事の量や家庭の役割の偏りなど、本人の努力では変えにくい条件が背景にあることもあります。
         </p>
       </div>

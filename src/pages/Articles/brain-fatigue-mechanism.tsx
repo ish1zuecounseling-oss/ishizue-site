@@ -120,7 +120,7 @@ export default function BrainFatigueMechanism() {
           <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>睡眠の質が下がり、休んでも回復しない</li>
           <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>意欲・動機づけが戻らない状態が続く</li>
         </ul>
-        <p className="text-xs text-stone-500 mt-2">これらが2週間以上続く場合は、疲れが慢性化しているサインのことがあります。うつ病などが隠れていることもあるため、医療機関への相談も検討してください。</p>
+        <p className="text-xs text-stone-500 mt-2">うつ病などの病気が隠れていることもあります。こうしたことでつらいときや、仕事や生活に支障が出ているときは、期間にかかわらず、医療機関に相談してください。</p>
       </div>
 
       <h2>研究からわかること、まだわからないこと</h2>

@@ -1,3 +1,4 @@
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaFatigue } from "../../components/LineCta"
@@ -288,6 +289,7 @@ export default function GlobusSensation() {
       </div>
 
       {/* マッチング誘導ブロック */}
+      <CounselingServiceNotice>
       <div className="p-4 rounded-xl mb-3 mt-6" style={{ background: "rgba(245, 158, 11, 0.04)", border: "1px solid rgba(245, 158, 11, 0.2)" }}>
         <p className="text-[10px] font-medium mb-1.5 tracking-wider" style={{ color: "#c4904a" }}>カウンセリングを検討する前に</p>
         <p className="text-sm text-stone-700 leading-[1.9] mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
@@ -302,6 +304,7 @@ export default function GlobusSensation() {
           合う人・合わない人チェック(10項目)を見る →
         </Link>
       </div>
+      </CounselingServiceNotice>
 
       <ArticleFooterLinks type="symptom" exclude={["/articles/globus-sensation"]} />
 

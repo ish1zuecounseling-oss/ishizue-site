@@ -1,3 +1,4 @@
+import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 import ArticleLayout from "../../components/ArticleLayout"
 import { AfterHoursText } from "../../components/EmergencyText"
 import HotlineList, { HotlineInline } from "../../components/HotlineList"
@@ -513,6 +514,7 @@ export default function BurnoutEarlySigns() {
       </div>
 
       {/* マッチング誘導ブロック */}
+      <CounselingServiceNotice>
       <div className="p-4 rounded-xl mb-3 mt-6" style={{ background: "rgba(245, 158, 11, 0.04)", border: "1px solid rgba(245, 158, 11, 0.2)" }}>
         <p className="text-[10px] font-medium mb-1.5 tracking-wider" style={{ color: "#c4904a" }}>カウンセリングを検討する前に</p>
         <p className="text-sm text-stone-700 leading-[1.9] mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
@@ -527,6 +529,7 @@ export default function BurnoutEarlySigns() {
           合う人・合わない人チェック(10項目)を見る →
         </Link>
       </div>
+      </CounselingServiceNotice>
 
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
         <p className="text-[10px] text-stone-500 mb-1">「まだ大丈夫」と思える今こそ、整えたい方へ</p>
