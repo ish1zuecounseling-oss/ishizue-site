@@ -207,6 +207,13 @@ export default function HelperHelplessness() {
         </p>
       </div>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2 id="key-insight">本質的な視点：「割り切れないこと」を責めない</h2>
       <p>
         支援職の無力感・やり残し感は、

@@ -114,6 +114,14 @@ export default function WhySelfCareDoesntWork() {
         </p>
       </div>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、セルフケアだけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong><br />
+          体の症状があるときは、<strong>まず内科などで確かめてください。</strong>
+        </p>
+      </div>
+
       <div className="my-8 p-5 rounded-2xl bg-stone-50 border border-stone-200">
         <PausedSwap>
         <p className="text-xs text-stone-500 mb-2">「セルフケアをしているのに回復しない」を整理したいとき。</p>

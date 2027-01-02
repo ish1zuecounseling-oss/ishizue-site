@@ -129,7 +129,7 @@ export default function HelperStressMindset() {
         たとえば民間の職場で働く人は、労働局・労働基準監督署の「<a href="https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html" target="_blank" rel="noopener noreferrer">総合労働相談コーナー</a>」に相談できます（公務員の方などは、別の窓口になる場合があります）。
       </p>
       <div className="card space-y-1.5 text-sm text-stone-600 leading-[1.9]">
-        <p>・眠れない状態が続くときや、つらいときは、医療機関に相談してください。</p>
+        <p>・眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、医療機関に相談してください。</p>
         <p>・動悸がおさまらずに続いているときは、すぐに救急の医療機関を受診してください。</p>
         <p>・そのほかの体の症状も、まず内科などで確かめてください。</p>
       </div>

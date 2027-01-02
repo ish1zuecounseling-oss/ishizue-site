@@ -127,6 +127,19 @@ export default function HelperPregnancyParentalLeave() {
         </p>
       </div>
 
+      <div className="text-sm text-stone-700 my-4 p-4 rounded-xl" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+        <p className="font-medium text-stone-800 mb-2">体調のことは、がまんせずに産科へ</p>
+        <p className="leading-[1.9] mb-3">
+          出血、破水が疑われるとき、おなかの強い張りや痛みがあるとき、胎動が急に弱くなったり少なくなったりしたときは、次の健診を待たずに、<strong>かかりつけの産科に連絡してください。</strong>
+        </p>
+        <p className="leading-[1.9] mb-3">
+          つわりで食事がほとんどとれないときも、産科に相談してください。
+        </p>
+        <p className="leading-[1.9]">
+          仕事の調整が必要なときは、健診などで主治医等に相談してください。通勤緩和や勤務時間の短縮などの指導を受けた場合は、<a href="https://www.bosei-navi.mhlw.go.jp/renraku_card" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">母健連絡カード</a>を使って職場に伝える方法があります。事業主は、カードの記載内容に応じた措置を講じる必要があります。
+        </p>
+      </div>
+
       <h2>男性支援職の育休——「前例がない」の壁</h2>
       <p>
         福祉・介護・教育の現場で働く男性が育休を取ろうとすると、
@@ -202,6 +215,13 @@ export default function HelperPregnancyParentalLeave() {
         （「また崩れるのでは」という再発への恐れが核になります）。
         そちらは<Link to="/articles/helper-return-to-work-fear" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">支援職が復職を怖いと感じる理由</Link>で扱っています。
       </p>
+
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
 
       <h2>よくある質問</h2>
       <div className="space-y-4">

@@ -162,6 +162,13 @@ export default function HelperSelfBlameLanding() {
       </div>
 
       {/* ⑥ ゆるい出口 */}
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2 id="next">次の一歩（自分で選んでください）</h2>
       <p className="text-sm text-stone-600 mb-4">
         無理に変える必要はありません。ただ、「知っておく」ことが変化の入口になります。

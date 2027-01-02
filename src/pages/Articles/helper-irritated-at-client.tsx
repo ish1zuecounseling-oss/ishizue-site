@@ -110,12 +110,26 @@ export default function HelperIrritatedAtClient() {
         </p>
       </div>
 
+      <div className="text-sm text-stone-700 my-4 p-4 rounded-xl" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+        <p className="font-medium text-stone-800 mb-2">苛立ちをぶつけてしまいそうなとき</p>
+        <p className="leading-[1.9]">
+          苛立ちを相手にぶつけてしまいそうなときは、<strong>まず利用者の安全を確かめ、ほかの職員に対応を引き継いでください。</strong>安全に引き継げる状況を整えたうえで、その場を離れて気持ちを落ち着けることもできます。その後、上司や同僚に状況を伝え、対応を相談してください。
+        </p>
+      </div>
+
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">④ 自分の消耗を整える</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           イライラが頻繁になってきたら、それは消耗が深まっているサインです。
           <a href="/articles/compassion-fatigue-coping" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労の対処法</a>を参考に、
           自分の感情的エネルギーを回復させることが根本的な対処になります。
+        </p>
+      </div>
+
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
         </p>
       </div>
 

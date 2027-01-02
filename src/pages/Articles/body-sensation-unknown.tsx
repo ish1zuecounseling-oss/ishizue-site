@@ -105,11 +105,10 @@ export default function BodySensationUnknown() {
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">③ 強い感覚から入る</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">③ 心地よい感覚から入る</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          温かいお風呂・冷たい水・好きな食べ物・運動後の筋肉の感覚——
-          はっきりとした身体感覚から入ることで、感覚系を「起動」させやすくなります。
-          身体感覚が薄れているとき、まずはわかりやすい感覚を意識的に体験することが有効です。
+          温かいお風呂・好きな食べ物・散歩のあとの体の感覚など、心地よいと感じるものから始めてみる方法があります。
+          強い刺激や、がまんが必要なことは、しなくてかまいません。
         </p>
       </div>
 

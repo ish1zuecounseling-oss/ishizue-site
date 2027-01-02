@@ -72,6 +72,13 @@ export default function HelperResponsibilityBurnout() {
 
       <LineCtaSmall />
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2>責任感で潰れないための視点</h2>
 
       <div className="card">

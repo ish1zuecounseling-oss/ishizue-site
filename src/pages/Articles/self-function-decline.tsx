@@ -218,6 +218,14 @@ export default function SelfFunctionDecline() {
       </p>
 
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong><br />
+          体の症状があるときは、<strong>まず内科などで確かめてください。</strong>
+        </p>
+      </div>
+
       <h2>よくある質問</h2>
 
       <details className="rounded-xl border border-stone-200 overflow-hidden mb-2">
@@ -226,7 +234,7 @@ export default function SelfFunctionDecline() {
       </details>
       <details className="rounded-xl border border-stone-200 overflow-hidden mb-2">
         <summary className="px-4 py-3 text-sm font-medium text-stone-700 cursor-pointer hover:bg-stone-50">自分がわからなくなるのは病気ですか？</summary>
-        <div className="px-4 pb-4 pt-2 text-sm text-stone-600 leading-[1.9]">病気とは限りません。長期的な感情労働・過剰適応・脳疲労の蓄積によって、自己機能が消耗することで起きる場合が多いです。ただし長期間続き日常生活に大きな支障が出ている場合は、専門家への相談をおすすめします。</div>
+        <div className="px-4 pb-4 pt-2 text-sm text-stone-600 leading-[1.9]">病気とは限りません。長期的な感情労働・過剰適応・脳疲労の蓄積によって、自己機能が消耗することで起きる場合が多いです。ただし、仕事や生活に支障が出ているときは、期間にかかわらず、医療機関や専門家に相談してください。</div>
       </details>
       <details className="rounded-xl border border-stone-200 overflow-hidden mb-2">
         <summary className="px-4 py-3 text-sm font-medium text-stone-700 cursor-pointer hover:bg-stone-50">感情がわからないのはなぜですか？</summary>

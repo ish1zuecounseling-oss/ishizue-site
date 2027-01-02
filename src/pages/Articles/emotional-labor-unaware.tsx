@@ -241,7 +241,7 @@ export default function EmotionalLaborUnaware() {
           <p className="text-sm text-stone-600 leading-[1.9]">
             「なぜか疲れる」「理由がわからないけど消耗している」状態が続きます。
             原因不明なため、対処の方向も見えず、「<strong>体力が落ちた</strong>」「<strong>歳のせい</strong>」「<strong>気の持ちようの問題</strong>」と誤解されます。
-            実際は感情労働の蓄積なのに、それと気づかないまま消耗が深まります。
+            感情労働の蓄積が関わっていることもあります。ただし、体の病気で疲れやすくなっていることもあります。疲れの原因を一つに決めず、体の症状があるときは、まず内科などで確かめてください。
           </p>
         </FoldItem>
         <FoldItem label="④ 自己肯定感の低下を招く">
@@ -360,6 +360,14 @@ export default function EmotionalLaborUnaware() {
         <p>・「みんなと同じはずなのに、自分だけ疲れる」感覚がある</p>
         <p>・一人になると急にぐったりする頻度が増えた</p>
         <p>・楽しい場でも消耗を感じることが多い</p>
+      </div>
+
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong><br />
+          体の症状があるときは、<strong>まず内科などで確かめてください。</strong>
+        </p>
       </div>
 
       <h2>よくある質問</h2>
