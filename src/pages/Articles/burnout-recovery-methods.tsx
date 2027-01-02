@@ -37,6 +37,8 @@ const FAQ_ITEMS = [
   },
 ]
 
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
+
 export default function BurnoutRecoveryMethods() {
   return (
     <ArticleLayout
@@ -87,6 +89,19 @@ export default function BurnoutRecoveryMethods() {
         「気合いで治す」「もっと頑張る」というやり方は、消耗を重ねてしまうことがあります。
       </p>
 
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>体の症状があるときは、先に確かめてください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に息が苦しくなった、胸が強く痛む、動悸と一緒に気を失った。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+        </p>
+        <p style={{ margin: 0 }}>
+          そのほかの体の症状も、燃え尽きのせいと決めずに、まず内科など、症状に合った診療科で、体の病気がないかを確かめてください。
+        </p>
+      </div>
+
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
         ※ 「消えてしまいたい」「いなくなりたい」感覚がある方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
       </p>
@@ -126,7 +141,7 @@ export default function BurnoutRecoveryMethods() {
         <p className="text-sm font-medium text-stone-700 mb-2">① 医療的アプローチ</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           心療内科・精神科での診断・服薬・診断書発行。<br />
-          <strong>対象</strong>:身体症状が強い・睡眠障害・希死念慮・休職の検討<br />
+          <strong>対象</strong>:眠れない・気分の落ち込み・希死念慮・休職の検討（体の症状は、まず内科などへ）<br />
           <strong>役割</strong>:症状の医学的管理・休職制度の活用<br />
           <strong>限界</strong>:消耗を生む構造そのものへのアプローチには限界があります
         </p>
@@ -306,7 +321,7 @@ export default function BurnoutRecoveryMethods() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">中度の段階</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          <strong>症状</strong>:慢性的疲労・出勤前の身体症状・脱人格化・達成感の低下<br />
+          <strong>症状</strong>:慢性的疲労・出勤前の吐き気・脱人格化・達成感の低下<br />
           <strong>適切なアプローチ</strong>:医療機関への相談も選択肢に含め、カウンセリングやセルフケアを状態に合わせて検討する<br />
           <strong>注意</strong>:休職の検討も視野に入れる段階です。
         </p>
@@ -315,11 +330,15 @@ export default function BurnoutRecoveryMethods() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">重度(深刻化)の段階</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          <strong>症状</strong>:出勤困難・希死念慮・身体症状の長期化・感情麻痺<br />
+          <strong>症状</strong>:出勤困難・希死念慮・感情麻痺<br />
           <strong>適切なアプローチ</strong>:即時の医療機関受診 + 休職 + カウンセリング<br />
           <strong>注意</strong>:一人で何とかしようとする時期ではありません。専門家サポートを最優先してください。
         </p>
       </div>
+
+      <p>
+        体の症状は、どの段階かにかかわらず、まず内科などで確かめてください。
+      </p>
 
       <h2>回復の途中で知っておきたい4つのこと</h2>
       <p>
@@ -401,8 +420,8 @@ export default function BurnoutRecoveryMethods() {
 
       <h2>こんな状態なら早めの専門家相談を</h2>
       <div className="card space-y-1.5 text-sm text-stone-600">
-        <p>・身体症状(不眠・頭痛・胃痛など)が2週間以上続いている</p>
-        <p>・出勤前に動悸・吐き気が出る</p>
+        <p>・体の症状や、眠れない状態が続いている（体の症状は、まず内科などへ）</p>
+        <p>・出勤前に吐き気が出る</p>
         <p>・休日も回復できない感覚が続いている</p>
         <p>・「もう何もしたくない」が続いている</p>
         <p>・自分でケアできる限界を感じる</p>
@@ -410,7 +429,7 @@ export default function BurnoutRecoveryMethods() {
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
-        2週間は、あくまで目安です。つらさが強いときや、生活や仕事に支障が出ているときは、2週間を待たずに相談してください。
+        つらいときや、悪くなっているときは、続くのを待たずに受診してください。
       </p>
 
       <p className="text-xs text-stone-500 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">

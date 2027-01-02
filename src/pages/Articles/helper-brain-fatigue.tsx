@@ -1,4 +1,6 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import { AfterHoursText } from "../../components/EmergencyText"
+import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { LineCtaSmall } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -7,7 +9,7 @@ import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../dat
 const FAQ_ITEMS = [
   {
     q: "脳疲労はどれくらいで回復しますか？",
-    a: "適切なセルフケアを行えば数日〜数週間での回復が見込めます。ただし長期間のストレスで慢性化している場合は数ヶ月以上かかることもあります。原因（ストレス・過負荷）が続いている限り、セルフケアだけでは追いつかない場合があります。",
+    a: "適切なセルフケアを行えば数日〜数週間での回復が見込めます。ただし長期間のストレスで慢性化している場合は数ヶ月以上かかることもあります。原因（ストレス・過負荷）が続いている限り、セルフケアだけでは追いつかない場合があります。だるさが続く原因は、体の病気のこともあります。まず内科などで相談できます。",
   },
   {
     q: "バーンアウトと脳疲労は違いますか？",
@@ -18,6 +20,8 @@ const FAQ_ITEMS = [
     a: "軽度であれば良質な睡眠で回復することもありますが、慢性的な脳疲労は「寝れば治る」ものではありません。「ただ横になる」「ぼーっとスマホを見る」だけではDMNが過活動になりむしろ疲労が蓄積することがあります。脳を本当に休めるには入力刺激を減らす・身体感覚に戻るアプローチが必要です。",
   },
 ]
+
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
 
 export default function HelperBrainFatigue() {
   return (
@@ -31,6 +35,26 @@ export default function HelperBrainFatigue() {
     >
       <p className="text-xs text-stone-500 mb-4">
         ※この記事では、脳疲労（精神的疲労）のメカニズムと、支援職に多い原因・回復方法を解説しています。医学的な診断の代替ではありません。
+      </p>
+
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>体の症状があるときは、先に確かめてください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に息が苦しくなった、胸が強く痛む、動悸と一緒に気を失った。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に言葉が出なくなった、ろれつが回らない、顔や手足の片側が動かしにくい、しびれる。こうしたときも、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+        </p>
+        <p style={{ margin: 0 }}>
+          そのほかの体の症状も、脳の疲れのせいと決めずに、まず内科など、症状に合った診療科で、体の病気がないかを確かめてください。
+        </p>
+      </div>
+
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        ※ 「消えてしまいたい」「いなくなりたい」感覚がある方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
       </p>
 
       <div className="mb-6 p-4 rounded-xl" style={{ background: "#2C1F14" }}>
@@ -48,7 +72,7 @@ export default function HelperBrainFatigue() {
           <li>・休日も疲れが抜けない、ぼーっとしてしまう</li>
           <li>・「考えること」自体がしんどくなってきた</li>
           <li>・人と話した後に強い疲労感がある</li>
-          <li>・言葉が出にくい・頭がぼんやりする</li>
+          <li>・頭がぼんやりする</li>
         </ul>
         <p className="text-xs mt-3" style={{ color: "#92400e" }}>
           → これは意志の問題ではなく、脳が回復を求めているサインです。
@@ -82,7 +106,7 @@ export default function HelperBrainFatigue() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           情報を処理する「大脳新皮質（理性）」が許容量を超えると、
           「大脳辺縁系（本能・情動）」や自律神経の中枢とのバランスが崩れます。
-          これが「些細なことで感情的になる」「身体症状が出る」という状態につながります。
+          これが「些細なことで感情的になる」という状態につながります。
         </p>
       </div>
 
@@ -103,8 +127,10 @@ export default function HelperBrainFatigue() {
           <li>・感情が鈍くなった感じがする</li>
           <li>・睡眠障害（中途覚醒・夜中に目が覚める）</li>
           <li>・頭痛・肩こり・休日のひどいだるさ</li>
-          <li>・自律神経症状（動悸・息切れ）</li>
         </ul>
+        <p className="text-sm text-stone-600 leading-[1.9] mt-2">
+          頭痛やだるさなどは、体の病気でも起こります。まず内科などで確かめてください。
+        </p>
       </div>
 
       <h2 id="helpers">支援職に脳疲労が多い理由</h2>
@@ -221,11 +247,18 @@ export default function HelperBrainFatigue() {
         <ul className="text-sm text-stone-600 space-y-1">
           <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>睡眠や休息をとっても全く疲れが取れない</li>
           <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>日常生活（仕事・家事・判断）に明らかな支障が出ている</li>
-          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>身体症状が2週間以上続いている</li>
+          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>体の症状や、眠れない状態が続いている（体の症状は、まず内科などへ）</li>
           <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>「消えてしまいたい」という気持ちが出てきている</li>
         </ul>
-        <p className="text-xs text-stone-400 mt-2">該当する場合は内科・心療内科・脳神経内科への相談をおすすめします。</p>
       </div>
+
+      <p>
+        疲れが取れないときや、体の症状があるときは、まず内科などで確かめてください。気分の落ち込みや、眠れないつらさの受診先は、心療内科や精神科です。つらいときや、悪くなっているときは、続くのを待たずに受診してください。
+      </p>
+
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        ※ 特に「消えてしまいたい」「いなくなりたい」感覚があるときは、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。今にも自分を傷つけてしまいそうなときは、119番（救急）に連絡してください。
+      </p>
 
       <h2 id="faq">よくある質問</h2>
       <div className="space-y-4">
@@ -249,6 +282,14 @@ export default function HelperBrainFatigue() {
           {ctaText("支援職専門カウンセリングに相談する" + FREE_FIRST)}
         </a>
         <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+      </div>
+
+      <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+        <p className="font-medium text-stone-800 mb-1">つらいときの相談窓口</p>
+        <HotlineList ids={["yorisoi", "inochiNavi"]}>
+          <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
+          <li>・心療内科・精神科</li>
+        </HotlineList>
       </div>
 
       <ArticleFooterLinks type="concept" exclude={["/articles/helper-brain-fatigue"]} />

@@ -30,13 +30,15 @@ const FAQ_ITEMS = [
   },
   {
     q: "何科に行けばいいですか?",
-    a: "心療内科または精神科がメインです。身体症状が強い場合は心療内科、気分の落ち込みが中心なら精神科が向いています。並行してカウンセラー(公認心理師など)による構造整理、産業医による職場調整を組み合わせることもできます。詳しくは「燃え尽き症候群は何科に行くべき?」を参照してください。",
+    a: "気分の落ち込みや、眠れないことで相談したいときは、心療内科や精神科が相談先です。頭痛、胃の痛みなど、体の症状があるときは、まず内科などで体の病気がないかを確かめてください。動悸、胸の痛み、息苦しさがあるときは、この記事の初めの案内を先に見てください。並行してカウンセラー(公認心理師など)による構造整理、産業医による職場調整を組み合わせることもできます。詳しくは「燃え尽き症候群は何科に行くべき?」を参照してください。",
   },
   {
     q: "「自分は燃え尽きかな?」と思ったらどうすべきですか?",
     a: "セルフチェックで状態を確認することから始めます。本記事内のチェックリスト、または「バーンアウトチェック(20項目)」を活用してください。気になる項目がある場合は、数にかかわらず、医療機関への相談を検討してください。「受診するほどではないかも」と迷う段階でも、早めに相談してください。",
   },
 ]
+
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
 
 export default function BurnoutSyndromeComplete() {
   return (
@@ -88,6 +90,19 @@ export default function BurnoutSyndromeComplete() {
         この1記事で、燃え尽き症候群の<strong>全体像</strong>がわかるようにしました。
         さらに詳しく知りたい部分は、それぞれの専門記事へのリンクから深掘りできます。
       </p>
+
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>体の症状があるときは、先に確かめてください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に息が苦しくなった、胸が強く痛む、動悸と一緒に気を失った。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+        </p>
+        <p style={{ margin: 0 }}>
+          そのほかの体の症状も、燃え尽きのせいと決めずに、まず内科など、症状に合った診療科で、体の病気がないかを確かめてください。
+        </p>
+      </div>
 
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
         ※ 「消えてしまいたい」「いなくなりたい」感覚がある方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
@@ -203,6 +218,9 @@ export default function BurnoutSyndromeComplete() {
           <li>・微熱・倦怠感</li>
           <li>・身体症状の慢性化</li>
         </ul>
+        <p className="text-sm text-stone-600 leading-[1.9] mt-2">
+          こうした体の症状は、体の病気でも起こります。まず内科などで確かめてください。
+        </p>
       </div>
 
       <div className="card">
@@ -419,15 +437,15 @@ export default function BurnoutSyndromeComplete() {
       </p>
 
       <div className="card space-y-1.5 text-sm text-stone-600 leading-[1.9]">
-        <p>・身体症状(不眠・頭痛・胃痛など)が2週間以上続いている</p>
-        <p>・出勤前に動悸・吐き気が出る</p>
+        <p>・体の症状や、眠れない状態が続いている（体の症状は、まず内科などへ）</p>
+        <p>・出勤前に吐き気が出る</p>
         <p>・休んでも回復しない感覚が続いている</p>
         <p>・「もう何もしたくない」が続いている</p>
         <p>・「消えてしまいたい」感覚がある</p>
       </div>
 
       <p className="text-sm text-stone-600 leading-relaxed">
-        2週間は、あくまで目安です。つらさが強いときや、生活や仕事に支障が出ているときは、2週間を待たずに相談してください。
+        つらいときや、悪くなっているときは、続くのを待たずに受診してください。
       </p>
 
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
@@ -435,7 +453,7 @@ export default function BurnoutSyndromeComplete() {
       </p>
 
       <p className="text-sm text-stone-600 leading-relaxed">
-        受診先は心療内科または精神科が基本。詳しくは<Link to="/articles/burnout-which-clinic" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群は何科に行くべき?</Link>を参照してください。
+        気分の落ち込みや、眠れないつらさの受診先は、心療内科や精神科です。体の症状があるときは、先に内科などで確かめてください。詳しくは<Link to="/articles/burnout-which-clinic" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群は何科に行くべき?</Link>を参照してください。
       </p>
 
       <h2>「治らない」と感じている方へ</h2>
