@@ -21,7 +21,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "体が固まる状態が続くとき、どうすればいいですか？",
-    a: "睡眠、食事、休息といった土台を整えること、安心できる場や人を確保すること、緊張が続く環境を調整することが基本です。それでも強い不安や、眠れない状態が続くときは、医療機関に相談してください。動悸や息苦しさなど、体の症状があるときは、この記事の「体の症状があるときは、先に確かめてください」の囲みを、先に見てください。",
+    a: "睡眠、食事、休息といった土台を整えること、安心できる場や人を確保すること、緊張が続く環境を調整することが基本です。それでも強い不安があるときや、眠れないときは、医療機関に相談してください。動悸や息苦しさなど、体の症状があるときは、この記事の「体の症状があるときは、先に確かめてください」の囲みを、先に見てください。",
   },
 ]
 
@@ -174,7 +174,7 @@ export default function FightFlightFreeze() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">⑤ 身体の病気や強い症状は、医療機関へ</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          強い不安や、眠れない状態が続くときも、
+          強い不安があるときや、眠れないときも、
           心理的な要因だけで説明せず、医療機関に相談してください。
           <Link to="/articles/psychosomatic-what" className={LINK}>心身症</Link>の記事も参考になります。
         </p>
@@ -197,7 +197,7 @@ export default function FightFlightFreeze() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">しんどい気持ちが強いとき</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          過去の出来事が突然よみがえる、強い恐怖が続く、「消えてしまいたい」「死にたい」という気持ちが出ているときは、
+          過去の出来事が突然よみがえる、強い恐怖がある、「消えてしまいたい」「死にたい」という気持ちが出ているときは、
           一人で抱えず、話を聞いてくれる窓口につながってください。
           <HotlineInline id="yorisoi" />、<HotlineInline id="kokoro" />などがあります。
           今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。

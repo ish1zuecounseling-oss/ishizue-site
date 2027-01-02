@@ -154,6 +154,13 @@ export default function HelperBoundary() {
         「断ると見捨てたことになる」「自分が我慢すればいい」という思い込みが強い場合は、一人で変えようとするより、相談の場で整理する方が進みやすくなります。
       </p>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2>まとめ</h2>
       <ul className="space-y-2">
         <li>共感の両面性：共感は距離を保ちながらできるものであり、感情的融合とは区別して理解する必要がある</li>

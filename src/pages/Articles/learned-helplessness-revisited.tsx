@@ -177,7 +177,7 @@ export default function LearnedHelplessnessRevisited() {
       <div className="my-6 p-4 rounded-xl bg-amber-50 border border-amber-200">
         <p className="text-sm font-medium text-stone-700 mb-1">こんなときは、早めに相談を</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          気分の落ち込み、眠れない、食欲の変化などが続いているとき、日常生活や仕事に支障が出ているときは、{""}
+          気分の落ち込み、眠れない、食欲の変化などがあるときや、日常生活や仕事に支障が出ているときは、{""}
           期間にかかわらず、医療機関に相談してください。{""}
           「消えてしまいたい」という気持ちがあるときは、ひとりで抱えず、今日のうちに誰かに伝えてください。{""}
           <HotlineInline id="yorisoi" />も利用できます。{""}

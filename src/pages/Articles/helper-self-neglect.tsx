@@ -158,7 +158,7 @@ export default function HelperSelfNeglect() {
         どの科に行けばよいか迷うときは、かかりつけの医療機関か、行こうとしている医療機関に、電話で聞いてみてください。
       </p>
       <p>
-        気分の落ち込みや不安が続いているときは、心療内科や精神科も相談先になります。体の症状もある場合の受診先の考え方は、<Link to="/articles/burnout-which-clinic" className={LINK}>燃え尽き症候群は何科に行くべき?</Link> で扱っています。
+        気分の落ち込みや不安があるときは、心療内科や精神科も相談先になります。体の症状もある場合の受診先の考え方は、<Link to="/articles/burnout-which-clinic" className={LINK}>燃え尽き症候群は何科に行くべき?</Link> で扱っています。
       </p>
 
       <h2>受診に向けて、調整できそうなこと</h2>

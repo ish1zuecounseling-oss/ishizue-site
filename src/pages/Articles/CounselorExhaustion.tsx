@@ -141,6 +141,13 @@ export default function CounselorExhaustion() {
         長く誠実に関わり続けるための必要条件です。
       </p>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2>まとめ</h2>
       <ul className="space-y-2">
         <li>感情労働の特殊性：感情の非対称な管理を継続することで生じる感情の自己疎外と消耗</li>

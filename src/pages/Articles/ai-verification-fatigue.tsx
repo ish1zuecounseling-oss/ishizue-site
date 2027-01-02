@@ -181,13 +181,13 @@ export default function AiVerificationFatigue() {
       </div>
       <p>
         <Link to="/articles/burnout-early-signs" className={LINK}>バーンアウトの初期サイン</Link>のような状態
-        （眠れない、朝に体が動かない、何も感じにくい）が続くときは、AIとは別に、休息と受診を優先してください。
+        （眠れない、朝に体が動かない、何も感じにくい）があるときは、AIとは別に、休息と受診を優先してください。
       </p>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">しんどさが強いときは、無理に続けない</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          気分の落ち込みや、集中できない状態、眠れない、食欲が落ちた、といった状態が続いているときや、日常生活に支障が出ているときは、期間にかかわらず
+          気分の落ち込みや、集中できない状態、眠れない、食欲が落ちた、といったときや、日常生活に支障が出ているときは、期間にかかわらず
           医療機関に相談してください。
           「消えてしまいたい」「死にたい」という気持ちが出ているときは、話を聞いてくれる窓口につながってください。
           <HotlineInline id="yorisoi" />、<HotlineInline id="kokoro" />などがあります。

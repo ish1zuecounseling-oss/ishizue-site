@@ -178,8 +178,8 @@ export default function QuitJobCounseling() {
           <div className="p-4 text-xs text-stone-700 leading-relaxed space-y-1.5 bg-stone-50">
             <p>・<Link to="/articles/cannot-sleep-thinking-work" className="underline underline-offset-2">睡眠が崩れている</Link></p>
             <p>・日常生活に支障が出ている</p>
-            <p>・強い無気力・<Link to="/articles/feeling-nothing" className="underline underline-offset-2">何も感じない</Link>状態が続く</p>
-            <p>・頭痛や胃痛が続いている（体の症状は、まず内科などへ）</p>
+            <p>・強い無気力・<Link to="/articles/feeling-nothing" className="underline underline-offset-2">何も感じない</Link></p>
+            <p>・頭痛や胃痛がある（体の症状は、まず内科などへ）</p>
             <p className="pt-2 mt-2 border-t border-stone-200 text-stone-800">
               <strong className="text-stone-900">この段階で必要なこと：</strong>「辞めるかどうか」を考えること自体が負担になっています。判断より先に医療機関への相談と休息を優先してください。
             </p>
