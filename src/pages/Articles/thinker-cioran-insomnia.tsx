@@ -21,7 +21,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "眠れない夜に、消えてしまいたいと思うことがあります。",
-    a: `その気持ちを一人で抱えないでください。${hotlineText("kokoro")}や、${hotlineText("yorisoi")}など、電話で話を聴いてもらえる窓口があります。厚生労働省の「まもろうよ こころ」のページでは、電話やSNSの相談先を探せます。眠れない状態が続く場合は、医療機関にも相談してください。`,
+    a: `その気持ちを一人で抱えないでください。${hotlineText("kokoro")}や、${hotlineText("yorisoi")}など、電話で話を聴いてもらえる窓口があります。厚生労働省の「まもろうよ こころ」のページでは、電話やSNSの相談先を探せます。その気持ちがあるときも、眠れない状態が続くときも、医療機関に相談してください。今にも自分を傷つけてしまいそうなときは、119番（救急）に連絡してください。`,
   },
 ]
 
@@ -158,8 +158,8 @@ export default function ThinkerCioranInsomnia() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">不眠が続くときは、医療の領域</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          眠れない日が2週間以上続く、日中の生活に支障が出ている、気分の落ち込みが続く場合は、
-          心身の不調のサインです。思想ではなく、医療機関や専門家の助けを借りてください。
+          眠れない日が続く、日中の生活に支障が出ている、気分の落ち込みが続くときは、
+          心身の不調のサインのことがあります。期間にかかわらず、医療機関や専門家の助けを借りてください。
         </p>
       </div>
 
@@ -191,6 +191,7 @@ export default function ThinkerCioranInsomnia() {
         <HotlineList ids={["kokoro", "yorisoi"]} className="text-sm text-stone-600 leading-[1.9] space-y-1">
           <li>・厚生労働省「まもろうよ こころ」(電話・SNSの相談先を探せます)</li>
         </HotlineList>
+        <p className="text-sm text-stone-600 leading-[1.9] mt-2">今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。</p>
         <p className="text-xs text-stone-500 mt-2">一人で抱えず、話を聴いてもらえる場所を使ってください。</p>
       </div>
 

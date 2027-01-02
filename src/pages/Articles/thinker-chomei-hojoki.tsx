@@ -200,6 +200,8 @@ export default function ThinkerChomeiHojoki() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           「消えてしまいたい」「生きているのがつらい」と感じるときは、一人で抱えずに、すぐに誰かに話してください。
           <HotlineInline id="yorisoi" />や、<HotlineInline id="inochiNavi" />でも相談できます。
+          つらいときは、医療機関に相談してください。
+          今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
         </p>
       </div>
 

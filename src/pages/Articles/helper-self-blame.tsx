@@ -111,11 +111,12 @@ export default function HelperSelfBlame() {
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">「消えたい」「いなくなりたい」という気持ちが続くときは</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">「消えたい」「いなくなりたい」という気持ちがあるときは</p>
         <p className="text-sm text-stone-600 leading-[1.9]">一人で抱え込まず、話を聞いてもらえる窓口があります。</p>
         <HotlineList ids={["yorisoi", "inochiNavi"]} className="text-sm text-stone-600 space-y-1 mt-2">
-          <li>・精神科・心療内科への相談も選択肢です</li>
+          <li>・心療内科・精神科などの医療機関にも相談できます</li>
         </HotlineList>
+        <p className="text-sm text-stone-600 leading-[1.9] mt-2">今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。</p>
       </div>
 
       <LineCtaSmall />

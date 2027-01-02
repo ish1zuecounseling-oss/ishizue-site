@@ -166,7 +166,7 @@ export default function SensitiveToOthersReactions() {
           一人で抱えず、医療機関や専門家に相談してください。
           「消えてしまいたい」「死にたい」という気持ちが出ているときは、話を聞いてくれる窓口につながってください。
           <HotlineInline id="yorisoi" />、<HotlineInline id="kokoro" />などがあります。
-          急を要する場合は、医療機関や救急に連絡してください。
+          今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
           体の緊張が続くときは、<Link to="/articles/fight-flight-freeze" className={LINK}>闘争・逃走・凍りつき反応</Link>の記事も参考になります。
         </p>
       </div>

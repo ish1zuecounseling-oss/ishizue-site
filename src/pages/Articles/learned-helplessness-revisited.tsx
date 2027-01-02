@@ -180,6 +180,7 @@ export default function LearnedHelplessnessRevisited() {
           期間にかかわらず、医療機関に相談してください。{""}
           「消えてしまいたい」という気持ちがあるときは、ひとりで抱えず、今日のうちに誰かに伝えてください。{""}
           <HotlineInline id="yorisoi" />も利用できます。{""}
+          今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。{""}
           この記事は、診断や治療に代わるものではありません。
         </p>
       </div>

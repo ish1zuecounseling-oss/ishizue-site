@@ -280,8 +280,10 @@ export default function WorkMeaningLost() {
         <p>・身体症状(不眠・食欲不振・頭痛)が出ている</p>
         <p>・「消えてしまいたい」「いなくなりたい」感覚がある</p>
       </div>
-      <p className="text-xs text-stone-400 mt-3">
-        ※最後の項目に該当する場合は、医療機関への相談を優先してください。<HotlineInline id="yorisoi" />等も利用できます。
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        ※ 「消えてしまいたい」「いなくなりたい」と感じているときは、心療内科・精神科などの医療機関に相談してください。<br />
+        受診できない時間帯や、まず誰かに話したいときは、<HotlineInline id="yorisoi" />に相談できます。<br />
+        今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
       </p>
 
       <h2>よくある質問</h2>

@@ -194,7 +194,7 @@ export default function SocialCamouflage() {
           「消えてしまいたい」「死にたい」という気持ちが出ているときは、この記事を読み進めるより先に、
           話を聞いてくれる窓口につながってください。
           <HotlineInline id="yorisoi" />、<HotlineInline id="kokoro" />などがあります。
-          急を要する場合は、医療機関や救急に連絡してください。
+          つらいときは、医療機関に相談してください。今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
         </p>
       </div>
 
