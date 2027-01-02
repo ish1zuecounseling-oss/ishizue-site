@@ -262,6 +262,7 @@ export default function ThinkerPieperLeisure() {
           <li>・<Link to="/articles/thinker-pascal-diversion" className={linkCls}>気晴らしで逃げ続けてしまう(パスカルから読む)</Link></li>
           <li>・<Link to="/articles/thinker-zhuangzi-useless" className={linkCls}>役に立たないことの価値(荘子から読む)</Link></li>
           <li>・<Link to="/articles/helper-rest-types" className={linkCls}>支援職が知っておきたい「休息に必要な要素」</Link></li>
+          <li>・<Link to="/articles/helper-signs-to-rest" className={linkCls}>支援職が休むべきサインとは</Link></li>
         </ul>
         <p className="text-xs text-stone-400 pt-2">
           「偉人・学者から学ぶ」シリーズは、<Link to="/articles" className={linkCls}>心理記事一覧</Link>の「知る・理解する」→「偉人・学者から」にまとめています。

@@ -154,6 +154,13 @@ export default function HelperSocialWorkerDilemma() {
         社会福祉士としての専門職的な営みにもつながります。
       </p>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2>まとめ</h2>
       <ul className="space-y-2">
         <li>モラルディストレスの慢性化：「すべきこと」と「できること」のギャップが道徳的苦悩を生む</li>

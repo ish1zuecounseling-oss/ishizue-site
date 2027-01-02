@@ -142,6 +142,13 @@ export default function HelperJobHopping() {
         パターンは、一人で考え続けるより、対話の中で見えやすくなることが多くあります。
       </p>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2>まとめ</h2>
       <ul className="space-y-2">
         <li>強迫的反復：解決されていない心理的テーマが、場所を変えても繰り返し再演される</li>
