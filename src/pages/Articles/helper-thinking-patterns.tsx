@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 
@@ -121,6 +122,7 @@ export default function HelperThinkingPatterns() {
       <p>
         眠れない、気分が落ち込む、仕事や生活に支障が出ているときは、医療機関に相談してください。
       </p>
+      <SafetyContact />
 
       <div className="card">
         <p className="text-sm text-stone-600 leading-[1.9]">

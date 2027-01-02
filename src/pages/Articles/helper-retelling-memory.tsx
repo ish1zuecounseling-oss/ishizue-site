@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import ArticleBottomCTA from "../../components/ArticleBottomCTA"
@@ -164,6 +165,7 @@ export default function HelperRetellingMemory() {
         <li>・話し始めたあとでも、つらくなったら途中でやめてかまいません。「前向きに語らなければ」と思う必要もありません。</li>
         <li>・つらい記憶が何度もよみがえる、眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、一人で抱えず、<strong>医療機関に相談してください。</strong></li>
       </ul>
+      <SafetyContact />
 
       <CounselingServiceNotice>
         <div className="card">

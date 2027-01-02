@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import PausedSwap from "../../components/PausedSwap"
 import { Link } from "react-router-dom"
@@ -120,6 +121,7 @@ export default function HelperCareerDecision() {
         <p className="text-sm text-stone-600 leading-[1.9] mt-2">
           眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
         </p>
+        <SafetyContact />
         <p className="text-xs text-stone-500 mt-2">
           → <Link to="/articles/helper-fatigue-diagnosis" className="underline underline-offset-2 text-stone-600">疲れのタイプ診断で今の消耗度を確認する</Link>
         </p>

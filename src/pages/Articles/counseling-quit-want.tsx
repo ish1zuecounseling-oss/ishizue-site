@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
@@ -163,6 +164,7 @@ export default function CounselingQuitWant() {
         <p className="leading-[1.9] mb-3">
           話したあとに、眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>話したあとにつらさが強くなっていることは、伝えられる範囲でカウンセラーにも伝えてください。
         </p>
+        <div className="mb-3"><SafetyContact className="" /></div>
         <p className="leading-[1.9]">
           カウンセラーから、暴言を受ける、望まない形で体に触れられる、私的な関係を求められるなどがあるときは、<strong>続ける必要はありません。</strong>信頼できる人や、そのカウンセラーが所属する機関の窓口など、別の相談先に相談してください。
         </p>

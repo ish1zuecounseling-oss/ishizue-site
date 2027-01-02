@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
@@ -156,6 +157,7 @@ export default function ThinkerSeligmanHelplessness() {
           元になった研究は動物実験で、人の無力感はもっと多くの要因が重なって生まれます。
           うつ病などが隠れていることもあります。眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
         </p>
+        <SafetyContact />
       </div>
 
       <h2>明日からできること</h2>

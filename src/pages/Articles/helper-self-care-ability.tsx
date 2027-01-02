@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import ArticleBottomCTA from "../../components/ArticleBottomCTA"
@@ -209,6 +210,7 @@ export default function HelperSelfCareAbility() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
         </p>
+        <SafetyContact />
       </div>
 
       <h2 id="faq">よくある質問</h2>

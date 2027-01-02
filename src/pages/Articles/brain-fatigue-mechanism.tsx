@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
@@ -124,6 +125,7 @@ export default function BrainFatigueMechanism() {
         </ul>
         <p className="text-xs text-stone-500 mt-2">うつ病などの病気が隠れていることもあります。こうしたことでつらいときや、仕事や生活に支障が出ているときは、期間にかかわらず、医療機関に相談してください。</p>
       </div>
+      <SafetyContact />
 
       <h2>研究からわかること、まだわからないこと</h2>
 

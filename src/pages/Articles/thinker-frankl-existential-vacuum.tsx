@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaFatigue } from "../../components/LineCta"
@@ -231,6 +232,7 @@ export default function ThinkerFranklExistentialVacuum() {
           そうした状態があるときは、気持ちや意味の問題だけと考えず、期間にかかわらず、<strong>医療機関に相談してください。</strong>
           仕事の量や家庭の役割の偏りなど、本人の努力では変えにくい条件が背景にあることもあります。
         </p>
+        <SafetyContact />
       </div>
 
       <h2>明日からできること</h2>

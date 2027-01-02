@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
@@ -219,6 +220,7 @@ export default function ClientAggression() {
           場面が何度もよみがえる、強く避けてしまう、ずっと警戒している、眠れない。
           こうしたことでつらいときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
         </p>
+        <SafetyContact />
       </div>
 
       <h2>クレーム被害・二次受傷との違い</h2>

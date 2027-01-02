@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
@@ -166,6 +167,7 @@ export default function HelperCannotRestOnDaysOff() {
         眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong><br />
         体の症状があるときは、<strong>まず内科などで確かめてください。</strong>
       </p>
+      <SafetyContact />
       <p>
         <Link to="/articles/compassion-fatigue-coping" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労は自然に治るのか</Link>でも解説していますが、
         中程度以上の消耗は「ただ休む」だけでは回復しにくく、

@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
@@ -161,6 +162,7 @@ export default function ThinkerKrossChatter() {
           自分を名前で呼ぶといった方法は、研究で効果が示されていますが、どんな状態にも効くわけではありません。
           眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
         </p>
+        <SafetyContact />
       </div>
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">反省そのものを否定しない</p>

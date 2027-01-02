@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import ArticleBottomCTA from "../../components/ArticleBottomCTA"
@@ -133,6 +134,7 @@ export default function HelperStressMindset() {
         <p>・動悸がおさまらずに続いているときは、すぐに救急の医療機関を受診してください。</p>
         <p>・そのほかの体の症状も、まず内科などで確かめてください。</p>
       </div>
+      <SafetyContact />
 
       <CounselingServiceNotice>
         <div className="card">

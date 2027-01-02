@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import ArticleBottomCTA from "../../components/ArticleBottomCTA"
@@ -170,6 +171,7 @@ export default function HelperTeamCommunication() {
       <p>
         眠れない、食欲が落ちる、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
       </p>
+      <SafetyContact />
 
       <p>
         「職場の構造の問題」と頭ではわかっていても、

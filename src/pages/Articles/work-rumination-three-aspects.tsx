@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
@@ -274,6 +275,7 @@ export default function WorkRuminationThreeAspects() {
       <p>
         仕事のことで苦しい、眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、一人で抱えず、<strong>医療機関に相談してください。</strong>
       </p>
+      <SafetyContact />
 
       <LineCtaFatigue />
 

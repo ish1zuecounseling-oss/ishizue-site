@@ -1,3 +1,4 @@
+import SafetyCard from "../../components/SafetyContact"
 import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
@@ -274,6 +275,8 @@ export default function HelperFatigueDiagnosis() {
           </div>
         </div>
       )}
+
+      <SafetyCard />
 
       {/* 3タイプの詳細説明 */}
       <h2>3つの疲れタイプとその特徴</h2>

@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaFatigue } from "../../components/LineCta"
@@ -107,6 +108,7 @@ export default function ZeigarnikDepression() {
       <p>
         気分の落ち込みが強い、眠れない、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>考え方の工夫だけで何とかしようとしなくて大丈夫です。
       </p>
+      <SafetyContact />
 
       <h2>なぜ「忘れよう」とするほど気になるのか</h2>
       <p>

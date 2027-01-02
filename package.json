@@ -13,7 +13,8 @@
     "verify:head": "tsx scripts/verifyHead.ts",
     "verify:recommendations": "tsx scripts/verifyRecommendations.ts",
     "verify:note-gate": "tsx scripts/verifyNoteGate.ts",
-    "build": "npm run generate:articles && npm run generate:recommendations && npm run generate:sitemap && vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && npm run generate:static-html && npm run generate:search-index && npm run verify:head && npm run verify:recommendations && npm run verify:note-gate",
+    "verify:safety-notice": "tsx scripts/verifySafetyNotice.ts",
+    "build": "npm run generate:articles && npm run generate:recommendations && npm run generate:sitemap && vite build && vite build --ssr src/entry-server.tsx --outDir dist-server && npm run generate:static-html && npm run generate:search-index && npm run verify:head && npm run verify:recommendations && npm run verify:note-gate && npm run verify:safety-notice",
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit"

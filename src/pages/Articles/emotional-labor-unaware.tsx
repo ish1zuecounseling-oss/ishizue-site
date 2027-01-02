@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
@@ -368,6 +369,7 @@ export default function EmotionalLaborUnaware() {
           眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong><br />
           体の症状があるときは、<strong>まず内科などで確かめてください。</strong>
         </p>
+        <SafetyContact />
       </div>
 
       <h2>よくある質問</h2>

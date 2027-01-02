@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
@@ -168,6 +169,7 @@ export default function SelfResponsibilityThinking() {
       <p className="text-sm text-stone-500 leading-[1.9]">
         ※自分を責める気持ちが強い、眠れない、気分の落ち込みが強い、何も手につかない、仕事や生活に支障が出ているときは、期間にかかわらず、一人で抱えず、<strong>医療機関に相談してください。</strong>
       </p>
+      <SafetyContact />
 
       <h2>まとめ</h2>
       <ul className="list-disc pl-5 space-y-1 my-3 text-sm leading-[1.9]">

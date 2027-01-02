@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import ArticleBottomCTA from "../../components/ArticleBottomCTA"
@@ -174,6 +175,7 @@ export default function HelperGoalAdjustment() {
       <p>
         眠れない、気分が落ち込む、仕事や生活に支障が出ているときは、目標を見直すより先に、休むことや、医療機関に相談することを考えてください。休めるかどうかは、職場の体制にもよります。一人で調整しようとせず、職場に伝えることも考えてください。
       </p>
+      <SafetyContact />
       <p>
         仕事を辞めるかどうかは、目標の調整とは別に、体調や生活、職場の状況を含めて考える必要があります。
         考え始めるときの材料として、「<Link to="/articles/helper-quit-timing-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">辞め時チェック</Link>」も使えます。

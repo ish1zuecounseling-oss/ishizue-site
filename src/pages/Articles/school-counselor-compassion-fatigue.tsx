@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
@@ -120,6 +121,7 @@ export default function SchoolCounselorCompassionFatigue() {
         <p style={{ margin: 0 }}>
           相談の場面が、今起きているようによみがえる、眠れない、仕事や生活に支障が出ている。こうしたときは、期間にかかわらず、心療内科や精神科などの医療機関に相談してください。子どもへの対応が続いている間でも、相談してかまいません。
         </p>
+        <SafetyContact />
       </div>
 
       <p className="text-sm text-stone-500">

@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
@@ -134,6 +135,7 @@ export default function QuitJobCannotSay() {
         <p className="text-sm text-stone-600 leading-[1.9] mt-2">
           眠れない、仕事や生活に支障が出ているときは、期間にかかわらず、医療機関に相談してください。いしずえの新しいご相談は、今は休止しています。
         </p>
+        <SafetyContact />
         <p className="text-sm text-stone-600 leading-[1.9] mt-2">
           <Link to="/articles/safe-base" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">安全基地</Link>や、<Link to="/articles/recovering-feeling" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">感覚・感情を取り戻す</Link>の記事も参考になります。
         </p>

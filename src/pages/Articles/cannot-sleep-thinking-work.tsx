@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
@@ -271,6 +272,7 @@ export default function CannotSleepThinkingWork() {
       <p className="text-xs text-stone-400 mt-3">
         ※眠れない、気分の落ち込みがつらいときは、心療内科や精神科などの医療機関に相談してください。つらいときや、悪くなっているときは、続くのを待たずに受診してください。
       </p>
+      <SafetyContact />
 
       <h2>よくある質問</h2>
       <div className="space-y-4">

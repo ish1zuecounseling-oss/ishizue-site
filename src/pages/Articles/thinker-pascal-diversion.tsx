@@ -1,3 +1,4 @@
+import { SafetyContact } from "../../components/SafetyContact"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
@@ -180,6 +181,7 @@ export default function ThinkerPascalDiversion() {
           何もしないと強い不安に襲われる、眠れない、何をしても楽しめない。
           こうしたときは、考え方の問題ではなく、心身の不調が隠れていることがあります。期間にかかわらず、<strong>医療機関に相談してください。</strong>
         </p>
+        <SafetyContact />
       </div>
 
       <h2>明日からできること</h2>

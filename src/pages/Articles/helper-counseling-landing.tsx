@@ -1,3 +1,4 @@
+import { HotlineInline } from "../../components/HotlineList"
 import ArticleLayout from "../../components/ArticleLayout"
 import PausedSwap from "../../components/PausedSwap"
 import { Link } from "react-router-dom"
@@ -115,7 +116,7 @@ export default function HelperCounselingLanding() {
           <ul className="text-xs text-stone-600 space-y-1.5">
             <li>・「解決策だけ教えてほしい」という方<br /><span className="text-stone-400">（コンサルではなくカウンセリングです）</span></li>
             <li>・「話すだけで意味ない」と確信している方<br /><span className="text-stone-400">（まず合わないかもしれません）</span></li>
-            <li>・緊急の危機状態にある方<br /><span className="text-stone-400">（今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。眠れない、気分の落ち込みが強いなど、つらいときは、まず医療機関に相談してください）</span></li>
+            <li>・緊急の危機状態にある方<br /><span className="text-stone-600">（今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。眠れない、気分の落ち込みが強いなど、つらいときは、まず医療機関に相談してください。<br />受診できない時間帯や、まず誰かに話したいときは、<HotlineInline id="yorisoi" />に相談できます）</span></li>
           </ul>
         </div>
       </div>
