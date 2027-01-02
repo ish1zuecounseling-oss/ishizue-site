@@ -15,7 +15,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "家に帰っても仕事のことを考えてしまいます。どうすればいいですか?",
-    a: "まず、仕事と家の境目をはっきりさせる工夫が役立ちます。帰宅したら仕事のスマホを別の場所に置く、着替えるなど、家に入る合図を決めてみてください。それでも仕事のことが頭から離れず眠れない状態が続く場合は、心身の疲れが限界に近いサインのこともあります。",
+    a: "まず、仕事と家の境目をはっきりさせる工夫が役立ちます。帰宅したら仕事のスマホを別の場所に置く、着替えるなど、家に入る合図を決めてみてください。眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、医療機関に相談してください。",
   },
   {
     q: "ぼんやりする時間は、無駄ではないのですか?",
@@ -142,6 +142,15 @@ export default function ThinkerBachelardHouse() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           バシュラールは、家を守られた場所として描きましたが、現実には家庭の中に緊張や困難を抱えている人もいます。
           家が休める場所でない場合は、家の外に、自分が安心できる場所を見つけることも大切です。
+        </p>
+      </div>
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">家の中で暴力や脅しがあるとき</p>
+        <p className="text-sm text-stone-600 leading-[1.9] mb-2">
+          一人で抱えず、配偶者暴力相談支援センターなどの公的な窓口に相談してください。配偶者や交際相手からの暴力は、DV相談ナビ（<a href="tel:%238008" className="whitespace-nowrap underline underline-offset-2" style={{ padding: "6px 2px" }}>#8008</a>・通話料がかかります）や、DV相談＋（<a href="tel:0120279889" className="whitespace-nowrap underline underline-offset-2" style={{ padding: "6px 2px" }}>0120-279-889</a>・24時間）で相談できます。
+        </p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          身の危険があるときは、安全を確保できる場所への移動を検討し、緊急の場合は<a href="tel:110" className="em-tel">110番（警察）</a>に連絡してください。
         </p>
       </div>
       <div className="card">

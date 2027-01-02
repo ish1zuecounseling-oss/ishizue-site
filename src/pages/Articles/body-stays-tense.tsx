@@ -1,3 +1,5 @@
+import PausedSwap from "../../components/PausedSwap"
+import { ctaSub } from "../../data/siteStatus"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
@@ -287,6 +289,7 @@ export default function BodyStaysTense() {
       </CounselingServiceNotice>
 
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
+        <PausedSwap dark>
         <p className="text-[10px] text-stone-500 mb-1">「気を抜く感覚が、もう分からない」あなたへ</p>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
           体が安心できる時間を、一つ取り戻す
@@ -294,10 +297,11 @@ export default function BodyStaysTense() {
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
           責められず、評価されず、ただ話を聞いてもらえる時間は、警戒し続けてきた体がゆるむきっかけになります。支援職の消耗を構造から理解する公認心理師が、あなたの状態を一緒に整理します。
         </p>
+        </PausedSwap>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("今の状態を整理してみる" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       <ArticleFooterLinks type="compassion" exclude={["/articles/body-stays-tense"]} />

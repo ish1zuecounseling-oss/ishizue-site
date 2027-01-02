@@ -1,3 +1,5 @@
+import PausedSwap from "../../components/PausedSwap"
+import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaCompassion } from "../../components/LineCta"
@@ -281,6 +283,7 @@ export default function CannotSleepThinkingWork() {
       </div>
 
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
+        <PausedSwap dark>
         <p className="text-[10px] text-stone-500 mb-1">「考えないようにする」では止まらない方へ</p>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
           反芻ループを「外に出す」ための対話を
@@ -288,10 +291,11 @@ export default function CannotSleepThinkingWork() {
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
           反芻している内容を一人で抱え続けるほど、ループは強化されます。安全な場で「外に出す」ことが、ループを弱める現実的な方法のひとつです。支援職特有の侵入症状についても、構造を整理しながらお話しできます。
         </p>
+        </PausedSwap>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("今の状態を整理してみる" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       <ArticleFooterLinks type="self-function" exclude={["/articles/cannot-sleep-thinking-work"]} />

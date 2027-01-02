@@ -1,3 +1,5 @@
+import PausedSwap from "../../components/PausedSwap"
+import { ctaSub } from "../../data/siteStatus"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
@@ -288,6 +290,7 @@ export default function EmploymentSupportBurnout() {
       </CounselingServiceNotice>
 
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
+        <PausedSwap dark>
         <p className="text-[10px] text-stone-500 mb-1">「福祉と企業の間で、すり減っている」あなたへ</p>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
           通訳者の消耗を、現場を知る人と整理する
@@ -295,10 +298,11 @@ export default function EmploymentSupportBurnout() {
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
           企業開拓のしんどさも、数字のプレッシャーも、「夢を削る役」の苦しさも——就労支援の現場を知っているからこそ、説明抜きで話せることがあります。あなたの支援観を守ったまま働き続けるために。
         </p>
+        </PausedSwap>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("今の状態を整理してみる" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       <ArticleFooterLinks type="burnout" exclude={["/articles/employment-support-burnout"]} />

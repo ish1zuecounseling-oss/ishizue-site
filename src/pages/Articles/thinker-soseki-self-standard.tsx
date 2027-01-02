@@ -187,7 +187,7 @@ export default function ThinkerSosekiSelfStandard() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           自己本位をつかんだ漱石も、その後、心身の不調や胃の病気に苦しみ続けました。
           自分の基準を持つことは心の支えになりますが、それだけで疲れや病気が防げるわけではありません。
-          不調が続くときは、医療機関や専門家に相談してください。
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
         </p>
       </div>
 

@@ -1,3 +1,5 @@
+import PausedSwap from "../../components/PausedSwap"
+import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
 import { LineCtaSmall } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -179,15 +181,17 @@ export default function HelperRumination() {
       <LineCtaSmall />
 
       <div className="my-8 p-5 rounded-2xl bg-stone-50 border border-stone-200">
+        <PausedSwap>
         <p className="text-xs text-stone-500 mb-2">「頭から離れない」を外から整理したいとき。</p>
         <p className="text-sm font-medium text-stone-800 mb-2">思考のループを一緒に整理する</p>
         <p className="text-xs text-stone-600 leading-relaxed mb-4">
           「なぜこんなに考えてしまうのか」——思考ループの背景にある消耗の構造を外から整理することで、抜け出す入口が見えてきます。
         </p>
+        </PausedSwap>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("支援職専門カウンセリングに相談する" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-400 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-400 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       <ArticleFooterLinks type="symptom" exclude={["/articles/helper-rumination"]} />

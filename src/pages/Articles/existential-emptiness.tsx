@@ -1,3 +1,5 @@
+import PausedSwap from "../../components/PausedSwap"
+import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
 import EmergencyText from "../../components/EmergencyText"
 import HotlineList, { HotlineInline } from "../../components/HotlineList"
@@ -285,6 +287,7 @@ export default function ExistentialEmptiness() {
       </div>
 
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
+        <PausedSwap dark>
         <p className="text-[10px] text-stone-500 mb-1">「何も感じない」段階からでも大丈夫です</p>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
           空虚感を埋めるのではなく、感覚を取り戻す対話を
@@ -292,10 +295,11 @@ export default function ExistentialEmptiness() {
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
           今の空っぽさがどこから来ているのかを一緒に整理します。「何かを足す」のではなく、感じる力を取り戻していくための対話です。
         </p>
+        </PausedSwap>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("今の状態を整理してみる" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       <ArticleFooterLinks type="self-function" exclude={["/articles/existential-emptiness"]} />

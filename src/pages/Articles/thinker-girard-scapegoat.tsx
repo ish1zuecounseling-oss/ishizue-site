@@ -15,7 +15,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "職場で自分ばかり責められていると感じます。スケープゴートにされているのでしょうか?",
-    a: "そうした可能性もありますが、一人で判断するのは難しいものです。責められ方が理不尽だと感じる、自分だけが原因にされている、という状態が続くなら、信頼できる第三者や職場外の相談窓口に状況を話してみてください。ハラスメントにあたる場合もあります。",
+    a: "そうした可能性もありますが、一人で判断するのは難しいものです。責められ方が理不尽だと感じる、自分だけが原因にされている、という状態が続くなら、信頼できる第三者や職場外の相談窓口に状況を話してみてください。ハラスメントにあたる場合もあります。職場の相談窓口や、総合労働相談コーナーに相談できます。眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、医療機関に相談してください。",
   },
   {
     q: "人と比べて落ち込むのは、ジラールの考えでどう説明できますか?",
@@ -165,6 +165,7 @@ export default function ThinkerGirardScapegoat() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           自分ばかりが責められていると感じるなら、職場の外の信頼できる人や相談窓口に状況を話してください。
           (<Link to="/articles/helper-harassment-gray-zone" className={linkCls}>支援職が知っておきたいハラスメントのグレーゾーン</Link>も参考になります)
+          職場の相談窓口や、<a href="https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">総合労働相談コーナー</a>に相談できます。
         </p>
       </div>
 

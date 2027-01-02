@@ -1,3 +1,5 @@
+import PausedSwap from "../../components/PausedSwap"
+import { ctaSub } from "../../data/siteStatus"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
@@ -242,6 +244,7 @@ export default function HelperPregnancyParentalLeave() {
       </CounselingServiceNotice>
 
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
+        <PausedSwap dark>
         <p className="text-[10px] text-stone-500 mb-1">「妊娠・育休の罪悪感を、一人で抱えている」方へ</p>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
           受け取る側になる練習を、一緒に
@@ -249,10 +252,11 @@ export default function HelperPregnancyParentalLeave() {
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
           ずっと支える側だったあなたが、支えられる側になる——その移行には、思った以上のエネルギーが要ります。罪悪感の正体を構造から整理して、堂々と制度を使えるあなたへ。大切な時期を、自分を責めずに過ごすために。
         </p>
+        </PausedSwap>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("今の状態を整理してみる" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       <ArticleFooterLinks type="self-function" exclude={["/articles/helper-pregnancy-parental-leave"]} />
