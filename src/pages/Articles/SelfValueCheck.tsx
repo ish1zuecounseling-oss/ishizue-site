@@ -4,7 +4,7 @@ import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { trackCheckComplete } from "../../lib/analytics"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen } from "../../data/siteStatus"
 import { useLineClickFromCheck } from "../../lib/useCheckTracking"
 
 const CHECK_NAME = "self-value-check"
@@ -375,17 +375,17 @@ export function SelfValueWidget() {
           <div style={{ padding: "18px", background: "rgba(255,255,255,0.04)",
             border: "1px solid rgba(255,255,255,0.08)", borderRadius: "12px", textAlign: "center" as const }}>
             <p style={{ fontSize: "14px", color: "#f1f5f9", fontWeight: 600, marginBottom: "6px" }}>
-              「ただ在るだけで、ここにいていい」<br />その感覚を、一緒に取り戻しませんか
+              {whenOpen(<>「ただ在るだけで、ここにいていい」<br />その感覚を、一緒に取り戻しませんか</>, "現在、新規のご相談は休止しています。")}
             </p>
-            <p style={{ fontSize: "12px", color: "#64748b", marginBottom: "14px" }}>
-              条件なしに自分を許可できる状態に戻るための整理を、一緒にします
+            <p style={{ fontSize: "12px", color: whenOpen("#64748b", "#cbd5e1"), marginBottom: "14px" }}>
+              {whenOpen("条件なしに自分を許可できる状態に戻るための整理を、一緒にします", "一人で抱えるのがつらいときは、職場の信頼できる人や医療機関など、今話せる相手に相談してみてください。受付を再開するときは、LINEでお知らせします。")}
             </p>
             <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} style={{ display: "inline-block", padding: "12px 28px",
               background: "#2C1F14", color: "#fff", borderRadius: "10px",
               fontSize: "13px", fontWeight: 600, textDecoration: "none" }}>
               {ctaText("今の状態を整理してみる" + FREE_FIRST)}
             </a>
-            <p style={{ fontSize: "11px", color: "#475569", marginTop: "8px" }}>勧誘なし ／ 1回のみでもOK</p>
+            <p style={{ fontSize: "11px", color: whenOpen("#475569", "#94a3b8"), marginTop: "8px" }}>{ctaSub("勧誘なし ／ 1回のみでもOK")}</p>
           </div>
 
           <button onClick={() => { setStep("welcome"); setCurrentQ(0); setAnswers({}); setSelected(null) }}

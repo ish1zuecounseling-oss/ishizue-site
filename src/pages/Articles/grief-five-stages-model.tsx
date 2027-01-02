@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import { HotlineInline } from "../../components/HotlineList"
 
 /*
  * 心理学の“よく聞く話”を確かめる(シリーズ4本目)
@@ -268,6 +269,12 @@ export default function GriefFiveStagesModel() {
           悲しみやつらさが強い、眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>（五段階モデルの研究から導かれた基準ではなく、一般的な目安です）
         </p>
       </div>
+
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        「消えてしまいたい」「いなくなりたい」と感じているときは、心療内科・精神科などの医療機関に相談してください。<br />
+        受診できない時間帯や、まず誰かに話したいときは、<HotlineInline id="yorisoi" />に相談できます。<br />
+        今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
+      </p>
 
       <h2>よくある質問</h2>
       <div className="space-y-4">

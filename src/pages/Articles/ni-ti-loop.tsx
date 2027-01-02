@@ -26,7 +26,7 @@ export default function NiTiLoop() {
       </p>
 
       <div className="p-3 rounded-lg bg-stone-50 border border-stone-200 text-xs text-stone-500 mb-4">
-        ※認知機能論はCaは Carl Jung のタイプ論から派生した自己理解モデルです。科学的性格検査ではなく、自分の傾向を理解するヒントとして活用してください。
+        ※認知機能論は Carl Jung のタイプ論から派生した自己理解モデルです。科学的性格検査ではなく、自分の傾向を理解するヒントとして活用してください。
       </div>
 
       <div className="card">

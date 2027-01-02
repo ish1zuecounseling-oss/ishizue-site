@@ -166,7 +166,7 @@ export default function ClientAggression() {
       <div style={PANEL}>
         <p style={{ margin: "0 0 10px" }}><strong>身の危険を感じたとき</strong></p>
         <p style={{ margin: "0 0 10px" }}>
-          まずその場を離れて、人を呼んでください。暴力や事件の危険があるときは<a href="tel:110" className="em-tel">110番（警察）</a>、けがや体の危険があるときは<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
+          安全にできる範囲でその場を離れ、人を呼んでください。暴力や事件の危険があるときは<a href="tel:110" className="em-tel">110番（警察）</a>、けがをしているときや救急車が必要なときは<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
         </p>
         <p style={{ margin: 0 }}>
           けがをしたときは、医療機関を受診してください。職場への報告や相談は、安全を確保できる相手や窓口を選んで行ってください。

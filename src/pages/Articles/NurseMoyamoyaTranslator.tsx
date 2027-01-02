@@ -1,5 +1,5 @@
 import { useBackState } from "../../hooks/useBackState"
-import { CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
 
 const THOUGHTS = [
@@ -76,7 +76,7 @@ function TranslatorWidget() {
 
           {/* CTA */}
           <div className="mt-4 pt-3 border-t border-stone-100">
-            <p className="text-xs text-stone-400 mb-2">この感覚を、一緒に整理してみませんか</p>
+            <p className="text-xs text-stone-400 mb-2">{whenOpen("この感覚を、一緒に整理してみませんか", "現在、新規のご相談は休止しています。")}</p>
             <a
               href={CONTACT_HREF} {...CONTACT_LINK_PROPS}
               className="inline-flex items-center gap-1.5 text-xs font-medium px-4 py-2 rounded-full text-white transition-all"
@@ -84,7 +84,7 @@ function TranslatorWidget() {
             >
               {ctaText("初回メール相談（無料）")}
             </a>
-            <p className="text-[10px] text-stone-300 mt-1.5">勧誘なし ／ 1回のみでもOK</p>
+            <p className={`text-[10px] mt-1.5 ${whenOpen("text-stone-300", "text-stone-500")}`}>{ctaSub("勧誘なし ／ 1回のみでもOK")}</p>
           </div>
         </div>
       )}

@@ -1,8 +1,9 @@
+import PausedSwap from "../../components/PausedSwap"
 import ArticleLayout from "../../components/ArticleLayout"
 import { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub } from "../../data/siteStatus"
 
 const FAQ_ITEMS = [
   {
@@ -206,6 +207,7 @@ export default function LearnedHelplessnessRevisited() {
       </div>
 
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
+        <PausedSwap dark>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
           「何をしても変わらない」が続いて、動けなくなっているとき
         </p>
@@ -213,10 +215,11 @@ export default function LearnedHelplessnessRevisited() {
           何が自分で動かせて、何が動かせないのか。{""}
           診断ではなく、支援職の消耗の視点から一緒に整理します。
         </p>
+        </PausedSwap>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("支援職専門カウンセリングに相談する" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし")}</p>
       </div>
 
       <ArticleFooterLinks type="recovery" exclude={["/articles/learned-helplessness-revisited"]} />
