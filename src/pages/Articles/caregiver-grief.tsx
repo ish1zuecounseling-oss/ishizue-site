@@ -171,7 +171,7 @@ export default function CaregiverGrief() {
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">⑤ つらさが強いときは、専門的サポートへ</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">つらさが強い、眠れない、仕事に集中できない——そんなときは、時間がたっていなくても相談してかまいません。「このくらいで」と迷う段階で、十分相談に値します。</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">つらさが強い、眠れない、仕事に集中できない——そんなときは、時間がたっていなくても、医療機関などに相談してかまいません。「このくらいで」と迷う段階で、十分相談に値します。</p>
       </div>
 
       <h2>二次受傷・共感疲労との違いと重なり</h2>

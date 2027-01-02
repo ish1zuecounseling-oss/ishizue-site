@@ -18,7 +18,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "頭から離れない状態はどうすれば改善しますか？",
-    a: "「未完了を意図的に完了させる」アプローチが有効です。具体的には、仕事終わりに「今日の未完了リスト」を書き出す（外に出すことで脳の保持機能をオフにする）、次のアクションを決める（「次回確認する」と決定することで脳が保持をやめる）、などが研究で有効とされています。",
+    a: "「未完了を意図的に完了させる」アプローチが有効です。具体的には、仕事終わりに「今日の未完了リスト」を書き出す（外に出すことで脳の保持機能をオフにする）、次のアクションを決める（「次回確認する」と決定することで脳が保持をやめる）、などの方法があります。気分の落ち込みが強い、眠れない、仕事や生活に支障が出ているときは、期間にかかわらず、医療機関に相談してください。",
   },
 ]
 
@@ -102,6 +102,10 @@ export default function ZeigarnikDepression() {
       </p>
       <p>
         これは<Link to="/articles/helper-empathy-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労</Link>や<Link to="/articles/helper-burnout-pillar" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">バーンアウト</Link>とも強く関連します。
+      </p>
+
+      <p>
+        気分の落ち込みが強い、眠れない、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>考え方の工夫だけで何とかしようとしなくて大丈夫です。
       </p>
 
       <h2>なぜ「忘れよう」とするほど気になるのか</h2>

@@ -1,3 +1,5 @@
+import PausedSwap from "../../components/PausedSwap"
+import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaSmall } from "../../components/LineCta"
@@ -162,12 +164,14 @@ export default function SchoolCounselorCompassionFatigue() {
 
       {/* CV導線 */}
       <div className="my-8 p-5 rounded-2xl bg-stone-50 border border-stone-200">
+        <PausedSwap>
         <p className="text-xs text-stone-500 mb-2">「誰かに話せる場所がない」と感じているなら。</p>
         <p className="text-sm font-medium text-stone-800 mb-2">スクールカウンセラーの消耗を整理したいとき</p>
         <p className="text-xs text-stone-600 leading-relaxed mb-4">
           学校の中では話せない消耗を、外から整理する場所があります。
           スクールカウンセラー・教育現場での支援職の消耗を前提にした相談を行っています。
         </p>
+        </PausedSwap>
         <a
           href={CONTACT_HREF} {...CONTACT_LINK_PROPS}
           className="block text-center py-2.5 rounded-xl text-sm font-medium text-white"
@@ -175,7 +179,7 @@ export default function SchoolCounselorCompassionFatigue() {
         >
           {ctaText("支援職専門カウンセリングに相談する" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-400 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-400 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       {/* 内部リンク */}

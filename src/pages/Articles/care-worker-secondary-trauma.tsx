@@ -1,3 +1,5 @@
+import PausedSwap from "../../components/PausedSwap"
+import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
 import { AfterHoursText } from "../../components/EmergencyText"
 import HotlineList, { HotlineInline } from "../../components/HotlineList"
@@ -450,6 +452,7 @@ export default function CareWorkerSecondaryTrauma() {
       </div>
 
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
+        <PausedSwap dark>
         <p className="text-[10px] text-stone-500 mb-1">利用者の苦しみを長年引き受けてきた介護士の方へ</p>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
           一人で抱え続けるより、外から整理する場を
@@ -457,10 +460,11 @@ export default function CareWorkerSecondaryTrauma() {
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
           介護士の二次受傷は、職業構造から起きる正当な反応です。「自分が弱いから」ではありません。介護や障害福祉の現場を理解した専門家として、構造の整理をお手伝いできます。
         </p>
+        </PausedSwap>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("今の状態を整理してみる" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">障害福祉15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("障害福祉15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>

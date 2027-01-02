@@ -197,7 +197,7 @@ const BRANCH_NAV: Partial<Record<TypeKey, BranchNav>> = {
           { label: "セルフケアをしても回復しない → なぜ？",         desc: "消耗の種類と回復方法のズレ",         href: "/articles/why-self-care-doesnt-work" },
           { label: "感情・感覚が戻ってこない → どうすれば？",        desc: "感覚から始まる回復プロセス",         href: "/articles/recovering-feeling" },
           { label: "身体が緊張したままほぐれない",                   desc: "慢性緊張・神経系の回復方法",         href: "/articles/always-tense" },
-          { label: "一人で抱えることに限界を感じている",             desc: "外から整理する・相談でOK",           href: "/articles/why-support-workers-cannot-ask-for-help", isCv: true },
+          { label: "一人で抱えることに限界を感じている",             desc: ACCEPTING_NEW_CLIENTS ? "外から整理する・相談でOK" : "助けを求めにくい理由を整理する",           href: "/articles/why-support-workers-cannot-ask-for-help", isCv: true },
         ],
       },
       {
@@ -450,7 +450,7 @@ export default function ArticleFooterLinks({ type = "check", exclude = [], hideP
                     >
                       <span className="text-xs font-medium text-stone-700 group-hover:text-stone-900 leading-snug">
                         {label}
-                        {isCv && <span className="ml-1 text-[9px] px-1.5 py-0.5 rounded font-normal" style={{ background: "rgba(143,175,159,0.15)", color: "#8FAF9F" }}>相談・無理に決めなくていい</span>}
+                        {isCv && ACCEPTING_NEW_CLIENTS && <span className="ml-1 text-[9px] px-1.5 py-0.5 rounded font-normal" style={{ background: "rgba(143,175,159,0.15)", color: "#8FAF9F" }}>相談・無理に決めなくていい</span>}
                       </span>
                       <span className="text-[10px] text-stone-400 leading-relaxed">{desc}</span>
                     </Link>

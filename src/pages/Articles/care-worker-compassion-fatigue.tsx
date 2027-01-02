@@ -1,3 +1,5 @@
+import PausedSwap from "../../components/PausedSwap"
+import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
 import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
@@ -201,6 +203,7 @@ export default function CareWorkerCompassionFatigue() {
 
       {/* CV導線 */}
       <div className="my-8 p-5 rounded-2xl bg-stone-50 border border-stone-200">
+        <PausedSwap>
         <p className="text-xs text-stone-500 mb-2">「辞めたい」と思っている段階でも大丈夫です。</p>
         <p className="text-sm font-medium text-stone-800 mb-2">介護職の消耗を整理したいとき</p>
         <p className="text-xs text-stone-600 leading-relaxed mb-4">
@@ -208,6 +211,7 @@ export default function CareWorkerCompassionFatigue() {
           その状態を外から整理することで、次の一歩が見えてきます。
           介護職・対人援助職の消耗を前提にした相談を行っています。
         </p>
+        </PausedSwap>
         <a
           href={CONTACT_HREF} {...CONTACT_LINK_PROPS}
           className="block text-center py-2.5 rounded-xl text-sm font-medium text-white"
@@ -215,7 +219,7 @@ export default function CareWorkerCompassionFatigue() {
         >
           {ctaText("支援職専門カウンセリングに相談する" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-400 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-400 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>

@@ -1,3 +1,5 @@
+import PausedSwap from "../../components/PausedSwap"
+import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaSmall } from "../../components/LineCta"
@@ -24,7 +26,7 @@ export default function HelperClientStuckInHead() {
       </p>
       <p>
         「考えすぎ」「心配性」ではありません。
-        これは<strong>脳が「危険な記憶」として処理しきれていない状態</strong>から起きています。
+        つらい話や場面に触れたあとに、こうしたことが起きることがあります。
       </p>
 
       <div className="card">
@@ -137,13 +139,12 @@ export default function HelperClientStuckInHead() {
 
       <h2>一人での対処に限界を感じたら</h2>
       <p>
-        侵入症状が2週間以上続いている場合、または睡眠・日常生活に支障が出ている場合は、
-        一人でのセルフケアだけでは限界があります。
-        消耗の構造を外から整理することが、回復を早めます。
+        つらい場面が何度も頭に浮かんでつらいとき、眠れないとき、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
       </p>
 
       {/* CV導線 */}
       <div className="my-8 p-5 rounded-2xl bg-stone-50 border border-stone-200">
+        <PausedSwap>
         <p className="text-xs text-stone-500 mb-2">うまく話せなくても大丈夫です。</p>
         <p className="text-sm font-medium text-stone-800 mb-2">「頭から離れない」状態を整理したいとき</p>
         <p className="text-xs text-stone-600 leading-relaxed mb-4">
@@ -151,6 +152,7 @@ export default function HelperClientStuckInHead() {
           その状態を言語化することが回復の入口になります。
           支援職として働く中での消耗を前提にした相談を行っています。
         </p>
+        </PausedSwap>
         <a
           href={CONTACT_HREF} {...CONTACT_LINK_PROPS}
           className="block text-center py-2.5 rounded-xl text-sm font-medium text-white"
@@ -158,7 +160,7 @@ export default function HelperClientStuckInHead() {
         >
           {ctaText("支援職専門カウンセリングに相談する" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-400 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-400 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       {/* 内部リンク */}
