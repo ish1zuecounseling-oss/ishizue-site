@@ -1,11 +1,12 @@
 import { useEffect } from "react"
 import { useBackState } from "../../hooks/useBackState"
 import ArticleLayout from "../../components/ArticleLayout"
+import PausedSwap from "../../components/PausedSwap"
 import { Link } from "react-router-dom"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
 import { trackCheckComplete, trackLineClickFromCheck, trackCheckItems } from "../../lib/analytics"
 import { MATCHING_CHECK_ITEMS, MATCHING_ITEM_EVENT_PREFIX } from "../../data/matchingCheckItems"
-import { FREE_FIRST, ACCEPTING_NEW_CLIENTS, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, ACCEPTING_NEW_CLIENTS, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen } from "../../data/siteStatus"
 import LegacyRelated from "../../components/rec/LegacyRelated"
 
 const CHECK_NAME = "counseling-matching-check"
@@ -29,11 +30,11 @@ const resultConfig = {
     headColor: "#15803d",
     message: "「なぜそうなるのか」「どうすれば変えられるのか」を構造的に理解しながら進めたい方に向いています。共感だけでなく、現実的な変化を望むあなたには、いしずえカウンセリングのアプローチが合う可能性が高いです。",
     cta: {
-      heading: "あなたに合う進め方で、一度整理してみませんか?",
-      body: "あなたの状態を、まず構造として整理します。意志や性格の問題として捉えず、構造的に見ることで「なぜそうなるのか」「どこから変えられるのか」が見えてきます。" + (ACCEPTING_NEW_CLIENTS ? "初回はメール相談で30分無料。続けるかは、それから決めても大丈夫です。" : "いまは新規の受付を休止しています。LINEでは状態別の解説をお送りし、受付を再開したときに先にお知らせします。"),
+      heading: whenOpen("あなたに合う進め方で、一度整理してみませんか?", "受付を再開したときに、検討の目安にしてください"),
+      body: whenOpen("あなたの状態を、まず構造として整理します。", "いしずえカウンセリングでは、あなたの状態を、まず構造として整理します。") + "意志や性格の問題として捉えず、構造的に見ることで「なぜそうなるのか」「どこから変えられるのか」が見えてきます。" + (ACCEPTING_NEW_CLIENTS ? "初回はメール相談で30分無料。続けるかは、それから決めても大丈夫です。" : "いまは新規の受付を休止しています。LINEでは状態別の解説をお送りし、受付を再開したときに先にお知らせします。"),
       buttonText: `今の状態を整理してみる${FREE_FIRST}`,
       href: "/#contact",
-      sub: "支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK",
+      sub: ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK"),
     },
   },
   early: {
@@ -73,7 +74,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "「合わない」と出たら、もう申し込めないのですか?",
-    a: "もちろん申し込んでいただけます。このチェックはあくまで「今の状態でフィットしやすいか」の目安です。「合わない」と出ても、状態が変わったり、心境が変わったタイミングで、もう一度検討してください。" + (ACCEPTING_NEW_CLIENTS ? "また、初回はメール相談(無料)なので、合うかどうかを気軽に確かめる方法もあります。" : "なお、現在は新規の受付を休止しています。再開のお知らせはLINEでお送りします。"),
+    a: whenOpen("もちろん申し込んでいただけます。", "現在は新規の受付を休止しているため、結果にかかわらず、お申し込みはお受けしていません。受付を再開したあとは、「合わない」と出た方にも申し込んでいただけます。") + "このチェックはあくまで「今の状態でフィットしやすいか」の目安です。「合わない」と出ても、状態が変わったり、心境が変わったタイミングで、もう一度検討してください。" + (ACCEPTING_NEW_CLIENTS ? "また、初回はメール相談(無料)なので、合うかどうかを気軽に確かめる方法もあります。" : "再開のお知らせはLINEでお送りします。"),
   },
   {
     q: "構造整理型カウンセリングとは何ですか?",
@@ -85,11 +86,11 @@ const FAQ_ITEMS = [
   },
   {
     q: "対人援助職でないと申し込めませんか?",
-    a: "対人援助職以外の方もご相談いただけます。ただし、いしずえカウンセリングは特に「対人援助職の消耗」を専門にしています。同じ「他人軸」「境界線」「燃え尽き」のテーマでも、業界特有の構造を理解しているか否かで、整理の精度が変わります。対人援助職以外の方は、より一般的なテーマで構造を扱うことになります。",
+    a: whenOpen("対人援助職以外の方もご相談いただけます。", "現在は新規の受付を休止していますが、受付をしているときは、対人援助職以外の方もご相談いただけます。") + "ただし、いしずえカウンセリングは特に「対人援助職の消耗」を専門にしています。同じ「他人軸」「境界線」「燃え尽き」のテーマでも、業界特有の構造を理解しているか否かで、整理の精度が変わります。対人援助職以外の方は、より一般的なテーマで構造を扱うことになります。",
   },
   {
     q: "「まだ早い」と出た場合、いつ申し込めばいいですか?",
-    a: "決まったタイミングはありません。一つの目安は「LINEを読んでみて、もっと整理したいと感じたとき」です。LINEを通じて自分の状態をある程度把握できた後の方が、カウンセリングでの整理も深まりやすいです。焦らず、自分のペースで進めてください。",
+    a: whenOpen("", "現在は新規の受付を休止しています。受付を再開したあとも、") + "決まったタイミングはありません。一つの目安は「LINEを読んでみて、もっと整理したいと感じたとき」です。LINEを通じて自分の状態をある程度把握できた後の方が、カウンセリングでの整理も深まりやすいです。焦らず、自分のペースで進めてください。",
   },
 ]
 
@@ -139,8 +140,14 @@ export default function CounselingMatchingCheck() {
       faq={FAQ_ITEMS}
     >
       <p className="text-stone-600 text-sm leading-relaxed mb-2 pl-4 border-l-2 border-stone-200">
-        合う方だけが申し込んでください。10項目で「いしずえカウンセリングがあなたに合うか」を確認します。
+        {whenOpen("合う方だけが申し込んでください。10項目で「いしずえカウンセリングがあなたに合うか」を確認します。", "10項目で「いしずえカウンセリングがあなたに合うか」を確認できます。")}
       </p>
+
+      {!ACCEPTING_NEW_CLIENTS && (
+        <div className="my-6 p-5 rounded-2xl bg-stone-50 border border-stone-200">
+          <PausedSwap>{null}</PausedSwap>
+        </div>
+      )}
 
       {/* ▼ 監修者ボックス */}
       <div className="my-4 p-4 rounded-2xl border border-stone-200 bg-white">
@@ -163,7 +170,7 @@ export default function CounselingMatchingCheck() {
       </p>
 
       <p>
-        そのため、いしずえカウンセリングでは<strong>「合う方だけが申し込んでください」</strong>と明示しています。
+        そのため、{whenOpen(<>いしずえカウンセリングでは<strong>「合う方だけが申し込んでください」</strong>と明示しています。</>, <>受付をしているときは、<strong>合う方だけに申し込んでいただく</strong>ようお伝えしています。</>)}
         この記事では、「合う・合わない」を10項目でセルフチェックできます。
         「ふるい落とす」ためのツールであり、安心して受けてください。
       </p>
@@ -202,6 +209,9 @@ export default function CounselingMatchingCheck() {
         こうした状態にあるのは「弱い」のではなく、<strong>今のあなたに必要なものが「受容と安全」</strong>だということです。
         その状態で構造整理型カウンセリングを受けると、ミスマッチで消耗します。
         傾聴中心のカウンセリングサービス・電話相談・公的な相談窓口など、別の選択肢の方が合うかもしれません。
+      </p>
+      <p className="text-sm text-stone-600 leading-relaxed">
+        眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
       </p>
 
       {/* ▼ 合う人を提示 */}

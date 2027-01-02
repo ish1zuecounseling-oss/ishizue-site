@@ -133,6 +133,7 @@ export default function NurseMoyamoyaTranslator() {
       <p className="check-disclaimer">
         このツールは診断ではなく、今の状態に気づくための目安です。
         気になることがあれば専門家への相談をおすすめします。
+        眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
       </p>
     </ArticleLayout>
   )

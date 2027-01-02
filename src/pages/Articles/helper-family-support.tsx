@@ -1,4 +1,7 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import PausedSwap from "../../components/PausedSwap"
+import HotlineList from "../../components/HotlineList"
+import { ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus"
 import { Link } from "react-router-dom"
 import { LineCtaFatigue } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -18,7 +21,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "どんなサインが出たら、危険だと考えるべきですか?",
-    a: "目安は、①眠れていない・朝起きられない日が続く、②食欲の大きな変化、③好きだったことへの興味を失う、④感情の反応が極端に乏しくなる（笑わない・泣かない）、⑤「自分はダメだ」という発言が増える、⑥仕事の話題で涙が出る・体調を崩す——などです。複数が数週間続く場合は、専門的なサポート（医療機関・カウンセリング）を検討する段階です。本人が動けないときは、家族が情報を集めて選択肢を示すことが大きな助けになります。",
+    a: "目安は、①眠れていない・朝起きられない日が続く、②食欲の大きな変化、③好きだったことへの興味を失う、④感情の反応が極端に乏しくなる（笑わない・泣かない）、⑤「自分はダメだ」という発言が増える、⑥仕事の話題で涙が出る・体調を崩す——などです。こうした変化に気づいたときは、数や期間にかかわらず、医療機関への相談を一緒に考えてください。「消えたい」「死にたい」と話したときや、今にも自分を傷つけてしまいそうなときは、本文の「『消えたい』『死にたい』と話したとき」をご覧ください。本人が動けないときは、家族が情報を集めて選択肢を示すことが大きな助けになります。",
   },
   {
     q: "カウンセリングを勧めたいのですが、「大丈夫」と言って動いてくれません。",
@@ -195,9 +198,18 @@ export default function HelperFamilySupport() {
         <p className="text-sm font-medium text-stone-700 mb-2">④ 変化のサインに、気づいておく</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           眠れていない、食欲の変化、好きだったことへの無関心、感情の反応が乏しい、自分を責める発言の増加——
-          こうしたサインが複数、数週間続くときは、疲労の範囲を超えています。
+          こうした変化に気づいたときは、数や期間にかかわらず、<strong>医療機関への相談</strong>を一緒に考えてください。
           いちばん近くで変化に気づけるのは、専門家ではなく家族です。
         </p>
+      </div>
+
+      <div className="text-sm text-stone-700 my-4 p-4 rounded-xl" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+        <p className="font-medium text-stone-800 mb-2">「消えたい」「死にたい」と話したとき</p>
+        <p className="leading-[1.9] mb-3">
+          話を否定せず、まず耳を傾けてください。家族だけで抱えず、医療機関や下の相談窓口につないでください。
+          今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
+        </p>
+        <HotlineList ids={["yorisoi"]} />
       </div>
 
       <div className="card">
@@ -254,7 +266,7 @@ export default function HelperFamilySupport() {
           まず、チェックをひとつ届けることから
         </p>
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
-          いしずえは、支援職（看護・介護・福祉・教育など）専門のオンラインカウンセリングです。本人が「相談するほどじゃない」と感じている段階でも、セルフチェックや記事は気軽に使えます。橋をかけるのはあなた、渡るかを決めるのは本人——その距離感で大丈夫です。
+          いしずえは、支援職（看護・介護・福祉・教育など）専門のオンラインカウンセリングです{ACCEPTING_NEW_CLIENTS ? "" : "（現在、新規のご相談は休止しています）"}。本人が「相談するほどじゃない」と感じている段階でも、セルフチェックや記事は気軽に使えます。橋をかけるのはあなた、渡るかを決めるのは本人——その距離感で大丈夫です。
         </p>
         <Link to="/articles/helper-empathy-check" className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           共感疲労チェックを本人に共有する
@@ -265,7 +277,7 @@ export default function HelperFamilySupport() {
       <ArticleFooterLinks type="compassion" exclude={["/articles/helper-family-support"]} />
 
       <div className="text-[11px] text-stone-400 mt-6 pt-4 border-t border-stone-100">
-        本記事は支援職支援の臨床経験(公認心理師・障害福祉15年・累計300名以上)をもとに作成しています。医学的な診断ではありません。ご本人の状態が深刻な場合は、医療機関への相談をご検討ください。
+        本記事は支援職支援の臨床経験(公認心理師・障害福祉15年・累計300名以上)をもとに作成しています。医学的な診断ではありません。ご本人の様子が心配なときは、医療機関に相談してください。
       </div>
     </ArticleLayout>
   )

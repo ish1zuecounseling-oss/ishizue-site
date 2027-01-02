@@ -1,4 +1,6 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import PausedSwap from "../../components/PausedSwap"
+import { ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus"
 import { Link } from "react-router-dom"
 
 export default function HelperCounseling() {
@@ -95,6 +97,19 @@ export default function HelperCounseling() {
         状況を整理する場としてカウンセリングを活用することも
         一つの選択肢です。
       </p>
+
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
+      {!ACCEPTING_NEW_CLIENTS && (
+        <div className="my-6 p-5 rounded-2xl bg-stone-50 border border-stone-200">
+          <PausedSwap>{null}</PausedSwap>
+        </div>
+      )}
     </ArticleLayout>
   )
 }

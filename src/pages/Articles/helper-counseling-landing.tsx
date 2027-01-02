@@ -1,6 +1,7 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import PausedSwap from "../../components/PausedSwap"
 import { Link } from "react-router-dom"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ACCEPTING_NEW_CLIENTS, ctaSub } from "../../data/siteStatus"
 
 export default function HelperCounselingLanding() {
   return (
@@ -26,6 +27,12 @@ export default function HelperCounselingLanding() {
       <p className="text-stone-500 text-sm leading-relaxed mb-6 pl-4 border-l-2 border-stone-200">
         説得しようとしているのではありません。判断材料を渡します。
       </p>
+
+      {!ACCEPTING_NEW_CLIENTS && (
+        <div className="my-6 p-5 rounded-2xl bg-stone-50 border border-stone-200">
+          <PausedSwap>{null}</PausedSwap>
+        </div>
+      )}
 
       <div className="mb-6 p-4 rounded-xl" style={{ background: "#fefce8", border: "1px solid #fde68a" }}>
         <p className="text-sm font-medium mb-2" style={{ color: "#92400e" }}>こんなことを考えていませんか？</p>
@@ -108,7 +115,7 @@ export default function HelperCounselingLanding() {
           <ul className="text-xs text-stone-600 space-y-1.5">
             <li>・「解決策だけ教えてほしい」という方<br /><span className="text-stone-400">（コンサルではなくカウンセリングです）</span></li>
             <li>・「話すだけで意味ない」と確信している方<br /><span className="text-stone-400">（まず合わないかもしれません）</span></li>
-            <li>・緊急の危機状態にある方<br /><span className="text-stone-400">（まず医療機関への受診を）</span></li>
+            <li>・緊急の危機状態にある方<br /><span className="text-stone-400">（今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。眠れない、気分の落ち込みが強いなど、つらいときは、まず医療機関に相談してください）</span></li>
           </ul>
         </div>
       </div>
@@ -162,6 +169,7 @@ export default function HelperCounselingLanding() {
       <h2 id="options">相談の選択肢</h2>
 
       <div className="flex flex-col gap-3 mb-6">
+        {ACCEPTING_NEW_CLIENTS && (
         <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
           <p className="text-xs font-medium mb-1" style={{ color: "#8FAF9F" }}>まず試してみたい方</p>
           <p className="text-sm font-medium text-stone-800 mb-1">cotreeでのメールカウンセリング</p>
@@ -178,14 +186,17 @@ export default function HelperCounselingLanding() {
             cotreeでメールカウンセリングを見る
           </a>
         </div>
+        )}
 
         <div className="p-4 rounded-xl border border-stone-200 bg-stone-50">
+          <PausedSwap>
           <p className="text-xs font-medium mb-1" style={{ color: "#2C1F14" }}>直接話したい方</p>
           <p className="text-sm font-medium text-stone-800 mb-1">いしずえカウンセリング{FREE_FIRST}</p>
           <p className="text-xs text-stone-500 mb-3">
             支援職15年・300名以上の相談経験。
             「まだ決めなくていい」「1回だけでもOK」です。
           </p>
+          </PausedSwap>
           <a
             href={CONTACT_HREF} {...CONTACT_LINK_PROPS}
             className="block text-center py-2.5 rounded-lg text-sm font-medium text-white"
@@ -194,7 +205,7 @@ export default function HelperCounselingLanding() {
             {ctaText("まず話してみる" + FREE_FIRST)}
           </a>
           <p className="text-[10px] text-stone-400 text-center mt-1.5">
-            ※申し込み後もキャンセル可 ／ 勧誘なし
+            {ctaSub("※申し込み後もキャンセル可 ／ 勧誘なし")}
           </p>
         </div>
       </div>

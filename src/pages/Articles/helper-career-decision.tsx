@@ -1,6 +1,7 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import PausedSwap from "../../components/PausedSwap"
 import { Link } from "react-router-dom"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub } from "../../data/siteStatus"
 
 export default function HelperCareerDecision() {
   return (
@@ -194,6 +195,7 @@ export default function HelperCareerDecision() {
 
       {/* ⑥ CTA（弱め） */}
       <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200">
+        <PausedSwap>
         <p className="text-sm font-medium text-stone-800 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
           一人で整理するのが難しいとき
         </p>
@@ -201,6 +203,7 @@ export default function HelperCareerDecision() {
           「続けるか・離れるか」は、消耗した状態では判断しにくい問いです。
           状態を整理してから判断することが、後悔のない選択につながります。
         </p>
+        </PausedSwap>
         <a
           href={CONTACT_HREF} {...CONTACT_LINK_PROPS}
           style={{ display: "block", background: "#7EB8A4", color: "#fff", borderRadius: "8px", padding: "10px 16px", fontSize: "0.8rem", fontWeight: 600, textDecoration: "none", textAlign: "center", marginBottom: "0.5rem" }}
@@ -208,7 +211,7 @@ export default function HelperCareerDecision() {
           {ctaText("今の状態を整理してみる" + FREE_FIRST)}
         </a>
         <p className="text-[10px] text-stone-400 text-center">
-          支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK
+          {ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}
         </p>
       </div>
 

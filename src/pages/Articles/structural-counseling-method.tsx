@@ -1,10 +1,11 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import PausedSwap from "../../components/PausedSwap"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 import { Link } from "react-router-dom"
 import { Core, FoldGroup, FoldItem, PANEL } from "../../components/ArticleParts"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ACCEPTING_NEW_CLIENTS, whenOpen } from "../../data/siteStatus"
 
 const FAQ_ITEMS = [
   {
@@ -80,6 +81,12 @@ export default function StructuralCounselingMethod() {
       <p>
         「カウンセリングを受けるか迷っている」「自分に合うアプローチを知りたい」という方は、参考にしてください。
       </p>
+
+      {!ACCEPTING_NEW_CLIENTS && (
+        <div className="my-6 p-5 rounded-2xl bg-stone-50 border border-stone-200">
+          <PausedSwap>{null}</PausedSwap>
+        </div>
+      )}
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
         <p className="font-medium text-stone-500 mb-2">この記事でわかること</p>
@@ -397,7 +404,7 @@ export default function StructuralCounselingMethod() {
       <div style={PANEL}>
         <p className="font-medium text-stone-700 mb-1">医療機関(心療内科・精神科)との併用</p>
         <p className="text-stone-600 leading-[1.9]">
-          身体症状が強い場合・服薬が必要な場合は、医療機関での治療と並行することが現実的です。
+          体の症状があるときは、<strong>まず内科などで確かめてください。</strong>症状が強い場合や服薬が必要な場合は、医療機関での治療と並行することが現実的です。
           医療は「医学的ケア(診断・服薬・診断書)」、カウンセリングは「構造の整理」と役割を分担できます。
         </p>
       </div>
@@ -448,9 +455,9 @@ export default function StructuralCounselingMethod() {
       </div>
 
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
-        <p className="text-[10px] text-stone-500 mb-1">構造整理型カウンセリングを受けてみたい方へ</p>
+        <p className="text-[10px] text-stone-500 mb-1">{whenOpen("構造整理型カウンセリングを受けてみたい方へ", "新規のご相談は休止しています")}</p>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-          まず「合うかどうか」を確認してから
+          {whenOpen("まず「合うかどうか」を確認してから", "「合うかどうか」だけ、先に確かめられます")}
         </p>
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
           カウンセリングは「合う・合わない」がはっきり分かれます。10項目のチェックで、いしずえカウンセリングが合うかどうかを確認できます(合わないと出たら別の選択肢も案内しています)。

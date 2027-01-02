@@ -145,6 +145,13 @@ export default function NurseEmotionalExhaustion() {
         組織的な取り組みを求める声を上げることが、長期的な改善につながります。
       </p>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2>まとめ</h2>
       <ul className="space-y-2">
         <li>感情労働の高強度：表示規則と実際の感情の乖離が、慢性的な感情の消耗を生む</li>

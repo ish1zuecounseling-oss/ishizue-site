@@ -1,7 +1,8 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import PausedSwap from "../../components/PausedSwap"
 import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub } from "../../data/siteStatus"
 
 const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
 
@@ -208,6 +209,7 @@ export default function HelperWantToQuitLanding() {
 
       {/* ⑥ CTA（1つだけ） */}
       <div className="my-8 p-6 rounded-2xl" style={{ background: "#2C1F14" }}>
+        <PausedSwap dark>
         <p className="text-base font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
           辞めるかどうかを、一緒に整理しませんか
         </p>
@@ -224,6 +226,7 @@ export default function HelperWantToQuitLanding() {
           ※辞めるべきかどうかを無理に決める必要はありません。<br />
           今の状態を言語化するだけでも、次が見えてきます。
         </p>
+        </PausedSwap>
 
         <a
           href={CONTACT_HREF} {...CONTACT_LINK_PROPS}
@@ -232,7 +235,7 @@ export default function HelperWantToQuitLanding() {
           {ctaText("今の状態を整理してみる" + FREE_FIRST)}
         </a>
         <p className="text-[10px] text-stone-500 text-center">
-          支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK ／ まだ決めなくていい
+          {ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK ／ まだ決めなくていい")}
         </p>
       </div>
 
