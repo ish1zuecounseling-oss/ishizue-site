@@ -106,6 +106,7 @@ export default function HelperEmpathyFatigue() {
         <li>仕事に行くのがつらく、生活に支障が出ている</li>
       </ul>
       <p>バーンアウトかうつかで迷うときは<Link to="/articles/helper-burnout-vs-depression" className={LINK}>バーンアウトとうつの違い</Link>、受診先に迷うときは<Link to="/articles/burnout-which-clinic" className={LINK}>燃え尽き症候群は何科に行くべき？</Link>を参考にしてください。</p>
+      <p>急な息苦しさ、強い胸の痛み、胸が締め付けられるような痛み、気を失うなどがあるときは、すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</p>
 
       <h2>よくある質問</h2>
       <div className="space-y-4">

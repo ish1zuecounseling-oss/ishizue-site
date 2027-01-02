@@ -19,7 +19,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "検査で「異常なし」と言われたのに、症状が続きます。",
-    a: "検査で体の病気が見つからないことは、症状がないという意味ではありません。喉の違和感(咽喉頭異常感症)のように、検査で異常が見つからなくても、ストレスとの関わりで症状が続くことがあります。体の病気がないと確認できたら、心療内科への相談が選択肢になります。",
+    a: "検査で体の病気が見つからないことは、症状がないという意味ではありません。喉の違和感(咽喉頭異常感症)のように、検査で異常が見つからなくても、ストレスとの関わりで症状が続くことがあります。体の病気がないと確認できたら、心療内科への相談が選択肢になります。症状が強くなったときや、新しい症状が出たときは、もう一度受診してください。",
   },
   {
     q: "何科を受診すればいいですか?",
@@ -42,7 +42,7 @@ export default function PsychosomaticWhat() {
       faq={FAQ_ITEMS}
     >
       <p className="text-stone-600 text-sm leading-relaxed mb-2 pl-4 border-l-2 border-stone-200">
-        体の不調は、心が限界に近いことを、言葉より先に知らせてくれることがあります。
+        体の不調が、疲れやストレスに気づくきっかけになることがあります。
       </p>
 
       {/* ▼ 監修者ボックス */}
@@ -194,7 +194,7 @@ export default function PsychosomaticWhat() {
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700 mb-1">頭痛・肩や首のこわばり</p>
-          <p className="text-stone-600 leading-[1.9]">まず内科・脳神経内科へ。いつもと違う激しい頭痛や、手足のしびれなどを伴う場合は、すぐに受診してください(<Link to="/articles/tension-headache" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">緊張型頭痛とストレス</Link>)。</p>
+          <p className="text-stone-600 leading-[1.9]">まず内科・脳神経内科へ。<strong>突然の激しい頭痛、手足のまひ、急に出たしびれ、ろれつが回らないなどがあるときは、すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>(<Link to="/articles/tension-headache" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">緊張型頭痛とストレス</Link>)。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700 mb-1">肌荒れ・かゆみの悪化</p>
@@ -218,7 +218,7 @@ export default function PsychosomaticWhat() {
         <p>・<strong>言葉にする</strong>:体に出ているつらさを、安全な関係の中で言葉にしていく</p>
       </div>
       <p>
-        体の症状は、心が限界に近いことを、言葉より先に知らせてくれるサインです。
+        体の症状が、疲れやストレスに気づくきっかけになることがあります。ただ、体の病気のこともあるので、受診を先にしてください。
         症状をなくすことだけを目標にせず、その症状が何を知らせているのかに目を向けることが、回復の土台になります。
       </p>
 
