@@ -36,11 +36,11 @@ export default function HelperEmotionalNumbnessCheck() {
       </p>
 
       <p>
-        <strong>感情麻痺とは、感情的エネルギーが枯渇することで、喜び・悲しみ・共感などの感情反応が鈍くなった状態</strong>です。
+        <strong>感情麻痺とは、喜び・悲しみ・共感などの感情反応が鈍くなった状態</strong>です。
         支援職・医療職・介護職に多く見られ、共感疲労・二次受傷の代表的な症状の一つです。
       </p>
       <p>
-        「冷たい人間になった」「向いていない」のではなく、感情的エネルギーが限界を超えたときに起きる<strong>脳の防御反応</strong>です。
+        強い疲れや、つらい体験のあとに、感情が動きにくくなることがあります。なぜ起きるかは、一つの説明に決まっていません。「冷たい人間になった」と決めなくてかまいません。
       </p>
 
       <div className="card">
@@ -71,19 +71,19 @@ export default function HelperEmotionalNumbnessCheck() {
         「受診するほどではないかも」と迷う段階でも、早めに相談してください。薬を飲んでいる方は、自分の判断でやめず、主治医に相談してください。
       </p>
 
-      <h2>感情麻痺からの回復のポイント</h2>
+      <h2>試せること（順番は決まっていません）</h2>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-1">① 「感じなくていい」を許可する</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">「感じられない自分はおかしい」という自己批判をやめることが最初の一歩。感情麻痺は弱さではなく消耗への適応です。</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">「感じられない自分はおかしい」と責めなくてかまいません。「今は感じなくていい」と考えてもかまいません。</p>
       </div>
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-1">② 感情を管理しない時間を作る</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">仕事を離れたら「感情規則のない時間」を意識的に作ることが感情的エネルギーの回復を助けます。</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">仕事を離れたら、感情を整えなくていい時間を作ってみる方法があります。</p>
       </div>
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-1">③ 身体感覚から入る</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">感情麻痺の状態では感情より先に身体感覚が回復しやすいです。温かいお風呂・好きな食べ物・自然の中での散歩から始めてください。</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">感情がわからないときは、体の感じに目を向けてみる方法もあります。温かいお風呂・好きな食べ物・自然の中での散歩など、心地よいと感じるものを選んでみてください。</p>
       </div>
 
       <div className="p-4 rounded-xl bg-stone-50 border border-stone-200">

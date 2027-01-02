@@ -14,7 +14,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "「考えないようにしよう」とすればするほど考えてしまいます",
-    a: "これは皮肉過程効果(ironic process)と呼ばれる現象で、「考えないようにする」と意識すること自体が、その内容を意識に上らせます。考えないようにする努力は、ほぼ確実に逆効果になります。アプローチを変える必要があります。",
+    a: "これは皮肉過程効果(ironic process)と呼ばれる現象で、「考えないようにする」と意識すること自体が、その内容を意識に上らせます。考えないようにがんばると、かえって浮かびやすくなることがあります。別の方法を試してみてもかまいません。",
   },
   {
     q: "仕事のことを考えて眠れないのは「不眠症」ですか?",
@@ -22,7 +22,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "睡眠薬を飲めば解決しますか?",
-    a: "薬は症状を一時的に和らげることができますが、根本の「仕事のことが頭から離れない」構造が変わらない限り、薬を止めた後に同じ状態に戻ることが多いです。短期的には薬の助けを借りつつ、並行して反芻思考の構造を整理することが、回復への近道です。",
+    a: "眠れないつらさには、薬を使う治療もあります。薬を使うか、いつまで使うかは、医師と相談して決めてください。飲んでいる薬を、自分の判断でやめないでください。仕事のことが頭から離れないことも、診察で一緒に伝えてかまいません。",
   },
   {
     q: "支援職に「眠れない・仕事のこと考える」状態が多いのはなぜですか?",
@@ -30,7 +30,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "どのくらいの期間で改善しますか?",
-    a: "個人差が大きいですが、構造を整理し始めると数週間で「考える時間が減ってきた」と感じる方が多いです。完全に止まるまでには数ヶ月かかることもあります。重要なのは「いつ止まるか」ではなく、「ループから抜ける手段を知っているか」です。",
+    a: "変化の出方や時期は、人によって違います。眠れないつらさがあるときは、考える時間が減るのを待たずに、医療機関に相談してください。",
   },
 ]
 
@@ -73,14 +73,14 @@ export default function CannotSleepThinkingWork() {
 
       <p>
         反芻思考は、性格や意志の弱さの問題ではありません。
-        心理学的に解明されている明確な構造があり、その構造を理解することで抜けやすくなります。
+        心理学で長く研究されてきたもので、しくみを知ると、対処を選びやすくなることがあります。
       </p>
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
         <p className="font-medium text-stone-500 mb-2">この記事でわかること</p>
         <ul className="space-y-1 text-stone-600 list-none pl-0">
           <li>・「夜に仕事のことを考える」の正体——反芻思考のメカニズム</li>
-          <li>・「考えないようにする」がなぜ逆効果なのか</li>
+          <li>・「考えないようにする」と、なぜかえって浮かぶのか</li>
           <li>・反芻と睡眠の関係(なぜ夜に強くなるのか)</li>
           <li>・支援職に多い「侵入症状」との重なり</li>
           <li>・反芻ループから抜けるための具体的な方法</li>
@@ -108,26 +108,26 @@ export default function CannotSleepThinkingWork() {
         心理学では<Link to="/articles/zeigarnik-depression" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">ツァイガルニク効果</Link>(未完了の課題が記憶に残り続ける現象)とも関連が指摘されています。
       </p>
 
-      <h2>「考えないようにする」がなぜ逆効果なのか</h2>
+      <h2>「考えないようにする」と、なぜかえって浮かぶのか</h2>
       <p>
-        反芻に苦しむ人がよくやる対処が「考えないようにしよう」と頑張ることです。しかしこれは<strong>ほぼ確実に逆効果</strong>になります。
+        反芻に苦しむ人がよくやる対処が「考えないようにしよう」と頑張ることです。しかし、<strong>かえって浮かびやすくなる</strong>ことがあります。
       </p>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">皮肉過程効果(ironic process)</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          心理学者ダニエル・ウェグナーの実験で、「白いクマのことを考えないように」と指示された人は、考えないように指示されなかった人よりも頻繁に白いクマを思い浮かべることが示されています。
-          これは<strong>「考えないようにする」ためには「何を考えないか」を意識する必要があり、その時点で対象を思い浮かべている</strong>からです。
+          「白いクマのことを考えないように」と言われたあとで、かえって多く思い浮かべた、という実験があります。
+          31の研究をまとめた分析でも、同じ傾向が見られました（Wangら 2020）。
+          <strong>「何を考えないか」を意識する必要があるから</strong>、という説明があります。
         </p>
         <p className="text-sm text-stone-600 leading-[1.9] mt-2">
-          つまり「仕事のことを考えないようにしよう」と思った瞬間、すでに仕事のことを考えてしまっています。
-          努力すればするほど、反芻が強化されるという皮肉な構造です。
+          「仕事のことを考えないようにしよう」とがんばって止めようとすると、かえって気になることがあります。
         </p>
       </div>
 
       <h2>なぜ夜に反芻が強くなるのか</h2>
       <p>
-        反芻思考は<strong>夜・寝る前・休日</strong>に強くなる傾向があります。これには明確な理由があります。
+        反芻思考は<strong>夜・寝る前・休日</strong>に強くなる傾向があります。考えられる理由を、4つ紹介します。
       </p>
 
       <div className="card">
@@ -140,10 +140,9 @@ export default function CannotSleepThinkingWork() {
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">② 抑制機能が落ちる時間帯</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">② 疲れや眠気で、切り替えにくくなる</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          脳の前頭前野(自己制御を担う部位)は、疲労や眠気で機能が低下します。
-          夜は思考をコントロールする力が落ちているため、反芻のループが止めにくくなります。
+          夜は疲れや眠気で、考えを切り替えにくく感じることがあります。
         </p>
       </div>
 
@@ -151,15 +150,14 @@ export default function CannotSleepThinkingWork() {
         <p className="text-sm font-medium text-stone-700 mb-2">③ 「未完了」感覚の蓄積</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           1日の終わりに、未解決の問題・気がかりな出来事が頭の中で「未完了」として浮上します。
-          脳は未完了の課題を記憶に残し続ける性質があるため、布団に入った瞬間にそれらが再生されます。
+          終わっていないことは、気になりやすいものです。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">④ 「解決しなければ」というプレッシャー</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          「寝る前に整理しておかなければ」「明日に持ち越せない」というプレッシャーが、かえって反芻を強化します。
-          「解決のための思考」と「反芻」を脳は区別できず、両方を同じように繰り返してしまいます。
+          「寝る前に整理しておかなければ」「明日に持ち越せない」というプレッシャーが、かえって考え続けるきっかけになることがあります。
         </p>
       </div>
 
@@ -180,9 +178,8 @@ export default function CannotSleepThinkingWork() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">なぜ支援職に侵入症状が起きるのか</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          支援職は利用者の苦しみに継続的に共感することで、その苦しみを<strong>自分の記憶として処理</strong>しようとします。
-          脳は他者のトラウマも自分のトラウマと同じように扱うため、利用者のつらい話が侵入症状として再生されます。
-          これは<Link to="/articles/compassion-fatigue-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労</Link>・<Link to="/articles/empathy-fatigue-vs-secondary-trauma" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">二次受傷</Link>のサインでもあります。
+          つらい話に繰り返し触れることが関わると考えられています。なぜ起きるかは、一つの説明に決まっていません。
+          <Link to="/articles/compassion-fatigue-complete" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">共感疲労</Link>・<Link to="/articles/empathy-fatigue-vs-secondary-trauma" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">二次受傷</Link>で見られることがあります。
         </p>
       </div>
 
@@ -190,8 +187,8 @@ export default function CannotSleepThinkingWork() {
 
       <h2>反芻ループから抜けるための方法</h2>
       <p>
-        反芻は「考えないようにする」では止まりません。
-        以下のアプローチが、心理学的研究で効果が示されている方法です。
+        反芻は「考えないようにする」だけでは、止まりにくいことがあります。
+        試せる方法を紹介します。合うものは、人によって違います。
       </p>
 
       <div className="card">
@@ -217,7 +214,7 @@ export default function CannotSleepThinkingWork() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           反芻が始まったら、「考えないようにする」のではなく<strong>「別の物理的な活動に移る」</strong>。
           深呼吸・散歩・冷たい水で顔を洗う・好きな音楽を聴く——どれでもOKです。
-          身体を動かすことで、脳の反芻ループから別の回路に切り替わります。
+          気持ちの向きが変わることがあります。
         </p>
       </div>
 
@@ -225,7 +222,7 @@ export default function CannotSleepThinkingWork() {
         <p className="text-sm font-medium text-stone-700 mb-2">④ 「書き出す」ことで頭の外に出す</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           頭の中で考え続けるのではなく、紙やメモに書き出します。
-          「書く」という物理的な行為によって、脳の中の「未完了」感覚が完了の方向に動きます。
+          頭の中だけで考え続けなくてすむことがあります。
           書く内容は整理されていなくて構いません。書き出すこと自体に意味があります。
         </p>
       </div>
@@ -233,16 +230,15 @@ export default function CannotSleepThinkingWork() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">⑤ 睡眠衛生を整える</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          反芻を直接止めるのではなく、睡眠の質を整えることで間接的に反芻を減らします。
-          一定の時間に寝る・寝る前のスマホを減らす・寝室を暗くする・カフェインを控える——これらは反芻の頻度・強度を下げる効果があります。
+          眠る前に試せる工夫です。
+          一定の時間に寝る・寝る前のスマホを減らす・寝室を暗くする・カフェインを控える——できそうなものを選んでみてください。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">⑥ 外から整理する場を持つ</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          反芻している内容を、誰かに話す・カウンセリングで言語化することで、頭の中での「再生」が減ります。
-          「外に出す」ことが、反芻ループを根本から弱める最も現実的な方法の一つです。
+          反芻している内容を、誰かに話したり、カウンセリングで言葉にしたりすることで、頭の中だけで考え続けなくてすむことがあります。
           夜中にAIに何度も相談してしまうときは、
           「<Link to="/articles/ai-consultation-psychology" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">AIに悩みを相談すると楽になるのはなぜ？</Link>」も読んでみてください。
         </p>
@@ -291,7 +287,7 @@ export default function CannotSleepThinkingWork() {
           反芻ループを「外に出す」ための対話を
         </p>
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
-          反芻している内容を一人で抱え続けるほど、ループは強化されます。安全な場で「外に出す」ことが、ループを弱める現実的な方法のひとつです。支援職特有の侵入症状についても、構造を整理しながらお話しできます。
+          一人で考え続けるのがつらいときは、話すことで整理しやすくなることがあります。支援職特有の侵入症状についても、構造を整理しながらお話しできます。
         </p>
         </PausedSwap>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
@@ -303,7 +299,7 @@ export default function CannotSleepThinkingWork() {
       <ArticleFooterLinks type="self-function" exclude={["/articles/cannot-sleep-thinking-work"]} />
 
       <div className="text-[11px] text-stone-400 mt-6 pt-4 border-t border-stone-100">
-        本記事は支援職支援の臨床経験(公認心理師・障害福祉15年・累計300名以上)をもとに作成しています。医学的な診断ではありません。
+        本記事は支援職支援の臨床経験(公認心理師・障害福祉15年・累計300名以上)をもとに作成しています。医学的な診断ではありません。参考文献：Wang, D., Hagger, M. S., & Chatzisarantis, N. L. D.（2020）Ironic effects of thought suppression: A meta-analysis. Perspectives on Psychological Science, 15(3), 778-793．
       </div>
     </ArticleLayout>
   )

@@ -36,7 +36,7 @@ export default function HelperEmotionalNumbness() {
       </p>
       <p>
         「自分は冷たい人間になってしまった」「支援職に向いていないのかも」と感じることがありますが、
-        これは性格や適性の問題ではなく、<strong>感情的エネルギーが枯渇した状態</strong>から起きています。
+        性格や適性の問題と決めなくてかまいません。
       </p>
 
       <div className="card">
@@ -51,20 +51,20 @@ export default function HelperEmotionalNumbness() {
 
       <h2>なぜ感情が麻痺するのか</h2>
       <p>
-        感情麻痺は、感情的エネルギーが限界を超えたときに起きる<strong>脳の防御反応</strong>です。
+        強い疲れや、つらい体験のあとに、感情が動きにくくなることがあります。なぜ起きるかは、一つの説明に決まっていません。「冷たい人間になった」と決めなくてかまいません。
       </p>
       <div className="card space-y-3 text-sm">
         <div>
-          <p className="font-medium text-stone-700">感情労働の過剰な蓄積</p>
-          <p className="text-stone-600 leading-[1.9]">感情を「仕事の道具」として管理し続けることで、感情的エネルギーが枯渇します。充電されないまま使い続けた結果、感情系のシステムが「省エネモード」に入ります。</p>
+          <p className="font-medium text-stone-700">感情を整え続ける仕事</p>
+          <p className="text-stone-600 leading-[1.9]">感情を仕事に合わせて整え続けることが、感じにくさに関わる場合もあります。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">神経系の慢性的な過負荷</p>
-          <p className="text-stone-600 leading-[1.9]">慢性的なストレス状態では、前頭葉の機能が低下し、感情処理のシステムが正常に機能しなくなります。「感じられなくなる」のは脳レベルの変化です。</p>
+          <p className="font-medium text-stone-700">強いストレスが続くこと</p>
+          <p className="text-stone-600 leading-[1.9]">強いストレスのあとに、感情が動きにくくなることがあります。脳や体との関係は研究が続いていて、一人ずつに「脳のここが変わった」と当てはめることはできません。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
-          <p className="font-medium text-stone-700">自己保護としての麻痺</p>
-          <p className="text-stone-600 leading-[1.9]">深刻な苦しみに継続的に関わるとき、脳は「これ以上感じると壊れる」という判断で感情を遮断することがあります。これは病気ではなく、適応的な反応です。</p>
+          <p className="font-medium text-stone-700">感じないようにして持ちこたえること</p>
+          <p className="text-stone-600 leading-[1.9]">つらすぎる場面で、感じないようにして持ちこたえることがあります。うつ病などの病気が関係している場合もあるので、つらいときは、医療機関に相談してください。</p>
         </div>
       </div>
 
@@ -74,9 +74,8 @@ export default function HelperEmotionalNumbness() {
         「麻痺しているのに、小さなことで急に泣いたり怒ったりする」という経験をします。
       </p>
       <p>
-        これは感情系が「麻痺」と「過敏」を繰り返している状態です。
-        感情のダムが満杯になると、小さな刺激で溢れ出します。
-        どちらも同じ消耗のサインです。
+        感情が動きにくいことも、急に涙が出たりイライラしたりすることも、
+        どちらも、疲れがたまっているときに起こることがあります。
       </p>
 
       <p className="text-sm text-stone-500">
@@ -85,18 +84,16 @@ export default function HelperEmotionalNumbness() {
 
       <LineCtaSmall />
 
-      <h2>感情麻痺からの回復：段階的なアプローチ</h2>
+      <h2>試せること（順番は決まっていません）</h2>
       <p>
-        感情麻痺の回復には、「感情を無理に取り戻そうとしない」ことが重要です。
-        焦って感情を取り戻そうとすることが、かえって回復を遅らせます。
+        無理に感じようとしなくてかまいません。合いそうなものがあれば、試してみてください。
       </p>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">① まず「感じなくていい」を許可する</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">① 「感じなくていい」を許可する</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          「感じられない自分はおかしい」という自己批判をやめることが最初の一歩です。
-          感情麻痺は弱さではなく、消耗への適応です。
-          「今は感じなくていい」と自分に許可を出すことが、神経系の緊張を少し緩めます。
+          「感じられない自分はおかしい」と責めなくてかまいません。
+          「今は感じなくていい」と考えてもかまいません。
         </p>
       </div>
 
@@ -104,8 +101,7 @@ export default function HelperEmotionalNumbness() {
         <p className="text-sm font-medium text-stone-700 mb-2">② 「感情規則のない時間」を作る</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           仕事中は感情を常に管理しています。
-          仕事を離れたら「感情を管理しなくていい場所・時間」を意識的に作ることが、
-          感情的エネルギーの回復を助けます。
+          仕事を離れたら、感情を整えなくていい時間を作ってみる方法があります。
           泣いても、笑っても、何も感じなくてもOKな時間です。
         </p>
       </div>
@@ -113,18 +109,16 @@ export default function HelperEmotionalNumbness() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">③ 身体感覚から入る</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          感情麻痺の状態では、感情より先に身体感覚が回復しやすいです。
-          温かいお風呂・好きな食べ物・自然の中での散歩など、
-          身体が「心地よい」と感じることから始めることが、感情系の回復につながります。
+          感情がわからないときは、体の感じに目を向けてみる方法もあります。
+          温かいお風呂・好きな食べ物・自然の中での散歩など、心地よいと感じるものを選んでみてください。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">④ 安心できる関係の中で少しずつ話す</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          感情は安全な関係の中でゆっくり解凍されます。
-          信頼できる人・カウンセラーとの対話が、感情麻痺の回復を助けます。
-          「うまく話せなくていい」「まとまっていなくていい」——外に出す場所を持つことが大切です。
+          安心できる相手に、話せるところから話してみる方法もあります。
+          「うまく話せなくていい」「まとまっていなくていい」と考えてかまいません。
         </p>
       </div>
 
@@ -150,7 +144,7 @@ export default function HelperEmotionalNumbness() {
         <p className="text-xs text-stone-500 mb-2">「感じられない自分がおかしい」と思わなくていいです。</p>
         <p className="text-sm font-medium text-stone-800 mb-2">感情麻痺の状態を整理したいとき</p>
         <p className="text-xs text-stone-600 leading-relaxed mb-4">
-          感情麻痺の背景にある消耗の構造を外から整理することが、回復の入口になります。
+          感情麻痺の背景にある消耗を、話しながら整理することもできます。
           支援職として働く中での消耗を前提にした相談を行っています。
         </p>
         </PausedSwap>

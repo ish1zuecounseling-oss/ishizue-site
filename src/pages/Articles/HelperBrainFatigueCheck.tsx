@@ -47,7 +47,7 @@ const resultConfig = {
     border: "#c5ddd5",
     message: "数が少なくても、つらいときは、医療機関に相談してください。体の症状があるときは、まず内科などで確かめてください。支援職の疲れは気づかないまま蓄積することが多いです。余裕があるうちにセルフケアの習慣を整えておくことが、長く働き続ける土台になります。",
     cvHeading: whenOpen("余裕がある今のうちに、状態を言語化しておく", PAUSED_COPY.light.heading),
-    cvBody: whenOpen("崩れてから整えるより、余裕がある今の方が圧倒的に早く対処できます。一度、今の状態を整理しておきませんか？", PAUSED_COPY.light.body),
+    cvBody: whenOpen("余裕があるうちに、今の状態を言葉にしておくこともできます。", PAUSED_COPY.light.body),
     cvButton: `今の状態を整理しておく${FREE_FIRST}`,
     links: [
       { href: "/articles/helper-brain-fatigue", text: "脳疲労とは？原因・症状・回復方法" },
@@ -60,9 +60,9 @@ const resultConfig = {
     color: "#d97706",
     bg: "#fffbeb",
     border: "#fde68a",
-    message: "まだ日常は回せているかもしれませんが、脳疲労はここから一気に深くなることが多いです。この段階で整理しておくと、大きく崩れずに抜けられる可能性が高くなります。逆に後回しにすると、回復に時間がかかることもあります。つらいときは、医療機関に相談してください。体の症状があるときは、まず内科などで確かめてください。",
-    cvHeading: whenOpen("この段階で止められるかどうかが分かれ目です", PAUSED_COPY.mid.heading),
-    cvBody: whenOpen("脳疲労は早い段階ほど回復しやすく、深くなるほど一人での回復が難しくなります。今の状態を一度整理しておくことが、これ以上の消耗を防ぐ最短ルートです。", PAUSED_COPY.mid.body),
+    message: "日常は回せていても、疲れがたまっていることがあります。仕事の量や休み方を、見直すきっかけにしてみてください。つらいときは、医療機関に相談してください。体の症状があるときは、まず内科などで確かめてください。",
+    cvHeading: whenOpen("今の状態を、一度整理してみませんか", PAUSED_COPY.mid.heading),
+    cvBody: whenOpen("一人で考え続けるのがつらいときは、話しながら整理することもできます。", PAUSED_COPY.mid.body),
     cvButton: `今の状態を整理しておく${FREE_FIRST}`,
     links: [
       { href: "/articles/helper-brain-fatigue", text: "脳疲労の回復方法を見る" },
@@ -75,9 +75,9 @@ const resultConfig = {
     color: "#9f3a3a",
     bg: "#fef2f2",
     border: "#fecaca",
-    message: "「自分で何とかする」よりも、外に出して整理した方が回復しやすい段階の可能性があります。このまま抱え続けると、回復までに時間がかかることもあります。一人で抱え込まないでください。つらいときは、医療機関に相談してください。体の症状があるときは、まず内科などで確かめてください。",
-    cvHeading: whenOpen("このまま抱え続けるより、外に出した方が早い状態です", PAUSED_COPY.high.heading),
-    cvBody: whenOpen("休んでも回復しない状態が続いている場合、セルフケアだけでは難しい段階かもしれません。今の状態をそのまま話してみてください。", PAUSED_COPY.high.body),
+    message: "一人で何とかしようとしなくてかまいません。仕事の量や休み方のことを、話せる人に相談してみてください。つらいときは、医療機関に相談してください。体の症状があるときは、まず内科などで確かめてください。",
+    cvHeading: whenOpen("一人で抱えなくてかまいません", PAUSED_COPY.high.heading),
+    cvBody: whenOpen("今の状態を、そのまま話してかまいません。", PAUSED_COPY.high.body),
     cvButton: `今の状態をそのまま話してみる${FREE_FIRST}`,
     links: [
       { href: "/articles/helper-leave-of-absence-hesitation", text: "休職を考えたとき｜判断のための5つのポイント" },
@@ -90,7 +90,7 @@ const resultConfig = {
 const FAQ_ITEMS = [
   {
     q: "脳疲労とバーンアウトは違いますか？",
-    a: "関連していますが異なります。脳疲労は脳の機能低下そのものを指します。バーンアウトは長期的な感情的消耗によって意欲・共感力・達成感が低下した状態です。脳疲労が慢性化するとバーンアウトに移行しやすくなります。",
+    a: "「脳疲労」は、頭を使い続けたあとの疲れを指す言葉で、病名ではありません。バーンアウトは、仕事のストレスが続いたときの、強い疲れ、仕事から気持ちが離れること、手ごたえのなさを指します。重なることはありますが、必ず一方からもう一方へ進むわけではありません。",
   },
   {
     q: "このチェックは診断として使えますか？",
@@ -98,11 +98,11 @@ const FAQ_ITEMS = [
   },
   {
     q: "脳疲労はどれくらいで回復しますか？",
-    a: "適切なセルフケアを行えば数日〜数週間での回復が見込めます。ただし、長期間のストレスで慢性化している場合は数ヶ月以上かかることもあります。原因（ストレス・過負荷）が続いている限り、セルフケアだけでは追いつかない場合があります。",
+    a: "一律には言えません。疲れの理由、仕事の量、眠り、体の病気があるかどうかで変わります。休んでも戻らないときや、つらいときは、待たずに医療機関に相談してください。体の症状があるときは、まず内科などで確かめてください。",
   },
   {
     q: "休んでも回復しないのはなぜですか？",
-    a: "「ぼーっとスマホを見る」だけでは脳のデフォルトモードネットワーク（DMN）が過活動になり、むしろ疲労が蓄積することがあります。脳を本当に休めるには、意識的にデジタルデバイスから離れる時間を作ることが必要です。",
+    a: "休み方のほかにも、仕事の量、眠り、心配ごと、体の病気など、いくつかの理由が考えられます。スマホを見ても休んだ気がしないときは、画面から離れる時間を作る方法もあります。休んでも戻らないときは、まず内科などで確かめてください。",
   },
 ]
 
@@ -286,9 +286,9 @@ export default function HelperBrainFatigueCheck() {
       {/* 今日1つだけやること */}
       <h2>今日1つだけやるなら</h2>
       <div className="my-3 p-4 rounded-xl" style={{ background: "#2C1F14" }}>
-        <p className="text-xs text-stone-500 mb-1">脳疲労回復の最初の一歩</p>
-        <p className="text-sm font-medium text-stone-100">寝る90分前にスマホを見ない</p>
-        <p className="text-xs text-stone-500 mt-1">これだけでも、脳の回復スピードは変わります。</p>
+        <p className="text-xs text-stone-500 mb-1">試せること</p>
+        <p className="text-sm font-medium text-stone-100">寝室にスマホを持ち込まない</p>
+        <p className="text-xs text-stone-500 mt-1">寝る前の強い光は、寝つきを妨げることがあります（厚生労働省の睡眠ガイド）。できない日があってもかまいません。</p>
       </div>
       <p className="text-sm text-stone-600">
         詳しい回復方法は → <Link to="/articles/helper-brain-fatigue" className="underline underline-offset-2 text-stone-700 hover:text-stone-900">脳疲労の回復方法を解説した記事</Link> をご覧ください。
