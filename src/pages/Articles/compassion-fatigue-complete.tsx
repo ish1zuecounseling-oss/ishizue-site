@@ -137,7 +137,7 @@ export default function CompassionFatiguePillar() {
             { term: "代理受傷", desc: "相手のトラウマ体験に繰り返し関わる中で、支援者自身の世界の見方や、人への信頼などの考え方が変わっていくことがある、という考え方（McCann & Pearlman, 1990）。" },
             { term: "バーンアウト", desc: "長く続く仕事の負荷で気力が尽き、手応えを感じにくくなる状態。ProQOLでは共感疲労の一つの面とされる。" },
             { term: "感情労働", desc: "仕事として感情を抑えたり整えたりすること。状態の名前ではなく、消耗の背景になりうる働き方。" },
-            { term: "うつ病・適応障害", desc: "医療機関で診断される状態。気分や意欲の落ち込みが生活全体に及び、続いているときは、受診を考える目安になる。" },
+            { term: "うつ病・適応障害", desc: "医療機関で診断される状態。気分や意欲の落ち込みが生活全体に及んでいるときは、受診を考える目安になる。" },
           ].map(({ term, desc }) => (
             <div key={term} className="flex gap-3">
               <span className="text-xs font-medium text-[#8FAF9F] flex-shrink-0 w-24 pt-0.5">{term}</span>
@@ -174,7 +174,7 @@ export default function CompassionFatiguePillar() {
       <div className="card">
         <ul className="text-sm text-stone-700 space-y-2">
           <li>・話して整理したい → <strong>カウンセリング</strong>、または<strong>医療機関</strong></li>
-          <li>・眠れない、気分の落ち込みが続く → <strong>心療内科・精神科</strong></li>
+          <li>・眠れない、気分の落ち込みがある → <strong>心療内科・精神科</strong></li>
           <li>・体の症状がある → <strong>まず内科など</strong></li>
           <li>・休職・診断書が必要 → <strong>精神科／心療内科</strong></li>
           <li>・死にたい気持ちがある → <strong>医療機関を優先</strong></li>

@@ -206,8 +206,7 @@ export default function ThinkerPieperLeisure() {
         <p className="text-sm font-medium text-stone-700 mb-2">哲学の視点であって、臨床の知見ではない</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           ピーパーの議論は、哲学と古典的な人間観に基づくものです。
-          眠れない、気分の落ち込みが続く、何も楽しめないといった状態が強いときは、
-          <Link to="/articles/helper-signs-to-rest" className={linkCls}>休むべきサイン</Link>として受け止め、医療機関への相談も検討してください。
+          眠れない、気分が落ち込む、何も楽しめない。こうしたときは、期間にかかわらず、医療機関に相談してください。
         </p>
       </div>
 
