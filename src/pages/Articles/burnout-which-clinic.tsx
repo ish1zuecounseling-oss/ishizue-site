@@ -288,7 +288,7 @@ export default function BurnoutWhichClinic() {
         </FoldItem>
         <FoldItem label="併用の考え方">
           <p className="text-stone-600 leading-[1.9]">
-            「医療的ケア(医療機関)」と「心理的整理(カウンセリング)」は、両方あった方が回復が早いことが多いです。医療機関で診断・服薬を受けつつ、カウンセリングで構造の整理を進めるのが、複雑なケースでは有効です。
+            医療機関で診断や治療を受けながら、カウンセリングで状況を整理する、という使い方もできます。
           </p>
         </FoldItem>
       </div>
@@ -302,7 +302,7 @@ export default function BurnoutWhichClinic() {
       <div className="art-faq">
         <FoldItem label="「受診するほどでもないかも」">
         <p className="text-sm text-stone-600 leading-[1.9]">
-          むしろ、その段階での受診が最も効果的です。重症化してからの受診より、軽症のうちに受診した方が回復が早く、休職期間も短くなる傾向があります。「念のため」で十分な動機です。
+          むしろ、その段階で受診してかまいません。重症になるまで待つ必要はありません。「念のため」で十分な動機です。
         </p>
         </FoldItem>
         <FoldItem label="「会社や周りに知られたくない」">
@@ -409,7 +409,7 @@ export default function BurnoutWhichClinic() {
           一人で抱え続けるより、外から整理する場を
         </p>
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
-          医療機関での診断・服薬と並行して、カウンセリングで「構造の整理」を進めることで、回復が早まることがあります。受診とカウンセリングは、対立するものではなく、補完するものです。
+          医療機関での診断・服薬と並行して、カウンセリングで状況を整理する、という使い方もできます。受診とカウンセリングは、対立するものではなく、補完するものです。
         </p>
         </PausedSwap>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>

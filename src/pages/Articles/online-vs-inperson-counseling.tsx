@@ -9,7 +9,7 @@ import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../dat
 const FAQ_ITEMS = [
   {
     q: "オンラインカウンセリングと対面カウンセリング、どちらが効果がありますか?",
-    a: "研究では、オンライン(インターネットを介した心理療法)は、不安障害やパニック障害などにおいて対面とほぼ同等の効果を示すことが報告されています(Barakら 2008、Carlbring 2005など)。「オンラインだから効果が劣る」とは一概に言えません。ただし、効果は『形式』だけでなく『カウンセラーとの相性』『扱うテーマ』『本人の状態』によって変わります。重要なのは優劣ではなく、自分の状況に合った形式を選ぶことです。",
+    a: "治療の研究では、ビデオで話す心理療法と対面とで、結果の差はほとんど見られていません(Fernandezら 2021)。うつの治療では、電話やビデオで話す方法と対面とで、治療直後の症状に差が見られませんでした(Scottら 2022)。ただ、すべての悩みや、メール・チャットの相談にも同じとは言えません。話しやすさや、場所の都合に合わせて選んでかまいません。",
   },
   {
     q: "オンラインカウンセリングのメリットは?",
@@ -101,8 +101,8 @@ export default function OnlineVsInpersonCounseling() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           カウンセリングの効果は、形式(オンライン/対面)だけで決まるものではありません。
           <strong>カウンセラーとの相性・扱うテーマ・本人の状態・生活環境</strong>——これらが複雑に絡み合って効果が生まれます。
-          後述するように、研究では「オンラインと対面で効果に大きな差はない」ことが示されています。
-          つまり、選ぶべきは「優れた方」ではなく「<strong>自分の状況に合った方</strong>」です。
+          後で紹介するように、治療の研究では、ビデオで話す心理療法と対面とで、結果の差はほとんど見られていません。ただ、合うかどうかは人によって違います。
+          選ぶときに見るのは「優れた方」ではなく「<strong>自分の状況に合った方</strong>」です。
         </p>
       </div>
 
@@ -239,22 +239,34 @@ export default function OnlineVsInpersonCounseling() {
       <h2>オンラインの効果に関する研究エビデンス</h2>
       <p>
         「オンラインは対面より効果が劣るのでは」という不安を持つ方は多いです。
-        しかし、研究の蓄積を見ると、その心配は必ずしも当てはまりません。
+        ここでは、対面と、ビデオや電話で話す方法を比べた研究を紹介します。どれも、治療としての心理療法を調べたものです。
       </p>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">主な研究知見</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          インターネットを介した心理療法は、<strong>パニック障害や不安障害において、対面とほぼ同等の効果</strong>を示すことが報告されています(Barakら 2008、Carlbring 2005など)。
-          また、電話を活用した心理的介入についても、うつ・不安障害・摂食障害などで対照群より有意に効果的だったとするメタ分析(Leach & Christensen 2006)や、効果の持続を示す研究(Mohr 2005)があります。
+          <strong>ビデオと対面</strong><br />
+          ビデオで話す心理療法をまとめた分析では、対面との結果の差は、ほとんど見られませんでした。効果は、治療の対象や方法によって違いました(Fernandezら 2021)。
         </p>
         <p className="text-sm text-stone-600 leading-[1.9] mt-2">
-          つまり、<strong>「形式の違い」よりも「適切なカウンセリングが行われるか」の方が、効果には大きく影響する</strong>と考えられます。
+          <strong>電話・ビデオと対面（うつの治療）</strong><br />
+          うつの人1,268人が参加した9つの試験をまとめた分析では、治療直後の症状に差は見られませんでした。9か月後には、1つの試験だけの結果ですが、電話・ビデオのほうが少しよいという差がありました(Scottら 2022)。
+        </p>
+        <p className="text-sm text-stone-600 leading-[1.9] mt-2">
+          <strong>話し手と聞き手の信頼関係</strong><br />
+          ビデオと対面とで、はっきりした差は見られなかったという分析があります(Seulingら 2024)。一方で、対面に劣らないとまでは確かめられなかった、という分析もあります(Norwoodら 2018)。
+        </p>
+        <p className="text-sm text-stone-600 leading-[1.9] mt-2">
+          <strong>まだ言えないこと</strong><br />
+          すべての悩みや、メール・チャットの相談にも、同じように当てはまるとは言えません。
         </p>
       </div>
 
       <p className="text-sm text-stone-500 leading-relaxed">
-        ※ ただし、これは「すべてのケースでオンラインが対面と同等」という意味ではありません。重度の症状・危機的状況では、対面や医療機関での対応が適している場合があります。研究知見は「オンラインにも十分な効果が期待できる」ことを示すものであり、形式選択の参考情報としてご理解ください。
+        ※ ただし、これは「すべてのケースでオンラインが対面と同等」という意味ではありません。重度の症状・危機的状況では、対面や医療機関での対応が適している場合があります。研究の結果は、あなたに合うことを約束するものではありません。
+      </p>
+      <p className="text-xs text-stone-500 leading-relaxed">
+        参考文献：Fernandez, E. ほか（2021）Live psychotherapy by video versus in-person: A meta-analysis of efficacy and its relationship to types and targets of treatment. Clinical Psychology & Psychotherapy ／ Scott, A. M. ほか（2022）Telehealth v. face-to-face provision of care to patients with depression: a systematic review and meta-analysis. Psychological Medicine ／ Seuling, P. D. ほか（2024）Therapeutic alliance in videoconferencing psychotherapy compared to psychotherapy in person: A systematic review and meta-analysis. Journal of Telemedicine and Telecare, 30(10), 1521-1531 ／ Norwood, C. ほか（2018）Working alliance and outcome effectiveness in videoconferencing psychotherapy: A systematic review and noninferiority meta-analysis. Clinical Psychology & Psychotherapy
       </p>
 
       <h2>オンラインを選ぶ時の注意点</h2>

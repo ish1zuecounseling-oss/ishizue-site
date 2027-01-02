@@ -29,8 +29,8 @@ export default function EmpathyFatigueVsSecondaryTrauma() {
         自分が直接体験したわけではなく、クライアントや利用者の苦しみを通じて間接的に生じます。
       </p>
       <p>
-        看護師・介護士・スクールカウンセラー・児童福祉職・DV支援員・訪問看護師など、他者の深刻な体験に継続的に関わる職種で起きやすく、
-        適切な対処をすれば回復できます。
+        看護師・介護士・スクールカウンセラー・児童福祉職・DV支援員・訪問看護師など、他者の深刻な体験に継続的に関わる職種で起きやすいものです。
+        良くなっていくことはあります。
       </p>
 
       <h2>まずチェック：今の状態を確認する</h2>
@@ -166,7 +166,7 @@ export default function EmpathyFatigueVsSecondaryTrauma() {
 
       <h2>二次受傷の対処法と回復のポイント</h2>
       <p>
-        二次受傷は適切な対処をすれば回復できます。
+        二次受傷は、良くなっていくことがあります。
         ただし「ただ休む」だけでは不十分で、消耗の構造を理解した上で取り組むことが重要です。
       </p>
 
@@ -209,7 +209,7 @@ export default function EmpathyFatigueVsSecondaryTrauma() {
       </details>
       <details className="rounded-xl border border-stone-200 overflow-hidden mb-2">
         <summary className="px-4 py-3 text-sm font-medium text-stone-700 cursor-pointer hover:bg-stone-50">二次受傷は治りますか？</summary>
-        <div className="px-4 pb-4 pt-2 text-sm text-stone-600 leading-[1.9]">適切な対処をすれば回復できます。ただし「ただ休む」だけでは不十分で、消耗の構造を理解した上で取り組むことが重要です。早めに気づいて対処するほど、回復に必要な期間が短くなる傾向があります。深刻な場合は専門家のサポートが回復を早めます。</div>
+        <div className="px-4 pb-4 pt-2 text-sm text-stone-600 leading-[1.9]">良くなっていくことはあります。ただし「ただ休む」だけでは不十分で、消耗の構造を理解した上で取り組むことが重要です。かかる時間は人によって違います。つらいときは、医療機関などに相談してください。</div>
       </details>
       <details className="rounded-xl border border-stone-200 overflow-hidden mb-2">
         <summary className="px-4 py-3 text-sm font-medium text-stone-700 cursor-pointer hover:bg-stone-50">PTSDとの違いは何ですか？</summary>
@@ -225,7 +225,7 @@ export default function EmpathyFatigueVsSecondaryTrauma() {
         <li>二次受傷とは他者のトラウマへの関与によるPTSD様反応。共感疲労と重なり合う概念</li>
         <li>症状は侵入・回避・過覚醒の3軸で現れる</li>
         <li>バーンアウト・うつとも重なりやすく、明確な区別より「今の自分の状態」を理解することが先決</li>
-        <li>適切な対処で回復できる。早めに気づいて対処するほど回復が早い</li>
+        <li>かかる時間は人によって違う。つらいときは、一人で抱えずに医療機関などに相談する</li>
       </ul>
 
       {/* CV導線 */}

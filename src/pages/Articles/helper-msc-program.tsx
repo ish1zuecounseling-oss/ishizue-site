@@ -8,23 +8,23 @@ import { FREE_FIRST, ACCEPTING_NEW_CLIENTS, CONTACT_HREF, CONTACT_LINK_PROPS, ct
 export default function HelperMscProgram() {
   return (
     <ArticleLayout
-      title="MSCとは？セルフ・コンパッションを8週間で高める方法｜日本人対象の研究で証明された効果"
-      description="MSC（マインドフル・セルフ・コンパッション）とは、自分への思いやりを体験的に育てる8週間プログラムです。日本人を対象とした研究で効果が実証され、6ヶ月後も持続することが示されています。内容・効果・始め方をわかりやすく解説します。"
+      title="MSCとは？セルフ・コンパッションを練習する8週間プログラム｜日本の研究でわかったこと、まだわからないこと"
+      description="MSC（マインドフル・セルフ・コンパッション）とは、自分への思いやりを体験的に育てる8週間プログラムです。日本の13人を対象にした研究では、受けたあとに自分への思いやりの点数が上がっていました。受けない人と比べた研究ではないため、わかることとわからないことを分けて説明します。"
       url="https://www.ishizue-counseling.jp/articles/helper-msc-program"
       date="2026-04-19"
       tags={["burnout", "compassion", "boundary"]}
     >
 
       <p className="text-xs text-stone-500 mb-4">
-        ※この記事では、日本人を対象としたオンラインMSC研究（菊地ら, 2025）をもとに、セルフ・コンパッションをプログラムとして育てる方法を解説しています。
+        ※この記事では、日本人を対象としたオンラインMSC研究（菊地ら, 2025）をもとに、MSCというプログラムの内容と、研究でわかっていることを説明しています。
       </p>
 
       <div className="mb-8 p-4 rounded-xl" style={{ background: "#f5f0eb", border: "1px solid #e8ddd4" }}>
         <p className="text-[10px] tracking-[0.2em] uppercase font-medium mb-3" style={{ color: "#8FAF9F" }}>この記事でわかること</p>
         <ul className="space-y-1.5">
           <li className="flex items-start gap-2 text-xs text-stone-600 leading-relaxed"><span className="flex-shrink-0 mt-0.5" style={{ color: "#8FAF9F" }}>✓</span>MSC（マインドフル・セルフ・コンパッション）とは何か・8週間の内容</li>
-          <li className="flex items-start gap-2 text-xs text-stone-600 leading-relaxed"><span className="flex-shrink-0 mt-0.5" style={{ color: "#8FAF9F" }}>✓</span>日本人を対象とした研究で示された効果（6ヶ月後の持続も含む）</li>
-          <li className="flex items-start gap-2 text-xs text-stone-600 leading-relaxed"><span className="flex-shrink-0 mt-0.5" style={{ color: "#8FAF9F" }}>✓</span>「セルフ・コンパッション 効果ない」と感じる理由と、変わるための条件</li>
+          <li className="flex items-start gap-2 text-xs text-stone-600 leading-relaxed"><span className="flex-shrink-0 mt-0.5" style={{ color: "#8FAF9F" }}>✓</span>日本の研究でわかったことと、まだわからないこと</li>
+          <li className="flex items-start gap-2 text-xs text-stone-600 leading-relaxed"><span className="flex-shrink-0 mt-0.5" style={{ color: "#8FAF9F" }}>✓</span>「セルフ・コンパッション 効果ない」と感じるときに、知っておきたいこと</li>
         </ul>
       </div>
 
@@ -34,12 +34,12 @@ export default function HelperMscProgram() {
         でも、何も変わらない」——この感覚は珍しくありません。
       </p>
       <p>
-        結論から言うと、セルフ・コンパッションは
-        <strong>「理解する」だけでは変わらず、プログラムとして体験的に実践することで向上する</strong>
-        スキルです。
+        MSCは、セルフ・コンパッションを
+        <strong>知識として学ぶだけでなく、瞑想やワークで体験しながら練習する</strong>
+        プログラムです。
       </p>
       <p className="text-stone-500 text-sm leading-relaxed mb-4 pl-4 border-l-2 border-stone-200">
-        日本人を対象とした研究では、8週間のMSCプログラムによってセルフ・コンパッションとマインドフルネスが有意に向上し、その効果が6ヶ月後も持続することが示されています（菊地ら, 2025）。
+        8週間のMSCを受けた13人で、セルフ・コンパッションとマインドフルネスに関する尺度の点数が上がり、6か月後もその変化が維持されていました（菊地ら, 2025）。受けない人と比べた研究ではありません。
       </p>
 
       <p className="text-sm text-stone-600 mb-8 p-3 rounded-lg" style={{ background: "#f5f0eb" }}>
@@ -70,29 +70,27 @@ export default function HelperMscProgram() {
       </div>
 
       {/* H2: なぜ知るだけでは変わらないのか */}
-      <h2 id="why-knowledge-isnt-enough">なぜセルフ・コンパッションは「知るだけ」では変わらないのか</h2>
+      <h2 id="why-knowledge-isnt-enough">MSCで練習すること</h2>
       <p>
-        自己批判のパターンは、長年にわたって形成された自動的な反応です。
-        「優しくしよう」と知的に理解しても、
-        このパターンに直接働きかけることはできません。
+        自分を責める癖は、気づかないうちに出ていることがあります。
+        「優しくしよう」と頭でわかっていても、うまくいかないことは珍しくありません。
       </p>
       <p>
-        変化が起きるのは、<strong>苦しい場面で繰り返し「別の反応」を体験したとき</strong>です。
+        MSCでは、<strong>苦しい場面で、自分に別の言葉をかける練習</strong>をします。
       </p>
 
       <div className="my-4 p-4 rounded-xl" style={{ background: "#f5f0eb", border: "1px solid #e8ddd4" }}>
-        <p className="text-xs font-medium text-stone-700 mb-3">たとえば、こんな変化が起きます</p>
+        <p className="text-xs font-medium text-stone-700 mb-3">たとえば、こんな練習です</p>
         <div className="space-y-2">
           <div className="p-3 rounded-lg bg-white border border-stone-200">
-            <p className="text-[10px] text-stone-400 mb-1">MSCの実践前</p>
-            <p className="text-xs text-stone-600">「また失敗した……自分はどうしてこうなんだ」<br />→ 自己批判がループし、消耗が深まる</p>
+            <p className="text-[10px] text-stone-400 mb-1">自分を責める言葉</p>
+            <p className="text-xs text-stone-600">「また失敗した……自分はどうしてこうなんだ」</p>
           </div>
           <div className="p-3 rounded-lg bg-white border border-stone-200">
-            <p className="text-[10px] mb-1" style={{ color: "#8FAF9F" }}>MSCの実践後</p>
-            <p className="text-xs text-stone-600">「今つらいよね。でも、これは誰にでも起きること」<br />→ 少し落ち着いて、次の行動を考えられるようになる</p>
+            <p className="text-[10px] mb-1" style={{ color: "#8FAF9F" }}>別の言葉</p>
+            <p className="text-xs text-stone-600">「今つらいよね。でも、これは誰にでも起きること」</p>
           </div>
         </div>
-        <p className="text-xs text-stone-400 mt-2">この「別の反応」を繰り返すことで、神経系レベルのパターンが少しずつ変わっていきます。</p>
       </div>
 
       {/* H2: 8週間の内容 */}
@@ -133,82 +131,63 @@ export default function HelperMscProgram() {
       </div>
 
       {/* H2: 研究結果 */}
-      <h2 id="research-evidence">研究で示されたMSCの効果（日本人対象）</h2>
+      <h2 id="research-evidence">日本の研究でわかったこと、まだわからないこと</h2>
       <p>
         菊地ら（2025）は、日本人13名を対象にオンラインでMSC8週プログラムを実施し、
-        プログラム前・終了後・6ヶ月後の3時点で効果を測定しました。
+        プログラム前・終了後・6ヶ月後の3時点で、尺度（質問紙）の点数を比べました。受けない人との比較はない研究です。
       </p>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">有意に向上したもの（大きな効果量）</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">8週間の前後で、点数が上がったもの（13人）</p>
         <ul className="text-sm text-stone-600 space-y-1">
-          <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>✓</span>セルフ・コンパッション（η² = .32）</li>
-          <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>✓</span>セルフ・コンパッション反応（行動レベル）（η² = .33）</li>
-          <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>✓</span>マインドフルネス（η² = .35）</li>
+          <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>✓</span>セルフ・コンパッション</li>
+          <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>✓</span>セルフ・コンパッション反応（つらい場面での自分への反応）</li>
+          <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>✓</span>マインドフルネス</li>
         </ul>
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">6ヶ月後も効果は持続</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">6か月後</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          プログラム終了から6ヶ月後においても改善は維持されており、
-          特にマインドフルネスはさらに向上していました。
-          「練習の積み重ね」が続いていたことを示しています。
+          プログラムが終わって6か月たったあとも、点数の変化は維持されていました。
         </p>
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">抑うつ・不安への効果</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">まだわからないこと</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          有意差は示されませんでしたが中程度の効果量（K6: η² = .09, STAI-T: η² = .07）が認められました。
-          MSCは「治療」ではなく「レジリエンス構築」として位置づけられており、
-          セルフ・コンパッションを育てることが長期的なメンタルヘルス維持につながると考えられます。
+          受けない人との比較はないので、点数が上がった理由がプログラムだとは言い切れません。
+          人数も少ないため、ほかの人にも同じことが起きるかは、まだ分かりません。
         </p>
       </div>
 
       {/* H2: ベネフィット */}
-      <h2 id="benefits">MSCで変わること——セルフ・コンパッションが育つと何が変わるか</h2>
+      <h2 id="benefits">MSCで目指していること</h2>
       <p>
-        セルフ・コンパッションが高まることで、日常の中でこのような変化が起きやすくなります。
+        どこまで変わるかは、人によって違います。
       </p>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">自己批判で消耗しにくくなる</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">自分を責める声に気づく</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          同じストレス状況でも、自己批判の声が弱まることで
-          消耗のスピードが遅くなります。
-          バーンアウトへの進行を遅らせる構造的な効果があります。
+          つらい場面で、自分を責める声が出ていることに気づき、
+          自分にどう言葉をかけるかを練習します。
         </p>
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">回復が早くなる</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">「自分だけ」と感じたときに思い出す</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          「落ち着き」と「自己批判の減少」は、
-          セルフ・コンパッション行動の実践から数分〜1時間以内に起きやすいことが示されています。
-          失敗や困難から立ち直る時間が短くなります。
-        </p>
-      </div>
-
-      <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">人間関係で過剰に傷つきにくくなる</p>
-        <p className="text-sm text-stone-600 leading-[1.9]">
-          「自分だけが苦しい・ダメだ」という孤立感が和らぎ、
-          他者からの言動に過剰に反応しにくくなります。
-          支援職特有の「断れない」「傷つきやすい」パターンにも変化が生じやすくなります。
+          「自分だけが苦しい・ダメだ」と感じたときに、
+          つらさや失敗は誰にでもあることを思い出す練習をします。
         </p>
       </div>
 
       {/* H2: オンライン */}
-      <h2 id="online">オンラインMSCでも効果はあるのか</h2>
+      <h2 id="online">オンラインでも受けられるか</h2>
       <p>
-        本研究はZoomを使ったオンライン実施でこの効果を示しています。
-        居住地に関わらず、仕事の合間に自宅から参加できる——
-        MSCへのアクセス障壁を大きく下げる重要な知見です。
-      </p>
-      <p>
-        また、自宅でホームワークを行う環境が
-        マインドフルネス習慣の定着にも適していることが指摘されています。
+        上で紹介した研究は、Zoomを使ったオンラインで行われました。自宅から参加できる形です。
+        対面と比べた研究ではないため、どちらがよいかは分かりません。
       </p>
 
       {/* H2: 始め方 */}
@@ -244,8 +223,8 @@ export default function HelperMscProgram() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">Q. MSCは一人でもできますか？</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          ワークブック（富田監訳, 2019）を使った個人での実践は可能ですが、
-          プログラムとしての効果は、構造化された環境で他者と共に体験することで高まります。
+          ワークブック（富田監訳, 2019）を使った個人での実践もできます。
+          MSCのプログラムは、ほかの参加者と一緒に体験する形で行われます。
           まずは日常での小さな行動実践から始めることをおすすめします。
         </p>
       </div>
@@ -253,18 +232,17 @@ export default function HelperMscProgram() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">Q. 効果はどれくらいで出ますか？</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          個人差がありますが、本研究では8週間のプログラム終了後に有意な改善が示されました。
-          日常での実践（ホームワーク）の継続が効果を高める重要な要素です。
-          セルフ・コンパッション行動単体では、数分〜1時間以内に「落ち着き」の変化が起きやすいことが別の研究で示されています。
+          人によって違います。上で紹介した研究では、8週間のプログラムが終わったあとに、尺度の点数が上がっていました。
+          受けない人との比較はないため、プログラムの効果だとは言い切れません。
         </p>
       </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">Q. 向いていない人はいますか？</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          本研究では、精神科に通院中の方は主治医の許可を参加条件としています。
-          また、「バックドラフト」——自分への優しさに触れたときにかえって苦しくなる反応——が強い方は、
+          「バックドラフト」——自分への優しさに触れたときにかえって苦しくなる反応——が強い方は、
           専門家のサポートのもとで段階的に進めることが推奨されます。
+          通院中で、参加してよいか迷う方は、参加する前に、主治医やプログラムの主催者に確認してください。
         </p>
       </div>
 
@@ -283,8 +261,8 @@ export default function HelperMscProgram() {
       <div className="my-4 p-4 rounded-xl" style={{ background: "#f5f0eb", border: "1px solid #e8ddd4" }}>
         <ul className="space-y-2 text-sm text-stone-700">
           <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>・</span>MSCはセルフ・コンパッションを体験的に育てる8週間プログラム</li>
-          <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>・</span>日本人でも大きな効果量が示され、6ヶ月後も持続する</li>
-          <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>・</span>オンラインでも同等の効果があり、場所を問わず参加できる</li>
+          <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>・</span>日本の13人の研究では、尺度の点数が上がり、6か月後も維持されていた。受けない人との比較はない</li>
+          <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>・</span>オンラインでも受けられる。対面との比較はされていない</li>
           <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>・</span>今すぐできる入口は「チェック→小さな行動実践→抵抗感の理解」</li>
         </ul>
       </div>
@@ -335,7 +313,7 @@ export default function HelperMscProgram() {
       </p>
 
       <p className="text-xs text-stone-400 mt-2 leading-relaxed">
-        参考文献：菊地創・大宮宗一郎・小林亜希子・富田拓郎（2025）「オンラインによるマインドフル・セルフ・コンパッション（MSC）8週プログラムの前後比較試験による効果」マインドフルネス研究，9(1), 5-17 ／ Neff, K. D., & Germer, C.（2013）A pilot study and randomized control trial of the mindful self-compassion program. Journal of Clinical Psychology, 69, 28-44 ／ 内田太朗ら（2020）日常生活場面におけるセルフコンパッション行動の測定法の開発 行動医学研究，25(1), 24-34
+        参考文献：菊地創・大宮宗一郎・小林亜希子・富田拓郎（2025）「オンラインによるマインドフル・セルフ・コンパッション（MSC）8週プログラムの前後比較試験による効果」マインドフルネス研究，9(1), 5-17 ／ Neff, K. D., & Germer, C.（2013）A pilot study and randomized control trial of the mindful self-compassion program. Journal of Clinical Psychology, 69, 28-44
       </p>
 
       <ArticleBottomCTA

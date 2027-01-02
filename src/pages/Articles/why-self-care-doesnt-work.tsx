@@ -111,7 +111,7 @@ export default function WhySelfCareDoesntWork() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           中程度以上の消耗では、一人のセルフケアには限界があります。
           <Link to="/articles/safe-base" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">安全基地</Link>としてのカウンセリング・医療的サポートを活用することが、
-          回復を早めます。「一人でなんとかしなければ」という発想自体が消耗を深めることがあります。
+          回復の助けになることがあります。「一人でなんとかしなければ」という発想自体が消耗を深めることがあります。
         </p>
       </div>
 

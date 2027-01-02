@@ -239,11 +239,11 @@ export default function CompassionFatigueCoping() {
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700 mb-1">中程度:数か月単位</p>
-          <p className="text-stone-600 leading-[1.9]">休むだけでは足りず、何が消耗を生んでいるかを整理する必要がある段階です。一人で難しければ、相談の場を使うと回復が早まります。</p>
+          <p className="text-stone-600 leading-[1.9]">休むだけでは足りず、何が消耗を生んでいるかを整理する必要がある段階です。一人で難しければ、相談の場を使うこともできます。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700 mb-1">重度:長期にわたることも</p>
-          <p className="text-stone-600 leading-[1.9]">専門家のサポートが必要な段階です。必要に応じて医療機関も使ってください。早く動くほど、回復にかかる期間は短くなります。</p>
+          <p className="text-stone-600 leading-[1.9]">専門家のサポートが必要な段階です。必要に応じて医療機関も使ってください。つらいときは、待たずに相談してください。</p>
         </div>
       </div>
 

@@ -47,7 +47,7 @@ export default function HelperCounselingLanding() {
       </div>
 
       <p>
-        この不安は自然です。そして全部、答えられます。
+        この不安は自然です。答えられることを、下に書きました。
       </p>
 
       {/* ① 不安の言語化 */}
@@ -57,9 +57,9 @@ export default function HelperCounselingLanding() {
         <p className="text-sm font-medium text-stone-700 mb-2">Q. カウンセリングって、本当に効果がありますか？</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           正直に言うと、「全員に効く」とは言えません。<br />
-          ただ、「今の状態を一人で抱えている」という構造は、ほぼ確実に変わります。
+          ただ、「今の状態を一人で抱えている」という状況を、変えるきっかけになることがあります。
           誰かに話すこと、言語化すること、整理されること——
-          これ自体に意味があります。「解決策を出してもらう」ではなく、
+          これ自体に意味があると、いしずえでは考えています。「解決策を出してもらう」ではなく、
           「自分の状態を外に出す」場として考えてみてください。
         </p>
       </div>
@@ -79,7 +79,7 @@ export default function HelperCounselingLanding() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           思われません。<br />
           「重症の人だけが行く場所」というイメージは、現実とズレています。
-          限界になる前に来る方が、回復が早く、変化も起きやすい。
+          限界になるまで待つ必要はありません。
           「そこまでじゃないかもしれない」と思いながら来る方が、実は多いです。
         </p>
       </div>
@@ -88,9 +88,9 @@ export default function HelperCounselingLanding() {
         <p className="text-sm font-medium text-stone-700 mb-2">Q. 話して、変わるんですか？</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           1回で劇的に変わることは、正直少ない。<br />
-          でも「自分が何に苦しんでいるかが見えてくる」ことは、ほぼ毎回起きます。
-          見えてくると、対処できる。対処できると、少し楽になる。
-          その積み重ねです。
+          「自分が何に苦しんでいるか」を、一緒に言葉にしていきます。
+          言葉になると、次にどうするかを考えやすくなることがあります。
+          どこまで変わるかは、人によって違います。
         </p>
       </div>
 
@@ -132,7 +132,7 @@ export default function HelperCounselingLanding() {
         <ol className="text-sm text-stone-600 space-y-2 mt-1">
           <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>1.</span>今どんな状態かを聞きます（10〜15分）</li>
           <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>2.</span>話の中から「何が重なっているか」を一緒に整理します</li>
-          <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>3.</span>今の状態に名前がつくと、少し楽になることが多いです</li>
+          <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>3.</span>今の状態を言葉にしてみます。それで少し楽になる人もいます</li>
           <li className="flex items-start gap-2"><span style={{ color: "#8FAF9F" }}>4.</span>「次に何ができるか」を考えます（できないときは無理しません）</li>
         </ol>
       </div>
@@ -154,7 +154,7 @@ export default function HelperCounselingLanding() {
         <div className="space-y-3">
           {[
             { myth: "カウンセリングは「弱い人」が行くもの", truth: "消耗の構造に気づいて、早めに動いている人が行くものです" },
-            { myth: "話すだけで何も変わらない", truth: "「話す」こと自体が、脳の処理を助けます。言語化で整理され、見えなかったものが見えます" },
+            { myth: "話すだけで何も変わらない", truth: "話すことで、気持ちや状況を整理しやすくなることがあります" },
             { myth: "カウンセラーに依存してしまいそう", truth: "「あなた自身が整理できるようになること」がゴールです。依存を目指していません" },
           ].map(item => (
             <div key={item.myth} className="p-3 rounded-lg bg-white border border-stone-200">

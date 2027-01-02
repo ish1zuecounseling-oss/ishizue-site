@@ -172,7 +172,7 @@ export default function CounselingMatchingCheck() {
       <p>
         そのため、{whenOpen(<>いしずえカウンセリングでは<strong>「合う方だけが申し込んでください」</strong>と明示しています。</>, <>受付をしているときは、<strong>合う方だけに申し込んでいただく</strong>ようお伝えしています。</>)}
         この記事では、「合う・合わない」を10項目でセルフチェックできます。
-        「ふるい落とす」ためのツールであり、安心して受けてください。
+        「ふるい落とす」ためではなく、合うかどうかを自分で確かめるためのものです。
       </p>
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
@@ -218,7 +218,7 @@ export default function CounselingMatchingCheck() {
       <h2>こんな方に、いしずえカウンセリングは合います</h2>
       <p>
         次に、いしずえカウンセリングが<strong>合う方</strong>の特徴をお伝えします。
-        以下のような気持ちがある方は、構造整理型カウンセリングの効果を実感しやすいです。
+        以下のような気持ちがある方は、構造整理型カウンセリングが合いやすいと考えています。
       </p>
 
       <div className="card" style={{ background: "rgba(240,253,244,0.5)", borderColor: "rgba(187,247,208,0.5)" }}>
@@ -382,9 +382,9 @@ export default function CounselingMatchingCheck() {
       </div>
 
       <div className="card">
-        <p className="text-sm font-medium text-stone-700 mb-2">理由② 「選んで来た」方が効果が出る</p>
+        <p className="text-sm font-medium text-stone-700 mb-2">理由② 納得して選べるように</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          自分で「これが合いそう」と選んで来た方は、最初から能動的にカウンセリングに取り組めます。「とりあえず申し込んだ」よりも変化が早く、深いことが臨床経験から明らかです。
+          自分で「これが合いそう」と選んで来た方は、最初から能動的にカウンセリングに取り組めます。合うかどうかを先に知っておくほうが、納得して始めやすいと、いしずえでは考えています。
         </p>
       </div>
 
@@ -393,7 +393,7 @@ export default function CounselingMatchingCheck() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           いしずえカウンセリングは「構造整理型」というアプローチを取っています。
           CBT・ACT・動機づけ面接・BPSモデルなどを統合した、<strong>「なぜそうなるのか」を構造的に整理する</strong>方法です。
-          このアプローチは合う方には強く効きますが、「ただ聞いてほしい」段階の方には合わないことがあります。
+          このアプローチは合う方もいますが、「ただ聞いてほしい」段階の方には合わないことがあります。
           だから明示する方が、お互いのためになります。
         </p>
       </div>

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom"
 import ArticleLayout from "../../components/ArticleLayout"
 import { HotlineInline } from "../../components/HotlineList"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
@@ -86,9 +87,14 @@ export default function TeacherOnlineCounseling() {
       </p>
       <h3>■ カウンセリングの効果に関する研究</h3>
       <p>
-        特に抑うつ・不安・ストレスへの介入において、対面カウンセリングと同等の効果を持つ可能性があることが
-        報告されています。ラポール（信頼関係）の形成においても、オンラインと対面に大きな差はないことが
-        研究で示されています。むしろ、自分の慣れた環境にいることで、よりリラックスして話せるという方もいます。
+        ビデオで話す心理療法をまとめた分析では、対面との結果の差は、ほとんど見られていません（Fernandezら, 2021）。
+        うつの治療では、電話やビデオで話す方法と対面とで、治療直後の症状に差が見られませんでした（Scottら, 2022）。
+        ただし、すべての悩みで同じとは言えません。研究のことは、「<Link to="/articles/online-vs-inperson-counseling" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">オンラインと対面の違い</Link>」で紹介しています。
+      </p>
+      <p>
+        ビデオ通話でも、話し手と聞き手の信頼関係が形成されることはあります。対面との違いについては、研究によって結果の示し方が異なります。
+        話しやすさや環境は人によって違うため、合わないと感じたら対面を選んでかまいません。
+        自分の慣れた環境にいることで、リラックスして話せるという方もいます。
       </p>
 
       <h2>教師がオンラインカウンセリングを活用するうえでの視点</h2>
@@ -124,7 +130,7 @@ export default function TeacherOnlineCounseling() {
         <li>プライバシーの確保：職場・地域に知られるリスクが低く、自宅から受けられる安心感がある</li>
         <li>感情労働の消耗への対応：抑圧されてきた感情に安全な場所で触れ直す機能を果たす</li>
         <li>孤立した実践の構造への対処：「話せる場所を持つこと」が、孤立した消耗から回復する土台になる</li>
-        <li>対面と同等の効果：ラポール形成や効果の面で、対面カウンセリングと大きな差がないことが研究で示されている</li>
+        <li>対面との違い：ビデオで話す心理療法の研究では、治療の結果に大きな差は見られていない。合うかどうかは人によって違う</li>
       </ul>
       <p>
         「相談したいけど時間がない」「知られたくない」という二つの障壁を、オンラインカウンセリングは大きく

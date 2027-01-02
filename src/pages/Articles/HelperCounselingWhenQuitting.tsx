@@ -10,7 +10,7 @@ import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../dat
 const FAQ_ITEMS = [
   {
     q: "仕事を辞める前にカウンセリングは必要ですか？",
-    a: "必須ではありませんが、「辞めるかどうか判断できない」「感情が整理できない」状態であれば有効です。結論を急ぐ前に状況を整理することで、後悔の少ない選択につながります。",
+    a: "必須ではありませんが、「辞めるかどうか判断できない」「感情が整理できない」状態のときは、助けになることがあります。結論を急ぐ前に状況を整理することで、納得して選びやすくなることがあります。",
   },
   {
     q: "相談したら辞める方向に勧められますか？",
@@ -161,7 +161,7 @@ export default function QuitJobCounseling() {
             <p>・考えがループする（<Link to="/articles/helper-rumination" className="underline underline-offset-2">反芻思考</Link>）</p>
             <p>・誰にも話せていない</p>
             <p className="pt-2 mt-2 border-t border-stone-200 text-stone-800">
-              <strong className="text-stone-900">この段階で必要なこと：</strong>一人で考え続けるとループが深まります。外から整理する場（カウンセリング）が有効。
+              <strong className="text-stone-900">この段階で必要なこと：</strong>一人で考え続けるとループが深まります。外から整理する場（カウンセリングなど）を使うこともできます。
             </p>
           </div>
         </div>
@@ -314,7 +314,7 @@ export default function QuitJobCounseling() {
         {[
           { wrong: "辞める前じゃないと相談できない",     right: "続けながらの相談が最も多いです" },
           { wrong: "これくらいで相談するのは甘え",        right: "「このくらいで」と思うほど消耗が深まっていることがあります" },
-          { wrong: "何度も通わないと意味がない",          right: "1回でも状況の整理につながります" },
+          { wrong: "何度も通わないと意味がない",          right: "1回だけの利用もできます。何回必要かは、人によって違います" },
           { wrong: "相談したら辞める方向に誘導される",    right: "方向性を決めるのはあなた自身です" },
           { wrong: "支援職が相談するのは恥ずかしい",      right: "支援職こそ構造的に消耗しやすい職業です" },
         ].map(({ wrong, right }) => (
@@ -339,7 +339,7 @@ export default function QuitJobCounseling() {
       </div>
 
       <div className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-100 text-sm text-stone-600">
-        一人で考え続けるとループしやすいですが、外から整理すると数回で方向が見えることもあります。
+        一人で考え続けるとループしやすいですが、外から整理すると、方向が見えることもあります。
       </div>
 
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
