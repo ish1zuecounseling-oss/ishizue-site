@@ -77,7 +77,7 @@ export default function CannotGoToWorkTears() {
       <div style={PANEL}>
         <p style={{ margin: "0 0 10px" }}><strong>体の症状があるときは、先に確かめてください</strong></p>
         <p style={{ margin: "0 0 10px" }}>
-          急に息が苦しくなった、胸が強く痛む、動悸と一緒に気を失った。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+          急に息が苦しくなった、胸が強く痛む、胸の真ん中が締め付けられるように痛む、動悸と一緒に気を失った。動悸と一緒に胸の圧迫感や冷や汗がある。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
         </p>
         <p style={{ margin: "0 0 10px" }}>
           動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
@@ -315,7 +315,7 @@ export default function CannotGoToWorkTears() {
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700 mb-1">④ 受診の予約だけでも取る</p>
           <p className="text-stone-600 leading-[1.9]">「行くかどうかは別として、予約だけ取る」ことから始められます。予約があるだけで、自分の中に『逃げ道』が用意され、心が少し楽になることがあります。</p>
-          <p className="text-stone-600 leading-[1.9]">予約の日までに悪くなったときは、待たずに、医療機関に電話で相談してください。急な息苦しさ、強い胸の痛み、気を失うなど、急ぐ症状があるときは、予約の日を待たず、すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</p>
+          <p className="text-stone-600 leading-[1.9]">予約の日までに悪くなったときは、待たずに、医療機関に電話で相談してください。急な息苦しさ、強い胸の痛み、胸が締め付けられるような痛み、気を失うなど、急ぐ症状があるときは、予約の日を待たず、すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</p>
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700 mb-1">⑤ 「無理しないと決める」を許可する</p>

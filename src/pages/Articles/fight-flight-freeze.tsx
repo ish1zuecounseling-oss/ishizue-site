@@ -20,11 +20,13 @@ const FAQ_ITEMS = [
   },
   {
     q: "体が固まる状態が続くとき、どうすればいいですか？",
-    a: "睡眠、食事、休息といった土台を整えること、安心できる場や人を確保すること、緊張が続く環境を調整することが基本です。それでも動悸、息苦しさ、強い不安、眠れない状態が続くときは、身体の病気を除外する意味でも、医療機関に相談してください。",
+    a: "睡眠、食事、休息といった土台を整えること、安心できる場や人を確保すること、緊張が続く環境を調整することが基本です。それでも強い不安や、眠れない状態が続くときは、医療機関に相談してください。動悸や息苦しさなど、体の症状があるときは、この記事の「体の症状があるときは、先に確かめてください」の囲みを、先に見てください。",
   },
 ]
 
 const LINK = "underline underline-offset-2 text-stone-600 hover:text-stone-900"
+
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
 
 export default function FightFlightFreeze() {
   return (
@@ -148,6 +150,7 @@ export default function FightFlightFreeze() {
         <p className="text-sm text-stone-600 leading-[1.9]">
           動悸、息が浅い、肩が上がる、手が冷たい。
           体のサインに気づくことで、「自分がダメだから」ではなく「体が身構えている」と捉え直しやすくなります。
+          ただし、動悸や息苦しさは、体の病気でも起こります。反応だと決めず、下の「体の症状があるときは、先に確かめてください」も見てください。
         </p>
       </div>
 
@@ -170,11 +173,25 @@ export default function FightFlightFreeze() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">⑤ 身体の病気や強い症状は、医療機関へ</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          動悸、息苦しさ、めまい、強い不安、眠れない状態が続くときは、
-          心理的な要因だけで説明せず、身体の病気を除外する意味でも医療機関に相談してください。
+          強い不安や、眠れない状態が続くときも、
+          心理的な要因だけで説明せず、医療機関に相談してください。
           <Link to="/articles/psychosomatic-what" className={LINK}>心身症</Link>の記事も参考になります。
         </p>
       </div>
+
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>体の症状があるときは、先に確かめてください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に息が苦しくなった、胸が強く痛む、胸の真ん中が締め付けられるように痛む、動悸と一緒に気を失った。動悸と一緒に胸の圧迫感や冷や汗がある。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+        </p>
+        <p style={{ margin: 0 }}>
+          そのほかの体の症状も、緊張や反応と決めずに、まず内科など、症状に合った診療科で、体の病気がないかを確かめてください。
+        </p>
+      </div>
+
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">しんどい気持ちが強いとき</p>

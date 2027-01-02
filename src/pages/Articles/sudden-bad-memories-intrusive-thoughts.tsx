@@ -177,7 +177,7 @@ export default function SuddenBadMemoriesIntrusiveThoughts() {
         <p>・<strong>休める時間と場所を確保する。</strong>疲れていると、よみがえりやすくなります。</p>
         <p>・<strong>負荷の大きい場面や相手との接触を、調整できないか考える。</strong>個人では難しいときは、上司や同僚に相談します。</p>
         <p>・<strong>誰かに話す。</strong>話すことで、記憶の受け止め方が変わることがあります。<Link to="/articles/helper-retelling-memory" className={LINK}>嫌な記憶の語り直し</Link>の記事も参考になります。</p>
-        <p>・<strong>避け続けない。</strong>思い出す場面を、すべて避けると、かえって怖さが残りやすくなります。<Link to="/articles/avoidance-maintains-anxiety" className={LINK}>避けることが不安を続けさせる仕組み</Link>を参照してください。</p>
+        <p>・<strong>避け続けない。</strong>思い出す場面を、すべて避けると、かえって怖さが残りやすくなります。<Link to="/articles/avoidance-maintains-anxiety" className={LINK}>避けることが不安を続けさせる仕組み</Link>を参照してください。ただし、過去の場面が今起きているように感じるときや、強い恐怖があるときは、一人で無理に向き合う必要はありません。いったん中断し、必要に応じて医療機関や専門家と相談しながら、取り組むかどうかを考えてください。</p>
       </div>
 
       <h2>受診を考えたほうがいい目安</h2>
@@ -191,6 +191,18 @@ export default function SuddenBadMemoriesIntrusiveThoughts() {
       <p>
         背景に、うつ状態や不安の病気、強いストレスの影響が隠れていることがあります。
         その場合は、考え方の工夫だけでなく、治療が必要です。心療内科や精神科に相談してください。
+      </p>
+      <p>
+        動悸や息苦しさなどの体の症状を、不安のせいと決めないでください。
+        急に息が苦しくなった、胸が強く痛む、胸の真ん中が締め付けられるように痛む、動悸と一緒に気を失った。動悸と一緒に胸の圧迫感や冷や汗がある。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+      </p>
+      <p>
+        動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+      </p>
+      <p>
+        そのほかの体の症状も、まず内科などで確かめてください。
+      </p>
+      <p>
         「消えてしまいたい」「死にたい」という気持ちが出ているときは、話を聞いてくれる窓口につながってください。
         <HotlineInline id="yorisoi" />、<HotlineInline id="kokoro" />などがあります。
         今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
