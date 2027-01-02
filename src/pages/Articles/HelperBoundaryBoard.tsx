@@ -188,7 +188,10 @@ export default function HelperBoundaryBoard() {
           <li>円が大きく重なる：共感疲労・二次受傷のリスクが高い状態</li>
         </ul>
       </div>
-      <p className="check-disclaimer">このツールは診断ではなく、自分の状態に気づくための目安です。</p>
+      <p className="check-disclaimer">
+        このツールは診断ではなく、自分の状態に気づくための目安です。
+        表示される結果にかかわらず、眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+      </p>
     </ArticleLayout>
   )
 }

@@ -150,6 +150,13 @@ export default function HelperResistanceToCounseling() {
         信頼できる同僚への相談など、より小さな一歩から始めることも選択肢のひとつです。
       </p>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2>まとめ</h2>
       <ul className="space-y-2">
         <li>スティグマの内在化：精神的サポートを求めることへの偏見を、自分自身も持ってしまっている</li>

@@ -1,3 +1,4 @@
+import { HotlineInline } from "../../components/HotlineList"
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
@@ -238,6 +239,19 @@ export default function ValueFromBeingUseful() {
         もしこのテーマを深く扱う必要を感じたら、
         一人で抱え込まず、安全な関係——信頼できる人や、専門家との時間の中で、
         少しずつ進めてください。それが、心理的に無理のない方法です。
+      </p>
+
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        「消えてしまいたい」「いなくなりたい」と感じているときは、心療内科・精神科などの医療機関に相談してください。<br />
+        受診できない時間帯や、まず誰かに話したいときは、<HotlineInline id="yorisoi" />に相談できます。<br />
+        今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
       </p>
 
       <h2>まとめ</h2>

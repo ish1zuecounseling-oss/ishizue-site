@@ -1,7 +1,8 @@
+import PausedSwap from "../../components/PausedSwap"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub } from "../../data/siteStatus"
 
 const FAQ_ITEMS = [
   {
@@ -165,7 +166,7 @@ export default function SelfResponsibilityThinking() {
         </div>
       </div>
       <p className="text-sm text-stone-500 leading-[1.9]">
-        ※自分を責める気持ちが強く、眠れない日が続く、何も手につかないといった状態が続くときは、一人で抱えず、医療機関や相談窓口に相談してください。
+        ※自分を責める気持ちが強い、眠れない、気分の落ち込みが強い、何も手につかない、仕事や生活に支障が出ているときは、期間にかかわらず、一人で抱えず、<strong>医療機関に相談してください。</strong>
       </p>
 
       <h2>まとめ</h2>
@@ -194,6 +195,7 @@ export default function SelfResponsibilityThinking() {
       </div>
 
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
+        <PausedSwap dark>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
           「全部、自分のせい」と感じて、振り返るのがつらいとき
         </p>
@@ -201,10 +203,11 @@ export default function SelfResponsibilityThinking() {
           何が自分の責任で、何がそうでないのか。{""}
           一人では見分けにくいことを、支援職の消耗の視点から一緒に整理します。
         </p>
+        </PausedSwap>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("支援職専門カウンセリングに相談する" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし")}</p>
       </div>
 
       <ArticleFooterLinks type="concept" exclude={["/articles/self-responsibility-thinking"]} />

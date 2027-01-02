@@ -1,3 +1,4 @@
+import { ACCEPTING_NEW_CLIENTS } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
 export default function HelperReceivingCounseling() {
   return (
@@ -108,6 +109,13 @@ export default function HelperReceivingCounseling() {
         ことにもつながります。
       </p>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2>まとめ</h2>
       <ul className="space-y-2">
         <li>スティグマの内在化：「カウンセリングを必要とする＝弱い」という偏見を自分自身も持ってしまっていることが、受診の障壁になる</li>
@@ -122,7 +130,7 @@ export default function HelperReceivingCounseling() {
       </p>
       <p>
         こころの相談室 いしずえ は、支援職・対人援助職の方が「受ける側」として安心して話せる場所を
-        目指しています。支援者としての経験を持つカウンセラーが、同じ立場からお話を聴きます。
+        目指しています。支援者としての経験を持つカウンセラーが、同じ立場からお話を聴きます。{ACCEPTING_NEW_CLIENTS ? "" : "現在、新規のご相談は休止しています。"}
       </p>
     </ArticleLayout>
   )
