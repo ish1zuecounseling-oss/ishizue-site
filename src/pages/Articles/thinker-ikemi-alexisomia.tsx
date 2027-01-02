@@ -143,7 +143,7 @@ export default function ThinkerIkemiAlexisomia() {
         <p className="text-sm font-medium text-stone-700 mb-2">体の症状を、すべて「心の問題」にしない</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           心身医学は、心と体のつながりを大切にしますが、体の病気を見落とさないことが大前提です。
-          不調が続くときは、まず体の検査を受けてください。
+          不調があるときは、まず内科などで体の病気がないかを確かめてください。
           そのうえで、ストレスや働き方との関係を見ていくのが、池見が築いた心身医学の基本です。
         </p>
       </div>

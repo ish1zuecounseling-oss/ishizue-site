@@ -141,7 +141,7 @@ export default function EmptinessCheck() {
   let top = 0
   counts.forEach((c, i) => { if (c > counts[top]) top = i })
   const topArea = counts[top] > 0 ? AREAS[top] : null
-  const urgeVisit = level === "high" && duration !== null && duration !== "short"
+  const urgeVisit = level === "high"
 
   const resultRef = useCheckCompleteOnView(CHECK_NAME, score, level, TOTAL)
   const handleLineClick = () => { if (level) trackLineClickFromCheck(CHECK_NAME, level) }
@@ -247,7 +247,7 @@ export default function EmptinessCheck() {
 
           {urgeVisit && (
             <div className="p-4 rounded-xl mb-4 text-sm leading-[1.9]" style={{ background: "#fbf3ee", border: "1px solid #ecd5c6", color: "#57534e" }}>
-              <strong style={{ color: "#2C1F14" }}>強い空虚感が1か月以上続いています。</strong>
+              <strong style={{ color: "#2C1F14" }}>空虚感が強く出ている可能性があります。期間にかかわらず、心療内科・精神科などに相談してください。</strong>
               うつ状態の一つとして現れていることもあるため、一度、心療内科や精神科、かかりつけ医に相談してみてください。「この程度で受診していいのか」と迷う段階で相談してかまいません。
             </div>
           )}
