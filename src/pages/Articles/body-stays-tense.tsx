@@ -307,7 +307,7 @@ export default function BodyStaysTense() {
       <ArticleFooterLinks type="compassion" exclude={["/articles/body-stays-tense"]} />
 
       <div className="text-[11px] text-stone-400 mt-6 pt-4 border-t border-stone-100">
-        本記事は支援職支援の臨床経験(公認心理師・障害福祉15年・累計300名以上)をもとに、多重迷走神経理論(ポリヴェーガル理論)などの知見を一般向けに整理したものです。医学的な診断・治療ではありません。心身の不調が続く場合は医療機関にご相談ください。
+        本記事は支援職支援の臨床経験(公認心理師・障害福祉15年・累計300名以上)をもとに、多重迷走神経理論(ポリヴェーガル理論)などの知見を一般向けに整理したものです。医学的な診断・治療ではありません。心身の不調がつらいときや、仕事や生活に支障が出ているときは、期間にかかわらず、医療機関にご相談ください。
       </div>
     </ArticleLayout>
   )

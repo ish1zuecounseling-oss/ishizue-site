@@ -160,7 +160,7 @@ export default function ThinkerCioranInsomnia() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">不眠が続くときは、医療の領域</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          眠れない日が続く、日中の生活に支障が出ている、気分の落ち込みが続くときは、
+          眠れない、日中の生活に支障が出ている、気分の落ち込みがあるときは、
           心身の不調のサインのことがあります。期間にかかわらず、医療機関や専門家の助けを借りてください。
         </p>
       </div>

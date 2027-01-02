@@ -162,6 +162,13 @@ export default function SchoolCounselorLoneliness() {
         という小さな意味の積み重ねを意識することが、虚無感への対抗手段になります。
       </p>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、考え方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2>まとめ</h2>
       <ul className="space-y-2">
         <li>周辺性と境界的アイデンティティ：学校組織の内でも外でもない境界的な位置が、慢性的な疎外感を生む</li>

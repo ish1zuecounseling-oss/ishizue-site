@@ -172,7 +172,7 @@ export default function BurnoutRecoveryMethods() {
           自分でできる日常的なケア。<br />
           <strong>対象</strong>:日々の過ごし方を整えたいとき・回復の途中を支えたいとき<br />
           <strong>役割</strong>:身体の回復・日常的なエネルギー保持<br />
-          <strong>注意</strong>:つらさが続くときは、セルフケアだけで抱えず、相談することも考えてください
+          <strong>注意</strong>:つらいときは、セルフケアだけで抱えず、相談することも考えてください
         </p>
         <p className="text-xs text-stone-500 mt-2">
           詳しくは→ <Link to="/articles/why-self-care-doesnt-work" className="underline underline-offset-2">セルフケアが効かない理由</Link>
@@ -265,7 +265,7 @@ export default function BurnoutRecoveryMethods() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">⑦ 専門家サポートに繋がる</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          つらさが続くときや、一人で抱えるのが難しいと感じるときは、専門家に相談する方法があります。<br />
+          つらいときや、一人で抱えるのが難しいと感じるときは、専門家に相談する方法があります。<br />
           ・心療内科・精神科(症状管理・診断書)<br />
           ・カウンセラー(構造の整理)<br />
           ・産業医(職場との橋渡し)<br />

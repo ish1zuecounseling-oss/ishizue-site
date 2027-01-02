@@ -73,7 +73,7 @@ export default function TensionHeadache() {
       </p>
 
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 頭痛が続く方は、まず内科・脳神経内科・頭痛外来などを受診してください。この記事は心理的な側面からの解説であり、診断や治療に代わるものではありません。
+        ※ 頭痛が気になる方は、まず内科・脳神経内科・頭痛外来などを受診してください。この記事は心理的な側面からの解説であり、診断や治療に代わるものではありません。
       </p>
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
@@ -117,7 +117,7 @@ export default function TensionHeadache() {
         <p className="text-xs text-stone-500 pt-1">※ けいれんや意識がぼんやりするなど、緊急性の高い症状があるときは、ためらわず救急車を呼んでください。</p>
       </div>
       <p className="text-sm text-stone-600">
-        これらに当てはまらなくても、頭痛が続く場合は一度受診し、頭痛のタイプを確かめておくことが、
+        これらに当てはまらなくても、頭痛が気になるときは一度受診し、頭痛のタイプを確かめておくことが、
         安心して心理面に取り組むための土台になります。
       </p>
 

@@ -199,7 +199,7 @@ export default function HelperBurnoutPillar() {
       </div>
       <p>
         この3つは、はっきり分かれるものではなく、<strong>重なることがあります</strong>。
-        ただし、共感疲労から燃え尽き、うつ病へと、決まった順番で進むわけではありません。落ち込みや興味のなさが続くときは、仕事との関係だけで考えず、医療機関に相談してください。
+        ただし、共感疲労から燃え尽き、うつ病へと、決まった順番で進むわけではありません。落ち込みや興味のなさがあるときは、期間にかかわらず、仕事との関係だけで考えず、医療機関に相談してください。
       </p>
 
       <h2>職種によって違う燃え尽きのかたち</h2>
@@ -399,7 +399,7 @@ export default function HelperBurnoutPillar() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">休職を検討する目安</p>
         <ul className="space-y-1.5 text-sm text-stone-600 leading-[1.9] mt-2">
-          <li>・出勤が困難な状態が数日以上続いている</li>
+          <li>・出勤が困難になっている</li>
           <li>・身体症状で日常生活に支障が出ている</li>
           <li>・医師が休養を推奨している</li>
           <li>・「このまま続けたら倒れる」と直感している</li>

@@ -137,10 +137,10 @@ export default function BurnoutWhichClinic() {
         <p className="text-sm font-medium text-stone-700 mb-3">こんなときはこの科</p>
         <ul className="space-y-2 text-sm text-stone-600 leading-[1.9]">
           <li>・<strong>体の症状が中心</strong>(頭痛・胃痛・吐き気など) → まず内科など。体の病気が見つからず、ストレスとの関わりが考えられるときは心療内科</li>
-          <li>・<strong>眠れない状態が続いている</strong> → 心療内科・精神科</li>
+          <li>・<strong>眠れない</strong> → 心療内科・精神科</li>
           <li>・<strong>気分の落ち込みが強い</strong>(抑うつ・意欲低下・希死念慮) → 精神科</li>
           <li>・<strong>体の症状も、気分のつらさもある</strong> → 体の症状は内科などで確かめる。気分のつらさは心療内科・精神科</li>
-          <li>・<strong>強い不安が続いている</strong> → 心療内科・精神科</li>
+          <li>・<strong>強い不安がある</strong> → 心療内科・精神科</li>
           <li>・<strong>急な動悸や息苦しさがある</strong> → 上の囲みを先に見る</li>
           <li>・<strong>心療内科と精神科で迷う</strong> → 予約が取れるほうへ</li>
         </ul>
@@ -188,7 +188,7 @@ export default function BurnoutWhichClinic() {
       <div className="art-faq">
         <FoldItem label="① 体の症状がある、眠れない">
         <p className="text-sm text-stone-600 leading-[1.9]">
-          眠れない、頭痛、胃の痛み、吐き気、だるさなどが続いているときは、受診してください。体の症状は、まず内科などで確かめてください。つらいときや、悪くなっているときは、続くのを待たなくてかまいません。
+          眠れない、頭痛、胃の痛み、吐き気、だるさなどがあるときは、受診してください。体の症状は、まず内科などで確かめてください。つらいときや、悪くなっているときは、続くのを待たなくてかまいません。
         </p>
         </FoldItem>
         <FoldItem label="② 朝の起床がつらく、出勤が困難">

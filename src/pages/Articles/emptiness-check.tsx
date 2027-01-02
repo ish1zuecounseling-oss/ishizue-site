@@ -125,7 +125,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "このチェックは診断として使えますか?",
-    a: "このチェックは医学的・心理学的な診断ではなく、今の状態に気づくための目安です。結果に関わらず、つらさが続くときは専門家に相談してください。",
+    a: "このチェックは医学的・心理学的な診断ではなく、今の状態に気づくための目安です。結果に関わらず、つらいときは専門家に相談してください。",
   },
 ]
 
@@ -165,7 +165,7 @@ export default function EmptinessCheck() {
       </p>
 
       <div className="p-3 rounded-xl text-xs text-stone-600 leading-[1.9] mb-4" style={{ background: "#fbf7ef", border: "1px solid #ece3d3" }}>
-        消えてしまいたい気持ちがある、食事や睡眠がほとんどとれない日が続く——そうしたときは、チェックの結果に関係なく、早めに医療機関に相談してください。
+        消えてしまいたい気持ちがある、食事や睡眠がほとんどとれない——そうしたときは、チェックの結果に関係なく、早めに医療機関に相談してください。
         つらい気持ちを今すぐ誰かに話したいときは、
         <strong><HotlineInline id="yorisoi" /></strong>や
         <strong><HotlineInline id="kokoro" /></strong>も利用できます。
