@@ -155,6 +155,13 @@ export default function ThinkerWeilAttention() {
 
       <LineCtaCompassion />
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、セルフケアだけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2>この思想の限界</h2>
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">ヴェイユの「注意」は、宗教的な文脈にある</p>

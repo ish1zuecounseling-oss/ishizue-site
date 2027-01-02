@@ -262,6 +262,13 @@ export default function EgoDepletionWillpower() {
       </div>
       <p>答えは一つではありません。日によっても、状況によっても変わるはずです。</p>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、工夫だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          疲れが強い、眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2>よくある質問</h2>
       <div className="space-y-4">
         {FAQ_ITEMS.map((item, i) => (
@@ -276,7 +283,6 @@ export default function EgoDepletionWillpower() {
       <p className="text-xs text-stone-400 mt-4 leading-relaxed">
         ※ここで紹介した研究の多くは、大学生や若い成人を対象にした、実験室での短い課題による研究です。支援職に限った研究ではありません。
         本記事は研究を支援職向けに整理したもので、医学的な診断や治療に代わるものではありません。
-        強い疲れや気分の落ち込みが続く場合は、医療機関などの専門家に相談することも選択肢の一つです。
       </p>
 
       <p className="text-xs text-stone-400 mt-4 leading-relaxed">

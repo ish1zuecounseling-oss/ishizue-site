@@ -228,6 +228,7 @@ export default function SelfComplexity() {
         <p>・ポジが少なくネガが多い → 反芻リスクが高い状態。ポジ側面の回復が必要</p>
         <p>・ポジもネガも少ない → 自己機能全体の低下。<Link to="/articles/self-function-decline" className="underline underline-offset-2">自己機能低下</Link>の段階。</p>
         <p>・ポジもネガも多い → 多面的だが消耗しやすい。整理が必要</p>
+        <p className="mt-2 text-sm leading-[1.9]">あてはまる数にかかわらず、眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong></p>
       </div>
 
       <LineCtaSmall />

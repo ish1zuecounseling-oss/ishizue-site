@@ -1,7 +1,8 @@
+import PausedSwap from "../../components/PausedSwap"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
-import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub } from "../../data/siteStatus"
 
 const FAQ_ITEMS = [
   {
@@ -200,7 +201,12 @@ export default function MemoryEntranceWorkingMemory() {
       <div className="my-4 p-4 rounded-xl bg-stone-50 border border-stone-200">
         <p className="text-sm font-medium text-stone-700 mb-1">こんなときは、早めに相談を</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          もの忘れが急に増えた、短い期間で目立って変わってきたと感じるときは、本人やご家族と相談のうえ、医療機関の受診を検討してください。{""}
+          もの忘れが急に増えた、短い期間で目立って変わってきたと感じるときは、本人やご家族と相談のうえ、医療機関の受診を検討してください。
+        </p>
+        <p className="text-sm text-stone-600 leading-[1.9]" style={{ marginTop: 10 }}>
+          もの忘れと一緒に、手足のまひ、急に出たしびれ、ろれつが回らない、意識がぼんやりするなどがあるときは、すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。
+        </p>
+        <p className="text-sm text-stone-600 leading-[1.9]" style={{ marginTop: 10 }}>
           この記事は、診断や治療に代わるものではありません。
         </p>
       </div>
@@ -216,6 +222,7 @@ export default function MemoryEntranceWorkingMemory() {
       </div>
 
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
+        <PausedSwap dark>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
           同じ対応のくり返しで、気持ちがすり減っているとき
         </p>
@@ -223,10 +230,11 @@ export default function MemoryEntranceWorkingMemory() {
           「また同じことを」と感じてしまう自分を責める前に。{""}
           支援職の消耗の視点から、一緒に整理します。
         </p>
+        </PausedSwap>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("支援職専門カウンセリングに相談する" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし")}</p>
       </div>
 
       <ArticleFooterLinks type="concept" exclude={["/articles/memory-entrance-working-memory"]} />

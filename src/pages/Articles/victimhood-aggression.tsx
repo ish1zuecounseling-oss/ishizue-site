@@ -158,6 +158,13 @@ export default function VictimhoodAggression() {
 
       <h2>一人で抱えない——職場で対応する</h2>
 
+      <div style={{ background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }}>
+        <p style={{ margin: "0 0 10px" }}><strong>身の危険を感じたとき</strong></p>
+        <p style={{ margin: 0 }}>
+          安全にできる範囲でその場を離れ、人を呼んでください。暴力や事件の危険があるときは<a href="tel:110" className="em-tel">110番（警察）</a>、けがをしているときや救急車が必要なときは<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
+        </p>
+      </div>
+
       <p>
         利用者さんやご家族からの強い言動は、個人の対応力の問題ではなく、職場として対応すべきことです。
         2026年10月1日から、労働者を雇用するすべての事業主に、カスタマーハラスメントの防止措置が義務付けられました(厚生労働省)。
