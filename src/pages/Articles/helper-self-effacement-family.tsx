@@ -1,3 +1,4 @@
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import ArticleBottomCTA from "../../components/ArticleBottomCTA"
@@ -70,6 +71,8 @@ export default function HelperSelfEffacementFamily() {
       <p>家族に話しにくい理由は、人によってさまざまです。心配をかけたくない、仕事の内容を話しにくい、話す時間がとれない——どれも自然なことで、話しにくいこと自体が問題なわけではありません。</p>
       <p>ただ、職場でも家庭でも、しんどさを言葉にする機会がほとんどないと感じるなら、職場や家庭とは別に、安心して話せる相手や場（信頼できる人や専門家など）に話してみることも一つの方法です。</p>
       <p>負担を控えめに伝えることにとどまらず、自分を後回しにする働き方そのものを見直したいときは、<Link to="/articles/helper-stop-self-sacrifice" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">「支援職の自己犠牲をやめたいと感じたとき」</Link>も参考にしてください。</p>
+
+      <SafetyCard />
 
       <div className="mt-8 p-5 rounded-2xl bg-stone-50 border border-stone-200">
         <p className="text-sm font-medium text-stone-700 mb-3">関連する記事</p>

@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import RefusalSafetyNote from "../../components/RefusalSafetyNote"
 import { LineCtaSmall } from "../../components/LineCta"
@@ -157,6 +158,8 @@ export default function HelperCannotSayNo() {
         断ることは、スキルです。スーパービジョン・信頼できる同僚との対話など
         安全な場所で断る言葉を練習することが、実際の場面での助けになります。
       </p>
+
+      <SafetyCard />
 
       <h2>まとめ</h2>
       <ul className="space-y-2">

@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaImpostor } from "../../components/LineCta"
@@ -119,6 +120,8 @@ export default function TooConsiderate() {
           「嫌われたくない」が主な動機のとき、<Link to="/articles/over-adaptation" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">過剰適応</Link>・<Link to="/articles/working-model" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">ワーキングモデル</Link>が関与している可能性があります。
         </p>
       </div>
+
+      <SafetyCard />
 
       <div className="my-8 p-5 rounded-2xl bg-stone-50 border border-stone-200">
         <PausedSwap>

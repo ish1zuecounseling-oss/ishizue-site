@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaFatigue } from "../../components/LineCta"
@@ -187,6 +188,8 @@ export default function ThinkerRussellFatigue() {
           ラッセルの言う「私心のない興味」が、心配から心を離す場所になります。
         </p>
       </div>
+
+      <SafetyCard />
 
       <h2>よくある質問</h2>
       <div className="space-y-4">

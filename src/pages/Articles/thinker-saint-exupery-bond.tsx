@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaCompassion } from "../../components/LineCta"
@@ -223,6 +224,8 @@ export default function ThinkerSaintExuperyBond() {
           丁寧に手を離すことも、なつかせた者の責任の果たし方です。
         </p>
       </div>
+
+      <SafetyCard />
 
       <h2>よくある質問</h2>
       <div className="space-y-4">

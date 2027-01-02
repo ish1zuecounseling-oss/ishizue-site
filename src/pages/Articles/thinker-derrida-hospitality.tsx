@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaCompassion } from "../../components/LineCta"
@@ -185,6 +186,8 @@ export default function ThinkerDerridaHospitality() {
           (<Link to="/articles/thinker-fromm-art-of-loving" className={linkCls}>フロムの『愛するということ』の回</Link>もあわせてどうぞ)
         </p>
       </div>
+
+      <SafetyCard />
 
       <h2>よくある質問</h2>
       <div className="space-y-4">

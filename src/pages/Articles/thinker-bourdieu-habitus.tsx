@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaFatigue } from "../../components/LineCta"
@@ -180,6 +181,8 @@ export default function ThinkerBourdieuHabitus() {
           (<Link to="/articles/helper-workplace-stress" className={linkCls}>職場の人間関係ストレス</Link>もあわせてどうぞ)
         </p>
       </div>
+
+      <SafetyCard />
 
       <h2>よくある質問</h2>
       <div className="space-y-4">

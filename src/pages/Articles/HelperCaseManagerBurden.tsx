@@ -1,3 +1,4 @@
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 export default function HelperCaseManagerBurden() {
   return (
@@ -152,6 +153,8 @@ export default function HelperCaseManagerBurden() {
         「今の自分にできる関わり」を基準にする時期を意識的に作ることが、
         長期的な支援の継続につながります。
       </p>
+
+      <SafetyCard />
 
       <h2>まとめ</h2>
       <ul className="space-y-2">

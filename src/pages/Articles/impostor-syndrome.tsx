@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaImpostor } from "../../components/LineCta"
@@ -174,6 +175,8 @@ export default function ImpostorSyndrome() {
         <p className="text-sm font-medium text-stone-700 mb-2">③ 安全な関係で「弱さを出す」体験を積む</p>
         <p className="text-sm text-stone-600 leading-[1.9]">「失敗した・わからない・自信がない」を安全な場所で出し、「それでも関係が続いた」という体験の積み重ねがワーキングモデルを更新します。<Link to="/articles/safe-base" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">安全基地とは</Link>を参照してください。</p>
       </div>
+
+      <SafetyCard />
 
       <h2>よくある質問</h2>
       <div className="space-y-4">

@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaFatigue } from "../../components/LineCta"
@@ -183,6 +184,8 @@ export default function ThinkerHochschildFeelingRules() {
           (<Link to="/articles/nurse-emotional-labor-hard" className={linkCls}>看護師の感情労働がしんどい理由</Link>も参考になります)
         </p>
       </div>
+
+      <SafetyCard />
 
       <h2>よくある質問</h2>
       <div className="space-y-4">

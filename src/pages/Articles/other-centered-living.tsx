@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import RefusalSafetyNote from "../../components/RefusalSafetyNote"
 import { Link } from "react-router-dom"
@@ -189,6 +190,8 @@ export default function OtherCenteredLiving() {
           恐れていたほどのことは起きなかった、という体験が重なると、「期待に応えないと価値がない」という前提がゆるんでいくことがあります。
         </p>
       </div>
+
+      <SafetyCard />
 
       <h2>よくある質問</h2>
       <div className="space-y-4">

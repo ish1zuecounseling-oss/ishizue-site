@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaImpostor } from "../../components/LineCta"
@@ -165,6 +166,8 @@ export default function LowSelfEsteemWhy() {
           これが、自己肯定感が「内側から安定する」プロセスです。
         </p>
       </div>
+
+      <SafetyCard />
 
       <h2>まとめ</h2>
       <div className="card space-y-1.5 text-sm text-stone-600">

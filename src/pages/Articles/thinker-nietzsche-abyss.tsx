@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaCompassion } from "../../components/LineCta"
@@ -208,6 +209,8 @@ export default function ThinkerNietzscheAbyss() {
           世界の暗い面ばかりを見る仕事だからこそ、<strong>明るい面を見る時間を意図して作る</strong>ことが、世界の見え方のバランスを保ちます。
         </p>
       </div>
+
+      <SafetyCard />
 
       <h2>よくある質問</h2>
       <div className="space-y-4">

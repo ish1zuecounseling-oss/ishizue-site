@@ -1,6 +1,7 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaFatigue } from "../../components/LineCta"
@@ -246,6 +247,8 @@ export default function EmploymentSupportBurnout() {
         多機関調整の負荷は<Link to="/articles/helper-case-manager-burden" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">相談支援専門員が抱える精神的負荷</Link>で扱っています。
         今の消耗度は<Link to="/articles/helper-burnout-check" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">バーンアウトチェック（3分）</Link>で確認できます。
       </p>
+
+      <SafetyCard />
 
       <h2>よくある質問</h2>
       <div className="space-y-4">

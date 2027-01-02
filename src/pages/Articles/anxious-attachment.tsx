@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import RefusalSafetyNote from "../../components/RefusalSafetyNote"
 import { Link } from "react-router-dom"
@@ -123,6 +124,8 @@ export default function AnxiousAttachment() {
           不安型パターンを緩めます。自分の感覚・好みに意識を向ける時間が、自己軸を育てます。
         </p>
       </div>
+
+      <SafetyCard />
 
       <div className="my-8 p-5 rounded-2xl bg-stone-50 border border-stone-200">
         <PausedSwap>

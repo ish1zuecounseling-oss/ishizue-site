@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { FoldGroup, FoldItem } from "../../components/ArticleParts"
@@ -326,6 +327,8 @@ export default function SelfCompassionComplete() {
         これらの抵抗感は、過去の体験が今に作動しているサインです。
         抵抗感を「克服すべきもの」として戦うのではなく、「自分には何があったのだろう」と理解する方向に進むことが、回復への近道です。
       </p>
+
+      <SafetyCard by="セルフケア" />
 
       <h2>関連する個別記事</h2>
       <div className="card space-y-2 text-sm">

@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaImpostor } from "../../components/LineCta"
@@ -104,6 +105,8 @@ export default function Article() {
         <p>→ <Link to="/articles/other-axis-what" className="underline underline-offset-2">他人軸とは？抜け出せない理由を整理する</Link></p>
         <p>→ <Link to="/articles/helper-empathy-check" className="underline underline-offset-2">共感疲労チェック</Link></p>
       </div>
+
+      <SafetyCard />
 
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
         <PausedSwap dark>

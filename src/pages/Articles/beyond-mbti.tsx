@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaCompassion } from "../../components/LineCta"
@@ -113,6 +114,8 @@ export default function BeyondMbti() {
         <p>・他者との違いを「優劣」ではなく「傾向の違い」として扱えるようになる</p>
         <p>・「自分がおかしい」ではなく「この構造が消耗を生んでいる」と理解できる</p>
       </div>
+
+      <SafetyCard />
 
       <LineCtaCompassion />
 

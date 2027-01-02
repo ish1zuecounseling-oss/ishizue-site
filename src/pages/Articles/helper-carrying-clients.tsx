@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaSmall } from "../../components/LineCta"
@@ -109,6 +110,8 @@ export default function HelperCarryingClients() {
         <p className="text-sm font-medium text-stone-700 mb-2">④ スーパービジョンを活用する</p>
         <p className="text-sm text-stone-600 leading-[1.9]">「背負いすぎている」と感じたとき、スーパーバイザーや信頼できる同僚に話すことが、客観的な視点を取り戻す助けになります。一人で抱えることが、さらに背負いを深めます。</p>
       </div>
+
+      <SafetyCard />
 
       <div className="my-8 p-5 rounded-2xl bg-stone-50 border border-stone-200">
         <PausedSwap>

@@ -1,5 +1,6 @@
 import PausedSwap from "../../components/PausedSwap"
 import { ctaSub } from "../../data/siteStatus"
+import SafetyCard from "../../components/SafetyContact"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaFatigue } from "../../components/LineCta"
@@ -182,6 +183,8 @@ export default function ThinkerDiogenesCurrency() {
           (<Link to="/articles/afraid-to-leave-role" className={linkCls}>役割を降りるのが怖い</Link>もあわせてどうぞ)
         </p>
       </div>
+
+      <SafetyCard />
 
       <h2>よくある質問</h2>
       <div className="space-y-4">
