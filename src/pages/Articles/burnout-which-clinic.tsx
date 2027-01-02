@@ -21,7 +21,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "「受診するほどでもないかも」と思っていますが、受診すべきですか?",
-    a: "「受診するほどでもないかも」と思える段階での受診が、最も悪化を防ぎます。症状が続いている場合や、日常生活への支障を感じる場合は、早めに受診してください。受診=重症ではなく、早めの相談が重症化を防ぐ手段です。",
+    a: "「受診するほどでもないかも」と思える段階での受診が、最も悪化を防ぎます。症状がつらいときや、日常生活への支障を感じるときは、早めに受診してください。受診=重症ではなく、早めの相談が重症化を防ぐ手段です。",
   },
   {
     q: "受診したら「うつ病」と診断されますか?",
@@ -112,7 +112,7 @@ export default function BurnoutWhichClinic() {
       </p>
 
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 「消えてしまいたい」「いなくなりたい」感覚が続いている方は、本記事の内容に関わらず、心療内科・精神科への即時受診をご検討ください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
+        ※ 「消えてしまいたい」「いなくなりたい」感覚がある方は、本記事の内容に関わらず、心療内科・精神科への即時受診をご検討ください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
       </p>
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
@@ -186,7 +186,7 @@ export default function BurnoutWhichClinic() {
       </p>
 
       <div className="art-faq">
-        <FoldItem label="① 体の症状や、眠れない状態が続いている">
+        <FoldItem label="① 体の症状がある、眠れない">
         <p className="text-sm text-stone-600 leading-[1.9]">
           眠れない、頭痛、胃の痛み、吐き気、だるさなどが続いているときは、受診してください。体の症状は、まず内科などで確かめてください。つらいときや、悪くなっているときは、続くのを待たなくてかまいません。
         </p>
@@ -198,7 +198,7 @@ export default function BurnoutWhichClinic() {
         </FoldItem>
         <FoldItem label="③ 休日でも体調が回復しない">
         <p className="text-sm text-stone-600 leading-[1.9]">
-          休日にしっかり休んだはずなのに、月曜日には疲れが残っている状態が続いている場合は、受診を考えてください。だるさが続く原因は、体の病気のこともあります。まず内科などで相談できます。
+          休日にしっかり休んだはずなのに、月曜日には疲れが残っているときは、受診を考えてください。だるさが続く原因は、体の病気のこともあります。まず内科などで相談できます。
         </p>
         </FoldItem>
         <FoldItem label="④ 睡眠・食欲に明らかな変化">
@@ -211,7 +211,7 @@ export default function BurnoutWhichClinic() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">⑤ 「消えてしまいたい」感覚がある</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          「消えてしまいたい」「いなくなりたい」「もう全部やめたい」という感覚が頻繁に出ている場合、<strong>緊急性の高いサイン</strong>です。即時に精神科または心療内科を受診してください。<HotlineInline id="yorisoi" />も併用できます。<AfterHoursText />
+          「消えてしまいたい」「いなくなりたい」「もう全部やめたい」という感覚がある場合、<strong>緊急性の高いサイン</strong>です。即時に精神科または心療内科を受診してください。<HotlineInline id="yorisoi" />も併用できます。<AfterHoursText />
         </p>
       </div>
 

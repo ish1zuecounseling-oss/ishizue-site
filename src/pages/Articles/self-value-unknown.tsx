@@ -10,7 +10,7 @@ import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText, ctaSub, whenOpen
 const FAQ_ITEMS = [
   {
     q: "「自分の価値がわからない」のは病気ですか?",
-    a: "病気とは限りません。「自分の価値がわからない」感覚は、「条件付き自己価値」という心理構造から起きる、極めて一般的な反応です。特に支援職・対人援助職・真面目に役割を果たしてきた方に多く見られます。ただし「消えてしまいたい」「いなくなりたい」感覚が続いている場合は、うつ病や適応障害などの可能性もあり、医療機関の受診を検討してください。",
+    a: "病気とは限りません。「自分の価値がわからない」感覚は、「条件付き自己価値」という心理構造から起きる、極めて一般的な反応です。特に支援職・対人援助職・真面目に役割を果たしてきた方に多く見られます。ただし「消えてしまいたい」「いなくなりたい」感覚がある場合は、うつ病や適応障害などの可能性もあり、医療機関の受診を検討してください。",
   },
   {
     q: "条件付き自己価値とは何ですか?",
@@ -90,7 +90,7 @@ export default function SelfValueUnknown() {
       </p>
 
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 「消えてしまいたい」「いなくなりたい」感覚が続いている方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
+        ※ 「消えてしまいたい」「いなくなりたい」感覚がある方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
       </p>
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
@@ -353,7 +353,7 @@ export default function SelfValueUnknown() {
       </div>
 
       <p className="text-xs text-stone-500 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 特に「消えてしまいたい」「いなくなりたい」感覚が続いている場合は、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。
+        ※ 特に「消えてしまいたい」「いなくなりたい」感覚がある場合は、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。
       </p>
 
       <h2>よくある質問</h2>

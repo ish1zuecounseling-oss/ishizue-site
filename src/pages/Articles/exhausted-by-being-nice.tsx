@@ -108,7 +108,7 @@ export default function ExhaustedByBeingNice() {
       </p>
 
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ すでに「消えてしまいたい」「いなくなりたい」感覚が続いている方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
+        ※ すでに「消えてしまいたい」「いなくなりたい」感覚がある方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
       </p>
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
@@ -269,7 +269,7 @@ export default function ExhaustedByBeingNice() {
       <div style={PANEL}>
         <p className="text-sm font-medium text-stone-700 mb-2">⑤ 身体症状(不眠・頭痛・胃痛)が長期化</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          心理的な負荷が体に出ていることもあれば、体の病気や生活リズムなど、別の原因によることもあります。長引くときは「気のせい」と放置せず、医療機関で確かめてください。
+          心理的な負荷が体に出ていることもあれば、体の病気や生活リズムなど、別の原因によることもあります。「気のせい」と決めずに、医療機関で確かめてください。
         </p>
       </div>
       <FoldGroup>
@@ -396,7 +396,7 @@ export default function ExhaustedByBeingNice() {
       </div>
 
       <p className="text-xs text-stone-500 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 特に「消えてしまいたい」「いなくなりたい」感覚が続いている場合は、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。
+        ※ 特に「消えてしまいたい」「いなくなりたい」感覚がある場合は、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。
       </p>
 
       <h2>よくある質問</h2>

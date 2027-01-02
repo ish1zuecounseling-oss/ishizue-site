@@ -11,7 +11,7 @@ import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../dat
 const FAQ_ITEMS = [
   {
     q: "朝、仕事に行こうとすると涙が出るのは、なぜですか?",
-    a: "涙は、心の限界が身体に出ているサインです。「行きたくない」という感情を頭では抑え込んでいても、身体が反応として表現しています。これは弱さや甘えではなく、心理的負荷が身体反応の閾値を超えている重要な信号です。一時的な現象ではなく、数日以上続いている場合は早めに対処することが望ましい状態です。",
+    a: "涙は、心の限界が身体に出ているサインです。「行きたくない」という感情を頭では抑え込んでいても、身体が反応として表現しています。これは弱さや甘えではなく、心理的負荷が身体反応の閾値を超えている重要な信号です。つらいときは、続くのを待たずに、医療機関に相談してください。",
   },
   {
     q: "「気合いで乗り切る」はダメですか?",
@@ -90,7 +90,7 @@ export default function CannotGoToWorkTears() {
       </div>
 
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 「消えてしまいたい」「いなくなりたい」という感覚が続いている場合は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
+        ※ 「消えてしまいたい」「いなくなりたい」という感覚がある場合は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
       </p>
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
@@ -272,7 +272,7 @@ export default function CannotGoToWorkTears() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">心療内科・精神科の受診を検討するタイミング</p>
         <ul className="space-y-1.5 text-sm text-stone-600 leading-[1.9] mt-2">
-          <li>・朝の涙や、眠れない状態が続いている</li>
+          <li>・朝に涙が出る、眠れない</li>
           <li>・休日でも体調が回復しない</li>
           <li>・睡眠・食欲に明らかな変化が出ている</li>
           <li>・「消えてしまいたい」「いなくなりたい」感覚がある</li>
@@ -286,7 +286,7 @@ export default function CannotGoToWorkTears() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">休職を検討するタイミング</p>
         <ul className="space-y-1.5 text-sm text-stone-600 leading-[1.9] mt-2">
-          <li>・出勤が困難な状態が複数日続いている</li>
+          <li>・出勤が困難になっている</li>
           <li>・身体症状で日常生活に支障が出ている</li>
           <li>・医師が休養を推奨している</li>
           <li>・「このまま続けたら倒れる」と直感している</li>

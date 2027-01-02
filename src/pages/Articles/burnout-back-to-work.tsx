@@ -382,6 +382,13 @@ export default function BurnoutBackToWork() {
         変化に気づいたら、早めに主治医や産業医などに相談し、業務量や休み方を見直すことが大切です。症状が強まったり、日常生活に支障が出たりしている場合は、早めに医療機関に相談してください。
       </p>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、休み方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2>「焦り」と「迷い」への対処</h2>
       <p>
         復職プロセスには、必ず「焦り」と「迷い」が伴います。

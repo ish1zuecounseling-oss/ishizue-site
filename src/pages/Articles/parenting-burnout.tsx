@@ -91,7 +91,7 @@ export default function ParentingBurnout() {
       </p>
 
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 「消えてしまいたい」「いなくなりたい」感覚が続いている方、子どもへの強い加害衝動がある方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />や、お住まいの地域の子育て支援センター・児童相談所も利用できます。
+        ※ 「消えてしまいたい」「いなくなりたい」感覚がある方、子どもへの強い加害衝動がある方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />や、お住まいの地域の子育て支援センター・児童相談所も利用できます。今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
       </p>
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
@@ -221,8 +221,8 @@ export default function ParentingBurnout() {
         <p className="text-sm font-medium text-stone-700 mb-2">⑤ 身体症状の長期化</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
           慢性的な疲労感・頭痛・腰痛・不眠・胃腸の不調——
-          これらは「育児で疲れているだけ」と片付けられがちですが、長期化している場合は心身の消耗が深刻化しているサインです。
-          身体症状が出始めたら、医療機関での評価を検討してください。
+          これらは「育児で疲れているだけ」と片付けられがちです。
+          体の症状があるときは、育児の疲れと決めずに、まず内科などで確かめてください。
         </p>
       </div>
 
@@ -352,7 +352,7 @@ export default function ParentingBurnout() {
       </div>
 
       <p className="text-xs text-stone-500 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 特に「消えてしまいたい」「いなくなりたい」感覚や、子どもへの強い加害衝動がある場合は、心療内科・精神科への受診を最優先してください。<HotlineInline id="yorisoi" />、お住まいの地域の子育て支援センターも利用できます。
+        ※ 特に「消えてしまいたい」「いなくなりたい」感覚や、子どもへの強い加害衝動がある場合は、心療内科・精神科への受診を最優先してください。<HotlineInline id="yorisoi" />、お住まいの地域の子育て支援センターも利用できます。今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
       </p>
 
       {/* 文面は 2026-12-26 松本代表（公認心理師）による確認。別の専門職による確認は未実施 */}

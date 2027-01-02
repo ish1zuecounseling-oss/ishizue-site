@@ -89,7 +89,7 @@ export default function CareWorkerSecondaryTrauma() {
       </p>
 
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ フラッシュバック・解離症状・希死念慮が日常的に出ている方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
+        ※ フラッシュバックや解離症状がある方、「消えてしまいたい」と感じている方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
       </p>
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
@@ -394,7 +394,7 @@ export default function CareWorkerSecondaryTrauma() {
       </div>
 
       <p className="text-xs text-stone-500 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 特に「消えてしまいたい」「いなくなりたい」感覚が続いている場合は、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。
+        ※ 特に「消えてしまいたい」「いなくなりたい」感覚がある場合は、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。
       </p>
 
       <h2>よくある質問</h2>

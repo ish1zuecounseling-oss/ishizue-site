@@ -195,7 +195,7 @@ export default function HelperHarassmentGrayZone() {
         </div>
         <div className="border-t border-stone-100 pt-3">
           <p className="font-medium text-stone-700">体や心の不調があるとき</p>
-          <p className="text-stone-600 leading-[1.9]">眠れない、食べられない、出勤前に体が動かないといった状態が続くときは、医療機関にも相談してください。</p>
+          <p className="text-stone-600 leading-[1.9]">眠れない、食べられない、出勤前に体が動かないといった状態があるときは、期間にかかわらず、医療機関にも相談してください。</p>
         </div>
       </div>
       <p className="text-sm text-stone-600 leading-relaxed">相談の順番に決まりはありません。社内で話しにくければ、先に社外に相談してもかまいません。被害が長く続いたときの心の影響や、相談先のくわしい一覧は<Link to="/articles/harassment-prolonged-structure" className={linkCls}>「ハラスメント被害が長期化する構造」</Link>にまとめています。</p>

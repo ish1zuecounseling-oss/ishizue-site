@@ -295,6 +295,13 @@ export default function BurnoutRecoveryPeriod() {
         <Link to="/articles/burnout-recovery-stage-check" className="inline-block text-sm font-medium underline underline-offset-2 text-stone-700 hover:text-stone-900">→ 燃え尽き 回復段階チェック(20項目・3分)</Link>
       </div>
 
+      <div className="card">
+        <p className="text-sm font-medium text-stone-700 mb-2">つらいときは、休み方だけで何とかしようとしない</p>
+        <p className="text-sm text-stone-600 leading-[1.9]">
+          眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、期間にかかわらず、<strong>医療機関に相談してください。</strong>
+        </p>
+      </div>
+
       <h2>回復を助けやすい条件</h2>
       <p>
         回復の進み方は、本人の努力だけで決まるものではありません。臨床の経験から、回復を助けやすい条件として、次のようなものが挙げられます。

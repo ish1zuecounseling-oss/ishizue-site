@@ -34,7 +34,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "夏休みに休めば回復しますか?",
-    a: "軽度のバーンアウトであれば、長期休暇である程度は回復します。ただし中度以上の場合、夏休みだけでは不十分です。新学期が始まった時点で「もう疲れている」状態が続いているなら、構造的な対処(医療機関の受診・カウンセリング・配置換えなど)が必要なサインです。長期休暇は「リセット」ではなく「気づくきっかけ」として活用してください。",
+    a: "休むことで楽になることもありますが、休みだけで回復するとは限りません。眠れない、気分の落ち込みが強い、仕事や生活に支障が出ているときは、休みが終わるのを待たずに、医療機関に相談してください。長期休暇は「リセット」ではなく「気づくきっかけ」として活用してください。",
   },
   {
     q: "教員のバーンアウトと一般的なうつ病はどう違いますか?",
@@ -112,7 +112,7 @@ export default function TeacherBurnout() {
       </div>
 
       <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 「消えてしまいたい」「いなくなりたい」感覚が続いている方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。出勤できないほどの体の症状があるときは、先に内科などを受診してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
+        ※ 「消えてしまいたい」「いなくなりたい」感覚がある方は、本記事の内容に関わらず、心療内科・精神科への受診を優先してください。出勤できないほどの体の症状があるときは、先に内科などを受診してください。<HotlineInline id="yorisoi" />も利用できます。<AfterHoursText />
       </p>
 
       <nav className="my-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-xs">
@@ -366,7 +366,7 @@ export default function TeacherBurnout() {
       <div style={PANEL}>
         <p className="text-sm font-medium text-stone-700 mb-2">② 受診・休職を選択肢に入れる</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          眠れない、気分の落ち込みが続いているときは、心療内科・精神科を受診してください。頭痛など、体の症状があるときは、まず内科などで体の病気がないかを確かめてください。
+          眠れない、気分の落ち込みがつらいときは、期間にかかわらず、心療内科・精神科を受診してください。頭痛など、体の症状があるときは、まず内科などで体の病気がないかを確かめてください。
           教員には「<strong>病気休暇</strong>」「<strong>病気休職</strong>」の制度があり、診断書があれば取得できます。
           「迷惑をかける」と思うかもしれませんが、倒れてから休む方が周囲への影響は大きくなります。
           早めの休養が、最も効率的な対処です。詳しくは<Link to="/articles/burnout-which-clinic" className="underline underline-offset-2 text-stone-600 hover:text-stone-900">燃え尽き症候群は何科に行くべき?</Link>を参照してください。
@@ -434,7 +434,7 @@ export default function TeacherBurnout() {
       </div>
 
       <p className="text-xs text-stone-500 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
-        ※ 特に「消えてしまいたい」「いなくなりたい」感覚が続いている場合は、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。
+        ※ 特に「消えてしまいたい」「いなくなりたい」感覚がある場合は、心療内科・精神科への受診を優先してください。<HotlineInline id="yorisoi" />も利用できます。
       </p>
 
       <h2>よくある質問</h2>
