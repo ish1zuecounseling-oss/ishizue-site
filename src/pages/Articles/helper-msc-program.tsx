@@ -1,3 +1,5 @@
+import PausedSwap from "../../components/PausedSwap"
+import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import ArticleBottomCTA from "../../components/ArticleBottomCTA"
@@ -288,6 +290,7 @@ export default function HelperMscProgram() {
       </div>
 
       <div className="my-8 p-5 rounded-2xl bg-stone-50 border border-stone-200">
+        <PausedSwap>
         <p className="text-sm font-medium text-stone-800 mb-3" style={{ fontFamily: "'Noto Serif JP', serif" }}>
           セルフ・コンパッションをもっと深めたい方へ
         </p>
@@ -305,10 +308,11 @@ export default function HelperMscProgram() {
         <p className="text-xs text-stone-500 leading-relaxed">
           支援職専門のカウンセリングで、セルフ・コンパッションを育てる土台を一緒に作ることができます。
         </p>
+        </PausedSwap>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center mt-3 py-2.5 rounded-xl text-sm font-medium text-white transition-all" style={{ background: "#7EB8A4" }}>
           {ctaText("無料のメール相談から始める")}
         </a>
-        <p className="text-[10px] text-stone-400 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-400 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       <div className="p-5 rounded-2xl bg-stone-50 border border-stone-200">

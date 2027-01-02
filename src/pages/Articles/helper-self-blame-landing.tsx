@@ -1,3 +1,5 @@
+import PausedSwap from "../../components/PausedSwap"
+import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
@@ -185,19 +187,21 @@ export default function HelperSelfBlameLanding() {
         </Link>
 
         <div className="block p-4 rounded-xl border border-stone-200 bg-stone-50">
+          <PausedSwap>
           <p className="text-xs font-medium mb-1 text-stone-400">一人で整理が難しい場合は</p>
           <p className="text-sm font-medium text-stone-700 mb-2">支援職専門カウンセリングに相談する</p>
           <p className="text-xs text-stone-500 mb-3">
             「また自分を責めてしまった」が続いているなら、
             その背景にあるパターンを一緒に整理することができます。
           </p>
+          </PausedSwap>
           <a
             href={CONTACT_HREF} {...CONTACT_LINK_PROPS}
             style={{ display: "block", background: "#7EB8A4", color: "#fff", borderRadius: "8px", padding: "10px 16px", fontSize: "0.8rem", fontWeight: 600, textDecoration: "none", textAlign: "center" }}
           >
             {ctaText("一度話してみる" + FREE_FIRST)}
           </a>
-          <p className="text-[10px] text-stone-400 text-center mt-1.5">勧誘なし ／ 1回のみでもOK ／ 支援職15年・公認心理師</p>
+          <p className="text-[10px] text-stone-400 text-center mt-1.5">{ctaSub("勧誘なし ／ 1回のみでもOK ／ 支援職15年・公認心理師")}</p>
         </div>
       </div>
 

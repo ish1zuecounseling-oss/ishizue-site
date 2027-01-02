@@ -1,3 +1,5 @@
+import PausedSwap from "../../components/PausedSwap"
+import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
 import { Link } from "react-router-dom"
 import { LineCtaCompassion } from "../../components/LineCta"
@@ -245,16 +247,18 @@ export default function WhySupportWorkersLoseThemselves() {
       </div>
 
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
+        <PausedSwap dark>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
           「自分がどこにいるかわからない」を一緒に整理したいとき
         </p>
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
           消耗の構造を外から整理することで、「なぜそうなったのか」「どこから変えればいいのか」が見えてきます。支援職の消耗を15年間専門としたカウンセラーが、一緒に考えます。
         </p>
+        </PausedSwap>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white transition-all" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("支援職専門カウンセリングに相談する" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       <ArticleFooterLinks type="concept" exclude={["/articles/why-support-workers-lose-themselves"]} />

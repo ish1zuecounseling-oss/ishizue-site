@@ -1,3 +1,5 @@
+import PausedSwap from "../../components/PausedSwap"
+import { ctaSub } from "../../data/siteStatus"
 import ArticleLayout from "../../components/ArticleLayout"
 import { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
@@ -297,6 +299,7 @@ export default function WorkMeaningLost() {
       </div>
 
       <div className="my-8 p-5 rounded-2xl" style={{ background: "#2C1F14" }}>
+        <PausedSwap dark>
         <p className="text-[10px] text-stone-500 mb-1">「働く意味がわからない」段階からでも大丈夫です</p>
         <p className="text-sm font-medium text-stone-100 mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
           「意味を見つける」ではなく、感じる機能を取り戻す対話を
@@ -304,10 +307,11 @@ export default function WorkMeaningLost() {
         <p className="text-xs text-stone-400 leading-relaxed mb-4">
           支援職特有の感情労働と自己機能低下を理解した上で、「働く意味がわからない」状態の構造を一緒に整理します。「やりがいを持とう」「目標を立てよう」ではなく、「縮んだ機能を回復する」ためのカウンセリングです。
         </p>
+        </PausedSwap>
         <a href={CONTACT_HREF} {...CONTACT_LINK_PROPS} className="block text-center py-2.5 rounded-xl text-sm font-medium text-white" style={{ background: "#7EB8A4", textDecoration: "none" }}>
           {ctaText("今の状態を整理してみる" + FREE_FIRST)}
         </a>
-        <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+        <p className="text-[10px] text-stone-500 text-center mt-1.5">{ctaSub("支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK")}</p>
       </div>
 
       <ArticleFooterLinks type="self-function" exclude={["/articles/work-meaning-lost"]} />
