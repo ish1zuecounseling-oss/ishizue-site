@@ -26,7 +26,6 @@ const checkItems = [
   "情報を見ても頭に入ってこない",
   "人と話すのがしんどい",
   "以前楽しかったことに興味がわかない",
-  "身体に原因不明の不調がある（咳・動悸など）",
   "「このまま続けられるか」と感じることがある",
 ]
 
@@ -41,11 +40,11 @@ function getLevel(score: number): Level {
 
 const resultConfig = {
   low: {
-    label: "脳疲労は比較的少ない状態です",
+    label: "選んだ項目は、少なめです",
     color: "#8FAF9F",
     bg: "#f0f7f4",
     border: "#c5ddd5",
-    message: "今は大きな消耗は見られません。ただ、支援職の疲れは気づかないまま蓄積することが多いです。余裕があるうちにセルフケアの習慣を整えておくことが、長く働き続ける土台になります。",
+    message: "数が少なくても、つらいときは、医療機関に相談してください。体の症状があるときは、まず内科などで確かめてください。支援職の疲れは気づかないまま蓄積することが多いです。余裕があるうちにセルフケアの習慣を整えておくことが、長く働き続ける土台になります。",
     cvHeading: whenOpen("余裕がある今のうちに、状態を言語化しておく", PAUSED_COPY.light.heading),
     cvBody: whenOpen("崩れてから整えるより、余裕がある今の方が圧倒的に早く対処できます。一度、今の状態を整理しておきませんか？", PAUSED_COPY.light.body),
     cvButton: `今の状態を整理しておく${FREE_FIRST}`,
@@ -60,7 +59,7 @@ const resultConfig = {
     color: "#d97706",
     bg: "#fffbeb",
     border: "#fde68a",
-    message: "まだ日常は回せているかもしれませんが、脳疲労はここから一気に深くなることが多いです。この段階で整理しておくと、大きく崩れずに抜けられる可能性が高くなります。逆に後回しにすると、回復に時間がかかることもあります。",
+    message: "まだ日常は回せているかもしれませんが、脳疲労はここから一気に深くなることが多いです。この段階で整理しておくと、大きく崩れずに抜けられる可能性が高くなります。逆に後回しにすると、回復に時間がかかることもあります。つらいときは、医療機関に相談してください。体の症状があるときは、まず内科などで確かめてください。",
     cvHeading: whenOpen("この段階で止められるかどうかが分かれ目です", PAUSED_COPY.mid.heading),
     cvBody: whenOpen("脳疲労は早い段階ほど回復しやすく、深くなるほど一人での回復が難しくなります。今の状態を一度整理しておくことが、これ以上の消耗を防ぐ最短ルートです。", PAUSED_COPY.mid.body),
     cvButton: `今の状態を整理しておく${FREE_FIRST}`,
@@ -75,7 +74,7 @@ const resultConfig = {
     color: "#9f3a3a",
     bg: "#fef2f2",
     border: "#fecaca",
-    message: "「自分で何とかする」よりも、外に出して整理した方が回復しやすい段階の可能性があります。このまま抱え続けると、回復までに時間がかかることもあります。一人で抱え込まないでください。",
+    message: "「自分で何とかする」よりも、外に出して整理した方が回復しやすい段階の可能性があります。このまま抱え続けると、回復までに時間がかかることもあります。一人で抱え込まないでください。つらいときは、医療機関に相談してください。体の症状があるときは、まず内科などで確かめてください。",
     cvHeading: whenOpen("このまま抱え続けるより、外に出した方が早い状態です", PAUSED_COPY.high.heading),
     cvBody: whenOpen("休んでも回復しない状態が続いている場合、セルフケアだけでは難しい段階かもしれません。今の状態をそのまま話してみてください。", PAUSED_COPY.high.body),
     cvButton: `今の状態をそのまま話してみる${FREE_FIRST}`,
@@ -106,8 +105,10 @@ const FAQ_ITEMS = [
   },
 ]
 
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
+
 export default function HelperBrainFatigueCheck() {
-  const [checked, setChecked] = useBackState<boolean[]>("checked", new Array(20).fill(false))
+  const [checked, setChecked] = useBackState<boolean[]>("checked", new Array(checkItems.length).fill(false))
 
   const toggle = (i: number) => {
     setChecked((prev) => {
@@ -121,14 +122,14 @@ export default function HelperBrainFatigueCheck() {
   const level = getLevel(score)
   const result = level ? resultConfig[level] : null
   // ▼ GA4: 結果が2秒表示されたら完了を1回送る/結果が出たあとのLINEクリックを数える
-  const resultRef = useCheckCompleteOnView(CHECK_NAME, score, level, 20)
+  const resultRef = useCheckCompleteOnView(CHECK_NAME, score, level, checkItems.length)
   useLineClickFromCheck(CHECK_NAME, level)
-  const barPct = Math.round((score / 20) * 100)
+  const barPct = Math.round((score / checkItems.length) * 100)
 
   return (
     <ArticleLayout
-      title="脳疲労セルフチェック｜支援職のための20項目診断【3分】"
-      description="「頭が回らない」「休んでも疲れが抜けない」——それは脳疲労のサインかもしれません。支援職に多い脳疲労の症状20項目から、今の状態を3分で確認できるセルフチェックです。"
+      title="脳疲労セルフチェック｜支援職のための19項目診断【3分】"
+      description="「頭が回らない」「休んでも疲れが抜けない」——それは脳疲労のサインかもしれません。支援職に多い脳疲労の症状19項目から、今の状態を3分で確認できるセルフチェックです。"
       url="https://www.ishizue-counseling.jp/articles/helper-brain-fatigue-check"
       date="2026-04-24"
       tags={["burnout", "check"]}
@@ -140,18 +141,34 @@ export default function HelperBrainFatigueCheck() {
         それは<strong>脳疲労（精神的疲労）</strong>のサインかもしれません。
       </p>
       <p>
-        このチェックでは、支援職に多い脳疲労の症状20項目から今の状態を3分で確認できます。
+        このチェックでは、支援職に多い脳疲労の症状19項目から今の状態を3分で確認できます。
         当てはまると感じるものをタップしてください。
       </p>
 
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>体の症状があるときは、先に確かめてください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に息が苦しくなった、胸が強く痛む、動悸と一緒に気を失った。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に言葉が出なくなった、ろれつが回らない、顔や手足の片側が動かしにくい、しびれる。こうしたときも、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+        </p>
+        <p style={{ margin: 0 }}>
+          そのほかの体の症状も、脳の疲れのせいと決めずに、まず内科など、症状に合った診療科で、体の病気がないかを確かめてください。
+        </p>
+      </div>
+
       {/* スコアバー */}
-      <h2>脳疲労セルフチェック（20項目）</h2>
+      <h2>脳疲労セルフチェック（19項目）</h2>
 
       <div className="score-header">
         <span className="score-label">選択した項目</span>
         <span className="score-number">
           {score}
-          <span className="score-total"> / 20</span>
+          <span className="score-total"> / 19</span>
         </span>
       </div>
       <div className="bar-bg">
@@ -188,7 +205,7 @@ export default function HelperBrainFatigueCheck() {
             className="result-box"
             style={{ background: result.bg, border: `1px solid ${result.border}` }}
           >
-            <p className="result-score-label">{score}項目 / 20項目</p>
+            <p className="result-score-label">{score}項目 / 19項目</p>
             <p className="result-title" style={{ color: result.color }}>{result.label}</p>
             <p className="result-message">{result.message}</p>
           </div>

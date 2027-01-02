@@ -1,5 +1,8 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import HotlineList from "../../components/HotlineList"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
+
 export default function NurseBurnoutCounseling() {
   return (
     <ArticleLayout
@@ -25,6 +28,19 @@ export default function NurseBurnoutCounseling() {
         <p>「仕事のことを、職場以外の誰かに話せる場所があるなら、一度試してみたい」</p>
       </div>
 
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>体の症状があるときは、先に確かめてください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に息が苦しくなった、胸が強く痛む、動悸と一緒に気を失った。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+        </p>
+        <p style={{ margin: 0 }}>
+          そのほかの体の症状も、燃え尽きのせいと決めずに、まず内科など、症状に合った診療科で、体の病気がないかを確かめてください。
+        </p>
+      </div>
+
       <h2>看護師のバーンアウトとカウンセリング：定義と背景</h2>
       <p>
         バーンアウトとは、長期にわたる過負荷によって心身のエネルギーが枯渇し、仕事への意欲・感情・達成感が
@@ -46,12 +62,13 @@ export default function NurseBurnoutCounseling() {
       <h3>■ 「休んでも回復しない」</h3>
       <p>
         休日に身体を休めても、回復した気がしない。以前は好きだったことも楽しめない。「ただ消耗しているだけで、
-        何も変わらない」という無力感が続きます。これはバーンアウトが深刻な段階に入っているサインです。
+        何も変わらない」という無力感が続きます。
+        休んでも疲れが続くときは、バーンアウトだけでなく、体の病気が関係していることもあります。体の状態を確かめるため、内科などに相談できます。
       </p>
       <h3>■ 「仕事に行くことが怖くなった」</h3>
       <p>
-        出勤前に強い不安・憂うつ感・身体症状（吐き気・動悸）が現れる。これは神経系が「職場＝危険」として
-        記憶しているサインである可能性があります。
+        出勤前に、強い不安や憂うつ感、吐き気が出る。職場が、強いストレスになっていることがあります。
+        ただし、体の症状は、体の病気でも起こります。まず内科などで確かめてください。
       </p>
       <h3>■ 「誰にも相談できない孤立感」</h3>
       <p>
@@ -95,7 +112,8 @@ export default function NurseBurnoutCounseling() {
 
       <h2>看護師がカウンセリングを活用するうえでの視点</h2>
       <p>
-        バーンアウトの急性期では、まず医療的なサポート（精神科・心療内科）が優先されることがあります。ある程度
+        眠れない、気分の落ち込みがつらいときは、心療内科や精神科などの医療機関に相談できます。体の症状があるときは、まず内科などで確かめてください。
+        ある程度
         安定してきた段階では、自己理解・感情の処理・再発予防を目的としたカウンセリングが助けになります。
       </p>
       <p>
@@ -127,6 +145,14 @@ export default function NurseBurnoutCounseling() {
           のご相談を承っています。「燃え尽きたかもしれない」という段階でも、お気軽にご連絡ください。
         </p>
       </CounselingServiceNotice>
+
+      <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+        <p className="font-medium text-stone-800 mb-1">つらいときの相談窓口</p>
+        <HotlineList ids={["yorisoi", "inochiNavi"]}>
+          <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
+          <li>・心療内科・精神科</li>
+        </HotlineList>
+      </div>
     </ArticleLayout>
   )
 }
