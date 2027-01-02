@@ -99,9 +99,9 @@ export default function HelperEmpathyFatigue() {
       <p>スーパービジョンの使い方は<Link to="/articles/helper-supervision-compassion-fatigue" className={LINK}>スーパービジョンは意味ある？</Link>で紹介しています。今の消耗の程度を確かめたいときは<Link to="/articles/helper-empathy-check" className={LINK}>共感疲労チェック</Link>も使えます。</p>
 
       <h2>相談を考える目安</h2>
-      <p>次のような状態が続くときは、工夫で乗り切ろうとせず、医療機関に相談してください。状態が続いている場合だけでなく、仕事や日常生活に支障が出ているときは、期間にかかわらず相談してかまいません。</p>
+      <p>次のようなときや、仕事や日常生活に支障が出ているときは、期間にかかわらず、医療機関に相談してください。自分なりの工夫は、続けてかまいません。ただ、工夫だけで何とかしようとして、受診を先に延ばす必要はありません。</p>
       <ul className="space-y-2">
-        <li>眠れない、食べられない日が続く</li>
+        <li>眠れない、食べられない</li>
         <li>何を見ても気持ちが動かない、または涙が止まらない</li>
         <li>仕事に行くのがつらく、生活に支障が出ている</li>
       </ul>
@@ -128,7 +128,7 @@ export default function HelperEmpathyFatigue() {
         <p className="text-xs text-stone-600 leading-relaxed mb-4">
           {whenOpen(
             "支援の中で抱えている重さを、一緒に整理する時間です。眠れない・食べられない状態が続くときや、消えたい気持ちがあるときは、医療機関への相談を優先してください。",
-            "心身の不調が続くときは、かかりつけ医や心療内科・精神科に相談してください。"
+            "心身の不調がつらいときや、仕事や生活に支障が出ているときは、期間にかかわらず、かかりつけ医や心療内科・精神科に相談してください。"
           )}
         </p>
         {ACCEPTING_NEW_CLIENTS && (

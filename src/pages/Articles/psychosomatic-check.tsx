@@ -27,6 +27,9 @@ const RED_FLAGS: string[] = [
   "症状が日に日に悪化している",
 ]
 
+/* すぐに119番が必要なことがあるサイン(上の一覧の先頭3つ)。選んだ項目のすぐ下に案内を出す */
+const isEmergencyFlag = (i: number) => i < 3
+
 /* ---------------------------------------------------------------------------
  * 5つの領域(部位4つ+ストレスとの連動)
  * ------------------------------------------------------------------------- */
@@ -174,7 +177,18 @@ export default function PsychosomaticCheck() {
   const [shown, setShown] = useBackState("shown", false)
 
   const toggleFlag = (i: number) => {
-    if (shown) return
+    // 選んだときだけ、項目とすぐ下の119番の案内が一緒に画面に入るところまで動かす
+    if (isEmergencyFlag(i) && !flags[i]) {
+      requestAnimationFrame(() => {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        const row = document.getElementById(`flag-${i}`)
+        if (!row) return
+        // 画面が小さくて全部は入らないときは、119番の行を優先する
+        const fits = row.offsetHeight + 84 <= window.innerHeight
+        const target = fits ? row : row.querySelector('a[href="tel:119"]')
+        target?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" })
+      })
+    }
     setFlags((prev) => {
       const next = [...prev]
       next[i] = !next[i]
@@ -192,6 +206,7 @@ export default function PsychosomaticCheck() {
   }
 
   const hasFlag = flags.some(Boolean)
+  const hasOtherFlag = flags.some((on, i) => on && !isEmergencyFlag(i))
   const score = checked.filter(Boolean).length
   const level = getLevel(score)
   const result = level ? resultConfig[level] : null
@@ -280,27 +295,45 @@ export default function PsychosomaticCheck() {
       </p>
       <div className="checklist">
         {RED_FLAGS.map((text, i) => (
-          <div
-            key={`f${i}`}
-            className={`check-item${flags[i] ? " checked" : ""}`}
-            onClick={() => toggleFlag(i)}
-            role="checkbox"
-            aria-checked={flags[i]}
-            tabIndex={0}
-            onKeyDown={(e) => e.key === " " && toggleFlag(i)}
-          >
-            <div className="checkbox"><div className="checkmark" /></div>
-            <p className="item-text">{text}</p>
+          <div key={`f${i}`} id={`flag-${i}`} className="scroll-mt-[72px] scroll-mb-3">
+            <div
+              className={`check-item${flags[i] ? " checked" : ""}`}
+              onClick={() => toggleFlag(i)}
+              role="checkbox"
+              aria-checked={flags[i]}
+              aria-describedby={isEmergencyFlag(i) && flags[i] ? `flag-note-${i}` : undefined}
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key !== " ") return
+                e.preventDefault()
+                toggleFlag(i)
+              }}
+            >
+              <div className="checkbox"><div className="checkmark" /></div>
+              <p className="item-text" style={{ margin: 0 }}>{text}</p>
+            </div>
+            {isEmergencyFlag(i) && (
+              <div id={`flag-note-${i}`} aria-live="polite">
+                {flags[i] && (
+                  <div className="px-4 py-3 rounded-xl border border-rose-200 bg-rose-50/60 text-stone-700 mt-2 mb-2">
+                    <p className="font-medium text-stone-800" style={{ fontSize: "calc(var(--fs) * .92)", lineHeight: 1.55, margin: "0 0 4px" }}>このチェックより先に、医療機関を受診してください</p>
+                    <p style={{ fontSize: "calc(var(--fs) * .92)", lineHeight: 1.55, margin: 0 }}>
+                      当てはまったサインは、体の病気の可能性を確かめる必要があるものです。
+                      特に、突然の激しい頭痛、手足のまひ、急に出たしびれ、ろれつが回らない、強い胸の痛みや息苦しさ、胸が締め付けられるような痛みがあるときは、
+                      <strong>すぐに<a href="tel:119" className="em-tel scroll-mt-[72px] scroll-mb-3">119番</a>に電話してください。</strong>
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
         ))}
       </div>
-      {hasFlag && (
+      {hasOtherFlag && (
         <div className="p-4 rounded-xl border border-rose-200 bg-rose-50/60 text-sm text-stone-700 leading-[1.9] my-4">
           <p className="font-medium text-stone-800 mb-1">このチェックより先に、医療機関を受診してください</p>
           <p>
             当てはまったサインは、体の病気の可能性を確かめる必要があるものです。
-            特に、突然の激しい頭痛、手足のまひ、急に出たしびれ、ろれつが回らない、強い胸の痛みや息苦しさ、胸が締め付けられるような痛みがあるときは、
-            <strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
           </p>
         </div>
       )}

@@ -189,8 +189,8 @@ export default function NurseryTeacherSelfBlameDevelopment() {
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">しんどさが強いときは、無理に続けない</p>
         <p className="text-sm text-stone-600 leading-[1.9]">
-          眠れない、朝に体が動かない、子どもの前で涙が出る、何も感じにくい、といった状態が続くときは、
-          医療機関や専門家に相談してください。
+          眠れない、朝に体が動かない、子どもの前で涙が出る、何も感じにくい、といったときは、
+          期間にかかわらず、医療機関や専門家に相談してください。
           「消えてしまいたい」「死にたい」という気持ちが出ているときは、話を聞いてくれる窓口につながってください。
           <HotlineInline id="yorisoi" />、<HotlineInline id="kokoro" />などがあります。
           今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
