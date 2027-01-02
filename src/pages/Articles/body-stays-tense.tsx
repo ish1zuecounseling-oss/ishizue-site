@@ -249,7 +249,7 @@ export default function BodyStaysTense() {
         {FAQ_ITEMS.map((item, i) => (
           <div key={i} className="card">
             <p className="font-medium text-stone-900 mb-2 text-sm">Q. {item.q}</p>
-            <p className="text-stone-600 text-sm leading-[1.85]" dangerouslySetInnerHTML={{ __html: "A. " + item.a }} />
+            <p className="text-stone-600 text-sm leading-[1.85]" dangerouslySetInnerHTML={{ __html: "A. " + item.a.replace("119番", '<a href="tel:119" class="em-tel">119番</a>') }} />
           </div>
         ))}
       </div>
