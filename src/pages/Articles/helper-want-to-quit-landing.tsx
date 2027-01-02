@@ -1,6 +1,9 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
+
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
 
 export default function HelperWantToQuitLanding() {
   return (
@@ -63,11 +66,24 @@ export default function HelperWantToQuitLanding() {
         以下のような状態にある場合は、すぐに動くことを優先してください。
       </p>
 
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>体の症状があるときは、先に確かめてください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に息が苦しくなった、胸が強く痛む、動悸と一緒に気を失った。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+        </p>
+        <p style={{ margin: 0 }}>
+          そのほかの体の症状も、気持ちの問題と決めずに、まず内科など、症状に合った診療科で、体の病気がないかを確かめてください。
+        </p>
+      </div>
+
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">身体・精神の限界サイン（すぐに対処が必要）</p>
         <ul className="text-sm text-stone-600 space-y-1 mt-1">
-          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>眠れない・食欲がない状態が2週間以上続いている</li>
-          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>職場のことを考えるだけで身体症状（動悸・吐き気・頭痛）が出る</li>
+          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>眠れない・食欲がない状態が続いている</li>
+          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>職場のことを考えるだけで、吐き気や頭痛が出る（体の症状は、まず内科などへ）</li>
           <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>「消えてしまいたい」という気持ちが出てきている</li>
           <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>ハラスメントや違法な労働環境にさらされている</li>
         </ul>
@@ -75,6 +91,12 @@ export default function HelperWantToQuitLanding() {
           これらの状態にある場合、「辞める判断」より先に、今日の安全を確保することを優先してください。医療機関への受診や、信頼できる人への相談を。
         </p>
       </div>
+
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        ※ 「消えてしまいたい」「いなくなりたい」と感じているときは、心療内科・精神科などの医療機関に相談してください。<br />
+        受診できない時間帯や、まず誰かに話したいときは、<HotlineInline id="yorisoi" />に相談できます。<br />
+        今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
+      </p>
 
       <h2 id="three-views">辞める前に整理する3つの視点</h2>
       <p className="text-stone-500 text-sm leading-relaxed mb-4 pl-4 border-l-2 border-stone-200">
@@ -144,10 +166,10 @@ export default function HelperWantToQuitLanding() {
         <p className="text-sm font-medium text-stone-700 mb-2">今すぐ動くべきサイン</p>
         <ul className="text-sm text-stone-600 space-y-1 mt-1">
           <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>「消えてしまいたい」という気持ちが出てきている</li>
-          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>眠れない・食べられない状態が2週間以上続いている</li>
-          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>職場のことを考えるだけで身体症状が出る</li>
+          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>眠れない・食べられない状態が続いている</li>
+          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>職場のことを考えるだけで、体の調子が悪くなる（まず内科などへ）</li>
         </ul>
-        <p className="text-xs text-stone-500 mt-2">→ まず医療機関への受診を優先してください。</p>
+        <p className="text-xs text-stone-500 mt-2">→ まず医療機関への受診を優先してください。つらいときや、悪くなっているときは、続くのを待たずに受診してください。</p>
       </div>
 
       <div className="card">
@@ -212,6 +234,14 @@ export default function HelperWantToQuitLanding() {
         <p className="text-[10px] text-stone-500 text-center">
           支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK ／ まだ決めなくていい
         </p>
+      </div>
+
+      <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+        <p className="font-medium text-stone-800 mb-1">つらいときの相談窓口</p>
+        <HotlineList ids={["yorisoi", "inochiNavi"]}>
+          <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
+          <li>・心療内科・精神科</li>
+        </HotlineList>
       </div>
 
       <p className="text-xs text-stone-400 leading-relaxed">

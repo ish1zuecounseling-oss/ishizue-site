@@ -1,6 +1,9 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import CounselingServiceNotice from "../../components/CounselingServiceNotice"
 import { Link } from "react-router-dom"
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
+
 export default function HelperLeaveOfAbsenceHesitation() {
   return (
     <ArticleLayout
@@ -29,16 +32,34 @@ export default function HelperLeaveOfAbsenceHesitation() {
         消耗が浅い段階では、休職を「迷う」ほどの問いは生まれにくいものです。
       </p>
 
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>体の症状があるときは、先に確かめてください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に息が苦しくなった、胸が強く痛む、動悸と一緒に気を失った。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+        </p>
+        <p style={{ margin: 0 }}>
+          そのほかの体の症状も、気持ちの問題と決めずに、まず内科など、症状に合った診療科で、体の病気がないかを確かめてください。
+        </p>
+      </div>
+
       <h2>すぐに医療機関を受診すべきサイン</h2>
       <div className="card" style={{ borderLeft: "3px solid #9f3a3a" }}>
         <ul className="text-sm text-stone-600 space-y-1.5">
           <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>死にたい・消えてしまいたいという気持ちがある</li>
-          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>動悸・過呼吸・強い身体症状がある</li>
-          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>2週間以上、眠れない・食欲がない状態が続いている</li>
+          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>眠れない・食欲がない状態が続いている</li>
           <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>日常生活（食事・入浴・外出）が困難になっている</li>
         </ul>
-        <p className="text-xs text-stone-400 mt-2">該当する場合は心療内科・精神科の受診を優先してください。</p>
+        <p className="text-xs text-stone-400 mt-2">該当する場合は心療内科・精神科の受診を優先してください。体の症状があるときは、先に内科などで確かめてください。つらいときや、悪くなっているときは、続くのを待たずに受診してください。</p>
       </div>
+
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        ※ 「消えてしまいたい」「いなくなりたい」と感じているときは、心療内科・精神科などの医療機関に相談してください。<br />
+        受診できない時間帯や、まず誰かに話したいときは、<HotlineInline id="yorisoi" />に相談できます。<br />
+        今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
+      </p>
 
 
       <h2>休職を迷う状態とは：定義と背景</h2>
@@ -144,7 +165,7 @@ export default function HelperLeaveOfAbsenceHesitation() {
         {[
           { label: "セルフケアで対処できる段階", desc: "疲れを感じるが休日に少し回復する。環境調整・セルフケアが先。" },
           { label: "休職を検討する段階", desc: "休日も回復しない・朝が動けない・感情が平坦になってきた。医師への相談が必要。" },
-          { label: "休職が必要な段階", desc: "日常生活に支障が出ている・強い身体症状・消えたいという気持ちがある。医師の診断のもと休職が必要。" },
+          { label: "休職が必要な段階", desc: "日常生活に支障が出ている・消えたいという気持ちがある。医師の診断のもと休職が必要。" },
         ].map(({ label, desc }) => (
           <div key={label} className="flex gap-3">
             <span className="text-xs font-medium text-[#8FAF9F] flex-shrink-0 w-32">{label}</span>
@@ -191,6 +212,14 @@ export default function HelperLeaveOfAbsenceHesitation() {
           承っています。迷っている段階でも、お気軽にご連絡ください。
         </p>
       </CounselingServiceNotice>
+
+      <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+        <p className="font-medium text-stone-800 mb-1">つらいときの相談窓口</p>
+        <HotlineList ids={["yorisoi", "inochiNavi"]}>
+          <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
+          <li>・心療内科・精神科</li>
+        </HotlineList>
+      </div>
     </ArticleLayout>
   )
 }

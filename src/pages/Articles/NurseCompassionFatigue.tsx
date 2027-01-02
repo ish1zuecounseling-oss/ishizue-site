@@ -1,8 +1,11 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { LineCtaSmall } from "../../components/LineCta"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
 import LegacyRelated from "../../components/rec/LegacyRelated"
+
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
 
 export default function NurseCompassionFatigue() {
   return (
@@ -26,6 +29,19 @@ export default function NurseCompassionFatigue() {
       <p>
         この記事では、<strong>看護職に特有の共感疲労の構造と、今日からできる対処</strong>を整理します。
       </p>
+
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>体の症状があるときは、先に確かめてください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に息が苦しくなった、胸が強く痛む、動悸と一緒に気を失った。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+        </p>
+        <p style={{ margin: 0 }}>
+          そのほかの体の症状も、共感疲労のせいと決めずに、まず内科など、症状に合った診療科で、体の病気がないかを確かめてください。
+        </p>
+      </div>
 
       <div className="card">
         <p className="text-sm font-medium text-stone-700 mb-2">こんな看護師の方へ</p>
@@ -95,7 +111,7 @@ export default function NurseCompassionFatigue() {
           <ul className="text-sm text-stone-600 space-y-1">
             <li>・休んでも疲れが回復しない</li>
             <li>・眠れない・夢で仕事の場面が出てくる</li>
-            <li>・頭痛・胃腸の不調・動悸が続いている</li>
+            <li>・頭痛・胃腸の不調が続いている（体の症状は、まず内科などへ）</li>
           </ul>
         </div>
       </div>
@@ -155,15 +171,20 @@ export default function NurseCompassionFatigue() {
       <h2>医療機関への相談を検討するサイン</h2>
       <div className="card" style={{ borderLeft: "3px solid #9f3a3a" }}>
         <ul className="text-sm text-stone-600 space-y-1.5">
-          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>症状が2週間以上続いている</li>
+          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>つらい状態が続いている</li>
           <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>休職・異動を考えている</li>
           <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>死にたい・消えてしまいたいという気持ちがある</li>
-          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>動悸・過呼吸・強い身体症状がある</li>
         </ul>
         <p className="text-xs text-stone-400 mt-2">
-          該当する場合は、カウンセリングより先に心療内科・精神科の受診を優先してください。
+          該当する場合は、カウンセリングより先に心療内科・精神科の受診を優先してください。体の症状があるときは、先に内科などで確かめてください。つらいときや、悪くなっているときは、続くのを待たずに受診してください。
         </p>
       </div>
+
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        ※ 「消えてしまいたい」「いなくなりたい」と感じているときは、心療内科・精神科などの医療機関に相談してください。<br />
+        受診できない時間帯や、まず誰かに話したいときは、<HotlineInline id="yorisoi" />に相談できます。<br />
+        今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
+      </p>
 
       {/* CV導線 */}
       <div className="my-8 p-5 rounded-2xl bg-stone-50 border border-stone-200">
@@ -182,6 +203,14 @@ export default function NurseCompassionFatigue() {
           {ctaText("支援職専門カウンセリングに相談する" + FREE_FIRST)}
         </a>
         <p className="text-[10px] text-stone-400 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+      </div>
+
+      <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+        <p className="font-medium text-stone-800 mb-1">つらいときの相談窓口</p>
+        <HotlineList ids={["yorisoi", "inochiNavi"]}>
+          <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
+          <li>・心療内科・精神科</li>
+        </HotlineList>
       </div>
 
       <LegacyRelated>

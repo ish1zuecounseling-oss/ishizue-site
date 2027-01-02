@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { FREE_FIRST, CONTACT_HREF, CONTACT_LINK_PROPS, ctaText } from "../../data/siteStatus"
 
@@ -184,13 +185,19 @@ export default function EmpathyFatigueVsSecondaryTrauma() {
       <h2>専門家への相談を検討するサイン</h2>
       <div className="card" style={{ borderLeft: "3px solid #9f3a3a" }}>
         <ul className="text-sm text-stone-600 space-y-1.5">
-          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>侵入症状・回避・過覚醒が2週間以上続いている</li>
+          <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>侵入症状・回避・過覚醒が続いている</li>
           <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>日常生活や仕事に支障が出ている</li>
           <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>眠れない・食欲がない状態が続いている</li>
           <li className="flex items-start gap-2"><span style={{ color: "#9f3a3a" }}>・</span>死にたい・消えてしまいたいという気持ちがある</li>
         </ul>
-        <p className="text-xs text-stone-400 mt-2">該当する場合は、カウンセリングより先に医療機関（心療内科・精神科）の受診を優先してください。</p>
+        <p className="text-xs text-stone-400 mt-2">該当する場合は、カウンセリングより先に医療機関（心療内科・精神科）の受診を優先してください。つらいときや、悪くなっているときは、続くのを待たずに受診してください。</p>
       </div>
+
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        ※ 「消えてしまいたい」「いなくなりたい」と感じているときは、心療内科・精神科などの医療機関に相談してください。<br />
+        受診できない時間帯や、まず誰かに話したいときは、<HotlineInline id="yorisoi" />に相談できます。<br />
+        今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
+      </p>
 
       <h2>よくある質問</h2>
 
@@ -236,6 +243,14 @@ export default function EmpathyFatigueVsSecondaryTrauma() {
           {ctaText("支援職専門カウンセリングに相談する" + FREE_FIRST)}
         </a>
         <p className="text-[10px] text-stone-400 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+      </div>
+
+      <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+        <p className="font-medium text-stone-800 mb-1">つらいときの相談窓口</p>
+        <HotlineList ids={["yorisoi", "inochiNavi"]}>
+          <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
+          <li>・心療内科・精神科</li>
+        </HotlineList>
       </div>
 
       {/* 内部リンク */}

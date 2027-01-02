@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import { HotlineInline } from "../../components/HotlineList"
 export default function HelperOnlineCounseling() {
   return (
     <ArticleLayout
@@ -137,8 +138,8 @@ export default function HelperOnlineCounseling() {
 
       <h2>オンラインカウンセリングの注意点</h2>
       <p>
-        強い希死念慮・緊急の精神科的対応が必要な状態では、オンラインカウンセリングより、
-        精神科・心療内科への受診や危機介入窓口への相談が優先されます。
+        「消えてしまいたい」という気持ちが強いときや、急いで治療が必要なときは、オンラインカウンセリングより、精神科・心療内科への受診を優先してください。
+        夜間や休日などで受診できないときは、<HotlineInline id="yorisoi" />に相談できます。今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
       </p>
       <p>
         また、オンラインカウンセリングサービスはカウンセラーの資格・経験・倫理的基準に

@@ -1,4 +1,5 @@
 import ArticleLayout from "../../components/ArticleLayout"
+import HotlineList, { HotlineInline } from "../../components/HotlineList"
 import { Link } from "react-router-dom"
 import { LineCtaCompassion } from "../../components/LineCta"
 import ArticleFooterLinks from "../../components/ArticleFooterLinks"
@@ -100,11 +101,17 @@ export default function NotEnoughForCounseling() {
           </div>
           <div className="flex gap-3 border-t border-stone-100 pt-3">
             <span className="text-xs font-medium text-stone-400 flex-shrink-0 w-28">医療機関</span>
-            <p className="text-stone-600">「死にたい気持ち」「日常生活に支障がある」「2週間以上続く強い落ち込み」など医療的対処が必要な場合は医療機関優先です。</p>
+            <p className="text-stone-600">「死にたい気持ち」「日常生活に支障がある」「強い落ち込みが続く」など、医療的な対処が必要なときは、医療機関を優先してください。つらいときや、悪くなっているときは、続くのを待たずに受診してください。</p>
           </div>
         </div>
         <p className="text-xs text-stone-400 mt-2">迷う場合は両方に相談することができます。</p>
       </div>
+
+      <p className="text-xs text-stone-700 leading-relaxed bg-stone-50 p-3 rounded-lg border border-stone-200 mt-2">
+        ※ 「消えてしまいたい」「いなくなりたい」と感じているときは、心療内科・精神科などの医療機関に相談してください。<br />
+        受診できない時間帯や、まず誰かに話したいときは、<HotlineInline id="yorisoi" />に相談できます。<br />
+        今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
+      </p>
 
       <LineCtaCompassion />
 
@@ -119,6 +126,14 @@ export default function NotEnoughForCounseling() {
           {ctaText("支援職専門カウンセリングに相談する" + FREE_FIRST)}
         </a>
         <p className="text-[10px] text-stone-500 text-center mt-1.5">支援職15年・公認心理師 ／ 勧誘なし ／ 1回のみでもOK</p>
+      </div>
+
+      <div className="text-xs text-stone-700 mt-3 p-3.5 rounded-lg" style={{ background: "#FFF8E7", border: "1px solid #F0E0B0" }}>
+        <p className="font-medium text-stone-800 mb-1">つらいときの相談窓口</p>
+        <HotlineList ids={["yorisoi", "inochiNavi"]}>
+          <li>・お住まいの地域の<strong>精神保健福祉センター</strong></li>
+          <li>・心療内科・精神科</li>
+        </HotlineList>
       </div>
 
       <ArticleFooterLinks type="recovery" exclude={["/articles/not-enough-for-counseling"]} />
