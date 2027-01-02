@@ -90,6 +90,10 @@ export default function HelperBurnoutCheck() {
 
       <ReflectList groups={catRanges.map(({ label, start, end }) => ({ label, items: checkItems.slice(start, end) }))} />
 
+      <p>
+        だるさが続く原因は、体の病気のこともあります。まず内科などで相談できます。
+      </p>
+
       {/* ── バーンアウトが起こる理由 ── */}
       <h2>バーンアウトが支援職に起こりやすい理由</h2>
       <div className="card">
@@ -149,7 +153,7 @@ export default function HelperBurnoutCheck() {
 
       <p className="check-disclaimer">
         このチェックは診断ではなく、自分の状態に気づくための目安として活用してください。
-        選んだ数に関わらず、気になることがあれば専門家への相談をお勧めします。
+        選んだ数が少なくても、つらいときは、待たずに、医療機関や専門家に相談してください。
       </p>
 
     </ArticleLayout>

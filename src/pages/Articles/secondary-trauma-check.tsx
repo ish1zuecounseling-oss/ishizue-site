@@ -82,16 +82,16 @@ function getLevel(score: number): Level {
 
 const resultConfig = {
   low: {
-    label: "二次受傷のサインは少なめです",
+    label: "選んだ項目は、少なめです",
     bg: "#f0fdf4",
     border: "#bbf7d0",
-    message: "いくつか当てはまる項目はあるものの、今のところ大きな影響は出ていない状態です。ただ、つらい話を聞き続ける仕事では、二次受傷は誰にでも起こりえます。当てはまった項目が増えていないか、ときどき確かめてみてください。",
+    message: "つらい話を聞き続ける仕事では、二次受傷は誰にでも起こりえます。当てはまった項目が増えていないか、ときどき確かめてみてください。つらいときは、医療機関に相談してください。体の症状があるときは、まず内科などで確かめてください。",
   },
   mid: {
     label: "二次受傷のサインが出ている可能性があります",
     bg: "#fffbeb",
     border: "#fde68a",
-    message: "相手のつらい体験に関わり続けたことで、心と体に影響が出始めているかもしれません。弱さではなく、深く関わってきた支援者に起こりうる自然な反応です。ひとりで抱え込まず、スーパービジョンや同僚、専門家と話す場をもつことが、悪化を防ぐ助けになります。",
+    message: "相手のつらい体験に関わり続けたことで、心と体に影響が出始めているかもしれません。弱さではなく、深く関わってきた支援者に起こりうる自然な反応です。ひとりで抱え込まず、スーパービジョンや同僚、専門家と話す場をもつことが、悪化を防ぐ助けになります。つらいときは、医療機関に相談してください。体の症状があるときは、まず内科などで確かめてください。",
   },
   high: {
     label: "二次受傷のサインが強く出ている可能性があります",
@@ -279,7 +279,7 @@ export default function SecondaryTraumaCheck() {
         <>
           <div className="my-4 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-600 leading-[1.8]">
             <p className="font-medium text-stone-700 mb-1">採点の目安</p>
-            <p>・0〜4項目:サインは少なめ ／ ・5〜9項目:サインが出ている可能性 ／ ・10項目以上:強く出ている可能性</p>
+            <p>・0〜4項目:選んだ項目は少なめ ／ ・5〜9項目:サインが出ている可能性 ／ ・10項目以上:強く出ている可能性</p>
           </div>
           <button
             onClick={handleShowResult}
@@ -293,7 +293,7 @@ export default function SecondaryTraumaCheck() {
 
       {shown && !result && (
         <div className="my-4 p-4 rounded-xl text-sm text-stone-600 leading-[1.9]" style={{ background: "#f0fdf4", border: "1.5px solid #bbf7d0" }}>
-          当てはまる項目はありませんでした。今のところ、二次受傷のサインは目立っていない状態です。
+          当てはまる項目はありませんでした。当てはまる項目がなくても、つらいときは、相談してください。
           <button onClick={handleReset} className="block mt-2 text-xs text-stone-500 underline underline-offset-2">最初からやり直す</button>
         </div>
       )}

@@ -35,7 +35,7 @@ const resultConfig = {
     label: "今すぐ辞める必要はないかもしれませんが、気持ちを整理する時期です",
     color: "result-low",
     message:
-      "「辞めたい」という気持ちはあるものの、今すぐ決断を急ぐ状況ではない可能性があります。まずは今感じている不満や疲れの原因を整理してみましょう。",
+      "「辞めたい」という気持ちはあるものの、今すぐ決断を急ぐ状況ではない可能性があります。まずは今感じている不満や疲れの原因を整理してみましょう。つらいときは、医療機関に相談してください。体の症状があるときは、まず内科などで確かめてください。",
     links: [
       { href: "/articles/helper-career-burnout", text: "辞めたい・続けるか悩む｜支援職のキャリア判断の前に" },
       { href: "/articles/helper-burnout-pillar", text: "バーンアウトとは｜支援職に起こる燃え尽きの正体" },
@@ -47,7 +47,7 @@ const resultConfig = {
     label: "転職・退職を真剣に検討すべき時期に来ている可能性があります",
     color: "result-mid",
     message:
-      "複数のサインが重なっています。「もう少し我慢すれば」と先延ばしにすることで、心身の回復が遅れるリスクがあります。自分の気持ちと向き合い、選択肢を整理してみましょう。",
+      "複数のサインが重なっています。「もう少し我慢すれば」と先延ばしにすることで、心身の回復が遅れるリスクがあります。自分の気持ちと向き合い、選択肢を整理してみましょう。つらいときは、医療機関に相談してください。体の症状があるときは、まず内科などで確かめてください。",
     links: [
       { href: "/articles/helper-career-burnout", text: "辞めたい・続けるか悩む｜支援職のキャリア判断の前に" },
       { href: "/articles/helper-quit-guilt", text: "支援職を辞めることへの罪悪感｜手放すための心理整理" },
@@ -56,10 +56,10 @@ const resultConfig = {
     cta: null,
   },
   high: {
-    label: "心身を守るために、今すぐ行動を起こすことが必要な状態です",
+    label: "仕事を続けるかどうかより先に、心と体を休めることを考えたい状態かもしれません",
     color: "result-high",
     message:
-      "多くの限界サインが出ています。「利用者に申し訳ない」「迷惑をかけたくない」という気持ちは理解できますが、今一番大切にすべきはあなた自身の心と体です。一人で抱え込まず、まず誰かに話してみましょう。",
+      "多くの限界サインが出ています。「利用者に申し訳ない」「迷惑をかけたくない」という気持ちは理解できますが、今一番大切にすべきはあなた自身の心と体です。一人で抱え込まず、まず誰かに話してみましょう。つらいときは、医療機関に相談してください。体の症状があるときは、まず内科などで確かめてください。",
     links: [
       { href: "/articles/helper-quit-guilt", text: "支援職を辞めることへの罪悪感｜手放すための心理整理" },
       { href: "/articles/burnout-recovery-methods", text: "バーンアウトから回復するには" },
@@ -71,6 +71,8 @@ const resultConfig = {
     },
   },
 }
+
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
 
 export default function HelperQuitTimingCheck() {
   const [checked, setChecked] = useBackState<boolean[]>("checked", new Array(12).fill(false))
@@ -106,6 +108,19 @@ export default function HelperQuitTimingCheck() {
         このチェックは、今の自分の状態を客観的に確認するためのものです。
         当てはまると感じる項目をタップしてください。
       </p>
+
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>体の症状があるときは、先に確かめてください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に息が苦しくなった、胸が強く痛む、動悸と一緒に気を失った。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+        </p>
+        <p style={{ margin: 0 }}>
+          そのほかの体の症状も、気持ちの問題と決めずに、まず内科など、症状に合った診療科で、体の病気がないかを確かめてください。
+        </p>
+      </div>
 
       <h2>辞め時セルフチェック（12項目）</h2>
 

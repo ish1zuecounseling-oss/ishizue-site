@@ -122,10 +122,10 @@ function getLevel(score: number): Level {
 
 const resultConfig = {
   low: {
-    label: "ストレスによる体のサインは少なめです",
+    label: "選んだ項目は、少なめです",
     bg: "#f0fdf4",
     border: "#bbf7d0",
-    message: "いくつか当てはまる項目はあるものの、今のところ体へのサインは限られています。ただ、支援職は体の不調を後回しにしやすく、気づいたときには症状が固定していることがあります。今どこにサインが出ているかを知っておくことが予防になります。",
+    message: "支援職は体の不調を後回しにしやすく、気づいたときには症状が固定していることがあります。今どこにサインが出ているかを知っておくことが予防になります。",
   },
   mid: {
     label: "ストレスが体のサインとして出始めている可能性があります",
@@ -160,7 +160,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "「受診を優先したいサイン」に当てはまりました。",
-    a: "このチェックの結果より先に、医療機関を受診してください。特に、突然の激しい頭痛、手足のまひやしびれ、ろれつが回らない、強い胸の痛みや息苦しさがある場合は、すぐに医療機関を受診し、必要に応じて救急車を呼んでください。",
+    a: "このチェックの結果より先に、医療機関を受診してください。特に、突然の激しい頭痛、手足のまひ、急に出たしびれ、ろれつが回らない、強い胸の痛みや息苦しさがあるときは、すぐに119番に電話してください。",
   },
   {
     q: "検査で異常がないのに症状が続くのは、気のせいですか?",
@@ -275,6 +275,9 @@ export default function PsychosomaticCheck() {
       <p className="text-sm text-stone-600">
         次のような症状は、ストレスとは別の病気のサインのことがあります。当てはまるものがあればタップしてください(スコアには数えません)。
       </p>
+      <p>
+        特に、突然の激しい頭痛、手足のまひ、急に出たしびれ、ろれつが回らない、強い胸の痛みや息苦しさがあるときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+      </p>
       <div className="checklist">
         {RED_FLAGS.map((text, i) => (
           <div
@@ -296,8 +299,8 @@ export default function PsychosomaticCheck() {
           <p className="font-medium text-stone-800 mb-1">このチェックより先に、医療機関を受診してください</p>
           <p>
             当てはまったサインは、体の病気の可能性を確かめる必要があるものです。
-            特に、突然の激しい頭痛、手足のまひやしびれ、ろれつが回らない、強い胸の痛みや息苦しさがある場合は、
-            <strong>すぐに医療機関を受診し、必要に応じて救急車を呼んでください</strong>。
+            特に、突然の激しい頭痛、手足のまひ、急に出たしびれ、ろれつが回らない、強い胸の痛みや息苦しさがあるときは、
+            <strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
           </p>
         </div>
       )}
@@ -351,7 +354,7 @@ export default function PsychosomaticCheck() {
         <>
           <div className="my-4 p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-600 leading-[1.8]">
             <p className="font-medium text-stone-700 mb-1">採点の目安</p>
-            <p>・0〜5項目:サインは少なめ ／ ・6〜11項目:サインが出始めている可能性 ／ ・12項目以上:体に強く出ている可能性</p>
+            <p>・0〜5項目:選んだ項目は少なめ ／ ・6〜11項目:サインが出始めている可能性 ／ ・12項目以上:体に強く出ている可能性</p>
           </div>
           <button
             onClick={handleShowResult}
@@ -372,7 +375,7 @@ export default function PsychosomaticCheck() {
 
       {shown && !result && (
         <div className="my-4 p-4 rounded-xl text-sm text-stone-600 leading-[1.9]" style={{ background: "#f0fdf4", border: "1.5px solid #bbf7d0" }}>
-          当てはまる項目はありませんでした。今のところ、ストレスによる体のサインは目立っていない状態です。
+          当てはまる項目はありませんでした。数が少なくても、気になる体の症状があるときは、まず内科などで確かめてください。
           <button onClick={handleReset} className="block mt-2 text-xs text-stone-500 underline underline-offset-2">最初からやり直す</button>
         </div>
       )}
