@@ -440,7 +440,7 @@ export default function AIAssistant() {
                       <ul className="text-stone-800 space-y-0.5">
                         <li>命の危険が迫っているとき：<a href="tel:119" className="font-bold underline">119</a></li>
                         <li>こころの健康相談統一ダイヤル：<a href="tel:0570064556" className="font-bold underline">0570-064-556</a>（受付時間は地域で異なります）</li>
-                        <li>よりそいホットライン（24時間）：<a href="tel:0120279338" className="font-bold underline">0120-279-338</a></li>
+                        <li>よりそいホットライン（24時間）：<a href="tel:0120279338" className="font-bold underline">0120-279-338</a>（福島県からは<a href="tel:0120279226" className="font-bold underline">0120-279-226</a>）</li>
                         {/* #いのちSOS の受付時間はここで断定しない(2026-12-26)。最新情報は運営団体の公式ページへ案内する */}
                         <li>#いのちSOS：<a href="tel:0120061338" className="font-bold underline">0120-061-338</a>（無料。受付時間は、<a href="https://www.lifelink.or.jp/inochisos/" target="_blank" rel="noopener noreferrer" className="underline">ライフリンクの公式ページ</a>で最新情報をご確認ください）</li>
                         <li>ほかの窓口は<a href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/" target="_blank" rel="noopener noreferrer" className="underline">厚生労働省「まもろうよ こころ」</a>で探せます</li>
@@ -449,7 +449,7 @@ export default function AIAssistant() {
                     </div>
                   ) : (
                     /* #いのちSOS の受付時間はここで断定しない(2026-12-26)。最新情報は運営団体の公式ページへ案内する */
-                    <p className="text-[10px] text-stone-400 leading-relaxed">命に関わるようなつらさがあるときは、この整理より先に、119番やこころの健康相談統一ダイヤル（0570-064-556）、よりそいホットライン（0120-279-338・24時間）を使ってください。#いのちSOS：0120-061-338（無料。受付時間は、<a href="https://www.lifelink.or.jp/inochisos/" target="_blank" rel="noopener noreferrer" className="underline">ライフリンクの公式ページ</a>で最新情報をご確認ください）。ほかの窓口は<a href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/" target="_blank" rel="noopener noreferrer" className="underline">厚生労働省「まもろうよ こころ」</a>で探せます。</p>
+                    <p className="text-[10px] text-stone-400 leading-relaxed">命に関わるようなつらさがあるときは、この整理より先に、119番やこころの健康相談統一ダイヤル（<a href="tel:0570064556" className="underline whitespace-nowrap" style={{ padding: "6px 2px" }}>0570-064-556</a>）、よりそいホットライン（<a href="tel:0120279338" className="underline whitespace-nowrap" style={{ padding: "6px 2px" }}>0120-279-338</a>・24時間。福島県からは<a href="tel:0120279226" className="underline whitespace-nowrap" style={{ padding: "6px 2px" }}>0120-279-226</a>）を使ってください。#いのちSOS：<a href="tel:0120061338" className="underline whitespace-nowrap" style={{ padding: "6px 2px" }}>0120-061-338</a>（無料。受付時間は、<a href="https://www.lifelink.or.jp/inochisos/" target="_blank" rel="noopener noreferrer" className="underline">ライフリンクの公式ページ</a>で最新情報をご確認ください）。ほかの窓口は<a href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/" target="_blank" rel="noopener noreferrer" className="underline">厚生労働省「まもろうよ こころ」</a>で探せます。</p>
                   )}
                 </div>
 
@@ -481,7 +481,7 @@ export default function AIAssistant() {
                     <ul className="text-sm text-stone-800 leading-[2] space-y-0.5">
                       <li>命の危険が迫っているとき：<a href="tel:119" className="font-bold underline">119</a></li>
                       <li>こころの健康相談統一ダイヤル：<a href="tel:0570064556" className="font-bold underline">0570-064-556</a>（受付時間は地域で異なります）</li>
-                      <li>よりそいホットライン（24時間）：<a href="tel:0120279338" className="font-bold underline">0120-279-338</a></li>
+                      <li>よりそいホットライン（24時間）：<a href="tel:0120279338" className="font-bold underline">0120-279-338</a>（福島県からは<a href="tel:0120279226" className="font-bold underline">0120-279-226</a>）</li>
                       {/* #いのちSOS の受付時間はここで断定しない(2026-12-26)。最新情報は運営団体の公式ページへ案内する */}
                       <li>#いのちSOS：<a href="tel:0120061338" className="font-bold underline">0120-061-338</a>（無料。受付時間は、<a href="https://www.lifelink.or.jp/inochisos/" target="_blank" rel="noopener noreferrer" className="underline">ライフリンクの公式ページ</a>で最新情報をご確認ください）</li>
                       <li>ほかの窓口は<a href="https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/" target="_blank" rel="noopener noreferrer" className="underline">厚生労働省「まもろうよ こころ」</a>で探せます</li>

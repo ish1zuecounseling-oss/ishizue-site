@@ -21,6 +21,8 @@ export type Hotline = {
   use?: string
   /** 通話料金。確認できたときだけ書く */
   fee?: string
+  /** かける地域によって番号が変わるとき。対象の地域を必ず書く(無条件で並べない) */
+  region?: string
   /** IP電話などの条件。短く書く */
   ip?: string
   /** 運営団体・公的機関の公式ページ */
@@ -33,6 +35,7 @@ export const HOTLINES: Record<HotlineId, Hotline> = {
   yorisoi: {
     name: "よりそいホットライン", tel: "0120-279-338",
     hours: "24時間", fee: "無料",
+    region: "福島県からは0120-279-226",
     ip: "050で始まるIP電話からは050-3655-0279、通話料がかかります",
     url: "https://www.since2011.net/yorisoi/",
   },
@@ -91,5 +94,5 @@ export const HOTLINES: Record<HotlineId, Hotline> = {
 export function hotlineText(id: HotlineId): string {
   const h = HOTLINES[id]
   if (h.hoursOnOfficial) return `${h.name}（${h.tel}・${h.fee}。受付時間は、${h.hoursOnOfficial}で最新情報をご確認ください）`
-  return `${h.name}（${[h.tel, h.hours, h.fee].filter(Boolean).join("・")}）`
+  return `${h.name}（${[h.tel, h.hours, h.fee].filter(Boolean).join("・")}${h.region ? `。${h.region}` : ""}）`
 }

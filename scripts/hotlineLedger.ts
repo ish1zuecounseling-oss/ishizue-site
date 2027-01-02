@@ -23,7 +23,7 @@ const IDS = Object.keys(HOTLINES) as HotlineId[];
 const arg = (name: string) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
 
 /** 公式には正しいが、共通データの tel とは別の番号(IP電話用など) */
-const EXTRA_TEL = ["050-3655-0279", "03-6634-7830"];
+const EXTRA_TEL = ["0120-279-226", "050-3655-0279", "03-6634-7830"];
 /** 残っていたら直す必要がある案内文 */
 const OLD_PHRASES = ["当面9:00", "受付は22:30", "9:00〜22:30", "9:00〜23:00", "受付時間を短縮中"];
 /** 番号の前後にこの名前があれば、その窓口の案内とみなす(番号が短く、ほかの数字と紛れるもの) */

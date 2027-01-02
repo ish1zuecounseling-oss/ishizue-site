@@ -18,22 +18,22 @@ function Official({ url, children }: { url: string; children: ReactNode }) {
   return <a href={url} target="_blank" rel="noopener noreferrer" className={LINK}>{children}</a>
 }
 
-/** 文の中にある電話番号が、行の変わり目で途中から折れないようにする */
-function noBreakTel(text: string): ReactNode[] {
+/** 文の中にある電話番号を、押すと電話がかかる形にする。行の変わり目で、番号が途中から折れないようにもする */
+export function telLinks(text: string): ReactNode[] {
   return text.split(/(\d{2,4}-\d{3,4}-\d{3,4})/).map((part, i) =>
-    i % 2 === 1 ? <span key={i} className="whitespace-nowrap">{part}</span> : part)
+    i % 2 === 1 ? <a key={i} href={`tel:${part.replace(/-/g, "")}`} className={`whitespace-nowrap ${LINK}`} style={{ padding: "6px 2px" }}>{part}</a> : part)
 }
 
 function renderItem(id: HotlineId) {
   const h = HOTLINES[id]
   const basic = [h.hours, h.fee].filter(Boolean).join("・")
-  const detail = noBreakTel([h.use, basic, h.ip].filter(Boolean).join("。"))
+  const detail = telLinks([h.use, basic, h.region, h.ip].filter(Boolean).join("。"))
   return (
     <li key={id} className="hot-item">
       <span className="hot-mark">・</span><strong>{h.name}</strong><span className="hot-mark">：</span><a href={`tel:${h.tel.replace(/-/g, "")}`} className="hot-tel whitespace-nowrap" aria-label={`${h.name} ${h.tel} に電話`}>{h.tel}</a>
       {h.hoursOnOfficial && h.url
         ? <span className="hot-detail">（{detail}。受付時間は、<Official url={h.url}>{h.hoursOnOfficial}</Official>で最新情報をご確認ください）</span>
-        : <>{(h.use || basic || h.ip) && <span className="hot-detail">（{detail}）</span>}{h.url && <span className="hot-official">{" "}<Official url={h.url}><span className="whitespace-nowrap">公式ページ</span></Official></span>}</>}
+        : <>{(h.use || basic || h.region || h.ip) && <span className="hot-detail">（{detail}）</span>}{h.url && <span className="hot-official">{" "}<Official url={h.url}><span className="whitespace-nowrap">公式ページ</span></Official></span>}</>}
     </li>
   )
 }
@@ -55,13 +55,13 @@ export default function HotlineList({ ids, children, className = "space-y-1 lead
 export function HotlineInline({ id }: { id: HotlineId }) {
   const h = HOTLINES[id]
   if (h.hoursOnOfficial && h.url) {
-    return <>{h.name}（<span className="whitespace-nowrap">{h.tel}</span>・{h.fee}。受付時間は、<Official url={h.url}>{h.hoursOnOfficial}</Official>で最新情報をご確認ください）</>
+    return <>{h.name}（{telLinks(h.tel)}・{h.fee}。受付時間は、<Official url={h.url}>{h.hoursOnOfficial}</Official>で最新情報をご確認ください）</>
   }
   const rest = [h.hours, h.fee].filter(Boolean).join("・")
   return (
     <>
       {h.url ? <Official url={h.url}>{h.name}</Official> : h.name}
-      （<span className="whitespace-nowrap">{h.tel}</span>{rest && `・${rest}`}）
+      （{telLinks(h.tel)}{rest && `・${rest}`}{h.region && telLinks(`。${h.region}`)}）
     </>
   )
 }

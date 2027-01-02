@@ -1,3 +1,4 @@
+import { telLinks } from "../../components/HotlineList"
 import ArticleLayout from "../../components/ArticleLayout"
 import EmergencyText from "../../components/EmergencyText"
 import { Link } from "react-router-dom"
@@ -229,32 +230,32 @@ export default function AiConsultationPsychology() {
           <tbody>
             <tr style={{ borderBottom: "1px solid #f0efed" }}>
               <td className="py-2 px-2 align-top font-medium">#いのちSOS</td>
-              <td className="py-2 px-2 align-top"><span className="whitespace-nowrap">0120-061-338</span></td>
+              <td className="py-2 px-2 align-top">{telLinks("0120-061-338")}</td>
               {/* #いのちSOS の受付時間は記事内で断定しない(2026-12-26 松本代表の判断)。最新情報は運営団体の公式ページへ案内する */}
               <td className="py-2 px-2 align-top">最新の受付時間は、<a href="https://www.lifelink.or.jp/inochisos/" target="_blank" rel="noopener noreferrer">ライフリンクの公式ページ</a>でご確認ください</td>
               <td className="py-2 px-2 align-top whitespace-nowrap">無料</td>
             </tr>
             <tr style={{ borderBottom: "1px solid #f0efed" }}>
               <td className="py-2 px-2 align-top font-medium">よりそいホットライン</td>
-              <td className="py-2 px-2 align-top"><span className="whitespace-nowrap">0120-279-338</span></td>
+              <td className="py-2 px-2 align-top">{telLinks("0120-279-338")}<br />（福島県からは{telLinks("0120-279-226")}）</td>
               <td className="py-2 px-2 align-top">24時間</td>
               <td className="py-2 px-2 align-top whitespace-nowrap">無料</td>
             </tr>
             <tr style={{ borderBottom: "1px solid #f0efed" }}>
               <td className="py-2 px-2 align-top font-medium">いのちの電話</td>
-              <td className="py-2 px-2 align-top"><span className="whitespace-nowrap">0120-783-556</span>（フリーダイヤル）</td>
+              <td className="py-2 px-2 align-top">{telLinks("0120-783-556")}（フリーダイヤル）</td>
               <td className="py-2 px-2 align-top">毎日16時〜21時、毎月10日は8時〜翌日8時</td>
               <td className="py-2 px-2 align-top whitespace-nowrap">無料</td>
             </tr>
             <tr style={{ borderBottom: "1px solid #f0efed" }}>
               <td className="py-2 px-2 align-top font-medium">いのちの電話</td>
-              <td className="py-2 px-2 align-top"><span className="whitespace-nowrap">0570-783-556</span>（ナビダイヤル）</td>
+              <td className="py-2 px-2 align-top">{telLinks("0570-783-556")}（ナビダイヤル）</td>
               <td className="py-2 px-2 align-top">10時〜22時</td>
               <td className="py-2 px-2 align-top whitespace-nowrap">かかる</td>
             </tr>
             <tr style={{ borderBottom: "1px solid #f0efed" }}>
               <td className="py-2 px-2 align-top font-medium">こころの健康相談統一ダイヤル</td>
-              <td className="py-2 px-2 align-top"><span className="whitespace-nowrap">0570-064-556</span>（ナビダイヤル）</td>
+              <td className="py-2 px-2 align-top">{telLinks("0570-064-556")}（ナビダイヤル）</td>
               <td className="py-2 px-2 align-top">都道府県によって異なる</td>
               <td className="py-2 px-2 align-top whitespace-nowrap">かかる</td>
             </tr>
