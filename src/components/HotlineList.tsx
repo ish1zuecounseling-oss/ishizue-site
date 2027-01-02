@@ -30,7 +30,7 @@ function renderItem(id: HotlineId) {
   const detail = telLinks([h.use, basic, h.region, h.ip].filter(Boolean).join("。"))
   return (
     <li key={id} className="hot-item">
-      <span className="hot-mark">・</span><strong>{h.name}</strong><span className="hot-mark">：</span><a href={`tel:${h.tel.replace(/-/g, "")}`} className="hot-tel whitespace-nowrap" aria-label={`${h.name} ${h.tel} に電話`}>{h.tel}</a>
+      <span className="hot-mark">・</span><strong>{h.name}</strong><span className="hot-mark">：</span><a href={`tel:${h.tel.replace(/-/g, "").replace("#", "%23")}`} className="hot-tel whitespace-nowrap" aria-label={`${h.name} ${h.tel} に電話`}>{h.tel}</a>
       {h.hoursOnOfficial && h.url
         ? <span className="hot-detail">（{detail}。受付時間は、<Official url={h.url}>{h.hoursOnOfficial}</Official>で最新情報をご確認ください）</span>
         : <>{(h.use || basic || h.region || h.ip) && <span className="hot-detail">（{detail}）</span>}{h.url && <span className="hot-official">{" "}<Official url={h.url}><span className="whitespace-nowrap">公式ページ</span></Official></span>}</>}

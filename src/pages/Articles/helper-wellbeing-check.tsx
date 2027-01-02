@@ -242,11 +242,13 @@ export default function HelperWellbeingCheck() {
       </p>
 
       <div className="p-3 rounded-xl text-xs text-stone-600 leading-[1.9] mb-4" style={{ background: "#fbf7ef", border: "1px solid #ece3d3" }}>
-        食事や睡眠がほとんどとれない日が続く、強い動悸や涙が止まらない、消えてしまいたい気持ちがある——
+        食事や睡眠がほとんどとれない日が続く、涙が止まらない、消えてしまいたい気持ちがある——
         こうした状態のときは、このチェックより先に、早めに医療機関に相談してください。
+        体の症状があるときは、まず内科などで確かめてください。急な息苦しさ、強い胸の痛み、気を失うなど、急ぐ症状があるときは、すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。
         つらい気持ちを今すぐ誰かに話したいときは、
         <strong><HotlineInline id="yorisoi" /></strong>や
         <strong><HotlineInline id="kokoro" /></strong>も利用できます。
+        今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
       </div>
 
       <h2>支援職の心の充実度セルフチェック(20項目)</h2>

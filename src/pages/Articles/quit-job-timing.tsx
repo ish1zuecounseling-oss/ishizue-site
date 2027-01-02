@@ -20,6 +20,8 @@ const FAQ_ITEMS = [
   },
 ]
 
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
+
 export default function QuitJobTiming() {
   return (
     <ArticleLayout
@@ -82,7 +84,7 @@ export default function QuitJobTiming() {
       </div>
 
       <p>
-        これらが2週間以上続いている場合、すでに<strong>消耗が深まっているサイン</strong>です。
+        これらが続いている場合、<strong>消耗が深まっているサイン</strong>かもしれません。
         「もう少し頑張ってから」を続けることで、回復に必要な期間が長くなることがあります。
       </p>
 
@@ -137,6 +139,19 @@ export default function QuitJobTiming() {
       </div>
 
       <h2>今は決めない方がいいとき・先に受診したいとき</h2>
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>体の症状があるときは、先に確かめてください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に息が苦しくなった、胸が強く痛む、動悸と一緒に気を失った。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+        </p>
+        <p style={{ margin: 0 }}>
+          そのほかの体の症状も、気持ちの問題と決めずに、まず内科など、症状に合った診療科で、体の病気がないかを確かめてください。
+        </p>
+      </div>
+
       <div className="card space-y-3 text-sm">
         <div>
           <p className="font-medium text-stone-700 mb-1">今は決めない方がいいとき</p>
@@ -150,14 +165,15 @@ export default function QuitJobTiming() {
           <p className="font-medium text-stone-700 mb-1">辞めるかどうかより先に、医療機関へ</p>
           <ul className="text-stone-600 space-y-1 leading-[1.9]">
             <li>・睡眠・食事・日常生活に支障が出ている</li>
-            <li>・頭痛・胃痛・動悸などが慢性的に続いている</li>
-            <li>・休んでもまったく回復しない状態が数週間以上続いている</li>
+            <li>・頭痛や胃痛が続いている（体の症状は、まず内科などへ）</li>
+            <li>・休んでも回復しない状態が続いている</li>
             <li>・職場に行くことへの強い恐怖が続いている</li>
             <li>・「消えたい」「死にたい」という気持ちが出てきた</li>
           </ul>
           <p className="text-stone-600 leading-[1.9] mt-2">
-            これらが続くときは、退職の判断より受診を優先してください。気持ちを聞いてもらえる窓口には、
+            あてはまるものがあるときは、退職の判断より受診を優先してください。つらいときや、悪くなっているときは、続くのを待たないでください。気持ちを聞いてもらえる窓口には、
             <HotlineInline id="yorisoi" />、<HotlineInline id="inochiNavi" />などがあります。
+            今にも自分を傷つけてしまいそうなときは、<a href="tel:119" className="em-tel">119番（救急）</a>に連絡してください。
           </p>
         </div>
       </div>

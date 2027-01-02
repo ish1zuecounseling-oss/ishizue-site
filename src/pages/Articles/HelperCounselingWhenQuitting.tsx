@@ -27,6 +27,8 @@ const FAQ_ITEMS = [
   },
 ]
 
+const PANEL = { background: "rgba(126, 184, 164, 0.14)", borderRadius: 12, padding: "14px 16px", margin: "0 0 20px" }
+
 export default function QuitJobCounseling() {
   return (
     <ArticleLayout
@@ -98,6 +100,19 @@ export default function QuitJobCounseling() {
         この状態でさらに一人で考え続けると、ループが深まるだけです。
       </p>
 
+      <div style={PANEL}>
+        <p style={{ margin: "0 0 10px" }}><strong>体の症状があるときは、先に確かめてください</strong></p>
+        <p style={{ margin: "0 0 10px" }}>
+          急に息が苦しくなった、胸が強く痛む、動悸と一緒に気を失った。こうしたときは、<strong>すぐに<a href="tel:119" className="em-tel">119番</a>に電話してください。</strong>
+        </p>
+        <p style={{ margin: "0 0 10px" }}>
+          動悸がおさまらずに続いているとき、動悸と一緒にふらつきがあるときは、すぐに救急の医療機関を受診してください。短時間でおさまっても、くり返す場合は早めに受診してください。
+        </p>
+        <p style={{ margin: 0 }}>
+          そのほかの体の症状も、気持ちの問題と決めずに、まず内科など、症状に合った診療科で、体の病気がないかを確かめてください。
+        </p>
+      </div>
+
       {/* 3段階の限界サイン */}
       <h2>限界サインの3段階——今あなたはどの段階？</h2>
       <p>
@@ -162,7 +177,7 @@ export default function QuitJobCounseling() {
             <p>・<Link to="/articles/cannot-sleep-thinking-work" className="underline underline-offset-2">睡眠が崩れている</Link></p>
             <p>・日常生活に支障が出ている</p>
             <p>・強い無気力・<Link to="/articles/feeling-nothing" className="underline underline-offset-2">何も感じない</Link>状態が続く</p>
-            <p>・身体症状（頭痛・胃痛・動悸）が続いている</p>
+            <p>・頭痛や胃痛が続いている（体の症状は、まず内科などへ）</p>
             <p className="pt-2 mt-2 border-t border-stone-200 text-stone-800">
               <strong className="text-stone-900">この段階で必要なこと：</strong>「辞めるかどうか」を考えること自体が負担になっています。判断より先に医療機関への相談と休息を優先してください。
             </p>
@@ -193,7 +208,7 @@ export default function QuitJobCounseling() {
           {
             step: "STEP 2",
             title: "睡眠・身体症状の有無を確認する",
-            desc: "眠れない・食欲がない・身体症状が続く場合は、医療機関への相談も並行して検討する。",
+            desc: "眠れない、食欲がないときは、医療機関にも相談する。体の症状があるときは、まず内科などで確かめる。",
           },
           {
             step: "STEP 3",
